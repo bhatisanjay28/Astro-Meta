@@ -1,6 +1,18 @@
 # BLOG-R — Blog redesign per Stitch "Vyotish Blog Redesign" + bilingual blog + admin CMS upgrade (2026-11-28)
 
-**Status:** ✅ Code complete — BMAD review CLOSED, ALL QA GATES GREEN (2026-11-28). Commit ready; push PENDING owner consent.
+**Status:** ✅ SHIPPED & LIVE (2026-11-28). Owner consented → backend `641ce08` (CI Workers deploy
+verified live), frontend `1475c02` + redirect-fix `4372003` (CI build → Pages), meta `141ffcc`.
+Live-verified: hub (hero/featured/9 cards/22 sidebar links/hi-alternate→hub), EN + HI category
+pages (Hindi chrome + Devanagari slug 200), article page (TOC, related, BreadcrumbList JSON-LD,
+share row, hero), sitemap (16 EN article rows, 0 HI-article leaks — all HI are drafts, 18 paired
+category rows, no fabricated twin alternates on EN-only rows), /blog/page/2/ → 301.
+
+**Live redirect bug found & fixed (frontend `4372003`):** the 4 renamed-category rules only
+matched bare paths; Cloudflare Pages matches redirect rules EXACTLY, and the old site's canonical
+URLs carried trailing slashes (directory output) — so `/blog/category/basics/` 404'd while
+`/blog/category/basics` 301'd (`/blog/page/2/` worked only because its splat matches `2/`).
+Fix: every category rule now has a bare + slashed variant. (`kundli-science/` briefly returned
+200 = stale edge cache of the old page, not a rule.)
 
 QA closeout (2026-11-28): e2e-blog-redesign **65/65**, S24 bilingual **133/133**, dist-sweep **CLEAN**
 (837 files), backend tests **635/635**, backend lint+tsc clean, frontend lint+astro-check clean.
