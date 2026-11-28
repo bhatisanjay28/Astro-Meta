@@ -7,6 +7,11 @@ pages (Hindi chrome + Devanagari slug 200), article page (TOC, related, Breadcru
 share row, hero), sitemap (16 EN article rows, 0 HI-article leaks — all HI are drafts, 18 paired
 category rows, no fabricated twin alternates on EN-only rows), /blog/page/2/ → 301.
 
+**Full live e2e (2026-11-29, QA_BASE=vyotish.com):** blog-redesign **65/65 PASS** + S24 bilingual
+**133/133 PASS** — hub search/load-more, category empty-state copy, article TOC/scroll-spy/share,
+sitemap pairing, redirects, mobile 390×844, and the whole site-wide bilingual matrix all verified
+against production, not just the local build. Meta submodule pointers bumped (`960eaec`).
+
 **Live redirect bug found & fixed (frontend `4372003`):** the 4 renamed-category rules only
 matched bare paths; Cloudflare Pages matches redirect rules EXACTLY, and the old site's canonical
 URLs carried trailing slashes (directory output) — so `/blog/category/basics/` 404'd while
