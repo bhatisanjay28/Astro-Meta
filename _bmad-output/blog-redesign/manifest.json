@@ -1,0 +1,209 @@
+{
+  "image_base": "https://vyotish.com/images/blog",
+  "author": "Team Vyotish",
+  "articles": [
+    {
+      "slug": "rohini-nakshatra-star-of-growth-and-creativity",
+      "title": "Understanding Rohini Nakshatra: The Star of Growth and Creativity",
+      "category": "nakshatra-astrology",
+      "publish_at": "2026-11-18T01:00:00Z",
+      "image": "/thumb_nakshatra_stars.jpg",
+      "alt": "Rohini's region of the night sky with the bright star Aldebaran among the constellations",
+      "excerpt": "Explore why classical Jyotish celebrates Rohini as the Moon's most cherished mansion and how it shapes creative drive.",
+      "seo_title": "Rohini Nakshatra: Star of Growth and Creativity | Vyotish",
+      "seo_description": "Rohini nakshatra meaning, its four padas, Moon-in-Rohini charts, muhurat use and practical ways to work with its fertile, creative energy.",
+      "is_featured": false,
+      "content_file": "rohini-nakshatra-star-of-growth-and-creativity.md",
+      "hi": {
+        "title": "रोहिणी नक्षत्र: वृद्धि और सृजनशीलता का तारा",
+        "slug": "रोहिणी-नक्षत्र-वृद्धि-और-सृजनशीलता-का-तारा"
+      }
+    },
+    {
+      "slug": "how-to-read-the-lagna-chart-ascendant-houses-strength",
+      "title": "How to Read the Lagna Chart: Ascendant, Houses, and Planetary Strength",
+      "category": "kundli-birth-chart",
+      "publish_at": "2026-11-15T01:00:00Z",
+      "image": "/thumb_kundli_chart.jpg",
+      "alt": "Janma Kundli chart diagram with ascendant, houses and planetary placements",
+      "excerpt": "A step-by-step guide to interpreting your Janma Kundli starting from the first house lord and Shad Bala.",
+      "seo_title": "How to Read the Lagna Chart: Ascendant & Houses | Vyotish",
+      "seo_description": "Step-by-step Janma Kundli reading: Lagna and its lord, the twelve bhavas, Shad Bala strength checks, navamsa confirmation and common beginner mistakes.",
+      "is_featured": false,
+      "content_file": "how-to-read-the-lagna-chart.md",
+      "hi": {
+        "title": "जन्म कुंडली में लग्न और लग्नेश का महत्व कैसे समझें",
+        "slug": "जन्म-कुंडली-में-लग्न-और-लग्नेश-का-महत्व-कैसे-समझें"
+      }
+    },
+    {
+      "slug": "five-limbs-of-panchang-tithi-vara-nakshatra-yoga-karana",
+      "title": "The Five Limbs of Panchang: Tithi, Vara, Nakshatra, Yoga, and Karana",
+      "category": "panchang-hindu-calendar",
+      "publish_at": "2026-11-12T01:00:00Z",
+      "image": "/thumb_panchang_moon.jpg",
+      "alt": "Moon phase and nakshatra calculation shown against the lunar calendar",
+      "excerpt": "Understand how traditional lunar–solar calculations organise daily time and spiritual observances.",
+      "seo_title": "Five Limbs of Panchang: Tithi to Karana | Vyotish",
+      "seo_description": "What panchang means: tithi, vara, nakshatra, yoga and karana explained, with how the five limbs combine for festivals, muhurat and daily planning.",
+      "is_featured": false,
+      "content_file": "five-limbs-of-panchang.md",
+      "hi": {
+        "title": "पंचांग के पाँच अंग: तिथि, वार, नक्षत्र, योग और करण का परिचय",
+        "slug": "पंचांग-के-पाँच-अंग-तिथि-वार-नक्षत्र-योग-और-करण-का-परिचय"
+      }
+    },
+    {
+      "slug": "sidereal-vs-tropical-zodiac-why-ayanamsha-matters",
+      "title": "Sidereal vs. Tropical Zodiac: Why Ayanamsha Matters in Jyotish",
+      "category": "vedic-astrology-basics",
+      "publish_at": "2026-11-09T01:00:00Z",
+      "image": "/thumb_vedic_astro.jpg",
+      "alt": "Comparison of sidereal and tropical zodiac reference frames in the zodiac belt",
+      "excerpt": "Learn the astronomical difference between Lahiri Chitrapaksha Ayanamsha and Western tropical degrees.",
+      "seo_title": "Sidereal vs Tropical Zodiac: Ayanamsha | Vyotish",
+      "seo_description": "Why your Vedic and Western signs differ: the ayanamsha explained, Lahiri vs other schools, and what the sidereal frame changes for signs, houses and vargas.",
+      "is_featured": false,
+      "content_file": "sidereal-vs-tropical-zodiac-ayanamsha.md",
+      "hi": {
+        "title": "चल और निरयण राशि: ज्योतिष में अयनांश क्यों मायने रखता है",
+        "slug": "चल-और-निरयण-राशि-ज्योतिष-में-अयनांश-क्यों-मायने-रखता-है"
+      }
+    },
+    {
+      "slug": "brahmasthan-and-directional-alignment-vastu-shastra",
+      "title": "Brahmasthan and Directional Alignment in Classical Vastu Shastra",
+      "category": "vastu-architecture",
+      "publish_at": "2026-11-05T01:00:00Z",
+      "image": "/thumb_vastu_courtyard.jpg",
+      "alt": "Traditional courtyard home showing open Brahmasthan and directional layout",
+      "excerpt": "How natural sunlight, ventilation, and the central courtyard balance subtle energies in modern homes.",
+      "seo_title": "Brahmasthan & Directional Vastu Explained | Vyotish",
+      "seo_description": "The Brahmasthan in Vastu Shastra: why the centre stays open, the eight directions and their uses, and practical vastu alignment for modern homes.",
+      "is_featured": false,
+      "content_file": "brahmasthan-directional-alignment-vastu.md",
+      "hi": {
+        "title": "वास्तु शास्त्र में ब्रह्मस्थान और दिशात्मक संतुलन",
+        "slug": "वास्तु-शास्त्र-में-ब्रह्मस्थान-और-दिशात्मक-संतुलन"
+      }
+    },
+    {
+      "slug": "brihat-parashara-hora-shastra-foundations-of-predictive-astrology",
+      "title": "Brihat Parashara Hora Shastra: Foundations of Predictive Astrology",
+      "category": "ancient-texts-scriptures",
+      "publish_at": "2026-11-02T01:00:00Z",
+      "image": "/thumb_ancient_scriptures.jpg",
+      "alt": "Classical Sanskrit manuscript tradition behind Brihat Parashara Hora Shastra",
+      "excerpt": "An introduction to Maharishi Parashara's timeless treatise on Vimshottari Dasha, Vargas, and Rajayogas.",
+      "seo_title": "Brihat Parashara Hora Shastra Guide | Vyotish",
+      "seo_description": "What the Brihat Parashara Hora Shastra contains: grahas, bhavas, shodasavargas, Vimshottari dasha and yogas — and how modern students should study it.",
+      "is_featured": false,
+      "content_file": "brihat-parashara-hora-shastra-foundations.md",
+      "hi": {
+        "title": "बृहत्पाराशर होरा शास्त्र: फलित ज्योतिष की नींव",
+        "slug": "बृहत्पाराशर-होरा-शास्त्र-फलित-ज्योतिष-की-नींव"
+      }
+    },
+    {
+      "slug": "vimshottari-dasha-explained-mahadasha-antardasha",
+      "title": "Vimshottari Dasha Explained: Navigating Mahadasha and Antardasha",
+      "category": "dasha-planetary-periods",
+      "publish_at": "2026-10-29T01:00:00Z",
+      "image": "/thumb_dasha_periods.jpg",
+      "alt": "Vimshottari dasha timeline showing mahadasha and antardasha periods",
+      "excerpt": "How the 120-year planetary cycle activates natal promises and the timing of major life milestones.",
+      "seo_title": "Vimshottari Dasha: Mahadasha & Antardasha | Vyotish",
+      "seo_description": "The Vimshottari dasha system explained: the 120-year cycle, balance of dasha from the birth Moon, antardasha layering and responsible timing of events.",
+      "is_featured": false,
+      "content_file": "vimshottari-dasha-explained.md",
+      "hi": {
+        "title": "विंशोत्तरी दशा: महादशा और अंतर्दशा को समझना",
+        "slug": "विंशोत्तरी-दशा-महादशा-और-अंतर्दशा-को-समझना"
+      }
+    },
+    {
+      "slug": "ashtakoota-milan-beyond-36-points-nadi-bhakoot-navamsa",
+      "title": "Ashtakoota Milan Beyond the 36-Point Score: Nadi, Bhakoot & Navamsa",
+      "category": "marriage-kundli-matching",
+      "publish_at": "2026-10-24T01:00:00Z",
+      "image": "/thumb_marriage_kundli.jpg",
+      "alt": "Kundli milan chart pair showing Ashtakoota factors and Navamsa confirmation",
+      "excerpt": "Why experienced Jyotish scholars examine the D9 chart and planetary dignity alongside Guna Milan.",
+      "seo_title": "Ashtakoota Milan Beyond 36 Points | Vyotish",
+      "seo_description": "Kundli matching beyond the guna score: the eight kootas, Nadi and Bhakoot doshas with their cancellations, and Navamsa confirmation for marriage matching.",
+      "is_featured": false,
+      "content_file": "ashtakoota-milan-beyond-36-points.md",
+      "hi": {
+        "title": "अष्टकूट मिलान केवल 36 गुण से आगे: नाड़ी, भकूट और नवमांश",
+        "slug": "अष्टकूट-मिलान-केवल-36-गुण-से-आगे-नाड़ी-भकूट-और-नवमांश"
+      }
+    },
+    {
+      "slug": "jupiter-in-cancer-expansive-wisdom-fourth-house-blessings",
+      "title": "Jupiter in Cancer: Expansive Wisdom and Fourth-House Blessings",
+      "category": "planetary-transits",
+      "publish_at": "2026-10-19T01:00:00Z",
+      "image": "/thumb_planetary_transit.jpg",
+      "alt": "Guru's exaltation in Karkata depicted through lunar and celestial imagery",
+      "excerpt": "What Guru's exaltation in Karkata Rashi signifies for education, home harmony, and spiritual study.",
+      "seo_title": "Jupiter in Cancer: Exalted Guru's Blessings | Vyotish",
+      "seo_description": "Jupiter exalted in Cancer: the fourth-house themes of home, education and inner peace, who benefits most, and the shift as Guru moves on into Leo.",
+      "is_featured": false,
+      "content_file": "jupiter-in-cancer-expansive-wisdom.md",
+      "hi": {
+        "title": "कर्क राशि में गुरु: विस्तारशील ज्ञान और चौथे भाव का आशीर्वाद",
+        "slug": "कर्क-राशि-में-गुरु-विस्तारशील-ज्ञान-और-चौथे-भाव-का-आशीर्वाद"
+      }
+    },
+    {
+      "slug": "twelve-rashis-elements-planetary-rulers-sidereal-divisions",
+      "title": "The Twelve Rashis: Elements, Planetary Rulers, and Sidereal Divisions",
+      "category": "zodiac-signs-rashis",
+      "publish_at": "2026-10-14T01:00:00Z",
+      "image": "/solar-image-f046a1.jpg",
+      "alt": "The zodiac wheel showing twelve rashis with elements and planetary rulers",
+      "excerpt": "An astronomical and classical Jyotish guide to Mesha through Meena, their Tattvas, and Lagna significations.",
+      "seo_title": "The Twelve Rashis: Elements & Rulers | Vyotish",
+      "seo_description": "A structured guide to the twelve rashis: tattvas, planetary lords, movable–fixed–dual modalities and how Lagna, Moon and Sun signs differ in Vedic reading.",
+      "is_featured": false,
+      "content_file": "twelve-rashis-elements-rulers-divisions.md",
+      "hi": {
+        "title": "बारह राशियाँ: तत्व, ग्रह स्वामी और निरयण विभाजन",
+        "slug": "बारह-राशियाँ-तत्व-ग्रह-स्वामी-और-निरयण-विभाजन"
+      }
+    },
+    {
+      "slug": "saturn-transit-in-pisces-karmic-shifts-across-twelve-rashis",
+      "title": "Saturn Transit in Pisces: Karmic Shifts Across All Twelve Rashis",
+      "category": "planetary-transits",
+      "publish_at": "2026-11-20T01:00:00Z",
+      "image": "/thumb_planetary_transit.jpg",
+      "alt": "Shani's slow transit through Meena rashi depicted in a starry sky",
+      "excerpt": "A classical Parashari breakdown of Shani Gochar in Meena Rashi, Sade Sati phases, and practical Dharma-aligned remedies for each Lagna.",
+      "seo_title": "Saturn Transit in Pisces: Sade Sati & Rashis | Vyotish",
+      "seo_description": "Shani gochar in Meena 2025–2027: Sade Sati phases for Pisces, Aquarius and Aries Moons, house-wise effects for every rising sign and dharma-aligned remedies.",
+      "is_featured": true,
+      "content_file": "saturn-transit-in-pisces-karmic-shifts.md",
+      "hi": {
+        "title": "मीन राशि में शनि का गोचर: बारहों राशियों के लिए कर्मिक बदलाव",
+        "slug": "मीन-राशि-में-शनि-का-गोचर-बारहों-राशियों-के-लिए-कर्मिक-बदलाव"
+      }
+    },
+    {
+      "slug": "अश्विनी-से-रेवती-तक-27-नक्षत्रों-का-स्वरूप-और-ज्योतिषीय-प्रभाव",
+      "title": "अश्विनी से रेवती तक: 27 नक्षत्रों का स्वरूप और ज्योतिषीय प्रभाव",
+      "lang": "hi",
+      "category": "nakshatra-astrology",
+      "publish_at": "2026-11-26T01:00:00Z",
+      "image": "/thumb_nakshatra_stars.jpg",
+      "alt": "27 नक्षत्र मंडल — चंद्रमा की गति पर आधारित नक्षत्र चक्र",
+      "excerpt": "चंद्रमा की गति पर आधारित नक्षत्र मंडल किस प्रकार हमारे मन और कर्मों को दिशा देता है।",
+      "seo_title": "27 नक्षत्र: अश्विनी से रेवती तक | व्योतिष",
+      "seo_description": "27 नक्षत्रों के स्वरूप, देवता, पद और ज्योतिषीय प्रभाव का परिचय — अश्विनी से रेवती तक चंद्रमा के मंडल की संपूर्ण यात्रा।",
+      "is_featured": false,
+      "draft_only": true,
+      "content_file": null,
+      "hi": null
+    }
+  ]
+}

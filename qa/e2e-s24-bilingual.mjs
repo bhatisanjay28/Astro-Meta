@@ -2,11 +2,13 @@
 // Covers: (1) EN→HI switcher lands on the CORRESPONDING page for every major
 // route and back again, (2) language sticks across nav/footer/breadcrumb/
 // internal links on hi pages, (3) hi pages render Devanagari chrome
-// (header/footer/utility) + html lang=hi, (4) blog articles stay EN with no
-// fabricated /hi/article links, (5) direct /hi URLs serve 200 + lang=hi +
-// correct canonical/hreflang pairs, (6) refresh keeps Hindi, (7) calculator
-// + kundli + panchang hi pages carry translated form chrome, (8) desktop +
-// mobile layout spot-checks.
+// (header/footer/utility) + html lang=hi, (4) the blog is bilingual now
+// (redesign 2026-11-28): EN articles emit a /hi/blog alternate (the hub when
+// the translation is unpublished), hi category pages carry Devanagari URLs,
+// and EN article links on HI pages are REAL leaks — (5) direct /hi URLs serve
+// 200 + lang=hi + correct canonical/hreflang pairs, (6) refresh keeps Hindi,
+// (7) calculator + kundli + panchang hi pages carry translated form chrome,
+// (8) desktop + mobile layout spot-checks.
 // Run: build + `bun run preview` on :4321 first, then
 // `bun qa/e2e-s24-bilingual.mjs`
 import { chromium } from "playwright-core";
@@ -137,8 +139,15 @@ for (const startPath of SCAN_PAGES) {
       if (!href.startsWith("/")) continue; // external / anchor / mailto
       const path = href.split("#")[0];
       if (path === href && href.startsWith("#")) continue; // pure anchor
-      // deep blog articles stay EN by policy; the /blog/ hub itself twins
-      if (path.startsWith("/blog/") && path !== "/blog/" && path !== "/blog") continue;
+      // the EN RSS feed is edition-neutral and tag routes stay EN-only (out
+      // of the bilingual blog redesign); an EN ARTICLE link on a hi page IS
+      // a leak now — paired posts point at /hi/blog/<slug_hi>
+      if (path === "/blog/rss.xml") continue;
+      // exact /blog/ on a hi page is the edition-neutral nav identity (mega
+      // menu + footer tabs stay EN-route by design — redesign scope is the
+      // blog surface, not the global chrome); only ARTICLE links leak
+      if (path === "/blog/") continue;
+      if (path.startsWith("/blog/tag/")) continue;
       // deep learn articles stay EN by policy (original-language scholarship);
       // the /astrology/ and /astrology/learn/ hubs do have twins
       if (path.startsWith("/astrology/learn/") && path !== "/astrology/learn/" && path !== "/astrology/learn") continue;
@@ -173,28 +182,62 @@ for (const p of ["/hi/", "/hi/kundli/", "/hi/panchang/", "/hi/muhurat/", "/hi/ab
   check(`${p} hreflang en points to EN twin`, (enAlt ?? "").startsWith("https://vyotish.com/") && !enAlt.includes("/hi/"), `got ${enAlt}`);
 }
 
-// ---- Group 4: blog articles stay EN ----
-console.log("Group 4 — blog articles stay original language");
+// ---- Group 4: blog is bilingual (redesign 2026-11-28) ----
+// The EN article emits a hi alternate — the paired /hi/blog/<slug_hi> when
+// the translation is published, the /hi/blog/ hub otherwise (honest fallback,
+// never a fabricated twin). HI category pages live under Devanagari slugs.
+console.log("Group 4 — blog bilingual architecture");
 await page.goto(BASE + "/blog/", { waitUntil: "domcontentloaded" });
 const firstArticleHref = await page.evaluate(() => {
-  const a = document.querySelector('a[href^="/blog/"]:not([href="/blog/"])');
+  const a = document.querySelector('a[href^="/blog/"]:not([href="/blog/"]):not([href="/blog/rss.xml"]):not([href*="/blog/category/"])');
   return a ? a.getAttribute("href") : null;
 });
 if (!firstArticleHref) {
   check("blog has at least one article link", false);
 } else {
-  check("no fabricated hi article link on EN hub", !(await page.content()).includes(`href="${BASE}/hi${firstArticleHref}"`));
   await page.goto(BASE + firstArticleHref, { waitUntil: "domcontentloaded" });
   check(`${firstArticleHref} stays EN`, (await page.getAttribute("html", "lang")) === "en");
-  const hiArticle = await page.evaluate(() => document.querySelector('link[rel="alternate"][hreflang="hi"]')?.getAttribute("href") ?? null);
-  check(`${firstArticleHref} emits NO hi alternate`, hiArticle === null, `got ${hiArticle}`);
-  // hi blog hub links EN articles (owner req: /hi/blog hub links the EN articles)
+  const hiArticle = await page.evaluate(() =>
+    document.querySelector('link[rel="alternate"][hreflang="hi"]')?.getAttribute("href") ?? null,
+  );
+  check(
+    `${firstArticleHref} emits a hi alternate under /hi/blog/`,
+    !!hiArticle && hiArticle.includes("vyotish.com/hi/blog"),
+    `got ${hiArticle}`,
+  );
+  check(
+    `${firstArticleHref} hi alternate is NOT a fabricated twin of itself`,
+    !hiArticle?.includes(firstArticleHref),
+    `got ${hiArticle}`,
+  );
+  // HI hub renders Devanagari chrome + category links to Devanagari slugs
   await page.goto(BASE + "/hi/blog/", { waitUntil: "domcontentloaded" });
-  const hiHubArticle = await page.evaluate(() => {
-    const a = document.querySelector('a[href^="/blog/"]:not([href="/blog/"])');
+  check("/hi/blog/ serves lang=hi", (await page.getAttribute("html", "lang")) === "hi");
+  const hiHubH1 = (await page.textContent("h1")) ?? "";
+  check("/hi/blog/ Devanagari h1", /[\u0900-\u097F]/.test(hiHubH1), hiHubH1);
+  const hiCatLink = await page.evaluate(() => {
+    const a = document.querySelector('a[href^="/hi/blog/category/"]');
     return a ? a.getAttribute("href") : null;
   });
-  check("/hi/blog/ hub links the EN article", hiHubArticle === firstArticleHref, `got ${hiHubArticle}`);
+  check("/hi/blog/ sidebar links a Devanagari category URL", !!hiCatLink, `got ${hiCatLink}`);
+  check(
+    "/hi/blog/ hub has NO fabricated EN article card links",
+    !(await page.evaluate(() =>
+      [...document.querySelectorAll("a[href^='/blog/']")].some((a) => {
+        const href = a.getAttribute("href") ?? "";
+        // edition-neutral feed + EN-only surfaces are not article leaks
+        return (
+          !href.includes("/blog/category/") &&
+          !href.includes("/blog/tag/") &&
+          href !== "/blog/rss.xml" &&
+          href !== "/blog/"
+        );
+      }),
+    )),
+  );
+  // switch back: HI hub → EN hub
+  const backHref = await enSwitchHref(page);
+  check("/hi/blog/ switcher back → /blog/", backHref === "/blog/", `got ${backHref}`);
 }
 
 // ---- Group 5: hi calculator/kundli/panchang form chrome ----
