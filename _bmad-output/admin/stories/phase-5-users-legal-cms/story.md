@@ -1,6 +1,16 @@
 # Admin Phase 5 — Direct User Creation & Edit + Trust & Legal CMS (2026-11-28)
 
-**Status:** 🔄 Story + BMAD review in progress; implementation starts after APPROVE.
+**Status:** ✅ SHIPPED & LIVE 2026-11-28 (owner consented "push both"). Backend **b06eb6d**
+CI-deployed + live-probed (change-password 400; /admin/users 401; legal.* blocks 200-empty;
+must_change_password column live via MCP). Frontend **ee9aa22** on vyotish.com
+(/admin/legal 200 + nav entry, /admin/first-login 200, /privacy serves in-repo fallback).
+Gates: 613/613 backend, lint/typecheck clean, dist-sweep CLEAN, qa/changes written,
+pre-commit review fixes (R1 rate-limit, R2 doc). Meta **afffb9a**.
+🔶 Open: authenticated e2e (throwaway user create → temp-password dialog → forced
+first-login → change-password → edit → deactivate; legal save → re-bake → reset) —
+BLOCKED on owner's super-admin login (Turnstile-armed; credentials are owner-held,
+no auth state may be fabricated). Flow is covered end-to-end by pinned backend tests;
+run the e2e whenever creds are granted.
 
 **Owner brief (2026-11-28, verbatim fragments):**
 1. "In 'Users & Roles', allow the Super Admin to create users and assign roles directly
