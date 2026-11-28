@@ -13,8 +13,9 @@ display_name save → legal Privacy EN override LIVE on /privacy after ~80 s re-
 Reset → fallback restored → temp-password login FORCED to /admin/first-login → new
 password set → password_set bounce → re-login OK → deactivate (session dead).
 One finding: #ro-note read-only note rendered for everyone (`.sub` author rule defeats
-`hidden`) — cosmetic, fixed in legal.astro (`#ro-note[hidden]{display:none}`), pending
-consent-gated push. Evidence: qa/evidence/phase-5/ (01–08, local) + qa.md e2e table.
+`hidden`) — cosmetic, fixed in legal.astro (`#ro-note[hidden]{display:none}`) and PUSHED
+as frontend **024f0cb** (owner consented; ee9aa22..024f0cb on vyotish.com). Evidence:
+qa/evidence/phase-5/ (01–08, local) + qa.md e2e table.
 
 **Owner brief (2026-11-28, verbatim fragments):**
 1. "In 'Users & Roles', allow the Super Admin to create users and assign roles directly
