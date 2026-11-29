@@ -6,3 +6,6 @@ _bmad-output/admin/backups/
 
 # QA evidence shots may depict authenticated admin UI — local artifacts only, never pushed
 qa/evidence/
+
+# ZCode session-local config
+.zcode/

@@ -33,7 +33,7 @@ Fields written to the HI row: `content_md` (8301 chars), `intro_md` (279), `exce
 
 Site is statically baked from the API, so the DB write needed a re-bake: CF Pages **deployment retry** (`POST …/deployments/{latest}/retry`, deployment 400a8829) re-ran the build for the SAME commit (4372003) with fresh API content. Deploy SUCCESS 08:51:51 UTC.
 
-## Verification — qa/live-hi-blog-sidereal-verify.mjs — ALL PASS (27/27)
+## Verification — qa/live-hi-blog-sidereal-verify.mjs — ALL PASS (27/27 pre-fix, 29/29 post-fix)
 
 - HI page: lang=hi, Hindi h1, category link, image ×2 (hero + figure, fully loaded), formula as text (no raw TeX), no Word artifacts, TOC 14 entries, reading time renders 8 (not null), hreflang en
 - Sibling switches both directions (EN ↔ HI, exact slugs)
@@ -42,6 +42,6 @@ Site is statically baked from the API, so the DB write needed a re-bake: CF Page
 
 ## Notes / follow-ups
 
-- Breadcrumb on the HI article renders the category NAME in EN ("Vedic Astrology Basics") — `ArticlePage.astro` uses `post.category.name` without the `name_hi` fallback (the LINK correctly targets the HI category twin). Cosmetic; needs a tiny frontend fix + consent if wanted.
-- No code commits were made; meta-repo QA artifacts (this folder + `qa/live-hi-blog-sidereal-verify.mjs`) await owner consent per commit-gate rule.
+- ~~Breadcrumb on the HI article renders the category NAME in EN~~ — **FIXED** (owner consent "do it"): frontend `643b262` derives `categoryName = categoryForLang(post.category, lang).name` and uses it in the breadcrumb nav, breadcrumb JSON-LD ListItem, and `articleSection`. CI success + Pages deploy SUCCESS (e9ec1655); live suite extended to 29 checks — HI breadcrumb/jsonLd show "वैदिक ज्योतिष की मूल बातें", EN article unchanged ("Vedic Astrology Basics") — ALL PASS vs vyotish.com. Review: `review-breadcrumb-fix.md` (APPROVE).
+- No DB/other code commits were made for the conversion itself; meta-repo QA artifacts (this folder + `qa/live-hi-blog-sidereal-verify.mjs`) pushed with consent (ce7edfd + the breadcrumb-fix housekeeping commit).
 - The remaining 11 seeded HI drafts still have empty content — same pipeline can fill them when the owner supplies DOCX content.

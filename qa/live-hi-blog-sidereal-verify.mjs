@@ -28,6 +28,8 @@ console.log("1. HI article page bakes and renders");
   assert(h.includes('<html lang="hi"'), "html lang=hi");
   assert(h.includes("चल और निरयण राशि: ज्योतिष में अयनांश क्यों मायने रखता है"), "Hindi h1 from DB");
   assert(h.includes("वैदिक-ज्योतिष-की-मूल-बातें"), "category link (vedic astrology basics hi twin)");
+  assert(h.includes(">वैदिक ज्योतिष की मूल बातें</a>"), "breadcrumb shows Hindi category name");
+  assert(h.includes('articleSection":"वैदिक ज्योतिष की मूल बातें"'), "jsonLd articleSection in Hindi");
   assert(h.includes("thumb_vedic_astro.jpg"), "same image as EN (featured + embedded)");
   assert((h.match(/thumb_vedic_astro\.jpg/g) ?? []).length >= 2, "image present ≥2× (hero + mid-article)");
   assert(h.includes("निरयन देशांतर = सायन देशांतर − अयनांश"), "formula renders as text (no raw TeX)");
@@ -53,6 +55,7 @@ console.log("3. EN article → HI sibling switch (the mapped link)");
   const m = /href="(\/hi\/blog\/[^"]+ayanamsha[^"]*)"/.exec(h) ?? /href="(\/hi\/blog\/[^"]+)"/.exec(h);
   assert(!!m, "Also-in-Hindi link present");
   if (m) assert(decodeURIComponent(m[1]) === `/hi/blog/${HI_SLUG}`, "links to the HI twin slug");
+  assert(h.includes(">Vedic Astrology Basics</a>"), "EN breadcrumb unchanged (EN category name)");
 }
 
 console.log("4. listings + sitemap");
