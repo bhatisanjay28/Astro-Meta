@@ -7,11 +7,11 @@
  * "23 Nov – 29 Nov"; monthly: "November 2026"; yearly: "2026"), computed
  * from IST "now" via the same rules the backend generator uses.
  *
- * Run: bun qa/verify-s23-live.mjs
+ * Run: bun qa/verify-s23-live.mjs (optional HZ_BASE for a local preview)
  */
 import { readFileSync, existsSync } from "node:fs";
 
-const BASE = "https://vyotish.com";
+const BASE = process.env.HZ_BASE ?? "https://vyotish.com";
 const SIGNS = [
   "aries", "taurus", "gemini", "cancer", "leo", "virgo",
   "libra", "scorpio", "sagittarius", "capricorn", "aquarius", "pisces",
@@ -74,9 +74,10 @@ for (const lang of ["", "hi/"]) {
         continue;
       }
       const want = EXPECT[period](isHi ? "hi" : "en");
-      const ok = html.includes(want);
+      const lede = html.match(/<p class="lede"[^>]*>([^<]*)<\/p>/)?.[1] ?? "";
+      const ok = lede.includes(want);
       // stale note may coexist with an older date ONLY when allowStale is set
-      const hasStaleNote = html.includes("stale-note");
+      const hasStaleNote = /<p class="stale-note"[^>]*>/.test(html);
       if (ok && !(hasStaleNote && !allowStale)) {
         pass += 1;
       } else if (allowStale && (html.includes(fmtLong(addDays(-1), isHi ? "hi" : "en")) || hasStaleNote)) {
@@ -90,6 +91,6 @@ for (const lang of ["", "hi/"]) {
   }
 }
 
-console.log(`S23 live sweep: ${pass} pass, ${fail} fail  (IST now: ${iso(ist)})`);
+console.log(`S23 horoscope sweep: ${pass} pass, ${fail} fail  (IST now: ${iso(ist)})`);
 for (const f of failures.slice(0, 20)) console.log(`  FAIL ${f}`);
 process.exit(fail === 0 ? 0 : 1);
