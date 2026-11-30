@@ -13,6 +13,8 @@ implementation repositories as git submodules and hosts the repository catalog.
 The full catalog lives in [`docs/repo-catalog.yaml`](docs/repo-catalog.yaml).
 **To add a new repository:** append an entry to the YAML — everything else follows from it.
 
+For frontend work, follow the BMAD and Modern Web Guidance workflow in [Astro-Frontend's agent instructions](frontend/AGENTS.md).
+
 ## Cloning this meta repo (with submodules)
 
 ```bash
