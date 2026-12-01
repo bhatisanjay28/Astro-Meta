@@ -458,3 +458,46 @@ story's status flipped.
 Review verdict: **approved for implementation** (BMAD review 2026-11-21) — proceed:
 backend engine → routes → tests → deploy → frontend pages → e2e → LOCAL commit.
 decision; owner-gated stories wait on owner inputs.
+
+## Homepage Panchang · Epic 2.2 / 3.1 — **LIVE VERIFIED** (2026-12-01)
+
+**Story.** As a homepage visitor, I can read today's Panchang as soon as the
+page arrives and switch cities or days with clear feedback.
+
+**Evidence.** Chrome on the live homepage received HTTP 200 from the Panchang
+API and populated all values. With JavaScript disabled, the same page displayed
+only dashes. The widget also formatted times in the browser timezone and omitted
+the date for Today, allowing the API's UTC default to select a different date.
+
+**Acceptance.** Both homepages include the current New Delhi values in their
+initial HTML. City and day changes use the selected city's date and clock. Slow
+requests show a loading message. Failed or invalid responses show a localized
+fallback with the full Panchang link still available. Older requests cannot
+overwrite a newer selection. Verify in Chrome using the live API, a simulated
+failure, a different browser timezone, and JavaScript disabled.
+
+**Plan review.** Use the existing request-time Astro/Cloudflare route pattern,
+keep calculations and limb selection in the API, and share the response
+formatting across server and browser. Bound request time and fetch homepage
+content concurrently. Modern Web Guidance `accessibility`, `js`, and `spinner`
+inform polite status feedback, native controls, safe text rendering, and a
+text-only loading state without animation. Use established Intl and AbortController
+APIs. Verify the Cloudflare build includes the homepage routes. D8 governs deploy.
+
+**Implementation review.** Both routes render at request time and send
+`Cache-Control: no-store` so a previously rendered day cannot be served as
+today. The API still supplies the values and active limbs. Server and browser
+use the same formatting, dates and timeout. The status is a polite live region,
+the day buttons expose their pressed state, and the full Panchang link remains
+available when the API or JavaScript is unavailable. [Astro on-demand rendering](https://docs.astro.build/en/guides/on-demand-rendering/)
+
+**QA.** The generated Cloudflare routes match `/`, `/hi`, and `/hi/`.
+[Chrome regression](../../qa/e2e-home-panchang.mjs) passed with built Worker
+HTML and built assets, including both languages with JavaScript disabled,
+New Delhi/Mumbai/London, Chicago browser time during the New Delhi year
+rollover, slow/failed/malformed API responses, retry, and overlapping changes.
+Separately confirmed the initial API outage fallback in both languages with
+JavaScript disabled. The final build and Astro type check passed. Scoped axe
+checks found no WCAG A/AA violations in the desktop English or mobile Hindi
+Panchang. Following D8 approval, Cloudflare Pages deployed frontend commit
+`9316b57` to production. The same Chrome regression passed on vyotish.com.

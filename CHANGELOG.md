@@ -7,6 +7,12 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Homepage Panchang
+
+- The English and Hindi homepages render today's New Delhi Panchang in the
+  initial HTML. City and day switches use the selected city's local calendar
+  and clock, with loading feedback and a fallback when the API is unavailable.
+
 ### Calculators overhaul — Epic 14 (owner directive 2026-11-21: "cross check and fix outputs of all the calculators")
 
 BMAD pipeline (Mary research → Quinn cross-check → Sally output-spec → Bob stories →

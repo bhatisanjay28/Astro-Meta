@@ -106,6 +106,10 @@ Status legend: ⬜ todo · 🔄 in progress · ✅ done · 🔶 done with refine
 - **2.3b ✅ polish:** consent-banner stub in Base (honest "no analytics yet" notice,
   localStorage-acknowledged; swap point for the real CMP in 7.2).
 
+- **2.2 homepage Panchang follow-up (2026-12-01, live verified):** Request-time
+  Panchang HTML on English and Hindi homepages, selected-city dates and timings,
+  and loading and API failure feedback. See [the BMAD story and review](stories-remaining.md#homepage-panchang--epic-22--31--live-verified-2026-12-01).
+
 ## Epic 3 — Panchang & Muhurat surfaces — ✅ 4/4 + refinements
 3.1 Panchang API ✅ · 3.2 City pages ✅ · 3.3 Muhurat API ✅ · 3.4 Muhurat page ✅
 
