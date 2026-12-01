@@ -1,6 +1,16 @@
 node_modules/
 .bun-cache/
 
+# Local credentials and deployment state
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.wrangler/
+/.codex/config.toml
+
 # pre-migration DB backups contain raw visitor PII — local restore point only, never pushed
 _bmad-output/admin/backups/
 

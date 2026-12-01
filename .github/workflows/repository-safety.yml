@@ -1,0 +1,52 @@
+name: Repository safety
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  release-metadata:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify local files stay out of Git
+        shell: bash
+        run: |
+          paths=(
+            .env .env.production qa/temp/.env.local
+            .dev.vars .dev.vars.production .wrangler/state
+            .codex/config.toml .zcode/session
+            qa/evidence/screenshot.png _bmad-output/admin/backups/export.sql
+          )
+          for path in "${paths[@]}"; do
+            if ! git check-ignore --no-index -- "$path"; then
+              echo "::error::Expected an ignore rule for $path"
+              exit 1
+            fi
+          done
+          for template in .env.example .dev.vars.example; do
+            if git check-ignore --no-index -- "$template"; then
+              echo "::error::Environment template cannot be tracked: $template"
+              exit 1
+            fi
+          done
+          tracked=$(git ls-files -- "${paths[@]}" \
+            ':(glob)**/.env' ':(glob)**/.env.*' \
+            ':(glob)**/.dev.vars' ':(glob)**/.dev.vars.*' \
+            ':(exclude,glob)**/.env.example' ':(exclude,glob)**/.dev.vars.example')
+          if [ -n "$tracked" ]; then
+            echo "::error::A local credential, state, or backup path is tracked"
+            exit 1
+          fi
+      - name: Scan tracked text for credential patterns
+        shell: bash
+        run: |
+          pattern='sb_secret_[A-Za-z0-9_-]{20,}|eyJ[A-Za-z0-9_-]{12,}\.[A-Za-z0-9_-]{25,}\.[A-Za-z0-9_-]{22,}|gh[pousr]_[A-Za-z0-9]{25,}|github_pat_[A-Za-z0-9_]{55,}|AKIA[0-9A-Z]{16}|BEGIN (RSA |EC |OPENSSH |DSA )?PRIVATE KEY'
+          result=0
+          git grep -Il -E "$pattern" HEAD -- || result=$?
+          if [ "$result" -ne 1 ]; then
+            echo "::error::Credential scan found a match or could not complete"
+            exit 1
+          fi
