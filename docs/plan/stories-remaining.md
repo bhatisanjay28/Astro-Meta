@@ -501,3 +501,152 @@ JavaScript disabled. The final build and Astro type check passed. Scoped axe
 checks found no WCAG A/AA violations in the desktop English or mobile Hindi
 Panchang. Following D8 approval, Cloudflare Pages deployed frontend commit
 `9316b57` to production. The same Chrome regression passed on vyotish.com.
+
+## Panchang calculation and festival review · Epics 1.2 / 3.2 — **LIVE** (2026-12-01)
+
+Chrome reproduced long month text exceeding its card on the live city page.
+The festival endpoint returned an empty result on 2026-10-29 because the
+database seed covers only a few dated examples and the route ignores lunar
+rules. City dates west of UTC can resolve to the wrong civil day.
+
+- Keep card text fully readable at 320–1440 CSS px. Remove internal storage
+  wording from EN/HI headings. Modern Web Guidance `css-layout` and `typography`
+  call for flexible tracks, wrapping, and content-driven height.
+- Source and implement a recurring Karwa Chauth rule in the backend with
+  Supabase-supplied observance metadata. Resolve it for the selected city
+  and retain exact-date rows. Test New Delhi and Mumbai Oct 29, New York
+  Oct 28, London Oct 29, and adjacent dates.
+- Correct verified civil-date boundaries, stale current-day active limbs
+  from cache, Abhijit duration and leap-month rules, with focused regression
+  tests. Compare the five limbs and rise/set data against published sources.
+- Run backend tests, build and check the frontend, and exercise the city
+  pages in Chrome with matching festival data.
+
+**Plan review.** Keep astronomy and festival rules in Hono under D12. Use
+the city's IANA zone throughout and invalidate incompatible engine cache
+rows. Use Dharmasindhu moonrise priority and the later day when neither
+moonrise qualifies. Record published conventions and remaining limits in
+the review. Production deployment remains under D8.
+
+**Source and implementation review.**
+
+- Delhi's official calendar and the IMD Rashtriya Panchang list Karwa Chauth on
+  October 29. The IMD's Delhi-date limb references give Krishna Chaturthi
+  until 22:11 IST, Rohini until 11:12, Parigha until 00:06 the following day,
+  and Bava until 11:38. Engine boundaries are within two minutes.
+  [Delhi government calendar](https://wcd.delhi.gov.in/sites/default/files/WCD/generic_multiple_files/holidays_list_2026_under_gnctd.pdf#page=2)
+  · [IMD Kartika table](https://packolkata.imd.gov.in/panchang/en/kartika)
+- Karwa Chauth uses regular Ashwin Krishna Chaturthi (Amanta), the same
+  observance in Kartika (Purnimanta). Select the Vedic day with Chaturthi
+  at local moonrise. Prefer the earlier day when both moonrises qualify and
+  the later day when neither does. London 2026 exercises the fallback.
+  The migration stores a recurring rule in Supabase. The API evaluates it
+  for `?city=` and uses New Delhi when the caller omits city. Existing fixed
+  dates and their sample flags continue to work.
+  [Sanskrit university's published rule](https://www.slbsrsv.ac.in/sites/default/files/Panchang_2025-26.pdf#page=80)
+  · [New York almanac](https://www.drikpanchang.com/festivals/karwa-chauth/karwa-chauth-date-time.html?geoname-id=5128581&year=2026)
+  · [London almanac](https://www.drikpanchang.com/festivals/karwa-chauth/karwa-chauth-date-time.html?geoname-id=2643743&year=2026)
+- The astronomy engine's upper-limb and refraction convention yields New
+  Delhi moonrise at approximately 20:12 IST on October 29, in agreement
+  with USNO. Drik Panchang publishes 20:17. Both instants are within
+  Chaturthi. The Panchang now limits rise/set events to the selected
+  Vedic day and returns an unavailable response when a solar boundary
+  cannot be computed. Current-day selections recompute active limbs
+  from cached windows. Engine version `1.6.0` invalidates old payloads.
+  [USNO calculation](https://aa.usno.navy.mil/api/rstt/oneday?date=2026-10-29&coords=28.6139,77.209&tz=5.5)
+  · [Drik Panchang for New Delhi](https://www.drikpanchang.com/festivals/karwa-chauth/karwa-chauth-date-time.html?lang=en&year=2026)
+- Abhijit is the middle fifteenth of daylight. The correction concerns
+  the interval's duration. Activity-specific and weekday suitability
+  conventions still need their own Jyotishi review. Adhika Jyeshtha
+  covers May 17–June 15, including both halves under Amanta and Purnimanta.
+  Regional Kshaya rules remain outside the reference coverage.
+  [INSA muhurta reference](https://insa.nic.in/writereaddata/UpLoadedFiles/IJHS/Vol15_2_3_SSLishk.pdf#page=7)
+  · [IMD Jyaishtha table](https://packolkata.imd.gov.in/panchang/en/jyaishtha)
+  · [Intercalation in the two month systems](https://www.mypanchang.com/jyeshthamasa.php)
+
+**QA.** All 660 backend tests passed. The city-page Chrome regression used the
+local backend and the recurring rule from the migration with fixture Supabase
+responses. It checked all four cities, adjacent dates, the English and Hindi
+festival display, and card overflow at 320, 390, 640, 768, 1024, and 1440 CSS px.
+Separate Chrome checks covered city-local date rollover, late festival responses,
+and viewer-local behavior for the shared date picker's other callers.
+[City-page regression](../../qa/e2e-panchang-city.mjs)
+
+**Release scope.** The owner approved the production release under D8. The
+Karwa Chauth rule shipped with the expanded festival catalog described below.
+
+## Festival catalog and Panchang references · Epics 1.2 / 3.2 — **LIVE** (2026-12-01)
+
+The owner chose the IMD Rashtriya Panchang as the dated festival baseline and
+asked to supplement it with common, city-local vrat rules. The live catalog
+started with three sample dates. The 1948 Saka edition contains many more
+observances, often with regional qualifiers and occasional conflicting
+web-table dates. A separate benchmark found a reproducible sidereal solar
+ingress offset against the IMD Pausha table.
+
+**Acceptance.**
+
+- Load the sourced festival inventory from the current IMD edition into
+  Supabase with provenance and a published coverage interval. Reconcile
+  conflicts against the daily almanac or independent authoritative sources.
+  Retire superseded sample entries and preserve regional qualifications.
+- Resolve Karwa Chauth and agreed common vrats for the selected city using
+  festival-specific anchors and timezones. Show India calendar dates as
+  published and identify city-specific calculated observances. Display
+  coverage gaps distinctly from dates with no matching observance.
+- Correct the mismatch between true longitudes and mean ayanamsha. Validate
+  solar ingress against multiple IMD references and recheck all existing
+  Panchang fixtures and dependent engine tests.
+- Browser-check the two languages, source links, location differences,
+  unavailable days and dates outside the imported edition.
+
+**Plan review.** The backend runs astronomy and rule evaluation while Supabase
+stores dated entries and rule data (D3/D12). The API carries the published
+range plus provenance. The UI uses native source links, plain text and polite
+status announcements per Modern Web Guidance `accessibility` and `html`.
+The approved scope covers the published edition and tested common traditions.
+Future editions and traditions need their own source records. D8 still applies.
+
+**Implementation review.** The import normalizes the 96 numbered lines in the
+1948 Saka festival list into 156 dated entries, including Sharad Navaratri's
+start from the daily Asvina page. Independent observances on the same day
+have separate entries. The daily Ashadha table corrects summary conflicts for
+Muharram, Jagannath Ratha Yatra and Kharchi Puja. The edition range is
+2026-03-22 through 2027-03-21, with supplementary dated entries through
+2027-04-19. Calendar entries retain regional qualifications and are labeled
+as published India dates, including on diaspora city pages.
+[IMD festival table](https://packolkata.imd.gov.in/panchang/index.php/en/festivals)
+· [IMD Ashadha](https://packolkata.imd.gov.in/panchang/en/ashadha)
+· [IMD Asvina](https://packolkata.imd.gov.in/panchang/en/asvina)
+
+Six city-local rules cover Karwa Chauth, Smarta Ekadashi, Pradosh, Sankashti
+Chaturthi, Purnima Vrat and Darsha Amavasya. Anchor choices use moonrise,
+sunrise and Dwadashi availability, early night after sunset, the end of
+Madhyahna, or maximum Aparahna overlap as appropriate. Other traditions
+and Parana times are outside these rules. Polar dates with unavailable
+solar boundaries still show eligible dated catalog entries and an explicit
+local-calculation status. [New Delhi reference dates](https://www.drikpanchang.com/vrats/ekadashidates.html?year=2026)
+· [Dharmasindhu on Darsha](https://www.kamakoti.org/kamakoti/dharmasindhu/bookview.php?chapnum=5)
+
+**QA.** Local PostgreSQL accepted the migration chain and a second data
+import introduced no duplicates. It contains 156 dated entries and six
+recurring rules, with all three legacy samples promoted. Regression tests
+matched 87 New Delhi vrat dates across 2026, selected New York and 2027
+dates, and all 13 solar ingresses from IMD within one minute. The revised
+Makara ingress is approximately 21:10:28 IST on 2027-01-14. The shared
+Lahiri correction also moves the tested 2027 Saturn ingress to June 3 UTC,
+consistent with the published New Delhi date and time. All 682 backend
+tests passed, as did the frontend build and type check. Chrome verified the
+regional labels, city-local results, source link and out-of-range notice in the
+local preview. The city-page regression covers English and Hindi layouts.
+[IMD solar ingress table](https://packolkata.imd.gov.in/panchang/en/transist_rasis)
+· [Saturn ingress reference](https://www.drikpanchang.com/planet/transit/shani-transit-date-time.html?time-format=24hour&year=2027)
+
+**Production release.** On 2026-12-01, Supabase accepted all four migrations
+and returned 156 dated entries, six recurring rules and zero sample rows.
+Backend commit `6a187ce` deployed Panchang engine `1.6.0` to Cloudflare Workers.
+The live API returned published Diwali and the expected Karwa Chauth dates
+for New Delhi and New York, including Hindi names. Cloudflare Pages deployed
+frontend commit `bf2f2f1`. Chrome verified the four city results, published
+calendar coverage and the source link, and the English and Hindi card layouts
+at six widths from 320 to 1440 CSS px. The live homepage regression also passed.

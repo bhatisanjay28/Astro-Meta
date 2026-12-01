@@ -7,6 +7,18 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### City Panchang and festival calculations
+
+- The festival catalog includes 156 dated entries from the IMD edition and its
+  supplementary listings. City-local rules cover Karwa Chauth, Smarta Ekadashi,
+  Pradosh, Sankashti Chaturthi, Purnima Vrat and Darsha Amavasya.
+- The Lahiri correction aligns all 13 solar ingresses tested against IMD within
+  one minute. City pages show date coverage, scope and source links.
+- Long card values wrap and the festival heading uses public-facing language.
+- Karwa Chauth uses a recurring city-local moonrise rule. Panchang calculations
+  use correct civil-date boundaries, current cached limb selections, the
+  daylight fifteenth for Abhijit, and corrected Adhika-month assignment.
+
 ### Homepage Panchang
 
 - The English and Hindi homepages render today's New Delhi Panchang in the
