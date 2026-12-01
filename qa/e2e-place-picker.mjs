@@ -260,12 +260,12 @@ await pick("pl-place", "Mumbai");
 await page.waitForURL("**/panchang/mumbai", { timeout: 12000 }).catch(() => null);
 t("P-10a", "carded city pick navigates to /panchang/mumbai", page.url().includes("/panchang/mumbai"),
   page.url());
-// a city-table row without a dedicated card keeps the designed fallback message
 await open("/panchang/");
-await pick("pl-place", "New Delhi"); // resolves to city:new-delhi-delhi — no card for it
-st = await placeState("pl-place");
-t("P-10b", "non-carded pick keeps the designed fallback message",
-  st.status.includes("no dedicated page"), st.status.slice(0, 60));
+await page.locator("#pl-place").fill("Kanniyakumari");
+await page.getByRole("option", { name: /Kanniyakumari/ }).first().click();
+await page.waitForURL("**/panchang/place/**", { timeout: 12000 });
+t("P-10b", "non-carded pick opens the selected place's Panchang",
+  new URL(page.url()).searchParams.get("place_id") === "city:kanniyakumari", page.url());
 
 // ── calculators — required and optional kinds ────────────────────────────────
 await open("/calculators/rashi/");

@@ -650,3 +650,39 @@ for New Delhi and New York, including Hindi names. Cloudflare Pages deployed
 frontend commit `bf2f2f1`. Chrome verified the four city results, published
 calendar coverage and the source link, and the English and Hindi card layouts
 at six widths from 320 to 1440 CSS px. The live homepage regression also passed.
+
+## Worldwide Panchang search and festival display · Epic 3.2 — **LIVE** (2026-12-01)
+
+**Story.** Open the full Panchang directly for any resolved place. Keep the
+popular city links and remove festival sources, edition dates, and source
+labels from the public interface.
+
+**Plan.** Reuse the existing place picker, full day and month views, and Hono
+calculation endpoints. Add a shared request-time page for locations outside
+the popular grid. Use the existing city API for city IDs and coordinates with
+an IANA timezone for provider results. Modern Web Guidance `html`,
+`accessibility`, `forms`, and `css-layout` guide native navigation,
+keyboard selection, accessible error feedback, and flexible calendar tracks.
+
+**Review.** The old search only opened a result if its slug matched an
+anchor in the popular-city grid. The new results page uses the resolved
+place ID and shows the selected location's daily and monthly Panchang.
+Festival cards show names and relevant descriptions. The API and catalog
+retain provenance, and matching local and published versions of the same
+festival title display once. The picker cancels superseded requests, the
+monthly view starts in the selected date's month, and narrow calendar
+columns wrap long text. Polar dates with no sunrise show a specific notice.
+
+**QA.** Local Chrome verified keyboard search for Kanniyakumari and
+Stockholm, daily and monthly results, reloads, missing places, Tromsø
+during polar night, superseded search responses, and mobile calendar fit.
+It also verified the homepage and the existing English and Hindi city
+regressions. All 688 backend tests passed, including coordinates for local
+vrats and invalid location inputs. Frontend build and type check passed.
+The owner approved the release under D8. Backend commit `3dfa155`
+deployed to Cloudflare Workers and the live API matched the expected
+Karwa Chauth dates for New York coordinates.
+Frontend commit `aee428c` completed the Cloudflare Pages release. Production
+Chrome verified the city and homepage flows, source-free festival cards,
+mobile calendar layout, and HTTP status and indexing headers for the
+English and Hindi place routes.

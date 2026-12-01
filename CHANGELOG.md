@@ -9,6 +9,12 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### City Panchang and festival calculations
 
+- Place search opens daily and monthly Panchang for any resolved location.
+  Festival cards display names and descriptions without public source
+  labels, edition details, or links.
+- Search cancels stale requests, the monthly calendar opens in the selected
+  date's month and fits narrow screens, and polar dates without sunrise have
+  a specific availability message.
 - The festival catalog includes 156 dated entries from the IMD edition and its
   supplementary listings. City-local rules cover Karwa Chauth, Smarta Ekadashi,
   Pradosh, Sankashti Chaturthi, Purnima Vrat and Darsha Amavasya.
