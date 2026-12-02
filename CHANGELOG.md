@@ -7,6 +7,13 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Privacy & cookie notice accuracy (S28)
+
+- Updated the English and Hindi cookie banner (`src/lib/i18n/chrome.ts`), Privacy Policy
+  (`src/lib/i18n/privacy.ts` and Supabase `content_blocks` `legal.privacy`), and layout
+  comments to explicitly disclose cookieless Cloudflare Web Analytics while keeping
+  cookie-based Google Analytics 4 consent-gated.
+
 ### Learn CMS and bilingual articles (S27)
 
 - Migrated the Learn section from static Markdown files to Supabase (`public.learn_articles`)

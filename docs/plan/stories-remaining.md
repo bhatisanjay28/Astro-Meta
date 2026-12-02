@@ -897,3 +897,33 @@ admin UI → verification → owner-consent gate for commits.
   - **Backend (`Astro-Backend` `main`):** Pushed `bcf0810` + `2ab4dc2` (typecheck fix for test response shapes). GitHub Actions `Deploy Backend (Cloudflare Workers)` run `46932332338` succeeded (`707/707` tests, Biome 0 issues, `tsc --noEmit` 0 errors). Live Cloudflare Workers verified: `200` on `/api/v1/learn/articles?lang=en|hi` (7/7 EN `has_body=true`, 7/7 HI `has_body=false`), `200` on `/api/v1/learn/articles/the-12-rashis?lang=en|hi` with reciprocal translations, `401` unauthenticated on `/api/v1/admin/learn`.
   - **Frontend (`Astro-Frontend` `main`):** Pushed `fbe0f71`. GitHub Actions CI run `46932487527` succeeded and Cloudflare Pages deployed live to `https://vyotish.com`.
   - **Live E2E (`https://vyotish.com`):** `QA_BASE=https://vyotish.com QA_SKIP_ADMIN=1 bun qa/e2e-learn-s27.mjs` passed **72/72** (0 console errors, 0 page errors — all 7 EN ↔ HI article pairs, bidirectional language switcher clicks, Hindi mega-menu deep links, `noindex` + no-`hreflang` on highlight-only HI articles, and `sitemap.xml` with 7 EN / 0 HI Learn URLs). `/admin/learn/` and `/admin/learn/edit/` confirmed live behind Cloudflare Access (`302`).
+
+## S28 · Owner issue report (2026-12-02) — Disclose cookieless Cloudflare Web Analytics in cookie banner & Privacy Policy — **SHIPPED & LIVE (2026-12-02)**
+
+**Story.** As the site owner I want the cookie notice banner and Privacy Policy (both English and Hindi) to accurately disclose Cloudflare Web Analytics (`static.cloudflareinsights.com/beacon.min.js`) as cookieless aggregate traffic measurement, rather than making a blanket "does not load analytics or tracking yet" claim while Cloudflare edge injects its cookieless beacon.
+
+**Grounding (verified 2026-12-02).**
+- Live `https://vyotish.com/` HTML includes Cloudflare's edge-injected `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/..." data-cf-beacon=...>` (cookieless, no GA4 loaded, CSP in `frontend/src/lib/public-response.ts:27` explicitly allows `https://static.cloudflareinsights.com`).
+- `frontend/src/lib/i18n/chrome.ts:64-73` (`BASE_CHROME.en.consent`, `BASE_CHROME.hi.consent`) still claims `"Vyotish does not load analytics or tracking yet..."`.
+- `frontend/src/lib/i18n/privacy.ts:36,68,177,209` and the live Supabase override `public.content_blocks` (`block_key = 'legal.privacy'`, consumed by `frontend/src/pages/privacy.astro` via `resolveLegalDoc`) still claim `"Nothing analytics-related loads before you explicitly accept."`.
+- `frontend/src/layouts/Base.astro:171` ships an inline HTML comment with the same stale wording; `frontend/src/scripts/site-enhancements.ts:7` and `frontend/src/styles/base.css:163` carry matching comments.
+- Modern Web Guidance (D15): copy-only change — no HTML structure, CSS layout, or client JS behavior changes; existing accessible `<div role="region" aria-label=...>` banner and `localStorage` dismiss behavior preserved.
+
+**Acceptance criteria.**
+- **AC 1 (Banner EN + HI):** On all EN and HI pages, `[data-consent-stub]` explicitly names cookieless Cloudflare Web Analytics for aggregate traffic (no cookies or cross-site tracking) and states consent will be asked before any cookie-based analytics run.
+- **AC 2 (Privacy Policy EN + HI + DB):** `/privacy/` (from Supabase `legal.privacy` override + `privacy.ts` fallback) and `/hi/privacy/` (`privacy.ts`) distinguish cookieless Cloudflare Web Analytics from consent-gated cookie-based GA4, and list cookieless Web Analytics under Cloudflare in "Who we share data with", with updated date `2 December 2026` / `2 दिसंबर 2026`.
+- **AC 3 (No stale claims in `dist/`):** Zero occurrences of `"does not load analytics or tracking yet"` or `"Nothing analytics-related loads before you explicitly accept"` anywhere in built `frontend/dist/`.
+- **AC 4 (Visual & layout integrity):** Banner renders cleanly with zero clipping or overflow at desktop (`1366×768`) and mobile (`390×844`) in both EN and HI, and `Got it` / `ठीक है` still dismisses and persists `vyotish.consent.v1`.
+
+**BMAD Story Review (2026-12-02):** PASS — grounded in live HTML + repo + Supabase DB override; minimal copy-only scope; testable ACs; owner consent gate before commit/push.
+
+**BMAD Code Review & QA Verification (2026-12-02).**
+- **Copy & DB Consistency:** Updated `frontend/src/lib/i18n/chrome.ts` (EN & HI cookie banner), `frontend/src/lib/i18n/privacy.ts` (EN & HI Privacy Policy Analytics + Cloudflare sharing bullets + `2 December 2026` / `2 दिसंबर 2026` updated date), stale HTML/CSS/JS comments (`Base.astro`, `site-enhancements.ts`, `base.css`), and the live Supabase `public.content_blocks` `legal.privacy` override (which wins over the in-repo fallback at build time).
+- **Verification:** `bun run lint` (180 files, 0 errors), `bun run check` (0 errors, 0 warnings), full `bun run build` (exit 0), `dist/` sweep (`0` stale matches across all built pages), and Playwright verification across EN/HI desktop (`1366×768`) + mobile (`390×844`) + `/privacy/` + `/hi/privacy/` (**40/40 pass**, banner fits viewport cleanly, ≥44px dismiss target, persistence across reload, 0 page errors).
+- **Modern Web Guidance (D15):** Copy-only change; no HTML/CSS/JS behavioral changes; existing `role="region"` landmark and dismiss controls verified intact.
+- **Code Review Verdict:** **APPROVED — SHIPPED & LIVE (2026-12-02).**
+- **Production Deployment & Live Verification:**
+  - **Supabase DB (`owgszyhxvyomxyxhoeed`):** `public.content_blocks` (`block_key = 'legal.privacy'`) updated live.
+  - **Frontend (`Astro-Frontend` `main`):** Pushed `4d2c0e6`. GitHub Actions CI run `46939816360` succeeded and Cloudflare Pages deployed live to `https://vyotish.com`.
+  - **Live Verification (`https://vyotish.com`):** Playwright checks passed **26/26** across `/` and `/hi/` at desktop (`1366×768`) + mobile (`390×844`) and `/privacy/` + `/hi/privacy/` (cookieless Cloudflare Web Analytics disclosed in EN & HI banner + Privacy Policy, zero stale claims, banner fits viewport and dismisses cleanly, 0 page errors).
+
