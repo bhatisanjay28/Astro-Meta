@@ -55,6 +55,14 @@ try {
   await submit();
   await output.getByText(/Sat,? 21 Nov/).waitFor();
   assert.doesNotMatch(await output.innerText(), /Fri,? 20 Nov|P11|sample rule set/);
+  const consult = output.getByRole("link", { name: "Consult", exact: true });
+  assert.equal(await consult.getAttribute("href"), "/consultations");
+  const invitation = await consult.locator("xpath=..").evaluate((p) => ({
+    text: p.textContent,
+    previous: p.previousElementSibling?.textContent,
+  }));
+  assert.equal(invitation.previous, "These windows use calendar-based criteria. A personalised muhurat also depends on birth charts and the ceremony.");
+  assert.match(invitation.text, /Our expert astrologers can help you choose a personalised muhurat/);
   assert.equal(await error.textContent(), "");
 
   let releaseRequest;
@@ -96,6 +104,9 @@ try {
   assert.match(await output.innerText(), /उत्तराषाढ़ा|उत्तर आषाढ़ा|उत्तराषाढा/);
   assert.doesNotMatch(await output.innerText(), /P11|sample rule set/);
   assert.equal(await page.locator(".finder").evaluate((el) => el.scrollWidth <= el.clientWidth), true);
+  const consultHi = output.getByRole("link", { name: "परामर्श लें", exact: true });
+  assert.equal(await consultHi.getAttribute("href"), "/hi/consultations");
+  await Promise.all([page.waitForURL(/\/hi\/consultations\/?$/), consultHi.press("Enter")]);
   console.log("Muhurat Chrome checks passed in English and Hindi.");
 } finally {
   await browser.close();

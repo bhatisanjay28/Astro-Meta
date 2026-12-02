@@ -699,6 +699,8 @@ in the backend from the Panchang. Document the exact convention and any
 factors left for personal review. Modern Web Guidance `forms` and
 `accessibility` guide asynchronous status, error feedback, and keyboard
 operation in English and Hindi.
+The consultation invitation uses a native link after the calendar guidance,
+with a visible underline and the destination in the visitor's language.
 
 **Review.** Chrome on production loaded today's windows and submitted valid
 city/date inputs. The loading and error elements were hidden after success.
@@ -719,7 +721,10 @@ results. All 687 backend tests, backend lint and typecheck, and the
 frontend build and typecheck passed.
 
 **Release.** [Rule evidence and review notes](muhurat-rule-review.md).
-The release candidate uses backend `db84c37` and frontend `5414971`
+Chrome confirmed the invitation follows the calendar guidance, and keyboard
+activation opens the Hindi consultation page. The English link targets
+`/consultations`.
+The release candidate uses backend `db84c37` and frontend `1305fb3`
 on `codex/muhurat-rebuild`, with the migration applied only to the local
 preview database. Record the qualified review under PRD §5.4 before
 the production migration. Then deploy the backend, verify the active
