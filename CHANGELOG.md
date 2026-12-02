@@ -7,6 +7,14 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Muhurat
+
+- The finder uses ten documented event profiles and checks eligible intervals
+  against local Panchang transitions and daily exclusions.
+- Today uses the selected place's date and adds Dur Muhurta and Varjyam.
+  The finder labels overnight endpoints, separates unavailable days from
+  non-matching dates, and removes the internal sample notice.
+
 ### City Panchang and festival calculations
 
 - Place search opens daily and monthly Panchang for any resolved location.

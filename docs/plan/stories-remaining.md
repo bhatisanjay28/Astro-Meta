@@ -686,3 +686,41 @@ Frontend commit `aee428c` completed the Cloudflare Pages release. Production
 Chrome verified the city and homepage flows, source-free festival cards,
 mobile calendar layout, and HTTP status and indexing headers for the
 English and Hindi place routes.
+
+## Muhurat finder research and rebuild · Epics 1.4 / 3.3 / 3.4
+
+**Story.** Verify the live flow for valid locations and dates, replace the
+sample finder with source-backed interval rules, and remove the internal
+development notice from results.
+
+**Plan.** Compare published almanac calculations and ritual conventions.
+Store the event criteria as sourced rule data and calculate their boundaries
+in the backend from the Panchang. Document the exact convention and any
+factors left for personal review. Modern Web Guidance `forms` and
+`accessibility` guide asynchronous status, error feedback, and keyboard
+operation in English and Hindi.
+
+**Review.** Chrome on production loaded today's windows and submitted valid
+city/date inputs. The loading and error elements were hidden after success.
+The old finder showed the preceding date in New York, returned windows on
+days it marked unsuitable, and exposed the sample notice after a search.
+The rebuild replaces the sample rules with ten published-source profiles in
+Supabase, checks every relevant Panchang transition, and handles late and
+overnight intervals in local time. The shared Yamaganda table now uses the
+published Wednesday and Thursday positions.
+
+**QA.** Local PostgreSQL applied the new migration twice and retained ten
+active profiles and zero active samples. All ten produced matching windows
+in a New Delhi test range. Reference checks covered New Delhi and Mumbai
+marriage, New Delhi Griha Pravesh, and daily Yamaganda, Brahma Muhurta,
+Dur Muhurta and Varjyam. Local Chrome checked valid places, US date labels,
+loading, service and range errors, Tromsø during polar night, and Hindi
+results. All 687 backend tests, backend lint and typecheck, and the
+frontend build and typecheck passed.
+
+**Release.** [Rule evidence and review notes](muhurat-rule-review.md).
+The release candidate uses backend `db84c37` and frontend `5414971`
+on `codex/muhurat-rebuild`, with the migration applied only to the local
+preview database. Record the qualified review under PRD §5.4 before
+the production migration. Then deploy the backend, verify the active
+profiles through the API, deploy the frontend, and rerun Chrome on Vyotish.
