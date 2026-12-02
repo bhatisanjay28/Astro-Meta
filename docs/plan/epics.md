@@ -154,7 +154,12 @@ manglik/kaal-sarp in the response; calculator endpoints landed with 4.4**) ·
   (src/content.config.ts) + **7 original articles** under /astrology/learn/ (12 rashis,
   Navagraha, 27 nakshatras, 12 houses, panchang limbs+yogas, doshas, Vimshottari
   dasha) with article renderer + /astrology hub replacing the TabStub. Frontend local
-  9d20739.
+  9d20739. **S27 addendum ✅ (2026-12-02, SHIPPED & LIVE):**
+  migrated to Supabase `learn_articles` + Backend public/admin APIs (`bcf0810`, `2ab4dc2`)
+  + Frontend Admin Learn CMS (`/admin/learn`, `/admin/learn/edit`, dashboard stat card)
+  and paired `/hi/astrology/learn/<slug>/` routes (`fbe0f71`) with direct EN↔HI switcher
+  mapping and automatic `noindex`/sitemap gating while Hindi body prose is empty
+  (live-verified 72/72 on `https://vyotish.com`, see `stories-remaining.md` S27).
 - **4.6 ✅ Tier 2 calculators (PRD §5.7 "build next" — WAS MISSING):** engine/tools.ts
   (Jaimini karakas, Ishta Devata base — deity table deferred to P11, Kaal Sarp with
   12 Rahu-house types, Lo Shu grid, FLAMES/love/friendship/name-compat for_fun,

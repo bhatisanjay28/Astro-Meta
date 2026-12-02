@@ -7,6 +7,16 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Learn CMS and bilingual articles (S27)
+
+- Migrated the Learn section from static Markdown files to Supabase (`public.learn_articles`)
+  with public APIs (`/api/v1/learn/articles`, `/api/v1/learn/articles/:slug`) and a full
+  Admin Learn CMS (`/admin/learn`, `/admin/learn/edit`, dashboard stat card, and sidebar link).
+- Fixed English ↔ Hindi switching for Learn articles by adding paired `/hi/astrology/learn/<slug>/`
+  routes for all 7 existing topics with Hindi titles and topic highlights. Highlight-only Hindi
+  pages serve with `noindex` and are excluded from `sitemap.xml` and `hreflang` until Hindi
+  body prose is saved in Admin, at which point they auto-index with reciprocal `hreflang`.
+
 ### Muhurat
 
 - The finder uses ten documented event profiles and checks eligible intervals

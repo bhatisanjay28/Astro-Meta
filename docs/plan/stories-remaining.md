@@ -731,3 +731,169 @@ deployed frontend `1305fb3`, followed by backend `1c6e87d` on Cloudflare
 Workers. The live API returned all ten profiles and the New Delhi overnight
 marriage windows. Chrome verified the live English and Hindi finder and
 consultation flows.
+
+## S27 · Owner request (2026-12-02) — Learn CMS in Admin + bilingual Learn articles (EN↔HI twins, same slug under /hi/) — **SHIPPED & LIVE (2026-12-02)**
+
+**Story.** As the site owner I want the Learn section managed in the Admin panel
+exactly like Blog — edit existing topics, create new topics, manage English ↔ Hindi
+editions — and every Learn article to expose a paired Hindi route at the SAME slug
+under `/hi/` (`/astrology/learn/the-12-rashis/` ⇄ `/hi/astrology/learn/the-12-rashis/`)
+so the language switcher keeps the visitor on the article. I will write the Hindi
+bodies myself later, so empty-Hindi pages go live with a Hindi title + topic
+highlight + honest coming-soon notice, `noindex` until filled, and auto-index with
+reciprocal hreflang once a body is saved.
+
+Owner's literal ask (2026-12-02): "1) Move learn section also in admin panel like we
+have done for BLOG section to edit and create new content. 2) Create same respective
+hindi link for switching from English topic (just create link and topic highlight.
+I will write respective hindi content later for each topic)". Owner decisions via
+AskUserQuestion: **same slug under /hi/**; **live with noindex until filled**.
+
+**Grounding (verified 2026-12-02).**
+- Bug root cause: `frontend/src/lib/i18n.ts` — `hasHiTwin()` returns `false` for
+  `/astrology/learn/<slug>` (comment: "learn articles are original-language
+  scholarship") and `switcherHrefs()` falls back to `/hi/astrology/learn/` for those
+  paths; `Base.astro` then emits the hub fallback switch and no cross-language
+  alternates. No `/hi/astrology/learn/[slug]` route exists — the hub twin
+  (`pages/hi/astrology/learn/index.astro`, thin re-export) is the only HI page.
+- Content source: 7 markdown articles in `frontend/src/content/learn/*.md`
+  (frontmatter `title`/`description`/`order`, bodies contain root-relative internal
+  links `/kundli`, `/calculators/*`, `/muhurat`, `/panchang`, `/matching`), collected
+  by `content.config.ts` (`glob base ./src/content/learn`).
+- Blog stack to mirror (proven in S25/Hindi-blog sessions): Supabase `blog_posts`
+  schema (`lang` + `translation_group_id` + `status` + `deleted_at` + SEO columns +
+  partial unique indexes), `backend/src/lib/posts.ts` helpers (`SLUG_UNICODE_RE`,
+  `slugifyUnicode`, `sanitizeMarkdown`, `readingMinutes`, `canTransition`),
+  `backend/src/routes/v1/admin/posts.ts` (CRUD + bulk + create-translation 409 +
+  audit + deploy-hook), `frontend/src/pages/admin/posts.astro` (tabs/filters/bulk/
+  row actions) + `admin/posts/edit.astro` (editor, md toolbar + live preview,
+  autosave, translation panel), `frontend/src/components/blog/ArticlePage.astro`
+  (published-sibling switch pattern), `frontend/src/pages/sitemap.xml.ts`
+  (`hiByGroup` pairing with reciprocal `xhtml:link`).
+- Admin infra reuse: capability maps (`posts.read`/`posts.write`/`posts.purge` —
+  no new capabilities, so `super_admin`/`admin`/`content_editor` work immediately),
+  `writeAudit()`, `pingFrontendDeployHook()`, `stats.ts` count pattern;
+  `frontend/scripts/finalize-cloudflare-output.ts` auto-packs any `/admin/*` page
+  into the Access-protected Worker (no extra build config for new admin pages).
+- Modern Web Guidance (retrieved 2026-12-02): `dialog` (native `<dialog>` confirm,
+  no role/aria-modal/focus-trap), `forms`, `accessible-error-announcement`,
+  `validate-input-after-interaction`, `required-field-feedback`,
+  `platform-controls-dismiss-dialog`, `accessibility` — the admin list/editor reuse
+  Blog's proven markup so the guidance applies unchanged.
+
+**Acceptance criteria (Given/When/Then).**
+1. Switcher: Given `/astrology/learn/the-12-rashis/`, when the visitor clicks
+   हिन्दी, then navigation lands on `/hi/astrology/learn/the-12-rashis/` (HTTP 200,
+   Hindi title + Hindi topic highlight + coming-soon notice). All 7 pairs verified
+   in BOTH directions; the hub switch keeps working as today.
+2. Mechanical twins: Given the `hasHiTwin()` learn exclusion is removed, when any
+   HI page renders, then `withLang()` rewrites deep Learn links (hub cards, "Keep
+   learning" cross-links, header mega-menu Learn article links) to `/hi/astrology/
+   learn/<slug>/`; on EN pages they stay unprefixed.
+3. Placeholder page: Given an HI article with `has_body=false`, when published,
+   then the page renders `<h1>` Hindi title + highlight + honest "हिंदी लेख शीघ्र"
+   notice + a visible link to the English edition + the related-topics list, and
+   carries `<meta name="robots" content="noindex, follow">` with NO hreflang
+   alternates.
+4. Filled edition: Given both editions `has_body=true`, when pages render, then
+   reciprocal hreflang en/hi/x-default links appear and the switcher targets the
+   sibling article directly.
+5. Sitemap: Given the build, then `sitemap.xml` lists the 7 EN Learn articles as
+   today; empty-HI twins are excluded; an HI twin with body is included with
+   reciprocal `xhtml:link` alternates (page hreflang and sitemap stay consistent).
+6. Public API: Given `GET /api/v1/learn/articles?lang=…`, then only published,
+   non-deleted rows return, ordered `sort_order.asc, created_at.asc`, each with
+   `has_body`; `GET /api/v1/learn/articles/:slug?lang=…` returns the full article
+   (`content_md`, SEO fields), `translations` (published sibling `{slug, lang,
+   has_body}`), and `related` (≤3 same-lang articles by sort_order); missing or
+   unpublished slug → 404.
+7. Admin CRUD: Given a `content_editor` session, then `/admin/learn` lists with
+   status/lang/search/sort filters and All/Trash tabs, creates, edits, publishes/
+   unpublishes, trashes/restores, bulk publish/unpublish/trash, and Translate
+   (create or 409-jump to the existing twin); purge is `super_admin` + `posts.purge`
+   with a pre-image audit; every mutation writes `audit_log` and pings the frontend
+   deploy hook.
+8. Publish rules: Given EN publish with empty `content_md`, then rejected (422);
+   given HI publish with empty `content_md` but non-empty `description`, then
+   allowed with `has_body=false`; given HI publish with BOTH empty, then rejected.
+9. Slug rules: Given a duplicate slug in the SAME lang, then Blog semantics apply
+   (suffix/conflict handling); given the same slug in the other lang, then allowed
+   (partial unique `(lang, slug) WHERE deleted_at IS NULL`).
+10. Migration idempotency: Given `0024_learn_articles.sql` applied twice, then
+    still exactly 7 EN + 7 HI rows, RLS active (public read published-only, staff
+    write ≥ rank 3).
+
+**Steps.**
+1. Migration `0024_learn_articles.sql` (Supabase MCP): `learn_articles` table
+   (Blog-shaped: id/slug/lang/translation_group_id/title/description/content_md/
+   sort_order/status/seo_*/canonical_url/og_image_url/reading_minutes/author_id/
+   deleted_at/created_at/updated_at), RLS policies, partial unique + lookup
+   indexes, idempotent seed — 7 EN articles VERBATIM from the markdown files
+   (`status='published'`, `sort_order` 1–7, fixed group UUIDs) + 7 HI twins
+   (same slug, Hindi title + description, `content_md=''`, `status='published'`).
+2. Backend: `src/lib/learn.ts` (validation + `has_body` rule per AC 8),
+   `src/routes/v1/learn.ts` public API, `src/routes/v1/admin/learn.ts` admin API,
+   `stats.ts` learn counts, mounts in `app.ts` + `admin.ts`; tests
+   `learn-public.test.ts` + `admin-learn-route.test.ts`; `bun test` + `bun run lint`.
+3. Frontend public: `content.ts` loaders (`fetchLearnArticles(lang)`,
+   `fetchLearnArticle(slug, lang)`); remove the i18n learn exclusion; placeholder
+   strings in `lib/i18n/learn.ts`; hub rewrite onto the API; shared
+   `components/learn/LearnArticlePage.astro`; EN `[slug].astro` rewrite + NEW
+   `hi/astrology/learn/[slug].astro`; sitemap pairing; delete the static
+   collection + `content.config.ts` once verified.
+4. Frontend admin: `admin/learn.astro` list + `admin/learn/edit.astro` editor
+   (Blog patterns incl. S25 fixes: confirm→api→toast→load→return, `q` passed
+   explicitly to `refresh()`), `Admin.astro` NAV entry, dashboard stat card +
+   quick action.
+5. Verification per the test plan below; BMAD code review before any commit;
+   commits only inside the owning repos, only with owner consent (D8/D2).
+
+**Test plan.** Backend `bun test` + `bun run lint`. Frontend `bun run lint` +
+`bun run check` + `bun run build`, then inspect `dist/sitemap.xml` and the
+generated HTML under `dist/astrology/learn/` and `dist/hi/astrology/learn/`.
+Playwright E2E against `bun run preview` (astro preview is dead on the cloudflare
+adapter): AC 1 switch on all 7 pairs both directions; AC 3 noindex + notice on
+empty HI; AC 5 sitemap shape; hub + mega-menu deep links on HI pages; route-mocked
+admin CRUD E2E (list/search/filter/create/edit/translate/confirm-trash/restore)
+with `dialog` guide semantics (native dialog, Escape cancel, focus return).
+
+**Risks.** Removing the static collection can break `content.config.ts` consumers
+(grep before delete); sitemap URL count changes (S25 CI sitemap check tolerates
+additions — verify); migrated markdown renders differently than the scoped-CSS
+prose styles expect (keep the existing `:global()` prose block in the shared
+component verbatim); empty-HI pages are new 200 routes that must never leak into
+search (noindex + sitemap exclusion + hub "highlight only" pill all three enforced);
+learn deploy-hook pings could spam Pages rebuilds on bulk edits (hook ping is
+already idempotent per save — acceptable, matches Blog).
+
+**DoD.** Migration applied + verified (14 rows, RLS); backend tests green;
+frontend lint/check/build green; E2E evidence in `qa/evidence/`; switcher bug
+fixed live-paths verified in build; epics.md 4.5 addendum + this story's status
+flipped; commits/pushes only with explicit owner consent.
+
+| # | Check | Result |
+|---|-------|--------|
+| R1 | Fact-check: every file/line/state claim re-verified against the working tree 2026-12-02 | PASS — i18n.ts exclusion + switcherHrefs fallback, hub `[slug]` route absence, content collection files, Blog stack files, capability names, stats pattern, finalize auto-pack all re-read this session |
+| R2 | Coverage: both owner asks (admin CMS + bilingual twins) have endpoints, pages, and tests | PASS — backend public+admin+stats, frontend public routes + admin list/editor, unit + route + E2E steps |
+| R3 | AC testability: every Given/When/Then observable | PASS — HTTP status/headers (noindex, hreflang), rendered text, sitemap XML, API envelopes, DB row counts |
+| R4 | Ownership/consent: migration via MCP, backend-before-frontend deploy order, no commit/push without owner consent | PASS — matches D2/D8 and the agent operating rules |
+| R5 | Risks incl. failure modes present (collection removal, sitemap drift, prose styling, empty-HI leak, hook spam) | PASS — each carries a mitigation |
+| R6 | DoD closes with epics.md flip + pointer | PASS |
+| R7 | Modern Web Guidance consulted and cited (`dialog`, `forms`, `accessible-error-announcement`, validation guides) | PASS — retrieved 2026-12-02, applied to admin editor/list reuse |
+
+Review verdict: **approved for implementation** (BMAD review 2026-12-02) — proceed:
+migration → backend (lib → routes → tests) → frontend public (i18n fix first) →
+admin UI → verification → owner-consent gate for commits.
+
+**BMAD Code Review & QA Verification (2026-12-02).**
+- **Database & RLS:** Migration `20261202120000_learn_articles.sql` applied live to Supabase (`owgszyhxvyomxyxhoeed`) and verified: 14 published rows (7 EN verbatim with `has_body=true`, 7 HI highlight-only twins with `has_body=false`, matching slugs and `translation_group_id` UUIDs), RLS active with public published read + staff `admin_role_rank >= 3` write policies, per-language unique slug partial index (`(lang, slug) WHERE deleted_at IS NULL`) and per-group unique language index.
+- **Backend API & Security:** Public `/api/v1/learn/articles` and `/api/v1/learn/articles/:slug` expose only published non-deleted rows with `has_body`, `translations`, and same-language `related`. Admin `/api/v1/admin/learn*` reuses `posts.read`, `posts.write`, `posts.purge` capability gates, enforces `validateLearnPublishable` (EN requires body; HI allows highlight-only publish, rejects both empty), sanitizes markdown on write, records audit entries (`learn_articles.*`), and triggers `"learn_save"` deploy hook pings. `GET /api/v1/admin/stats` additively returns `learn: { published, draft, trashed }`. `bun run lint` (144 files, 0 issues) and `bun test` (**707/707 pass**, 7,973 assertions across 50 files) green.
+- **Frontend Public & SEO:** Removed `/astrology/learn/*` exclusion from `hasHiTwin()` / `switcherHrefs()`. Shared `LearnArticlePage.astro` renders full sanitized markdown with language-preserving internal links when `has_body=true`, or an honest Hindi coming-soon notice with counterpart link when `has_body=false`, setting `noindex={!article.has_body}`, omitting `hreflang` and JSON-LD until both editions have body prose, and excluding highlight-only pages from `sitemap.xml`. Static collection (`src/content/learn/*.md`, `src/content.config.ts`) removed with zero remaining references.
+- **Frontend Admin & Modern Web Guidance (D15):** Added `Learn articles` sidebar link, dashboard stat card + quick action, `/admin/learn/` list, and `/admin/learn/edit/` editor (automatically packed into `dist/_worker.js/admin-pages.mjs`). Verified `dialog` (native `<dialog>` via `confirmDialog()`, Escape cancel without API mutation), `forms` (explicit labels, live preview XSS sanitization, immediate dropdown filtering + debounced `q` search, unsaved-changes guard), and `accessible-error-announcement` (`role="alert"` `#form-error`, `aria-invalid="true"`, explicit focus transfer to `#title`, `#content_md`, or `#description` on invalid submit).
+- **Verification Results:** Frontend `bun run lint` (180 files, 0 errors), `bun run check` (0 errors, 0 warnings), full static `bun run build` against live Supabase via local backend (all 7 EN + 7 HI pages generated, `sitemap.xml` clean, Worker admin bundle verified), and Playwright E2E `qa/e2e-learn-s27.mjs` (**93/93 pass**, 0 console errors, 0 page errors).
+- **Code Review Verdict:** **APPROVED — SHIPPED & LIVE (2026-12-02).**
+- **Production Deployment & Live Verification (2026-12-02):**
+  - **Database (Supabase `owgszyhxvyomxyxhoeed`):** Migration `20261202120000_learn_articles.sql` live (14 published rows: 7 EN full + 7 HI highlights).
+  - **Backend (`Astro-Backend` `main`):** Pushed `bcf0810` + `2ab4dc2` (typecheck fix for test response shapes). GitHub Actions `Deploy Backend (Cloudflare Workers)` run `46932332338` succeeded (`707/707` tests, Biome 0 issues, `tsc --noEmit` 0 errors). Live Cloudflare Workers verified: `200` on `/api/v1/learn/articles?lang=en|hi` (7/7 EN `has_body=true`, 7/7 HI `has_body=false`), `200` on `/api/v1/learn/articles/the-12-rashis?lang=en|hi` with reciprocal translations, `401` unauthenticated on `/api/v1/admin/learn`.
+  - **Frontend (`Astro-Frontend` `main`):** Pushed `fbe0f71`. GitHub Actions CI run `46932487527` succeeded and Cloudflare Pages deployed live to `https://vyotish.com`.
+  - **Live E2E (`https://vyotish.com`):** `QA_BASE=https://vyotish.com QA_SKIP_ADMIN=1 bun qa/e2e-learn-s27.mjs` passed **72/72** (0 console errors, 0 page errors — all 7 EN ↔ HI article pairs, bidirectional language switcher clicks, Hindi mega-menu deep links, `noindex` + no-`hreflang` on highlight-only HI articles, and `sitemap.xml` with 7 EN / 0 HI Learn URLs). `/admin/learn/` and `/admin/learn/edit/` confirmed live behind Cloudflare Access (`302`).
