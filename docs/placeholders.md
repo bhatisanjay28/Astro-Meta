@@ -18,7 +18,7 @@ Status: 🟡 placeholder in use · 🔴 blocks launch · ✅ resolved
 | P8 | Astrologer listings | Epic 5.2 | Clearly-marked sample data; never presented as real. | 🔴 |
 | P9 | Pooja catalogue + prices | Epic 5.3 | Clearly-marked sample data. | 🔴 |
 | P10 | Horoscope content | Epic 5.1 | Rolling 12×EN/HI sample seeds **live in Supabase** (`is_sample=true`, API returns the flag); admin-editable later. | 🔴 |
-| P11 | Muhurat rules and specialist review | Epic 1.4 | Source placeholders replaced with ten documented calendar profiles. [Rule review](plan/muhurat-rule-review.md). Qualified Jyotishi review required before release. | 🟡 |
+| P11 | Muhurat rules and specialist review | Epic 1.4 | Ten documented calendar profiles verified by Vivek Sharma on 2026-12-02. [Rule review](plan/muhurat-rule-review.md). | ✅ |
 | P12 | `GEMSTONES_SITE_URL` setting | backend `site_settings` (Epic 5.4) | Unset → Gemstones tab shows "Coming soon..!". | 🟡 |
 | P13 | Self-hosted web fonts licences check | Epic 7 | Blocked by P3 resolution. | 🟡 |
 | P14 | Analytics/error monitoring accounts (CF Web Analytics, Sentry-class) | Epic 7.4 | Owner accounts needed. | 🟡 |

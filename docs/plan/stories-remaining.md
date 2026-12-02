@@ -687,7 +687,7 @@ Chrome verified the city and homepage flows, source-free festival cards,
 mobile calendar layout, and HTTP status and indexing headers for the
 English and Hindi place routes.
 
-## Muhurat finder research and rebuild · Epics 1.4 / 3.3 / 3.4
+## Muhurat finder research and rebuild · Epics 1.4 / 3.3 / 3.4 — **LIVE** (2026-12-02)
 
 **Story.** Verify the live flow for valid locations and dates, replace the
 sample finder with source-backed interval rules, and remove the internal
@@ -724,8 +724,10 @@ frontend build and typecheck passed.
 Chrome confirmed the invitation follows the calendar guidance, and keyboard
 activation opens the Hindi consultation page. The English link targets
 `/consultations`.
-The release candidate uses backend `db84c37` and frontend `1305fb3`
-on `codex/muhurat-rebuild`, with the migration applied only to the local
-preview database. Record the qualified review under PRD §5.4 before
-the production migration. Then deploy the backend, verify the active
-profiles through the API, deploy the frontend, and rerun Chrome on Vyotish.
+On December 2, 2026, the owner approved production release and reported
+Vivek Sharma's verification. Supabase migration `20261202100000` activated
+ten reviewed profiles with zero active sample rows. Cloudflare Pages
+deployed frontend `1305fb3`, followed by backend `1c6e87d` on Cloudflare
+Workers. The live API returned all ten profiles and the New Delhi overnight
+marriage windows. Chrome verified the live English and Hindi finder and
+consultation flows.

@@ -73,7 +73,10 @@ profile per event and deactivates the three original sample rows.
   [Surya Siddhanta IX](https://www.siva.sh/surya-siddhanta/9/6-10)
   · [Published visibility method](https://www.drikpanchang.com/planet/asta/guru-asta-date-time.html?lang=en&year=2026)
 
-The sourced profiles and benchmark evidence are ready for qualified Jyotishi
-review under PRD §5.4. Record the reviewer, date, accepted conventions and any
-changes to the profiles before using reviewer-approved language or releasing
-the rebuilt finder.
+## Specialist sign-off
+
+The owner approved production release after reporting that Vivek Sharma
+verified the current Muhurat finder on December 2, 2026. The review covers
+the ten calendar-based profiles in backend revision `db84c37`. The owner
+reported no required changes for this release. Version rule changes
+separately and record a new review for the revised profiles.
