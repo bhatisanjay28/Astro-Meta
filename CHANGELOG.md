@@ -24,6 +24,16 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   pages serve with `noindex` and are excluded from `sitemap.xml` and `hreflang` until Hindi
   body prose is saved in Admin, at which point they auto-index with reciprocal `hreflang`.
 
+### Phase 1 website audit
+
+- Fixed first-submit place resolution, current dasha and Manglik results,
+  booking phone validation, mobile targets, and the homepage copyright year.
+- Added a single monthly Panchang request, date-qualified moon events and
+  transit explanations for new horoscope ratings.
+- Added responsive blog media, a subset icon font, sitemap and link checks,
+  structured data, response security headers and an Access-gated admin build.
+  [BMAD story and deployment notes](docs/plan/story-audit-phase-1.md)
+
 ### Muhurat
 
 - The finder uses ten documented event profiles and checks eligible intervals
