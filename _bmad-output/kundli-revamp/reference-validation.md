@@ -34,6 +34,20 @@ Drik returned D1/D9 tables for 15 of the 18 synthetic cases. It declined both Tr
 
 Several combustion flags also differed. Drik lists traditional direct and retrograde orbs, and its published Asta timing uses an observer-local model. Vyotish applies the stated fixed orb to the shorter geocentric longitude separation. These comparisons document method differences and leave full Drik parity open. [Drik Kundali](https://www.drikpanchang.com/jyotisha/kundali/kundali.html) · [Drik Mercury combustion convention](https://www.drikpanchang.com/planet/asta/budha-asta-date-time.html) · [Drik Venus combustion convention](https://www.drikpanchang.com/planet/asta/shukra-asta-date-time.html)
 
+### Same-input difference check
+
+The saved Drik responses echo the same civil date and time, coordinates, and selected Lahiri/Chitrapaksha option for all 15 usable charts. Five cases changed a chart classification when compared with the Swiss fixture.
+
+| Fixture | Point | Swiss longitude | Drik longitude | Changed output |
+|---|---|---:|---:|---|
+| Mumbai local day start | Ascendant | 236.599640° | 236.767222° | Pada and D9 Aquarius → Pisces |
+| New York before spring shift | Ascendant | 243.338716° | 243.148056° | Pada and D9 Taurus → Aries |
+| Ushuaia summer | Ascendant | 163.392417° | 162.856944° | Pada and D9 Taurus → Aries |
+| After sidereal Sun ingress | Sun | 0.000653° | 359.989444° | D1 Aries → Pisces, nakshatra/pada and D9 Aries → Pisces |
+| After Moon nakshatra ingress | Moon | 200.004663° | 199.994167° | Nakshatra/pada and D9 Aries → Pisces |
+
+The ascendant difference varied systematically with geographic longitude. In a diagnostic calculation, scaling east longitude by the sidereal-to-solar rate factor 1.0027379 reduced the largest ascendant difference from 32.131 to 0.770 arcminutes. This pattern is consistent with applying the rate factor to the geographic longitude term, but it does not establish Drik's implementation. The published USNO formula adds geographic longitude directly to Greenwich sidereal time. Vyotish retains that formula and its Swiss-aligned classifications. The Sun and Moon ingress differences still remain. [USNO sidereal time formula](https://aa.usno.navy.mil/faq/GAST)
+
 ## Jagannatha Hora
 
 Jagannatha Hora 8.0 desktop agreed on D1 and D9 signs, nakshatra padas and the at-birth Sun Mahadasha, Jupiter Antardasha and Mercury Pratyantardasha for the synthetic Delhi chart. It was configured with Traditional Lahiri, mean nodes and geocentric apparent positions. Its saved location showed 77°13′17″ E and 28°38′05″ N, within 12 arcseconds of the Swiss fixture coordinates, so this spot check used chart classifications and the geocentric Moon-derived Dasha timestamps. In the Dasha panel, right-click and choose **Definition of year in dasas** → **User defined year**, enter **365.25**, then apply to the current Vimshottari Dasha.
