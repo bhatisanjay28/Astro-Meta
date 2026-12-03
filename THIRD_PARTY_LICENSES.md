@@ -25,12 +25,15 @@ introduces a dependency.
 |---------|---------|
 | astro | MIT |
 | @astrojs/cloudflare | MIT |
+| libphonenumber-js | MIT |
+| flag-icons | MIT |
 
 ## Backend (Astro-Backend)
 
 | Package | Licence |
 |---------|---------|
 | hono | MIT |
+| libphonenumber-js | MIT |
 | wrangler (dev) | MIT / Apache-2.0 |
 | @biomejs/biome (dev) | MIT / Apache-2.0 |
 

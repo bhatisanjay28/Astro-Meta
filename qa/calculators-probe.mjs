@@ -76,7 +76,7 @@ async function probeTool(t) {
       await page.waitForTimeout(600);
     } else {
       for (const [name, val] of Object.entries(t.fields)) {
-        const sel = `form [name="${name}"]`;
+        const sel = name === "digits" ? "form #bf-digits" : `form [name="${name}"]`;
         if ((await page.locator(sel).count()) === 0) { rec.missingField = name; continue; }
         await page.fill(sel, val);
       }

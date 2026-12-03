@@ -222,6 +222,8 @@ validates shape fail-soft → empty). Turnstile + admin notify = 7.2/6.4) · 5.3
 5.4 Gemstones ✅ (wired to GET /settings — links out to the store the moment
 `public.gemstones_site_url` is set)
 
+- **5.2 / 5.3 phone-field follow-up** also covers Mobile Number Numerology (4.6). See the [BMAD story and review](phone-fields.md).
+
 - **5.5 ✅ Newsletter + notify endpoints (PRD §6/§5.8):** POST /newsletter **LIVE**
   (validation + source whitelist + 5/10-min throttle → 429; upsert
   `newsletter_subscribers` merge-duplicates; happy-path + validation verified

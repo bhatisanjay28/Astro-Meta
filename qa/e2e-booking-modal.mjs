@@ -4,7 +4,7 @@
 // Run: bun qa/e2e-booking-modal.mjs   (preview server on :4321 required)
 import { chromium } from "playwright-core";
 
-const BASE = "http://127.0.0.1:4321";
+const BASE = process.env.BOOKING_PREVIEW_URL ?? "http://127.0.0.1:4321";
 const API = "**/api/v1/requests/consultation";
 let failures = 0;
 const assert = (cond, label) => {
@@ -14,6 +14,11 @@ const assert = (cond, label) => {
 
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+// Booking POSTs are mocked, so keep the test independent of the live captcha.
+await page.route("**/turnstile.js", (route) => route.fulfill({
+  contentType: "application/javascript",
+  body: "window.VyotishTurnstile = { ensure() {}, async getToken() { return ''; } };",
+}));
 
 // ---- Path 1: success (201) ----
 {
@@ -41,7 +46,7 @@ const page = await (await browser.newContext({ viewport: { width: 1440, height: 
   await page.waitForTimeout(600);
   assert(posts.length === 1, "one POST made to consultation endpoint");
   const body = posts[0] ?? {};
-  assert(body.name === "QA Regression" && body.phone === "+91 98000 00000", "payload carries name+phone");
+  assert(body.name === "QA Regression" && body.phone === "+919800000000", "payload carries name and E.164 phone");
   assert(body.topic && typeof body.preferred_date === "string", "payload carries topic+date");
   assert(!("birth_details" in body) && !("message" in body), "no birth details / message transmitted (Epic 6.4 boundary)");
   assert(await page.isVisible("[data-booking-ok]"), "success message shown");

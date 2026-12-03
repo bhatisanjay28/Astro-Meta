@@ -68,7 +68,7 @@ for (const slug of slugs) {
       }
       for (const [name, value] of Object.entries(cfg)) {
         if (name === "place" || name === "select") continue;
-        await page.fill(`form [name="${name}"]`, value);
+        await page.fill(name === "digits" ? "form #bf-digits" : `form [name="${name}"]`, value);
       }
       for (const [name, value] of Object.entries(cfg.select ?? {})) {
         await page.selectOption(`form select[name="${name}"]`, value);
