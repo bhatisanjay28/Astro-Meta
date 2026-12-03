@@ -92,12 +92,11 @@ async function shot(page_, name) {
   await page_.screenshot({ path: resolve(OUT, "shots", name + ".png"), fullPage: false });
 }
 
-// ═══ /kundli — reference birth surface (FormData + prefill 10:00) ════════════
+// ═══ /kundli — reference birth surface ════════════
 await open("/kundli");
 
-// prefill contract: 10:00 rendered with AM pressed
 let st = await dtState("k-time");
-t("D-01", "kundli time prefill 10:00 → segments + AM + hidden", st.value === "10:00" && st.hh === "10" && st.mi === "00" && st.amPressed, JSON.stringify(st));
+t("D-01", "kundli birth time starts empty", st.value === "" && st.hh === "" && st.mi === "", JSON.stringify(st));
 
 // typing flow with auto-advance + auto-pad
 await typeDate("k-date", "15", "8", "1990");
