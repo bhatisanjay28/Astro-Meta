@@ -58,3 +58,13 @@ The Word brief defines the rebuild and accuracy review. The single issue in Task
 - Updated three bullets of the published English privacy override in place, preserving its other sections and using its prior update timestamp to guard against concurrent edits. Verified the revised copy through the public content API and on the production privacy page after the frontend build.
 - The frontend [1f3832c](https://github.com/bhatisanjay28/Astro-Frontend/commit/1f3832ca975963b061a656dacc79c0b8b66e9f36) deployed to Cloudflare Pages. All seven production browser checks passed, covering the English and Hindi report, layout and theme accessibility, repeated time selection, homepage preview, matching, and the uncached calculator POST without birth data in the URL.
 - The reference limits remain recorded separately. Production availability does not resolve the outstanding differences with Drik Panchang, nor expand the single aligned Jagannatha Hora case into a full desktop comparison.
+
+## Homepage preview handoff
+
+When a visitor opens the full report from a generated preview, use the submitted birth inputs, selected chart style, and any earlier/later clock choice. Prefill the editable report form and submit it through the existing validation and POST calculation flow. Direct visits still open a blank form.
+
+The Modern Web Guidance forms and privacy guides apply. Use a normal navigation link and a tab-scoped handoff written only on activation. Consume and remove the handoff on arrival. Expire unread handoffs after one minute. Keep the birth data out of URL parameters, persistent local storage, and server-side records. When browser storage is blocked, the link opens the standard form.
+
+BMAD review passed locally. The homepage link uses the canonical trailing-slash path. Chrome verified the English preview and the Hindi keyboard route, retaining the submitted date, place, chart style and repeated-time choice. The browser checks confirmed an empty navigation URL, removal of the handoff on arrival and no replay on reload. Direct entry, mobile reflow, calculator and matching checks passed. Astro check, lint and the full frontend build passed.
+
+Production release approved and verified on 3 December 2026. Frontend revision [8311481](https://github.com/bhatisanjay28/Astro-Frontend/commit/8311481152c72dd83ac7e280cb4b6f20cbdf66d3) passed [CI](https://github.com/bhatisanjay28/Astro-Frontend/actions/runs/47033595914) and deployed through Cloudflare Pages. All eight browser checks passed on vyotish.com, including both homepage handoffs, removal of the one-time browser entry, and opening a complete report with the same inputs and a clean URL.

@@ -49,7 +49,9 @@ async function birth(dateId, timeId, placeId, date, time, location) {
   }, { dateId, timeId, date, time });
   const place = page.locator(`#${placeId}`);
   await place.fill(location);
-  await place.locator("xpath=ancestor::*[@data-place-field]").getByRole("option").first().click();
+  const field = place.locator("xpath=ancestor::*[@data-place-field]");
+  await field.getByRole("option").first().click();
+  await field.and(page.locator('[data-place-selected="true"]')).waitFor();
 }
 
 async function submit(selector) {
@@ -152,7 +154,43 @@ try {
   assert.equal(await page.locator("[data-chart-box] svg path").getAttribute("d"), east);
   assert.match(await page.locator("[data-moon]").innerText(), /[A-Z]/);
   assert.match(await page.locator('#kundli-section a[href*="matching"]').getAttribute("href"), /matching/);
-  console.log("PASS homepage preview and matching link");
+  assert.match(await page.locator("#hk-dob").inputValue(), /1990-05-15/);
+  // An edit that has not been submitted belongs to the next chart, not this preview.
+  await page.evaluate(() => window.vyDateTime.set(document.getElementById("hk-dob"), "1991-05-15"));
+  const fullResponse = page.waitForResponse((res) => res.url().includes("/api/v1/kundli?") && new URL(res.url()).searchParams.get("report") === "full");
+  await page.locator("[data-kundli-full-report]").click();
+  assert.equal((await fullResponse).request().postDataJSON().date, "1990-05-15");
+  await page.locator("[data-k-out]").waitFor({ state: "visible" });
+  const url = new URL(page.url());
+  assert.match(url.pathname, /^\/kundli\/?$/);
+  assert.equal(url.search + url.hash, "");
+  assert.equal(await page.locator("#k-date").inputValue(), "1990-05-15");
+  assert.equal(await page.locator("#k-place").inputValue(), places.delhi.label);
+  assert.equal(await page.locator("#k-style").inputValue(), "east");
+  assert.equal(await page.locator("[data-chart-wrap=D9] svg path").getAttribute("d"), east);
+  assert.equal(await page.evaluate(() => sessionStorage.getItem("vyotish.kundli.handoff")), null);
+  await page.reload();
+  await page.waitForFunction(() => window.vyDateTime && window.vyPlacePicker);
+  assert.equal(await page.locator("[data-k-out]").isVisible(), false);
+  console.log("PASS English homepage opens the same complete chart and consumes the one-time handoff");
+
+  await open("/hi/");
+  await birth("hk-dob", "hk-tob", "hk-place", "2024-11-03", "01:30", "New York");
+  await submit("[data-kundli-form]");
+  const homeOccurrence = page.locator("[data-hk-occurrence] select");
+  await homeOccurrence.waitFor({ state: "visible" });
+  await homeOccurrence.selectOption("later");
+  await page.locator("[data-chart-style]").selectOption("south");
+  await submit("[data-kundli-form]");
+  await page.locator("[data-kundli-result]").waitFor({ state: "visible" });
+  await page.locator("[data-kundli-full-report]").focus();
+  await page.keyboard.press("Enter");
+  await page.locator("[data-k-out]").waitFor({ state: "visible" });
+  assert.match(new URL(page.url()).pathname, /^\/hi\/kundli\/?$/);
+  assert.equal(await page.locator("#k-occurrence").inputValue(), "later");
+  assert.equal(await page.locator("#k-style").inputValue(), "south");
+  assert.equal(await page.locator("[data-dasha] > details").first().locator("time").first().getAttribute("datetime"), "2024-11-03T06:30:00.000Z");
+  console.log("PASS Hindi homepage preserves the selected occurrence of a repeated birth time");
 
   await open("/matching/");
   await birth("boy-date", "boy-time", "boy-place", "1990-05-15", "10:00", "New Delhi");
