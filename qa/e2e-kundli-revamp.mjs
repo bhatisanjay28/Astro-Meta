@@ -199,8 +199,35 @@ try {
   await page.locator("#match-result .verdict").waitFor();
   assert.match(await page.locator("#match-result .verdict").innerText(), /Ashtakoota score.+36/);
   assert.equal(await page.locator("#match-result tbody tr").count(), 8);
+  assert.equal(await page.locator("#match-result th[scope=col]").count(), 5);
+  assert.equal(await page.locator("#match-result .dosha-status").count(), 3);
+  assert.match(await page.locator("#match-result").innerText(), /qualified astrologer/);
+
+  await page.setViewportSize({ width: 360, height: 780 });
+  await open("/hi/matching/");
+  await birth("boy-date", "boy-time", "boy-place", "2000-01-01", "11:30", "New Delhi");
+  await birth("girl-date", "girl-time", "girl-place", "2000-01-01", "17:30", "New Delhi");
+  await submit("#match-form");
+  await page.locator("#match-result .verdict").waitFor();
+  const hindiMatch = page.locator("#match-result");
+  assert.match(await hindiMatch.innerText(), /अष्टकूट अंक/);
+  assert.match(await hindiMatch.innerText(), /भकूट/);
+  assert.match(await hindiMatch.innerText(), /दोष का परिहार लागू है/);
+  assert.match(await hindiMatch.innerText(), /योग्य ज्योतिषी/);
+  assert.doesNotMatch(await hindiMatch.innerText(), /Moon sign|Manglik placement|cancelled/);
+  await page.addScriptTag({ url: `${base}/__axe-kundli.js` });
+  const matchingA11y = await page.evaluate(() =>
+    window.axe.run("#match-result", { runOnly: ["wcag2a", "wcag2aa", "wcag21aa"] }),
+  );
+  assert.deepEqual(matchingA11y.violations.map(({ id }) => id), []);
+  const scroller = hindiMatch.getByRole("region");
+  await scroller.focus();
+  assert.equal(await scroller.evaluate((el) => el.matches(":focus") && el.scrollWidth > el.clientWidth), true);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
+  await page.setViewportSize({ width: 1366, height: 900 });
+
   assert.deepEqual(errors, []);
-  console.log("PASS eight-factor matching and no browser exceptions");
+  console.log("PASS English and Hindi matching, mobile table accessibility, and no browser exceptions");
 
   await open("/hi/calculators/lagna/");
   await birth("bf-date", "bf-time", "bf-place", "1990-05-15", "10:00", "New Delhi");

@@ -7,6 +7,11 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Kundli Matching scoring audit
+
+- Rebuilt the North Indian Gun Milan score tables and reused the shared Kundli Lahiri Moon placement.
+- Published English and Hindi koota breakdowns with separate Nadi, Bhakoot, Gana and Manglik explanations. Compared 25 dated pairs with two independent calculator implementations and verified both production pages. See the [audit and release record](docs/plan/kundli-matching-audit.md).
+
 ### Inbox request-management revamp (S29)
 
 - Rebuilt the admin Inbox into a working request-management system: a unified list over
