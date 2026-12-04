@@ -117,7 +117,7 @@ const listUrl = (suffix = "") => listCalls.at(-1) ?? "";
 
 console.log("1. page loads with mocked session + rows");
 {
-  await page.goto(`${BASE}/admin/posts?page=2`, { waitUntil: "load", timeout: 60000 });
+  await page.goto(`${BASE}/admin/posts/?page=2`, { waitUntil: "load", timeout: 60000 });
   await page.waitForSelector("#rows tr td a", { timeout: 15000 });
   check("h1 Blog posts", (await page.locator("h1").first().textContent()) === "Blog posts");
   check("3 fixture rows render", (await page.locator("#rows tr").count()) === 3);
@@ -253,7 +253,11 @@ console.log("7. New and existing posts can choose categories");
 {
   await page.setViewportSize({ width: 390, height: 844 });
   const before = categoryCalls;
-  await page.getByRole("link", { name: "+ New post" }).click();
+  // DOM-level click: this navigation crosses documents, and a CDP pointer
+  // click can be re-delivered to the NEW page mid-retry (it once landed on
+  // the editor's Save post button and silently submitted a draft).
+  await page.getByRole("link", { name: "+ New post" }).evaluate((el) => el.click());
+  await page.waitForURL((u) => u.pathname.includes("edit"), { timeout: 8000 });
   const picker = page.getByRole("combobox", { name: "Category", exact: true });
   await picker.locator('option[value="vedic-astrology-basics"]').waitFor({ state: "attached" });
   check("new editor loads all categories", categoryCalls === before + 1 && (await picker.locator("option").count()) === 3);
@@ -269,7 +273,9 @@ console.log("7. New and existing posts can choose categories");
   await picker.selectOption("vedic-astrology-basics");
   await page.waitForSelector("#preview .pv-cat");
   check("selected category appears in preview", (await page.locator("#preview .pv-cat").textContent()) === "Vedic Astrology Basics");
-  await page.getByRole("button", { name: "Save post" }).click();
+  // saving a NEW post navigates on success — DOM click keeps the gesture
+  // single-sourced (same pointer re-delivery risk as "+ New post" above)
+  await page.getByRole("button", { name: "Save post" }).evaluate((el) => el.click());
   await page.waitForURL((p) => p.searchParams.get("id") === DRAFT.id);
   check("new post sends the chosen category slug", saves.at(-1)?.category === "vedic-astrology-basics");
   await picker.locator('option[value="vedic-astrology-basics"]').waitFor({ state: "attached" });

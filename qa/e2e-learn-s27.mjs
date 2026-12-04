@@ -408,8 +408,8 @@ console.log("=== PART B: Admin Learn CMS ===");
   await page.waitForFunction(() => document.querySelector("#s-learn")?.textContent === "14", null, { timeout: 10000 });
   check("Dashboard Learn stat = 14", (await page.locator("#s-learn").textContent()) === "14");
   check("Dashboard Learn hint = 2 drafts waiting", (await page.locator("#h-learn").textContent()) === "2 drafts waiting");
-  check("Sidebar has Learn articles link", (await page.locator('nav a[href="/admin/learn"]').count()) === 1);
-  check("Quick action + New learn article present", (await page.locator('a[href="/admin/learn/edit"]').count()) === 1);
+  check("Sidebar has Learn articles link", (await page.locator('nav a[href="/admin/learn/"]').count()) === 1);
+  check("Quick action + New learn article present", (await page.locator('a[href="/admin/learn/edit/"]').count()) === 1);
 
   // B2: Admin Learn list — badges, search debounce, lang filter, confirm dialog Esc + Confirm trash, restore
   console.log("  B2: Learn list");
@@ -468,7 +468,7 @@ console.log("=== PART B: Admin Learn CMS ===");
   await page.click("#tab-live");
   await page.waitForSelector(`#rows tr[data-id="${EN_UNPAIRED.id}"] button[data-act="translate"]`, { timeout: 10000 });
   await page.click(`#rows tr[data-id="${EN_UNPAIRED.id}"] button[data-act="translate"]`);
-  await page.waitForURL(`**/admin/learn/edit?id=${NEW_HI_ID}`, { timeout: 10000 });
+  await page.waitForURL(`**/admin/learn/edit/?id=${NEW_HI_ID}`, { timeout: 10000 });
   check("Translate button calls /create-translation and opens new twin in editor", xlateCalls.includes(EN_UNPAIRED.id));
 
   // B3: Editor — existing EN article view public link + sibling panel
@@ -515,7 +515,7 @@ console.log("=== PART B: Admin Learn CMS ===");
   );
   await page.fill("#content_md", "");
   await page.click("#save");
-  await page.waitForURL(`**/admin/learn/edit?id=${NEW_HI_ID}`);
+  await page.waitForURL(`**/admin/learn/edit/?id=${NEW_HI_ID}`);
   check(
     "HI highlight-only publish succeeds with empty content_md",
     postPayloads.length === 1 && postPayloads[0].lang === "hi" && postPayloads[0].status === "published" && postPayloads[0].content_md === "",

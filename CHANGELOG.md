@@ -7,6 +7,33 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Inbox request-management revamp (S29)
+
+- Rebuilt the admin Inbox into a working request-management system: a unified list over
+  consultation/puja/message requests (counter tabs, search, status/assignee/priority/type/
+  date filters with removable chips, sort, pagination), bulk status/assignee/priority
+  operations with per-item results, and a Details/Notes/Activity drawer with full
+  untruncated fields, click-to-copy contact chips, attachments section, author-editable
+  notes with @mentions, and an audit-derived activity timeline.
+- Adopted the owner-briefed 5-status workflow (new → in progress → waiting on client →
+  resolved → closed; reopen from resolved/closed for admins) as **config-driven** data in
+  `site_settings.inbox.workflow` — admin-editable via Settings, structurally validated,
+  with a built-in default fallback. The old verify-before-close gate is retired; stored
+  statuses were remapped in migration `20261204120000_inbox_revamp.sql` (additive, no
+  rows deleted; cancellation reasons preserved as resolution notes).
+- Added backend capabilities: optimistic locking (409 conflict on stale updates), staff
+  scoping (booking managers read/act only on unassigned or own rows), priority levels,
+  unread/read tracking with counters, per-request activity timeline, in-app notifications
+  (assignment/mention/new request) with a sidebar badge, optional email side-channel
+  behind `inbox.email_notify` + the SEND_EMAIL binding (off by default), client reply
+  endpoint (honest 503 until Email Routing is enabled), auto-assignment hook (off by
+  default), and render-ready `request_attachments` storage (public upload is a follow-up).
+- Swept the admin app for slash-less internal URLs (edit redirects, login redirects,
+  sidebar, dashboard cards) that production's 308 redirects masked but which 404 in dev —
+  now canonical everywhere.
+- Tests: backend 794 pass; e2e inbox suite 69/69, posts suite 44/44; frontend lint,
+  astro check, and build green.
+
 ### Privacy & cookie notice accuracy (S28)
 
 - Updated the English and Hindi cookie banner (`src/lib/i18n/chrome.ts`), Privacy Policy

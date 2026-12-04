@@ -255,6 +255,27 @@ login, dashboard counts, posts list/editor (all SEO+schedule fields), taxonomy, 
 upload+copy, horoscopes dialog editor, catalog tabs, inbox tabs, settings+export — 9
 pages, all routes 200, astro check clean)
 
+- **S29 ✅ (SHIPPED & LIVE 2026-12-04 — backend e531e01 CI-deployed Workers, frontend a43717c CF Pages deploy:success) Inbox → request-management
+  revamp:** owner-briefed 5-status config-driven workflow (new → in_progress →
+  waiting_on_client → resolved → closed; verify-before-close gate RETIRED; statuses +
+  transitions in `site_settings.inbox.workflow`, admin-editable with validated fallback).
+  Migration `20261204120000_inbox_revamp.sql` (additive; widen→remap→tighten status CHECKs
+  per decision D2 mapping; `request_notes` soft-delete + new `request_attachments` and
+  `admin_notifications` tables + `admin_inbox_requests` UNION view + `inbox.reopen`
+  capability). Backend: unified list/counters/detail/PATCH/bulk/notes(author-only edit +
+  soft delete + @mentions)/activity timeline/reply(503 honest)/notifications endpoints,
+  staff-scoped PATCH/list (booking_manager = mine+unassigned), optimistic locking (409
+  conflict), priority + resolution note, PII masking preserved on the view path,
+  auto-assignment hook (OFF default), 3 `inbox.*` settings keys, notifications badge in
+  stats. Tests 794 pass (34 phase2 + 53 revamp + rest). Frontend `inbox.astro` rebuilt
+  (unified table, counter tabs, filter chips, bulk bar, drawer Details/Notes/Activity,
+  unread dot, 409 conflict row refresh, ≤800px stacked cards) + site-wide canonical-URL
+  sweep (16 slash-less admin hrefs/redirects that 308-mask in prod but 404 in dev).
+  Gates: backend typecheck+lint+794 green; frontend lint/astro-check/build green; e2e
+  inbox 69/69 + posts 44/44 (learn admin green; learn public rot pre-existing prod==dev;
+  aria/contrast CSP-blocked pre-Turnstile-2026-11-26; dist-sweep exit-1 = intentional
+  P11 disclosure copy). See the [BMAD story and review](inbox-revamp.md).
+
 ## Epic 7 — SEO, Security, Legal, Analytics — 🔶 3/4 (backend ba57577 pushed; frontend local)
 7.1 SEO pass (unique metas, canonical, hreflang, JSON-LD Org/WebSite/Breadcrumb/
 Article/FAQ/Person, **sitemap.xml + robots.txt**, OG images, internal linking) ✅ —
