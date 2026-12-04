@@ -7,6 +7,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Kundli zodiac boundaries
+
+- Use the same zodiac boundaries for Kundli signs, nakshatra/pada, D9, birth Panchang, and Vimshottari. Gun Milan reads the same Moon classification. See the [JHora interoperability and release audit](docs/plan/jhora-interoperability.md).
+
 ### Kundli Matching scoring audit
 
 - Rebuilt the North Indian Gun Milan score tables and reused the shared Kundli Lahiri Moon placement.

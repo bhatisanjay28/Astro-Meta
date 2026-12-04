@@ -152,6 +152,7 @@ manglik/kaal-sarp in the response; calculator endpoints landed with 4.4**) ·
 
 - **4.9 ✅ Free Janam Kundli revamp (live 2026-12-03)** — D1/D9, natal combustion and all three Vimshottari levels, plus birth Panchang and additional chart layouts. See the [BMAD story and review](kundli-revamp.md).
 - **1.8 / 4.1 / 4.3 Gun Milan scoring audit** — [research, discrepancy table and reference fixtures](kundli-matching-audit.md).
+- **1.3 / 4.9 JHora interoperability audit** — [desktop evidence, REA verification, and Kundli cusp regression](jhora-interoperability.md).
 
 - **4.5 ✅ Learn section (PRD §5.5 — WAS MISSING):** Astro content collection
   (src/content.config.ts) + **7 original articles** under /astrology/learn/ (12 rashis,
