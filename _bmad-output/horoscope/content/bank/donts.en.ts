@@ -16,10 +16,10 @@ const TEXTS: Record<number, string[]> = {
     "Skip the comparison spiral today.",
   ],
   2: [
-    "Defer large purchases by a week.",
+    "Avoid overlooking costs when planning a purchase.",
     "Avoid money talks when tired.",
-    "Let the big loan decision rest.",
-    "Postpone expensive commitments politely.",
+    "Avoid making assumptions about the terms of an offer.",
+    "Avoid letting pressure drive a spending decision.",
   ],
   3: [
     "Delay sending the sharp reply.",
@@ -52,7 +52,7 @@ const TEXTS: Record<number, string[]> = {
     "Skip the public argument entirely.",
   ],
   8: [
-    "Defer signing anything significant today.",
+    "Avoid skimming details you want to clarify.",
     "Avoid digging into old wounds.",
     "Let shared-money disputes rest.",
     "Delay the anxious late-night online searching.",
@@ -71,7 +71,7 @@ const TEXTS: Record<number, string[]> = {
   ],
   11: [
     "Defer new money schemes today.",
-    "Avoid lending money today.",
+    "Avoid assuming everyone has the same expectations.",
     "Let the big ask wait a day.",
     "Skip speculative plans today.",
   ],

@@ -7,6 +7,12 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Horoscope calculation and content audit
+
+- Added IST Moon sign and nakshatra changes for the daily tabs and full-date Chandrashtama detection. Monthly sky events use their calculated civil dates, and testing days show challenging planetary influences.
+- Aligned bilingual phrase selection and fallback text, corrected the bīja presentation and long-period lucky attribution, and keyed page caching to the IST date. Updated the method disclosure and removed the unsupported review claim. See the [Horoscope audit and BMAD review](docs/plan/horoscope-audit.md).
+- Adopt D17 for the public IST edition. Use Sastri’s Gochar and Vedha conventions, weight intraday Moon placements by duration, and reuse the resulting daily scores across periods. Use the graha invoked by the mantra as the devotional label.
+
 ### Kundli zodiac boundaries
 
 - Use the same zodiac boundaries for Kundli signs, nakshatra/pada, D9, birth Panchang, and Vimshottari. Gun Milan reads the same Moon classification. See the [JHora interoperability and release audit](docs/plan/jhora-interoperability.md).

@@ -39,7 +39,7 @@ const TEXTS: Record<number, string[]> = {
   ],
   6: [
     "Clear the smallest item on your list.",
-    "Take the stairs and skip the lift.",
+    "Take a break in a way that suits you.",
     "Serve someone without mentioning it.",
     "Set tomorrow's clothes out tonight.",
   ],

@@ -209,6 +209,9 @@ manglik/kaal-sarp in the response; calculator endpoints landed with 4.4**) ·
   upgrades suggestions to Google's worldwide dataset — no code change needed.
 
 ## Epic 5 — Horoscope, Consultations, Poojan, Gemstones — ✅ 5/5
+
+Story 5.1 follow-up deployed on 2026-12-04. See the [Horoscope audit, source decisions and production verification](horoscope-audit.md).
+
 5.1 Horoscope ✅ (**GET /horoscope LIVE + /horoscope/ hub + 72 static
 /horoscope/{sign}/{period} pages with runtime API text** — frontend local 9d20739) ·
 5.2 Astrologer directory+booking ✅ (GET /astrologers +/{slug} + POST
