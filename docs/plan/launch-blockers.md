@@ -15,7 +15,7 @@ done or tracked in [stories-remaining.md](stories-remaining.md); rows marked
 | 6 | Engine sign-off | **owner** | P16/D5 — known-value validation accepted | P16 |
 | 7 | Turnstile keys (7.2) | **owner** | Cloudflare Turnstile site+secret keys; then `wrangler secret put TURNSTILE_SECRET_KEY` + widget wiring (S2) | 7.2 |
 | 8 | CSP deploy iterations (7.2) | **owner** | `_headers` CSP needs production deploys to verify (S2) — #1 done (site live), this gate is now actionable | 7.2 |
-| 9 | CF Web Analytics + error monitoring + email (7.4) | **owner** | pick accounts, provide token/DSN/provider (S7); GA4 needs `ga_measurement_id` setting | 7.4 |
+| 9 | CF Web Analytics + error monitoring + email (7.4) | **owner** | pick accounts, provide token/DSN/provider (S7); GA4 needs `ga_measurement_id` setting. **Email side DONE 2026-12-04**: Cloudflare Email Routing live on vyotish.com, `SEND_EMAIL` binding + `ALERT_EMAIL_TO` wired (backend 5185569) — watchdog alerts deliver to vyotish@gmail.com | 7.4 |
 | 10 | Lighthouse production re-run (8.2) | **owner** | #1 done — re-run audit against vyotish.com; local baseline: `docs/plan/lighthouse-2026-11-20/` (perf 86–100, a11y 90–95, bp 100, seo 92; findings → stories S11/S12) | 8.2 |
 | 11 | Device matrix run (8.3) | **owner** | run the S5 checklist on real devices | 8.3 |
 | 12 | Token rotation | **owner** | rotate service-role key / wrangler token / GitHub PAT per debt register | debt |

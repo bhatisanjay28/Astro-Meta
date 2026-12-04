@@ -34,6 +34,17 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Tests: backend 794 pass; e2e inbox suite 69/69, posts suite 44/44; frontend lint,
   astro check, and build green.
 
+### Email alerts wired (Email Routing live)
+
+- Enabled Cloudflare Email Routing on the vyotish.com zone (status `ready`; MX →
+  `route1/2/3.mx.cloudflare.net`, SPF TXT added) and verified `vyotish@gmail.com` as a
+  destination address.
+- Declared the `SEND_EMAIL` binding on the backend Worker (unrestricted — delivers to
+  verified destinations today, any recipient once the sending domain is onboarded) and
+  set the `ALERT_EMAIL_TO` secret (vyotish@gmail.com). Watchdog alert emails after an
+  unhealed repair run are now deliverable; the honest reply-503 remains only for
+  deployments without the binding.
+
 ### Privacy & cookie notice accuracy (S28)
 
 - Updated the English and Hindi cookie banner (`src/lib/i18n/chrome.ts`), Privacy Policy

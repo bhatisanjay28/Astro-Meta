@@ -71,7 +71,9 @@ in the session transcript; summarized in ACs below.)
   `src/pages/admin/posts.astro` (URL-state + 350 ms IME-safe debounce + sort + bulk
   exemplar), `qa/e2e-admin-posts.mjs` (credential-free route-mock e2e, CHROME_PATH).
 - Email: `SEND_EMAIL` binding pattern (`src/horoscope/watchdog.ts` — inert when
-  binding absent); Email Routing enable remains an open owner item (S23).
+  binding absent); Email Routing enable remains an open owner item (S23) —
+  **resolved 2026-12-04**: zone enabled (`ready`), `SEND_EMAIL` binding declared
+  (backend 5185569), `ALERT_EMAIL_TO` = vyotish@gmail.com (verified destination).
 
 ## Modern Web Guidance (D15 — frontend/AGENTS.md)
 
