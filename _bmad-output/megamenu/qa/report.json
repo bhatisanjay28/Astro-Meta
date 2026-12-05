@@ -1,12 +1,12 @@
 {
-  "date": "2026-11-27T18:48:39.787Z",
-  "failures": 0,
+  "date": "2026-12-05T11:07:22.270Z",
+  "failures": 1,
   "results": [
     {
       "id": "M1",
       "name": "hover opens after intent delay (not instantly)",
       "ok": true,
-      "detail": "opened ~281ms, not visible at 60ms: true"
+      "detail": "opened ~182ms, not visible at 60ms: true"
     },
     {
       "id": "M2",
@@ -54,7 +54,7 @@
       "id": "M9",
       "name": "focus opens, ArrowDown enters panel, Escape closes + refocuses",
       "ok": true,
-      "detail": "focusOpen=true first=  All astrologers सभी ज्योतिषी  Verified Jyotish scholars — browse by expertise and language  escClosed=true refocused=true"
+      "detail": "focusOpen=true first=  All astrologers  Verified Jyotish scholars — browse by expertise and language  escClosed=true refocused=true"
     },
     {
       "id": "M10",
@@ -90,13 +90,19 @@
       "id": "M16",
       "name": "panels per-tab sized, viewport-capped, widths vary",
       "ok": true,
-      "detail": "Consultations=623, Horoscope=881, Panchang=680, Muhurat=576, Astrology=568, Poojan=666, Free Calculators=1408, Blog=541"
+      "detail": "Consultations=576, Horoscope=749, Panchang=557, Muhurat=576, Astrology=544, Poojan=552, Free Calculators=1096, Blog=471"
+    },
+    {
+      "id": "M17",
+      "name": "EN panel EN-only, /hi panel Hindi",
+      "ok": true,
+      "detail": "enDev=false hiDev=true"
     },
     {
       "id": "M13",
       "name": "all 68 sub-links resolve 200",
-      "ok": true,
-      "detail": "ok"
+      "ok": false,
+      "detail": "/consultations:404, /consultations#book:404, /horoscope:404, /horoscope/aries/daily:404, /horoscope/taurus/daily:404, /horoscope/gemini/daily:404, /horoscope/cancer/daily:404, /horoscope/leo/daily:404, /horoscope/virgo/daily:404, /horoscope/libra/daily:404, /horoscope/scorpio/daily:404, /horoscope/sagittarius/daily:404, /horoscope/capricorn/daily:404, /horoscope/aquarius/daily:404, /horoscope/pisces/daily:404, /panchang:404, /panchang/new-delhi:404, /panchang/mumbai:404, /panchang/bengaluru:404, /panchang/hyderabad:404, /panchang/chennai:404, /panchang/kolkata:404, /panchang/pune:404, /panchang/ahmedabad:404, /muhurat:404, /muhurat#today-h:404, /muhurat#finder-h:404, /kundli:404, /matching:404, /compatibility:404, /astrology/learn:404, /astrology/learn/the-12-rashis:404, /astrology/learn/the-27-nakshatras:404, /astrology/learn/navagraha-nine-grahas:404, /astrology/learn/the-12-houses:404, /poojan:404, /poojan/navagraha-shanti:404, /poojan/maha-rudrabhishek:404, /poojan/griha-pravesh-vastu:404, /poojan#book:404, /calculators:404, /calculators/rashi:404, /calculators/nakshatra:404, /calculators/lagna:404, /calculators/vimshottari-dasha:404, /calculators/karakas:404, /calculators/ishta-devata:404, /calculators/sade-sati:404, /calculators/mangal-dosha:404, /calculators/kaal-sarp:404, /calculators/transits:404, /calculators/numerology:404, /calculators/destiny-number:404, /calculators/lo-shu:404, /calculators/name-numerology:404, /calculators/mobile-numerology:404, /calculators/vehicle-number:404, /calculators/moon-phase:404, /calculators/sun-sign:404, /calculators/age:404, /calculators/name-compatibility:404, /calculators/love:404, /calculators/friendship:404, /calculators/flames:404, /blog:404, /blog/category/basics:404, /blog/category/panchang-guides:404"
     },
     {
       "id": "M14-light",

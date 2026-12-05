@@ -177,6 +177,22 @@ for (const [width, height] of [[1440, 900], [1366, 768], [1280, 720]]) {
 const ws16 = Object.entries(widths1440);
 t("M16", "panels per-tab sized, viewport-capped, widths vary", ws16.every(([, w]) => w <= 1409) && new Set(ws16.map(([, w]) => w)).size >= 5, ws16.map(([k, v]) => `${k}=${v}`).join(", "));
 
+// M17 language purity (owner fix 2026-12-05): EN pages show EN labels only in
+// the mega panel — no Hindi twin beside any link (the dual-language rows
+// stretched the Free-Calculators panel out of alignment). /hi pages keep the
+// Hindi labels. Panel id mm-calculators is language-independent.
+const devanagari = /[\u0900-\u097F]/;
+await open("/");
+await trigger("Free Calculators").hover();
+await panel("Free Calculators").waitFor({ state: "visible" });
+const enDev = devanagari.test(await page.locator("#mm-calculators").innerText());
+await page.goto(BASE + "/hi/", { waitUntil: "load" });
+await page.waitForTimeout(400);
+await page.locator("[data-mm-trigger]").filter({ hasText: "गणना" }).hover();
+await page.locator("#mm-calculators").waitFor({ state: "visible", timeout: 2000 });
+const hiDev = devanagari.test(await page.locator("#mm-calculators").innerText());
+t("M17", "EN panel EN-only, /hi panel Hindi", !enDev && hiDev, `enDev=${enDev} hiDev=${hiDev}`);
+
 // M13 every configured sub-link resolves 200
 await page.setViewportSize({ width: 1440, height: 900 });
 await open("/");
