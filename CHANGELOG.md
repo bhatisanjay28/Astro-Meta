@@ -9,6 +9,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Calculator audit
 
+- Removed internal research markers and Jyotishi review notices from public calculator results, Matching and Panchang. Kept the public calculation explanations and the internal review records. [Release verification](docs/plan/calculator-audit.md#public-calculator-copy-follow-up--5-december-2026)
+
 - Deployed the approved calculator audit on 5 December 2026. Verified all 46 English and Hindi routes, seven live API cases, and browser calculation flows in both languages. [Production record](docs/plan/calculator-audit.md#production-release--5-december-2026)
 
 - Added Bharat-series plate readings and corrected Sade Sati scanning for short sign changes. The calculator and Kundli now display temporary pauses in grouped windows. Added published Saturn ingress fixtures, expanded the Manglik comparison and sourced the Kartikeya association used for Mars in Ishta Devata.

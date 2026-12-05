@@ -5,6 +5,7 @@ import { chromium } from "playwright-core";
 import app from "../backend/src/app";
 
 const base = process.env.CALCULATOR_SITE ?? "http://127.0.0.1:4321";
+const internalCopy = /\bP11\b|research\s*§|अनुसंधान\s*§|Jyotishi review|ज्योतिषी की समीक्षा|ज्योतिषी-समीक्षित|widely published variants|प्रकाशित प्रचलित रूपों/i;
 const birth = [
   "rashi", "nakshatra", "lagna", "vimshottari-dasha", "sade-sati",
   "mangal-dosha", "kaal-sarp", "karakas", "ishta-devata",
@@ -48,7 +49,18 @@ try {
           headers: { "access-control-allow-origin": new URL(base).origin },
         });
       }
-      if (url.pathname.startsWith("/api/v1/calculators/")) {
+      if (url.pathname === "/api/v1/panchang") {
+        url.searchParams.delete("city");
+        url.searchParams.set("lat", "28.62137");
+        url.searchParams.set("lng", "77.21480");
+        url.searchParams.set("tz", "Asia/Kolkata");
+        const response = await app.request(url.pathname + url.search);
+        return route.fulfill({
+          status: response.status, contentType: "application/json", body: await response.text(),
+          headers: { "access-control-allow-origin": new URL(base).origin },
+        });
+      }
+      if (url.pathname.startsWith("/api/v1/calculators/") || url.pathname === "/api/v1/kundli/match") {
         const cors = {
           "access-control-allow-origin": new URL(base).origin,
           "access-control-allow-methods": "POST, OPTIONS",
@@ -57,7 +69,7 @@ try {
         if (request.method() === "OPTIONS") return route.fulfill({ status: 204, headers: cors });
         requests++;
         lastFields = request.postDataJSON();
-        const response = await app.request(url.pathname, {
+        const response = await app.request(url.pathname + url.search, {
           method: "POST",
           headers: { "content-type": "application/json" },
           body: request.postData(),
@@ -102,19 +114,77 @@ try {
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${slug} viewport`);
         checks++;
       }
+      const form = page.locator("form[data-calc-endpoint][data-vy-fv]");
+      const submit = async () => {
+        await form.locator('button[type="submit"]').focus();
+        await page.keyboard.press("Enter");
+      };
+      const enterDate = async (date, field = "date") => {
+        const [year, month, day] = date.split("-");
+        for (const [segment, value] of [["dd", day], ["mm", month], ["yy", year]]) {
+          await form.locator(`#bf-${field}-${segment}`).fill(value);
+        }
+      };
+      const verdict = page.locator(".verdict-main");
+      const prefix = lang === "hi" ? "/hi" : "";
+      for (const [slug, enMethod, hiMethod] of [
+        ["sade-sati", /Saturn’s sidereal transit/, /शनि का निरयन गोचर/],
+        ["nakshatra", /Moon’s Lahiri sidereal longitude/, /चंद्रमा का लाहिड़ी निरयन देशांतर/],
+        ["mangal-dosha", /Whole-sign Mars placements|Mars sign exceptions/, /पूर्ण-राशि भावों|मंगल के लिए अपवाद/],
+      ]) {
+        await page.goto(`${base}${prefix}/calculators/${slug}/`, { waitUntil: "domcontentloaded" });
+        await enterDate("2000-01-16");
+        if (slug === "sade-sati") await enterDate("2026-12-05", "as_of");
+        await form.locator("#bf-time-hh").fill("07");
+        await form.locator("#bf-time-mi").fill("00");
+        await form.locator("[data-dt-pm]").click();
+        const place = form.locator("#bf-place");
+        await place.fill("New York");
+        await page.getByRole("option", { name: /New York/ }).waitFor();
+        await place.press("ArrowDown");
+        await place.press("Enter");
+        await form.locator('[data-place-selected="true"]').waitFor();
+        await submit();
+        await verdict.waitFor();
+        const copy = await page.locator("[data-calc-result]").innerText();
+        assert.match(copy, lang === "hi" ? hiMethod : enMethod, slug);
+        assert.doesNotMatch(copy, internalCopy, slug);
+        checks++;
+      }
+      await page.goto(`${base}${prefix}/panchang/new-delhi/`, { waitUntil: "domcontentloaded" });
+      const segments = page.locator("[data-pd-segments] .seg");
+      await segments.first().waitFor();
+      assert.equal(await segments.count(), 5);
+      assert.doesNotMatch(await page.locator("[data-pd-segments]").innerText(), internalCopy);
+      assert.equal(await page.locator("[data-pd-segments] .unverified").count(), 0);
+      checks++;
+
+      await page.goto(`${base}${prefix}/matching/`, { waitUntil: "domcontentloaded" });
+      const match = page.locator("#match-form");
+      for (const person of ["boy", "girl"]) {
+        for (const [field, value] of [["date-dd", "16"], ["date-mm", "01"], ["date-yy", "2000"], ["time-hh", "07"], ["time-mi", "00"]]) {
+          await match.locator(`#${person}-${field}`).fill(value);
+        }
+        await match.locator(`#${person}-time`).locator("..").locator("[data-dt-pm]").click();
+        const place = match.locator(`#${person}-place`);
+        await place.fill("New York");
+        await page.getByRole("option", { name: /New York/ }).waitFor();
+        await place.press("ArrowDown");
+        await place.press("Enter");
+        await match.locator('[data-place-selected="true"]')
+          .filter({ has: page.locator(`#${person}-place`) }).waitFor();
+      }
+      await match.locator('button[type="submit"]').click();
+      await page.locator("#match-score").waitFor({ timeout: 8_000 }).catch(async (error) => {
+        throw new Error(await page.locator("#match-result").innerText() + " " +
+          (await match.locator("[data-form-errors]").allTextContents()).join(" "), { cause: error });
+      });
+      const matchCopy = await page.locator("#match-result").innerText();
+      assert.match(matchCopy, lang === "hi" ? /परंपराओं में गुण मिलान/ : /rules vary across traditions/);
+      assert.doesNotMatch(matchCopy, internalCopy);
+      checks++;
+
       if (lang === "en") {
-        const form = page.locator("form[data-calc-endpoint][data-vy-fv]");
-        const submit = async () => {
-          await form.locator('button[type="submit"]').focus();
-          await page.keyboard.press("Enter");
-        };
-        const enterDate = async (date, field = "date") => {
-          const [year, month, day] = date.split("-");
-          for (const [segment, value] of [["dd", day], ["mm", month], ["yy", year]]) {
-            await form.locator(`#bf-${field}-${segment}`).fill(value);
-          }
-        };
-        const verdict = page.locator(".verdict-main");
 
         await page.goto(`${base}/calculators/age/`, { waitUntil: "domcontentloaded" });
         await enterDate("1990-01-31");

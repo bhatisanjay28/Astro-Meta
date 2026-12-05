@@ -10,6 +10,13 @@ import { join, relative, resolve, sep } from "node:path";
 
 const DIST = process.env.DIST ?? resolve(import.meta.dirname, "../frontend/dist");
 
+const REVIEW_PATTERNS = [
+  [/\bP11\b/g, "P11 review label"],
+  [/Jyotish[iī]? review|Jyotiṣī review|specialist review is pending/gi, "editorial review"],
+  [/research\s*§|अनुसंधान\s*§|शोध\s*§/gi, "internal research section"],
+  [/ज्योतिषी की समीक्षा बाकी|ज्योतिषी-समीक्षित नहीं/gu, "Hindi editorial review"],
+];
+
 const HTML_PATTERNS = [
   [/\bEpic \d+/gi, "Epic N"],
   [/PRD\s?§/g, "PRD §"],
@@ -20,11 +27,11 @@ const HTML_PATTERNS = [
   [/\bPhase [12]\b/g, "Phase 1/2"],
   [/GEMSTONES_SITE_URL/g, "GEMSTONES_SITE_URL"],
   [/Supabase/gi, "Supabase"],
-  [/Jyotishi review/gi, "Jyotishi review"],
   [/\bS2[0-9]\b/g, "story-id token (S2x)"],
   [/getStaticPaths|hiPathOf|langFromPath|withLang\(/g, "build/i18n symbol"],
   [/Twin proxy|hi-twin|re-export/gi, "twin build term"],
   [/\bi18n\b/g, "i18n token"],
+  ...REVIEW_PATTERNS,
 ];
 // Minified chunks: only tokens that would be a real leak even in compiled code.
 const JS_PATTERNS = [
@@ -32,6 +39,7 @@ const JS_PATTERNS = [
   [/Supabase/gi, "Supabase"],
   [/SAMPLE DATA/g, "sample marker"],
   [/admin-authored|admin-managed|publication engine/gi, "admin-authored wording"],
+  ...REVIEW_PATTERNS,
 ];
 
 function* walk(dir) {
