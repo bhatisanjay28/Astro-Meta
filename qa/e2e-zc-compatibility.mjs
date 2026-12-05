@@ -10,7 +10,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const BASE = "http://127.0.0.1:4321";
+const BASE = process.env.ZC_PREVIEW_URL ?? "http://127.0.0.1:4321";
 const axeSrc = readFileSync(resolve(__dirname, "node_modules/axe-core/axe.min.js"), "utf8");
 
 let failures = 0;
@@ -28,13 +28,10 @@ for (const colorScheme of ["light", "dark"]) {
   await page.emulateMedia({ colorScheme });
   for (const path of AXE_PAGES) {
     await page.goto(BASE + path, { waitUntil: "load" });
-    await page.waitForTimeout(400);
-    // pair pages render results asynchronously — wait for content or honest state
-    await page
-      .waitForSelector(".zc-tips, .zc-state", { timeout: 8000 })
-      .catch(() => {});
-    await page.waitForTimeout(400);
-    await page.addScriptTag({ content: axeSrc });
+    if (path !== "/compatibility/") {
+      await page.waitForSelector(".zc-tips", { timeout: 8000 });
+    }
+    await page.evaluate(axeSrc);
     const violations = await page.evaluate(() =>
       window.axe.run(document, { resultTypes: ["violations"] }),
     );
@@ -70,9 +67,14 @@ assert(band === "Excellent", `band chip Excellent (got ${band})`);
 assert(cards === 6, `6 category cards (got ${cards})`);
 assert(tips >= 4 && tips <= 6, `tips 4–6 (got ${tips})`);
 assert(labels.length === 6 && labels.every((l) => l && !l.toLowerCase().endsWith("compatibility compatibility")), `labels clean (${labels.join(", ")})`);
-assert(disclaimer.includes("guidance and entertainment"), "disclaimer strip renders");
-const unverified = await page.locator(".zc-unverified").count();
-assert(unverified === 0, "interpretive-method tag dropped (content signed off 2026-11-22)");
+assert(disclaimer.includes("reflection and entertainment"), "editorial disclaimer strip renders");
+assert(await page.locator(".zc-score-block").count() === 1, "one overall score is displayed");
+assert(await page.locator(".zc-eyebrow").textContent() === "Vyotish’s editorial score", "the overall number is labeled as Vyotish’s editorial score");
+assert(await page.locator(".zc-cat-score, .zc-bar").count() === 0, "category cards contain readings without scores");
+assert(await page.getByRole("heading", { name: "Why this score" }).count() === 1, "score explanation appears");
+const factors = await page.locator(".zc-score-factors li").allTextContents();
+assert(factors.length === 3 && factors[0].includes("88") && factors[2].includes("+3"), "Aries–Leo score explains its trine base and ruler adjustment");
+assert(await page.locator(".zc-matching-link").getAttribute("href") === "/matching", "reading links to English Kundli Matching");
 
 // --- 4. facts chips + swap on the pair page
 const chips = await page.locator(".zc-chip").allTextContents();
@@ -91,12 +93,52 @@ const sameBand = (await page.textContent(".zc-band-chip"))?.trim();
 assert(sameScore === "80", `same-sign leo/leo scores 80 (got ${sameScore})`);
 assert(sameBand === "Strong", `same-sign band Strong (got ${sameBand})`);
 
+// Mobile Hindi result includes localized controls and complete Hindi editorial content.
+await page.setViewportSize({ width: 360, height: 800 });
+await page.goto(BASE + "/hi/compatibility/aries/leo/", { waitUntil: "load" });
+await page.waitForSelector(".zc-tips li", { timeout: 8000 });
+assert(await page.getByRole("heading", { name: "यह स्कोर क्यों?" }).count() === 1, "Hindi score explanation is localized");
+assert(await page.locator(".zc-eyebrow").textContent() === "Vyotish का संपादकीय स्कोर", "the Hindi score has a localized editorial label");
+assert(await page.getByRole("heading", { name: "विश्वास", exact: true }).count() === 1, "Hindi category labels are localized");
+assert(await page.locator(".zc-verdict").getAttribute("lang") === "hi", "Hindi edition has an explicit language");
+assert(/मेष|सिंह/.test(await page.locator(".zc-verdict").textContent()), "Hindi verdict includes the signs");
+assert(await page.locator('.zc-cat-text[lang="hi"]').count() === 6, "all six readings use Hindi");
+assert(await page.locator('.zc-tips[lang="hi"] li').count() === tips, "Hindi preserves the tips count");
+assert(await page.locator('.zc-band-note[lang="hi"], .zc-ruler-note[lang="hi"]').count() === 2, "band and ruler notes use Hindi");
+assert(await page.locator(".zc-score-value").textContent() === score, "the Hindi score agrees with English");
+assert(await page.locator(".zc-matching-link").getAttribute("href") === "/hi/matching", "reading links to Hindi Kundli Matching");
+assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Hindi result fits a 360px viewport");
+const method = page.locator(".zc-method summary");
+await method.focus();
+await page.keyboard.press("Enter");
+assert(await page.locator(".zc-method").evaluate((details) => details.open), "keyboard opens technical score details");
+assert(await page.getByLabel("आपकी सूर्य राशि", { exact: true }).count() === 1, "Sun-sign picker has a visible accessible name");
+await page.evaluate(axeSrc);
+const mobileAxe = await page.evaluate(() => window.axe.run(document, { resultTypes: ["violations"] }));
+assert(mobileAxe.violations.length === 0, "Hindi mobile result has no axe violations");
+
+// Older API deployments ignore lang and omit language. Mark the returned English passages.
+await page.route((url) => url.pathname === "/api/v1/compatibility/signs/pair" && url.searchParams.get("lang") === "hi", async (route) => {
+  const url = new URL(route.request().url());
+  url.searchParams.delete("lang");
+  const response = await route.fetch({ url: url.href });
+  const json = await response.json();
+  delete json.data.language;
+  await route.fulfill({ response, json });
+}, { times: 1 });
+await page.reload({ waitUntil: "load" });
+await page.waitForSelector(".zc-verdict");
+assert(await page.locator(".zc-verdict").getAttribute("lang") === "en", "older API output uses an explicit English language");
+assert(await page.getByText("इस समय इस जोड़ी की विस्तृत व्याख्या और सुझाव अंग्रेज़ी में दिखाए जा रहे हैं।").count() === 1, "older API fallback is disclosed in Hindi");
+await page.setViewportSize({ width: 1440, height: 900 });
+
 // --- 6. hub 12-sign grid links to same-sign canonical pages
 await page.goto(BASE + "/compatibility/", { waitUntil: "load" });
 const gridLinks = await page.locator(".zc-sign-card").count();
 const hrefs = await page.locator(".zc-sign-card").evaluateAll((els) => els.map((e) => e.getAttribute("href")));
 assert(gridLinks === 12, `12 sign cards (got ${gridLinks})`);
 assert(hrefs.every((h) => /^\/compatibility\/[a-z]+\/\1\/$/.test(h) || h.match(/^\/compatibility\/([a-z]+)\/\1\/$/)), "grid links are same-sign canonical");
+assert(await page.getByRole("link", { name: "Find your Sun sign" }).getAttribute("href") === "/calculators/sun-sign", "hub links to the existing Sun Sign calculator");
 
 // --- 7. astrology hub card + sitemap carry the new URLs
 await page.goto(BASE + "/astrology/", { waitUntil: "load" });
@@ -109,9 +151,9 @@ const res = await page.request.get(BASE + "/sitemap.xml");
 const xml = await res.text();
 // S24: pair URLs are twinned (EN + HI locs), each loc carrying 3 xhtml
 // alternates — count per-language <loc> entries instead of raw matches.
-const pairEn = (xml.match(/<loc>https:\/\/vyotish\.com\/compatibility\/[a-z]+\/[a-z]+<\/loc>/g) ?? []).length;
-const pairHi = (xml.match(/<loc>https:\/\/vyotish\.com\/hi\/compatibility\/[a-z]+\/[a-z]+<\/loc>/g) ?? []).length;
-assert(xml.includes("<loc>https://vyotish.com/compatibility</loc>"), "sitemap has hub URL");
+const pairEn = (xml.match(/<loc>https:\/\/vyotish\.com\/compatibility\/[a-z]+\/[a-z]+\/?<\/loc>/g) ?? []).length;
+const pairHi = (xml.match(/<loc>https:\/\/vyotish\.com\/hi\/compatibility\/[a-z]+\/[a-z]+\/?<\/loc>/g) ?? []).length;
+assert(/<loc>https:\/\/vyotish\.com\/compatibility\/?<\/loc>/.test(xml), "sitemap has hub URL");
 assert(pairEn === 78 && pairHi === 78, `sitemap has 78 EN + 78 HI pair URLs (got ${pairEn}/${pairHi})`);
 
 await browser.close();

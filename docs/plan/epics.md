@@ -450,6 +450,9 @@ frontend 63013e5 / meta 83035b0 PUSHED & LIVE (hub+78 pages+sitemap verified on
 vyotish.com, mirrored 404) → **content SIGNED OFF by owner 2026-11-22** → verified:true
 (sign-off commit, backend pin in this commit), interpretive-method tag dropped,
 tests/e2e re-run green)
+
+- **E-ZC follow-up · 5 December 2026:** [Compatibility audit and BMAD review](zodiac-compatibility-audit.md). The owner selected one Western Sun-sign editorial score. The production release includes the 144-lookup audit, 20 reference checks, score explanations and a Hindi edition of all pair readings.
+
 **= 59 tracked stories: all code-side work done; both repos pushed ·
 remaining items are owner-gated only: 7.2 CSP/WAF/Turnstile (owner keys + production
 deploy loop), 7.3 legal drafts (owner review), 7.4 CF-analytics/error-monitoring/email
