@@ -383,6 +383,8 @@ frontend a thin renderer over `/api/v1/*`. Unblocks 2.5 and feeds 5.2/5.3/6.4 la
 
 ## Epic 14 — Calculators overhaul (owner directive 2026-11-21) — ✅ 4/4
 
+The 4–5 December follow-up records the [23-tool inventory](calculator-audit-inventory.md) and the [research, implementation, review and production release](calculator-audit.md).
+
 Owner: *"cross check and fix outputs of all the calculators … not getting all the
 details … alignment is not correct … check inputs … no scope of error."* Full BMAD
 pipeline ran (Mary → Quinn → Sally → Bob → Amelia → Quinn); papers in

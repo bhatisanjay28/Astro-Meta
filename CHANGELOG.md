@@ -7,6 +7,16 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Calculator audit
+
+- Deployed the approved calculator audit on 5 December 2026. Verified all 46 English and Hindi routes, seven live API cases, and browser calculation flows in both languages. [Production record](docs/plan/calculator-audit.md#production-release--5-december-2026)
+
+- Added Bharat-series plate readings and corrected Sade Sati scanning for short sign changes. The calculator and Kundli now display temporary pauses in grouped windows. Added published Saturn ingress fixtures, expanded the Manglik comparison and sourced the Kartikeya association used for Mars in Ishta Devata.
+
+- Fixed JSON submission and owner birth-date handling for Vehicle Plate, and corrected month-end age, leap-day anniversaries and local-date defaults.
+- Added repeated birth-time selection, stronger validation and field-linked errors, bounded name-game folding, and an optional Pythagorean name calculation with master numbers.
+- Added bilingual calculation explanations for all 23 tools and regression coverage using recorded astronomy references. See the [inventory](docs/plan/calculator-audit-inventory.md) and [audit and review](docs/plan/calculator-audit.md).
+
 ### Horoscope calculation and content audit
 
 - Added IST Moon sign and nakshatra changes for the daily tabs and full-date Chandrashtama detection. Monthly sky events use their calculated civil dates, and testing days show challenging planetary influences.
