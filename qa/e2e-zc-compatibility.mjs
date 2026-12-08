@@ -117,19 +117,24 @@ await page.evaluate(axeSrc);
 const mobileAxe = await page.evaluate(() => window.axe.run(document, { resultTypes: ["violations"] }));
 assert(mobileAxe.violations.length === 0, "Hindi mobile result has no axe violations");
 
-// Older API deployments ignore lang and omit language. Mark the returned English passages.
-await page.route((url) => url.pathname === "/api/v1/compatibility/signs/pair" && url.searchParams.get("lang") === "hi", async (route) => {
-  const url = new URL(route.request().url());
-  url.searchParams.delete("lang");
-  const response = await route.fetch({ url: url.href });
-  const json = await response.json();
-  delete json.data.language;
-  await route.fulfill({ response, json });
-}, { times: 1 });
-await page.reload({ waitUntil: "load" });
-await page.waitForSelector(".zc-verdict");
-assert(await page.locator(".zc-verdict").getAttribute("lang") === "en", "older API output uses an explicit English language");
-assert(await page.getByText("इस समय इस जोड़ी की विस्तृत व्याख्या और सुझाव अंग्रेज़ी में दिखाए जा रहे हैं।").count() === 1, "older API fallback is disclosed in Hindi");
+// AUD-004 — the pair reading is prerendered into the served HTML: the raw
+// markup already carries the full result (no-JS proof) and the page marks
+// itself SSR'd, so the client never refetches the API on load.
+const raw = await page.request.get(BASE + "/hi/compatibility/aries/leo/");
+const rawHtml = await raw.text();
+assert(rawHtml.includes('data-zc-ssr="1"'), "pair page HTML is prerendered (data-zc-ssr)");
+assert(rawHtml.includes("zc-score-value") && rawHtml.includes("zc-tips"), "raw HTML carries score + tips without JS");
+assert(rawHtml.includes('aria-busy="false"'), "prerendered result is not marked busy");
+let pairFetches = 0;
+const countPairFetch = (req) => {
+  if (req.url().includes("/api/v1/compatibility/signs/pair")) pairFetches++;
+};
+page.on("request", countPairFetch);
+await page.goto(BASE + "/hi/compatibility/aries/leo/", { waitUntil: "load" });
+await page.waitForTimeout(1500);
+page.off("request", countPairFetch);
+assert(pairFetches === 0, "SSR'd page issues no client pair fetch");
+assert(await page.locator(".zc-verdict").getAttribute("lang") === "hi", "SSR result keeps the explicit language attribute");
 await page.setViewportSize({ width: 1440, height: 900 });
 
 // --- 6. hub 12-sign grid links to same-sign canonical pages

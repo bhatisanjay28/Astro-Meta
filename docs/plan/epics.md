@@ -453,6 +453,8 @@ tests/e2e re-run green)
 
 - **E-ZC follow-up · 5 December 2026:** [Compatibility audit and BMAD review](zodiac-compatibility-audit.md). The owner selected one Western Sun-sign editorial score. The production release includes the 144-lookup audit, 20 reference checks, score explanations and a Hindi edition of all pair readings.
 
+- **S31 ✅ (SHIPPED & LIVE 2026-12-08 — backend `a978b60`, migration `audit_batch2_ops`, frontend `80916b1` CF Pages `c1fe5c4f`) Full-site audit & approved 22-fix batch:** Stage 1 read-only audit recorded in [AUDIT-REPORT.md](../../qa/audit-2026-12-08/AUDIT-REPORT.md). Stage 2 shipped all 22 owner-approved fixes (`AUD-003, 004, 005, 006, 008, 010, 012, 013, 014, 015, 016, 017, 018, 019, 020, 021, 022, 026, 028, 030, 031, 032`) with BMAD review approval across backend (971 tests) and frontend (live E2E green), blog media compressed ≤235 KB WebP with originals archived in private `media-originals` (blog hub transfer 378 KB EN / 316 KB HI), and zero-downtime service-role key rotation (`vyotish_worker_2026_12` staged on Worker + GH Actions `horoscopes.yml` run `#48051368556` green, old `default` key deleted/401, `backend/.env` removed from Downloads tree). Remaining 24 findings (`AUD-001, 002, 007, 009, 011, 023, 024, 025, 027, 029, 033–046`) remain deferred per owner instruction. See [story-audit-fix-batch-2.md](story-audit-fix-batch-2.md).
+
 **= 59 tracked stories: all code-side work done; both repos pushed ·
 remaining items are owner-gated only: 7.2 CSP/WAF/Turnstile (owner keys + production
 deploy loop), 7.3 legal drafts (owner review), 7.4 CF-analytics/error-monitoring/email

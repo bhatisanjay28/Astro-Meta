@@ -7,6 +7,13 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Website audit fix batch 2 (S31)
+
+- Completed the 2026-12-08 full-site audit ([AUDIT-REPORT.md](qa/audit-2026-12-08/AUDIT-REPORT.md)) and deployed all 22 owner-approved fixes (`AUD-003, 004, 005, 006, 008, 010, 012, 013, 014, 015, 016, 017, 018, 019, 020, 021, 022, 026, 028, 030, 031, 032`); the remaining 24 findings stay deferred per owner instruction. See [story-audit-fix-batch-2.md](docs/plan/story-audit-fix-batch-2.md).
+- **Backend (`a978b60`) + DB (`audit_batch2_ops`):** public `Cache-Control` on horoscopes, bounded/cached panchang lat/lng and month queries, edge rate-limiting on DB-backed GET groups, `AbortSignal.timeout` on upstream Supabase fetches, 2000-char enquiry message cap, Turnstile unset warning + `/health` flag, blog search `%`/`\` wildcard sanitization, `horoscopes_public_grid_idx`, population-ordered panchang warm with `panchang_warm_log` + `/health` staleness reporting, watchdog alert resolution/pruning, `astrologers.availability_label_hi`, and 30–60 s in-isolate admin identity caching (971 tests passing).
+- **Frontend (`80916b1`):** `BookingForm` in-flight submit lock, prerendered SSR HTML across all 144 compatibility pair pages (`data-zc-ssr="1"`, zero client pair fetch on load), site-wide `BreadcrumbList`/`FAQPage`/`Article` JSON-LD, final footer category slugs, Hindi availability localization, in-subset icon fallback, native `<dialog>` + `showModal()` `BookingModal` with `closedby="any"` + pointer-position fallback, and immutable 1-year font caching with primary face preloads.
+- **Media & secrets (`AUD-005`, `AUD-006`):** recompressed blog images to ≤235 KB WebPs (originals archived in private `media-originals`; legacy PNGs removed from public `media`; blog hub image transfer 378 KB EN / 316 KB HI), rotated the Supabase service-role key zero-downtime across Cloudflare Worker `astro-backend` and GitHub Actions (`horoscopes.yml` dispatch `#48051368556` green; old `default` key deleted and verified `401`), and removed `backend/.env` from the Downloads repo tree.
+
 ### Calculator audit
 
 - Removed internal research markers and Jyotishi review notices from public calculator results, Matching and Panchang. Kept the public calculation explanations and the internal review records. [Release verification](docs/plan/calculator-audit.md#public-calculator-copy-follow-up--5-december-2026)

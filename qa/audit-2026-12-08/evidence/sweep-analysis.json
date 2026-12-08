@@ -1,0 +1,276 @@
+{
+ "non200": [],
+ "redirects": 0,
+ "canonicalMissing": [],
+ "canonicalMismatch": [],
+ "hreflangIssues": [
+  {
+   "url": "https://vyotish.com/blog/mathematics-of-makar-sankranti-2/",
+   "hreflang": []
+  },
+  {
+   "url": "https://vyotish.com/blog/rohini-nakshatra-star-of-growth-and-creativity/",
+   "hreflang": []
+  },
+  {
+   "url": "https://vyotish.com/coming-soon/",
+   "hreflang": []
+  },
+  {
+   "url": "https://vyotish.com/hi/blog/%E0%A4%85%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%BF%E0%A4%A8%E0%A5%80-%E0%A4%B8%E0%A5%87-%E0%A4%B0%E0%A5%87%E0%A4%B5%E0%A4%A4%E0%A5%80-%E0%A4%A4%E0%A4%95-27-%E0%A4%A8%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A5%8B%E0%A4%82-%E0%A4%95%E0%A4%BE-%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A5%82%E0%A4%AA-%E0%A4%94%E0%A4%B0-%E0%A4%9C%E0%A5%8D%E0%A4%AF%E0%A5%8B%E0%A4%A4%E0%A4%BF%E0%A4%B7%E0%A5%80%E0%A4%AF-%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%AD%E0%A4%BE%E0%A4%B5/",
+   "hreflang": []
+  }
+ ],
+ "dupTitles": [],
+ "dupDescs": [
+  {
+   "count": 2,
+   "sample": [
+    "https://vyotish.com/astrology/learn/the-27-nakshatras/",
+    "https://vyotish.com/calculators/moon-phase/"
+   ]
+  },
+  {
+   "count": 2,
+   "sample": [
+    "https://vyotish.com/consultations/ananya-dave/",
+    "https://vyotish.com/hi/consultations/ananya-dave/"
+   ]
+  },
+  {
+   "count": 2,
+   "sample": [
+    "https://vyotish.com/consultations/rakesh-mishra/",
+    "https://vyotish.com/hi/consultations/rakesh-mishra/"
+   ]
+  },
+  {
+   "count": 2,
+   "sample": [
+    "https://vyotish.com/consultations/vidyadhar-shastri/",
+    "https://vyotish.com/hi/consultations/vidyadhar-shastri/"
+   ]
+  },
+  {
+   "count": 2,
+   "sample": [
+    "https://vyotish.com/hi/poojan/griha-pravesh-vastu/",
+    "https://vyotish.com/poojan/griha-pravesh-vastu/"
+   ]
+  },
+  {
+   "count": 2,
+   "sample": [
+    "https://vyotish.com/hi/poojan/maha-rudrabhishek/",
+    "https://vyotish.com/poojan/maha-rudrabhishek/"
+   ]
+  },
+  {
+   "count": 2,
+   "sample": [
+    "https://vyotish.com/hi/poojan/navagraha-shanti/",
+    "https://vyotish.com/poojan/navagraha-shanti/"
+   ]
+  },
+  {
+   "count": 178,
+   "sample": [
+    "https://vyotish.com/horoscope/aquarius/daily/",
+    "https://vyotish.com/horoscope/aries/daily/",
+    "https://vyotish.com/horoscope/cancer/daily/",
+    "https://vyotish.com/horoscope/capricorn/daily/"
+   ]
+  },
+  {
+   "count": 12,
+   "sample": [
+    "https://vyotish.com/horoscope/aquarius/monthly/",
+    "https://vyotish.com/horoscope/aries/monthly/",
+    "https://vyotish.com/horoscope/cancer/monthly/",
+    "https://vyotish.com/horoscope/capricorn/monthly/"
+   ]
+  },
+  {
+   "count": 12,
+   "sample": [
+    "https://vyotish.com/horoscope/aquarius/tomorrow/",
+    "https://vyotish.com/horoscope/aries/tomorrow/",
+    "https://vyotish.com/horoscope/cancer/tomorrow/",
+    "https://vyotish.com/horoscope/capricorn/tomorrow/"
+   ]
+  },
+  {
+   "count": 12,
+   "sample": [
+    "https://vyotish.com/horoscope/aquarius/weekly/",
+    "https://vyotish.com/horoscope/aries/weekly/",
+    "https://vyotish.com/horoscope/cancer/weekly/",
+    "https://vyotish.com/horoscope/capricorn/weekly/"
+   ]
+  },
+  {
+   "count": 12,
+   "sample": [
+    "https://vyotish.com/horoscope/aquarius/yearly/",
+    "https://vyotish.com/horoscope/aries/yearly/",
+    "https://vyotish.com/horoscope/cancer/yearly/",
+    "https://vyotish.com/horoscope/capricorn/yearly/"
+   ]
+  },
+  {
+   "count": 12,
+   "sample": [
+    "https://vyotish.com/horoscope/aquarius/yesterday/",
+    "https://vyotish.com/horoscope/aries/yesterday/",
+    "https://vyotish.com/horoscope/cancer/yesterday/",
+    "https://vyotish.com/horoscope/capricorn/yesterday/"
+   ]
+  }
+ ],
+ "missingTitle": [],
+ "missingDesc": [],
+ "titleLens": {
+  "short": 2,
+  "long": 1
+ },
+ "descLens": {
+  "missing": 0,
+  "short": 249,
+  "long": 0
+ },
+ "h1Issues": {
+  "zero": 0,
+  "multi": []
+ },
+ "hiPurity": [
+  {
+   "url": "https://vyotish.com/hi/",
+   "ratio": 0.475,
+   "h1": "प्रामाणिक वैदिक ज्ञान, खगोलीय सूक्ष्मता के साथ गणित।"
+  },
+  {
+   "url": "https://vyotish.com/hi/panchang/",
+   "ratio": 0.588,
+   "h1": "पंचांग"
+  },
+  {
+   "url": "https://vyotish.com/hi/consultations/",
+   "ratio": 0.657,
+   "h1": "ज्योतिष परामर्श"
+  },
+  {
+   "url": "https://vyotish.com/hi/calculators/",
+   "ratio": 0.665,
+   "h1": "मुफ़्त यंत्र (कैलकुलेटर)"
+  },
+  {
+   "url": "https://vyotish.com/hi/poojan/",
+   "ratio": 0.703,
+   "h1": "पूजन"
+  }
+ ],
+ "hiPuritySummary": {
+  "total": 387,
+  "below75": 5,
+  "below50": 1
+ },
+ "imgNoAltPages": [
+  {
+   "url": "https://vyotish.com/hi/blog/%E0%A4%B6%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AF-%E0%A4%B5%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%81%E0%A4%B6%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0-%E0%A4%AE%E0%A5%87%E0%A4%82-%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%B9%E0%A5%8D%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%A8-%E0%A4%94%E0%A4%B0-%E0%A4%A6%E0%A4%BF%E0%A4%B6%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%AE%E0%A4%95-%E0%A4%B8%E0%A4%82%E0%A4%B0%E0%A5%87%E0%A4%96%E0%A4%A3/",
+   "missing": 1,
+   "total": 1
+  }
+ ],
+ "jsonLd": {
+  "parseErrors": [],
+  "types": [
+   [
+    "WebPage",
+    714
+   ],
+   [
+    "BreadcrumbList",
+    59
+   ],
+   [
+    "Article",
+    47
+   ],
+   [
+    "ProfilePage",
+    6
+   ],
+   [
+    "Service",
+    6
+   ],
+   [
+    "Organization",
+    2
+   ],
+   [
+    "WebSite",
+    2
+   ],
+   [
+    "FAQPage",
+    2
+   ]
+  ]
+ },
+ "noJsonLd": [
+  "https://vyotish.com/coming-soon/"
+ ],
+ "perf": {
+  "n": 776,
+  "ttfbP50": 159,
+  "ttfbP90": 194,
+  "ttfbMax": 1663,
+  "bytesP50": 99127,
+  "bytesP90": 104422,
+  "bytesMax": 215286
+ },
+ "bigPages": [
+  {
+   "url": "https://vyotish.com/",
+   "kb": 210
+  },
+  {
+   "url": "https://vyotish.com/hi/",
+   "kb": 207
+  },
+  {
+   "url": "https://vyotish.com/matching/",
+   "kb": 115
+  },
+  {
+   "url": "https://vyotish.com/hi/matching/",
+   "kb": 111
+  },
+  {
+   "url": "https://vyotish.com/panchang/",
+   "kb": 110
+  },
+  {
+   "url": "https://vyotish.com/hi/panchang/",
+   "kb": 106
+  },
+  {
+   "url": "https://vyotish.com/horoscope/sagittarius/yearly/",
+   "kb": 106
+  },
+  {
+   "url": "https://vyotish.com/horoscope/aries/yearly/",
+   "kb": 106
+  }
+ ],
+ "missingHiTwin": [],
+ "missingEnTwin": [],
+ "noindex": [],
+ "missingOgImage": 743,
+ "ogImageSample": [
+  "https://vyotish.com/images/blog/thumb_marriage_kundli.jpg",
+  "https://vyotish.com/images/blog/thumb_vastu_courtyard.jpg",
+  "https://vyotish.com/images/blog/thumb_ancient_scriptures.jpg"
+ ]
+}

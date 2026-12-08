@@ -1,0 +1,1008 @@
+{
+ "desktop": [
+  {
+   "path": "/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    },
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/horoscope?period=daily&lang=en"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [],
+   "notes": []
+  },
+  {
+   "path": "/hi/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    },
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/horoscope?period=daily&lang=hi"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [],
+   "notes": []
+  },
+  {
+   "path": "/about/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [],
+   "notes": []
+  },
+  {
+   "path": "/hi/about/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [],
+   "notes": []
+  },
+  {
+   "path": "/contact/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [],
+   "notes": []
+  },
+  {
+   "path": "/kundli/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [],
+   "notes": []
+  },
+  {
+   "path": "/hi/kundli/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [],
+   "notes": []
+  },
+  {
+   "path": "/matching/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [],
+   "notes": []
+  },
+  {
+   "path": "/muhurat/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/muhurat/today?lat=28.6139&lng=77.209&tz=Asia%2FKolkata"
+    },
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [],
+   "notes": []
+  },
+  {
+   "path": "/horoscope/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [
+    {
+     "href": "/horoscope/aries/daily",
+     "lang": "en"
+    },
+    {
+     "href": "/horoscope/taurus/daily",
+     "lang": "en"
+    },
+    {
+     "href": "/horoscope/gemini/daily",
+     "lang": "en"
+    },
+    {
+     "href": "/horoscope/cancer/daily",
+     "lang": "en"
+    },
+    {
+     "href": "/horoscope/leo/daily",
+     "lang": "en"
+    },
+    {
+     "href": "/horoscope/virgo/daily",
+     "lang": "en"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "path": "/horoscope/aries/daily/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [
+    {
+     "href": "/horoscope/aries/daily",
+     "lang": "en"
+    },
+    {
+     "href": "/horoscope/taurus/daily",
+     "lang": "en"
+    },
+    {
+     "href": "/horoscope/gemini/daily",
+     "lang": "en"
+    },
+    {
+     "href": "/horoscope/cancer/daily",
+     "lang": "en"
+    },
+    {
+     "href": "/horoscope/leo/daily",
+     "lang": "en"
+    },
+    {
+     "href": "/horoscope/virgo/daily",
+     "lang": "en"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "path": "/hi/horoscope/aries/daily/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [
+    {
+     "href": "/hi/horoscope/aries/daily",
+     "lang": "hi"
+    },
+    {
+     "href": "/hi/horoscope/taurus/daily",
+     "lang": "hi"
+    },
+    {
+     "href": "/hi/horoscope/gemini/daily",
+     "lang": "hi"
+    },
+    {
+     "href": "/hi/horoscope/cancer/daily",
+     "lang": "hi"
+    },
+    {
+     "href": "/hi/horoscope/leo/daily",
+     "lang": "hi"
+    },
+    {
+     "href": "/hi/horoscope/virgo/daily",
+     "lang": "hi"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "path": "/horoscope/aries/monthly/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [
+    {
+     "href": "/horoscope/aries/monthly",
+     "lang": "en"
+    },
+    {
+     "href": "/horoscope/taurus/monthly",
+     "lang": "en"
+    },
+    {
+     "href": "/horoscope/gemini/monthly",
+     "lang": "en"
+    },
+    {
+     "href": "/horoscope/cancer/monthly",
+     "lang": "en"
+    },
+    {
+     "href": "/horoscope/leo/monthly",
+     "lang": "en"
+    },
+    {
+     "href": "/horoscope/virgo/monthly",
+     "lang": "en"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "path": "/horoscope/leo/yearly/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [
+    {
+     "href": "/horoscope/aries/yearly",
+     "lang": "en"
+    },
+    {
+     "href": "/horoscope/taurus/yearly",
+     "lang": "en"
+    },
+    {
+     "href": "/horoscope/gemini/yearly",
+     "lang": "en"
+    },
+    {
+     "href": "/horoscope/cancer/yearly",
+     "lang": "en"
+    },
+    {
+     "href": "/horoscope/leo/yearly",
+     "lang": "en"
+    },
+    {
+     "href": "/horoscope/virgo/yearly",
+     "lang": "en"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "path": "/panchang/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [],
+   "notes": []
+  },
+  {
+   "path": "/panchang/new-delhi/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    },
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/festivals?date=2026-12-08&city=new-delhi"
+    },
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/panchang?city=new-delhi&date=2026-12-08"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [],
+   "notes": []
+  },
+  {
+   "path": "/hi/panchang/new-delhi/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    },
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/festivals?date=2026-12-08&city=new-delhi"
+    },
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/panchang?city=new-delhi&date=2026-12-08&lang=hi"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [],
+   "notes": []
+  },
+  {
+   "path": "/calculators/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [],
+   "notes": []
+  },
+  {
+   "path": "/calculators/moon-phase/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [],
+   "notes": []
+  },
+  {
+   "path": "/calculators/sade-sati/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [],
+   "notes": []
+  },
+  {
+   "path": "/calculators/numerology/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [],
+   "notes": []
+  },
+  {
+   "path": "/calculators/vimshottari-dasha/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [],
+   "notes": []
+  },
+  {
+   "path": "/compatibility/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [],
+   "notes": []
+  },
+  {
+   "path": "/compatibility/leo/leo/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/compatibility/signs/pair?sign1=leo&sign2=leo&lang=en"
+    },
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [],
+   "notes": []
+  },
+  {
+   "path": "/astrology/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [],
+   "notes": []
+  },
+  {
+   "path": "/astrology/learn/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [],
+   "notes": []
+  },
+  {
+   "path": "/astrology/learn/the-27-nakshatras/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [],
+   "notes": []
+  },
+  {
+   "path": "/consultations/",
+   "consoleErrors": [
+    "%c%d font-size:0;color:transparent NaN",
+    "%c%d font-size:0;color:transparent NaN",
+    "%c%o font-size:0;color:transparent {}",
+    "%c%o font-size:0;color:transparent {}"
+   ],
+   "pageErrors": [],
+   "failed": [
+    {
+     "s": 401,
+     "u": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/pat/a66a1b4c7ed0c19c/1796715467322/88ce560fc2d38016594d669ca879f88965c8a16e"
+    }
+   ],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": null,
+   "langSwitch": null,
+   "notes": [
+    "NAV-ERROR TimeoutError: goto: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://vyotish.com/consultations/\", wait"
+   ]
+  },
+  {
+   "path": "/hi/consultations/",
+   "consoleErrors": [
+    "%c%d font-size:0;color:transparent NaN",
+    "%c%d font-size:0;color:transparent NaN",
+    "%c%o font-size:0;color:transparent {}",
+    "%c%o font-size:0;color:transparent {}"
+   ],
+   "pageErrors": [],
+   "failed": [
+    {
+     "s": 401,
+     "u": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/pat/a66a1c09cdfbc19c/1796715496463/43ea206aa3b0282743f9dad0a99f21615408baa6"
+    }
+   ],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": null,
+   "langSwitch": null,
+   "notes": [
+    "NAV-ERROR TimeoutError: goto: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://vyotish.com/hi/consultations/\", w"
+   ]
+  },
+  {
+   "path": "/consultations/ananya-dave/",
+   "consoleErrors": [
+    "%c%d font-size:0;color:transparent NaN",
+    "%c%d font-size:0;color:transparent NaN",
+    "%c%o font-size:0;color:transparent {}",
+    "%c%o font-size:0;color:transparent {}"
+   ],
+   "pageErrors": [],
+   "failed": [
+    {
+     "s": 401,
+     "u": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/pat/a66a1cc4ee3ac19c/1796715526494/977fc9cba80a397a0529a59aff20080a1950a5d1"
+    }
+   ],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": null,
+   "langSwitch": null,
+   "notes": [
+    "NAV-ERROR TimeoutError: goto: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://vyotish.com/consultations/ananya-"
+   ]
+  },
+  {
+   "path": "/hi/consultations/ananya-dave/",
+   "consoleErrors": [
+    "%c%d font-size:0;color:transparent NaN",
+    "%c%d font-size:0;color:transparent NaN",
+    "%c%o font-size:0;color:transparent {}",
+    "%c%o font-size:0;color:transparent {}"
+   ],
+   "pageErrors": [],
+   "failed": [
+    {
+     "s": 401,
+     "u": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/pat/a66a1d7f4955c19c/1796715556068/33b4bb1fe2d0f1437919cfadb7e8e03aa0cacd1d"
+    }
+   ],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": null,
+   "langSwitch": null,
+   "notes": [
+    "NAV-ERROR TimeoutError: goto: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://vyotish.com/hi/consultations/anan"
+   ]
+  },
+  {
+   "path": "/poojan/",
+   "consoleErrors": [
+    "%c%d font-size:0;color:transparent NaN",
+    "%c%d font-size:0;color:transparent NaN",
+    "%c%o font-size:0;color:transparent {}",
+    "%c%o font-size:0;color:transparent {}"
+   ],
+   "pageErrors": [],
+   "failed": [
+    {
+     "s": 401,
+     "u": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/pat/a66a1e3ad946c19c/1796715586247/2a2ab424faa4353f985813e66e3f7df5528fb9cc"
+    }
+   ],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": null,
+   "langSwitch": null,
+   "notes": [
+    "NAV-ERROR TimeoutError: goto: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://vyotish.com/poojan/\", waiting unt"
+   ]
+  },
+  {
+   "path": "/poojan/navagraha-shanti/",
+   "consoleErrors": [
+    "%c%d font-size:0;color:transparent NaN",
+    "%c%d font-size:0;color:transparent NaN",
+    "%c%o font-size:0;color:transparent {}",
+    "%c%o font-size:0;color:transparent {}"
+   ],
+   "pageErrors": [],
+   "failed": [
+    {
+     "s": 401,
+     "u": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/pat/a66a1ef66ad3c19c/1796715616543/0d19ef30927cb5fb648bb6aa0b243fcf106957b1"
+    }
+   ],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": null,
+   "langSwitch": null,
+   "notes": [
+    "NAV-ERROR TimeoutError: goto: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://vyotish.com/poojan/navagraha-shan"
+   ]
+  },
+  {
+   "path": "/gemstones/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [],
+   "notes": []
+  },
+  {
+   "path": "/blog/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [],
+   "notes": []
+  },
+  {
+   "path": "/blog/kharmas-meaning-significance-dates-dos-donots/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [],
+   "notes": []
+  },
+  {
+   "path": "/blog/category/vedic-astrology-basics/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [],
+   "notes": []
+  },
+  {
+   "path": "/hi/blog/%E0%A4%B6%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AF-%E0%A4%B5%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%81%E0%A4%B6%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0-%E0%A4%AE%E0%A5%87%E0%A4%82-%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%B9%E0%A5%8D%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%A8-%E0%A4%94%E0%A4%B0-%E0%A4%A6%E0%A4%BF%E0%A4%B6%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%AE%E0%A4%95-%E0%A4%B8%E0%A4%82%E0%A4%B0%E0%A5%87%E0%A4%96%E0%A4%A3/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [],
+   "notes": []
+  },
+  {
+   "path": "/terms/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [],
+   "notes": []
+  },
+  {
+   "path": "/privacy/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [],
+   "notes": []
+  },
+  {
+   "path": "/refund/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [],
+   "notes": []
+  },
+  {
+   "path": "/disclaimer/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [],
+   "notes": []
+  },
+  {
+   "path": "/coming-soon/",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [],
+   "notes": []
+  },
+  {
+   "path": "/no-such-page-404-probe/",
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 ()"
+   ],
+   "pageErrors": [],
+   "failed": [
+    {
+     "s": 404,
+     "u": "https://vyotish.com/no-such-page-404-probe/"
+    }
+   ],
+   "apis": [
+    {
+     "s": 200,
+     "u": "https://astro-backend.vyotish.workers.dev/api/v1/settings"
+    }
+   ],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [],
+   "notes": []
+  },
+  {
+   "path": "/admin/login",
+   "consoleErrors": [
+    "Loading the image 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2062%2050%22%3E%0A%20%20%3Cstyle%3E%0A%20%20%20%20path%20%7B%20fill%3A%20url(%23gradient-light)%3B%20"
+   ],
+   "pageErrors": [],
+   "failed": [],
+   "apis": [],
+   "stuckLoader": null,
+   "overflowX": false,
+   "langSwitch": [],
+   "notes": []
+  }
+ ],
+ "mobile": [
+  {
+   "path": "/",
+   "overflow": {
+    "x": false,
+    "sw": 390,
+    "cw": 390
+   },
+   "consoleErrors": []
+  },
+  {
+   "path": "/hi/",
+   "overflow": {
+    "x": false,
+    "sw": 390,
+    "cw": 390
+   },
+   "consoleErrors": []
+  },
+  {
+   "path": "/kundli/",
+   "overflow": {
+    "x": false,
+    "sw": 390,
+    "cw": 390
+   },
+   "consoleErrors": []
+  },
+  {
+   "path": "/horoscope/aries/daily/",
+   "overflow": {
+    "x": false,
+    "sw": 390,
+    "cw": 390
+   },
+   "consoleErrors": []
+  },
+  {
+   "path": "/calculators/",
+   "overflow": {
+    "x": false,
+    "sw": 390,
+    "cw": 390
+   },
+   "consoleErrors": []
+  },
+  {
+   "path": "/matching/",
+   "overflow": {
+    "x": false,
+    "sw": 390,
+    "cw": 390
+   },
+   "consoleErrors": []
+  }
+ ]
+}
