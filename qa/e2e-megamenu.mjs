@@ -251,6 +251,34 @@ for (const [width, height, tag] of [[360, 840, "mobile-360"], [768, 1024, "table
   const toggles = await p.locator("[data-acc-toggle]").count();
   t(`T2-${tag}`, "drawer shows 8 accordion toggles (Gemstones plain)", toggles === 8, `count=${toggles}`);
 
+  // AUD-038 focus containment: the cycle is [hamburger, ...visible drawer
+  // stops] — Tab from the last drawer stop wraps to the hamburger, Tab again
+  // enters the first link; Shift+Tab from the hamburger wraps to the last.
+  // Focus never escapes into the page behind the open drawer.
+  await p.locator("#mobile-drawer a[href]:visible, #mobile-drawer button:visible").last().focus();
+  await p.keyboard.press("Tab");
+  const wrapsToToggle = await p.evaluate(() =>
+    document.activeElement instanceof Element
+      ? document.activeElement.matches("[data-drawer-toggle]")
+      : false,
+  );
+  t(`T7-${tag}`, "Tab from last drawer stop wraps to the hamburger", wrapsToToggle);
+  await p.keyboard.press("Tab");
+  const firstHref = await p.locator("#mobile-drawer a[href]:visible").first().getAttribute("href");
+  const afterTab = await p.evaluate(() => {
+    const ae = document.activeElement;
+    return ae instanceof Element ? ae.closest("#mobile-drawer") && ae.getAttribute("href") : null;
+  });
+  t(`T7b-${tag}`, "Tab continues into the first drawer link", afterTab === firstHref, `after=${afterTab}`);
+
+  await p.locator("[data-drawer-toggle]").focus();
+  await p.keyboard.press("Shift+Tab");
+  const shiftInDrawer = await p.evaluate(() => {
+    const ae = document.activeElement;
+    return !!ae && !!ae.closest("#mobile-drawer");
+  });
+  t(`T8-${tag}`, "Shift+Tab from hamburger wraps into the drawer", shiftInDrawer);
+
   const horo = p.locator('[data-acc-toggle][aria-label="Horoscope submenu"]');
   await horo.click();
   await p.waitForTimeout(150);

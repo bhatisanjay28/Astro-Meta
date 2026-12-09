@@ -129,10 +129,19 @@ async function open(path) {
 console.log("2. item 2 — home widget tab → card href carries period");
 {
   await open("/");
+  // AUD-038: period filter = toggle buttons (aria-pressed), never tab roles;
+  // the sign grid announces refreshed readings via a polite live region.
+  const pressed = await page.locator('#horoscope [data-period][aria-pressed="true"]').count();
+  const tabRoles = await page.locator('#horoscope [role="tab"], #horoscope [role="tablist"]').count();
+  if (pressed === 1 && tabRoles === 0) ok("home widget: aria-pressed toggles (exactly 1 active), no tab roles");
+  else fail(`home widget a11y roles: pressed=${pressed} tabRoles=${tabRoles}`);
+  const liveGrid = await page.getAttribute("#horoscope [data-signs]", "aria-live");
+  if (liveGrid === "polite") ok("sign grid is aria-live=polite");
+  else fail(`sign grid aria-live=${liveGrid}`);
   const tabToSlug = { Monthly: "monthly", Today: "daily", Yesterday: "yesterday", Tomorrow: "tomorrow", Weekly: "weekly", Yearly: "yearly" };
   let carryFail = 0;
   for (const [tab, slug] of Object.entries(tabToSlug)) {
-    await page.locator('#horoscope [role="tab"]', { hasText: tab }).first().click();
+    await page.locator('#horoscope [data-period]', { hasText: tab }).first().click();
     await page.waitForTimeout(120);
     const hrefs = await page.$$eval('#horoscope [data-sign]', (els) => els.map((e) => e.getAttribute("href")));
     const want = `/horoscope/aries/${slug}`;
@@ -145,7 +154,7 @@ console.log("2. item 2 — home widget tab → card href carries period");
   const hiTabToSlug = { "मासिक": "monthly", "आज": "daily", "साप्ताहिक": "weekly" };
   let hiFail = 0;
   for (const [tab, slug] of Object.entries(hiTabToSlug)) {
-    await page.locator('#horoscope [role="tab"]', { hasText: tab }).first().click();
+    await page.locator('#horoscope [data-period]', { hasText: tab }).first().click();
     await page.waitForTimeout(120);
     const href = await page.getAttribute('[data-sign="leo"]', "href");
     if (href === `/hi/horoscope/leo/${slug}`) ok(`hi home ${tab} → leo /${slug}`);
@@ -181,7 +190,10 @@ console.log("3. hi page — content language, Devanagari font, axe");
       else { root.removeAttribute("data-theme"); root.classList.remove("dark"); }
     }, theme);
     await page.waitForTimeout(150);
-    await page.addScriptTag({ content: axeSrc });
+    // evaluate (CDP), not addScriptTag — inline <script> injection is blocked
+    // by the site CSP (pre-existing rot since the CSP landed; same pattern the
+    // megamenu suite uses).
+    await page.evaluate(axeSrc);
     const res = await page.evaluate(() => window.axe.run(document, { resultTypes: ["violations"] }));
     assert(res.violations.length === 0, `axe ${theme} /hi/horoscope/leo/daily/ — ${res.violations.length} violation(s)`);
   }
