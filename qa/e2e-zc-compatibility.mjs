@@ -74,7 +74,7 @@ assert(await page.locator(".zc-cat-score, .zc-bar").count() === 0, "category car
 assert(await page.getByRole("heading", { name: "Why this score" }).count() === 1, "score explanation appears");
 const factors = await page.locator(".zc-score-factors li").allTextContents();
 assert(factors.length === 3 && factors[0].includes("88") && factors[2].includes("+3"), "Aries–Leo score explains its trine base and ruler adjustment");
-assert(await page.locator(".zc-matching-link").getAttribute("href") === "/matching", "reading links to English Kundli Matching");
+assert(await page.locator(".zc-matching-link").getAttribute("href") === "/matching/", "reading links to English Kundli Matching");
 
 // --- 4. facts chips + swap on the pair page
 const chips = await page.locator(".zc-chip").allTextContents();
@@ -106,7 +106,7 @@ assert(await page.locator('.zc-cat-text[lang="hi"]').count() === 6, "all six rea
 assert(await page.locator('.zc-tips[lang="hi"] li').count() === tips, "Hindi preserves the tips count");
 assert(await page.locator('.zc-band-note[lang="hi"], .zc-ruler-note[lang="hi"]').count() === 2, "band and ruler notes use Hindi");
 assert(await page.locator(".zc-score-value").textContent() === score, "the Hindi score agrees with English");
-assert(await page.locator(".zc-matching-link").getAttribute("href") === "/hi/matching", "reading links to Hindi Kundli Matching");
+assert(await page.locator(".zc-matching-link").getAttribute("href") === "/hi/matching/", "reading links to Hindi Kundli Matching");
 assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Hindi result fits a 360px viewport");
 const method = page.locator(".zc-method summary");
 await method.focus();
@@ -143,11 +143,11 @@ const gridLinks = await page.locator(".zc-sign-card").count();
 const hrefs = await page.locator(".zc-sign-card").evaluateAll((els) => els.map((e) => e.getAttribute("href")));
 assert(gridLinks === 12, `12 sign cards (got ${gridLinks})`);
 assert(hrefs.every((h) => /^\/compatibility\/[a-z]+\/\1\/$/.test(h) || h.match(/^\/compatibility\/([a-z]+)\/\1\/$/)), "grid links are same-sign canonical");
-assert(await page.getByRole("link", { name: "Find your Sun sign" }).getAttribute("href") === "/calculators/sun-sign", "hub links to the existing Sun Sign calculator");
+assert(await page.getByRole("link", { name: "Find your Sun sign" }).getAttribute("href") === "/calculators/sun-sign/", "hub links to the existing Sun Sign calculator");
 
 // --- 7. astrology hub card + sitemap carry the new URLs
 await page.goto(BASE + "/astrology/", { waitUntil: "load" });
-const zcCard = await page.locator('a[href="/compatibility"]').count();
+const zcCard = await page.locator('a[href="/compatibility/"]').count();
 // Header megamenu (Astrology panel) + mobile drawer also link /compatibility —
 // the assertion's intent is that the hub card is present, not that it is the
 // only link on the page.

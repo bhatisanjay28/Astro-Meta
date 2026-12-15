@@ -1,0 +1,460 @@
+{
+  "rawMeta": {
+    "/panchang/varanasi/": {
+      "title": "Panchang for Varanasi — Today | Vyotish",
+      "desc": "<meta name=\"description\" content=\"Today's Vedic Panchang for Varanasi: Tithi, Nakshatra, Yoga, Karana with start/end times, sunrise/sunset, Rahu Kaal and more — in Asia/Kolkata.\">",
+      "ogTitle": "<meta property=\"og:title\" content=\"Panchang for Varanasi — Today | Vyotish\">",
+      "ogDesc": "<meta property=\"og:description\" content=\"Today's Vedic Panchang for Varanasi: Tithi, Nakshatra, Yoga, Karana with start/end times, sunrise/sunset, Rahu Kaal and more — in Asia/Kolkata.\">"
+    },
+    "/horoscope/aries/daily/": {
+      "title": "Today&#39;s Rashiphal — Mesh (Aries) | Vyotish",
+      "desc": "<meta name=\"description\" content=\"Today's Vedic horoscope for Mesh (Aries) (Moon sign) — overview, love, career, money, health, dos &#38; don'ts, plus lucky colours, number, deity and mantra.\">",
+      "ogTitle": "<meta property=\"og:title\" content=\"Today's Rashiphal — Mesh (Aries) | Vyotish\">",
+      "ogDesc": "<meta property=\"og:description\" content=\"Today's Vedic horoscope for Mesh (Aries) (Moon sign) — overview, love, career, money, health, dos &#38; don'ts, plus lucky colours, number, deity and mantra.\">"
+    },
+    "/horoscope/taurus/daily/": {
+      "title": "Today&#39;s Rashiphal — Vrishabha (Taurus) | Vyotish",
+      "desc": "<meta name=\"description\" content=\"Today's Vedic horoscope for Vrishabha (Taurus) (Moon sign) — overview, love, career, money, health, dos &#38; don'ts, plus lucky colours, number, deity and mantra.\">",
+      "ogTitle": "<meta property=\"og:title\" content=\"Today's Rashiphal — Vrishabha (Taurus) | Vyotish\">",
+      "ogDesc": "<meta property=\"og:description\" content=\"Today's Vedic horoscope for Vrishabha (Taurus) (Moon sign) — overview, love, career, money, health, dos &#38; don'ts, plus lucky colours, number, deity and mantra.\">"
+    },
+    "/horoscope/aries/weekly/": {
+      "title": "This Week&#39;s Rashiphal — Mesh (Aries) | Vyotish",
+      "desc": "<meta name=\"description\" content=\"This Week's Vedic horoscope for Mesh (Aries) (Moon sign) — overview, love, career, money, health, dos &#38; don'ts, plus lucky colours, number, deity and mantra.\">",
+      "ogTitle": "<meta property=\"og:title\" content=\"This Week's Rashiphal — Mesh (Aries) | Vyotish\">",
+      "ogDesc": "<meta property=\"og:description\" content=\"This Week's Vedic horoscope for Mesh (Aries) (Moon sign) — overview, love, career, money, health, dos &#38; don'ts, plus lucky colours, number, deity and mantra.\">"
+    },
+    "/calculators/moon-phase/": {
+      "title": "Moon Phase Calculator — Free Vedic Calculator | Vyotish",
+      "desc": "<meta name=\"description\" content=\"The Moon's phase for any date — illumination, lunar age, and the next new &#38; full moon. Free, instant, no login — computed live by the Vyotish engine.\">",
+      "ogTitle": "<meta property=\"og:title\" content=\"Moon Phase Calculator — Free Vedic Calculator | Vyotish\">",
+      "ogDesc": "<meta property=\"og:description\" content=\"The Moon's phase for any date — illumination, lunar age, and the next new &#38; full moon. Free, instant, no login — computed live by the Vyotish engine.\">"
+    },
+    "/calculators/sade-sati/": {
+      "title": "Shani Sade Sati Check — Free Vedic Calculator | Vyotish",
+      "desc": "<meta name=\"description\" content=\"Saturn's 7.5-year transit relative to your Moon sign — current phase, window start/end, dhaiya and next window. Free, instant, no login — computed live by the…\">",
+      "ogTitle": "<meta property=\"og:title\" content=\"Shani Sade Sati Check — Free Vedic Calculator | Vyotish\">",
+      "ogDesc": "<meta property=\"og:description\" content=\"Saturn's 7.5-year transit relative to your Moon sign — current phase, window start/end, dhaiya and next window. Free, instant, no login — computed live by the…\">"
+    },
+    "/poojan/maha-rudrabhishek/": {
+      "title": "Maha Rudrabhishek Pooja — Vedic Puja | Vyotish Poojan",
+      "desc": "<meta name=\"description\" content=\"Shiva Aradhana\">",
+      "ogTitle": "<meta property=\"og:title\" content=\"Maha Rudrabhishek Pooja — Vedic Puja | Vyotish Poojan\">",
+      "ogDesc": "<meta property=\"og:description\" content=\"Shiva Aradhana\">"
+    },
+    "/poojan/griha-pravesh-vastu/": {
+      "title": "Griha Pravesh &amp; Vastu Shanti — Vedic Puja | Vyotish Poojan",
+      "desc": "<meta name=\"description\" content=\"Vastu &#38; Home\">",
+      "ogTitle": "<meta property=\"og:title\" content=\"Griha Pravesh &#38; Vastu Shanti — Vedic Puja | Vyotish Poojan\">",
+      "ogDesc": "<meta property=\"og:description\" content=\"Vastu &#38; Home\">"
+    },
+    "/muhurat/": {
+      "title": "Muhurat Today &amp; Finder | Vyotish",
+      "desc": "<meta name=\"description\" content=\"Today's auspicious and inauspicious windows (Abhijit, Brahma Muhurta, Rahu Kaal) and an event-wise muhurat finder.\">",
+      "ogTitle": "<meta property=\"og:title\" content=\"Muhurat Today &#38; Finder | Vyotish\">",
+      "ogDesc": "<meta property=\"og:description\" content=\"Today's auspicious and inauspicious windows (Abhijit, Brahma Muhurta, Rahu Kaal) and an event-wise muhurat finder.\">"
+    },
+    "/astrology/learn/the-27-nakshatras/": {
+      "title": "The 27 Nakshatras — Lunar Mansions | Vyotish Learn",
+      "desc": "<meta name=\"description\" content=\"The Moon's path divides into 27 nakshatras of 13°20′ each — the deepest identity layer of a Vedic chart.\">",
+      "ogTitle": "<meta property=\"og:title\" content=\"The 27 Nakshatras — Lunar Mansions | Vyotish Learn\">",
+      "ogDesc": "<meta property=\"og:description\" content=\"The Moon's path divides into 27 nakshatras of 13°20′ each — the deepest identity layer of a Vedic chart.\">"
+    },
+    "/panchang/xi-an/": {
+      "title": "Panchang for Xi&#39;an — Today | Vyotish",
+      "desc": "<meta name=\"description\" content=\"Today's Vedic Panchang for Xi'an: Tithi, Nakshatra, Yoga, Karana with start/end times, sunrise/sunset, Rahu Kaal and more — in Asia/Shanghai.\">",
+      "ogTitle": "<meta property=\"og:title\" content=\"Panchang for Xi'an — Today | Vyotish\">",
+      "ogDesc": "<meta property=\"og:description\" content=\"Today's Vedic Panchang for Xi'an: Tithi, Nakshatra, Yoga, Karana with start/end times, sunrise/sunset, Rahu Kaal and more — in Asia/Shanghai.\">"
+    },
+    "/hi/consultations/ananya-dave/": {
+      "title": "Acharya Ananya Dave — Kundli Matching &amp;… | व्योतिष परामर्श",
+      "desc": "<meta name=\"description\" content=\"Jyotish acharya specialising in Kundli matching and Prashna (horary). Twelve years of practice guiding families through marriage matching and specific\">",
+      "ogTitle": "<meta property=\"og:title\" content=\"Acharya Ananya Dave — Kundli Matching &#38;… | व्योतिष परामर्श\">",
+      "ogDesc": "<meta property=\"og:description\" content=\"Jyotish acharya specialising in Kundli matching and Prashna (horary). Twelve years of practice guiding families through marriage matching and specific\">"
+    },
+    "/consultations/ananya-dave/": {
+      "title": "Acharya Ananya Dave — Kundli Matchi… | Vyotish Consultations",
+      "desc": "<meta name=\"description\" content=\"Jyotish acharya specialising in Kundli matching and Prashna (horary). Twelve years of practice guiding families through marriage matching and specific\">",
+      "ogTitle": "<meta property=\"og:title\" content=\"Acharya Ananya Dave — Kundli Matchi… | Vyotish Consultations\">",
+      "ogDesc": "<meta property=\"og:description\" content=\"Jyotish acharya specialising in Kundli matching and Prashna (horary). Twelve years of practice guiding families through marriage matching and specific\">"
+    },
+    "/hi/poojan/maha-rudrabhishek/": {
+      "title": "Maha Rudrabhishek Pooja — वैदिक पूजा | व्योतिष पूजन",
+      "desc": "<meta name=\"description\" content=\"Shiva Aradhana\">",
+      "ogTitle": "<meta property=\"og:title\" content=\"Maha Rudrabhishek Pooja — वैदिक पूजा | व्योतिष पूजन\">",
+      "ogDesc": "<meta property=\"og:description\" content=\"Shiva Aradhana\">"
+    }
+  },
+  "categories": [
+    {
+      "p": "/blog/category/vedic-astrology-basics/",
+      "status": 200,
+      "final": "/blog/category/vedic-astrology-basics/",
+      "robots": "<meta name=\"robots\" content=\"noindex, follow\">",
+      "title": "Vedic Astrology Basics Articles | Vyotish Blog",
+      "postLinks": 0
+    },
+    {
+      "p": "/blog/category/panchang-hindu-calendar/",
+      "status": 200,
+      "final": "/blog/category/panchang-hindu-calendar/",
+      "robots": "<meta name=\"robots\" content=\"noindex, follow\">",
+      "title": "Panchang &amp; Hindu Calendar Articles | Vyotish Blog",
+      "postLinks": 0
+    },
+    {
+      "p": "/blog/category/planetary-transits/",
+      "status": 200,
+      "final": "/blog/category/planetary-transits/",
+      "robots": "<meta name=\"robots\" content=\"noindex, follow\">",
+      "title": "Planetary Transits Articles | Vyotish Blog",
+      "postLinks": 0
+    },
+    {
+      "p": "/blog/category/kundli-birth-chart/",
+      "status": 200,
+      "final": "/blog/category/kundli-birth-chart/",
+      "robots": "<meta name=\"robots\" content=\"noindex, follow\">",
+      "title": "Kundli &amp; Birth Chart Articles | Vyotish Blog",
+      "postLinks": 0
+    },
+    {
+      "p": "/blog/category/dasha-planetary-periods/",
+      "status": 200,
+      "final": "/blog/category/dasha-planetary-periods/",
+      "robots": "<meta name=\"robots\" content=\"noindex, follow\">",
+      "title": "Dasha &amp; Planetary Periods Articles | Vyotish Blog",
+      "postLinks": 0
+    },
+    {
+      "p": "/blog/category/nakshatra-astrology/",
+      "status": 200,
+      "final": "/blog/category/nakshatra-astrology/",
+      "robots": "<meta name=\"robots\" content=\"noindex, follow\">",
+      "title": "Nakshatra Astrology Articles | Vyotish Blog",
+      "postLinks": 0
+    },
+    {
+      "p": "/blog/category/zodiac-signs-rashis/",
+      "status": 200,
+      "final": "/blog/category/zodiac-signs-rashis/",
+      "robots": "<meta name=\"robots\" content=\"noindex, follow\">",
+      "title": "Zodiac Signs &amp; Rashis Articles | Vyotish Blog",
+      "postLinks": 0
+    },
+    {
+      "p": "/blog/category/marriage-kundli-matching/",
+      "status": 200,
+      "final": "/blog/category/marriage-kundli-matching/",
+      "robots": "<meta name=\"robots\" content=\"noindex, follow\">",
+      "title": "Marriage &amp; Kundli Matching Articles | Vyotish Blog",
+      "postLinks": 0
+    },
+    {
+      "p": "/blog/category/vastu-architecture/",
+      "status": 200,
+      "final": "/blog/category/vastu-architecture/",
+      "robots": "<meta name=\"robots\" content=\"noindex, follow\">",
+      "title": "Vastu &amp; Architecture Articles | Vyotish Blog",
+      "postLinks": 0
+    },
+    {
+      "p": "/blog/category/hindu-festivals-traditions/",
+      "status": 200,
+      "final": "/blog/category/hindu-festivals-traditions/",
+      "robots": "<meta name=\"robots\" content=\"noindex, follow\">",
+      "title": "Hindu Festivals &amp; Traditions Articles | Vyotish Blog",
+      "postLinks": 0
+    },
+    {
+      "p": "/blog/category/ancient-texts-scriptures/",
+      "status": 200,
+      "final": "/blog/category/ancient-texts-scriptures/",
+      "robots": "<meta name=\"robots\" content=\"noindex, follow\">",
+      "title": "Ancient Texts &amp; Scriptures Articles | Vyotish Blog",
+      "postLinks": 0
+    },
+    {
+      "p": "/blog/category/muhurat-auspicious-timing/",
+      "status": 200,
+      "final": "/blog/category/muhurat-auspicious-timing/",
+      "robots": "<meta name=\"robots\" content=\"noindex, follow\">",
+      "title": "Muhurat &amp; Auspicious Timing Articles | Vyotish Blog",
+      "postLinks": 0
+    },
+    {
+      "p": "/blog/category/houses-bhava-analysis/",
+      "status": 200,
+      "final": "/blog/category/houses-bhava-analysis/",
+      "robots": "<meta name=\"robots\" content=\"noindex, follow\">",
+      "title": "Houses &amp; Bhava Analysis Articles | Vyotish Blog",
+      "postLinks": 0
+    },
+    {
+      "p": "/blog/category/yogas-doshas/",
+      "status": 200,
+      "final": "/blog/category/yogas-doshas/",
+      "robots": "<meta name=\"robots\" content=\"noindex, follow\">",
+      "title": "Yogas &amp; Doshas Articles | Vyotish Blog",
+      "postLinks": 0
+    },
+    {
+      "p": "/blog/category/remedies-rituals/",
+      "status": 200,
+      "final": "/blog/category/remedies-rituals/",
+      "robots": "<meta name=\"robots\" content=\"noindex, follow\">",
+      "title": "Remedies &amp; Rituals Articles | Vyotish Blog",
+      "postLinks": 0
+    },
+    {
+      "p": "/blog/category/gemstones-astrology/",
+      "status": 200,
+      "final": "/blog/category/gemstones-astrology/",
+      "robots": "<meta name=\"robots\" content=\"noindex, follow\">",
+      "title": "Gemstones &amp; Astrology Articles | Vyotish Blog",
+      "postLinks": 0
+    },
+    {
+      "p": "/blog/category/numerology/",
+      "status": 200,
+      "final": "/blog/category/numerology/",
+      "robots": "<meta name=\"robots\" content=\"noindex, follow\">",
+      "title": "Numerology Articles | Vyotish Blog",
+      "postLinks": 0
+    },
+    {
+      "p": "/blog/category/mythology-ancient-stories/",
+      "status": 200,
+      "final": "/blog/category/mythology-ancient-stories/",
+      "robots": "<meta name=\"robots\" content=\"noindex, follow\">",
+      "title": "Mythology &amp; Ancient Stories Articles | Vyotish Blog",
+      "postLinks": 0
+    }
+  ],
+  "thirdParty": {
+    "/about/": {
+      "beacon": null,
+      "beaconTokenLen": 0,
+      "challengesCf": [
+        "challenges.cloudflare.com"
+      ],
+      "turnstileScriptTag": "<script src=\"/turnstile.js\" defer>",
+      "externalScripts": [],
+      "csp": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:",
+      "cc": "public, max-age=0, s-maxage=300, stale-while-revalidate=86400",
+      "st": null
+    },
+    "/": {
+      "beacon": null,
+      "beaconTokenLen": 0,
+      "challengesCf": [],
+      "turnstileScriptTag": "<script src=\"/turnstile.js\" defer>",
+      "externalScripts": [],
+      "csp": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self' data: ; script-src 'self' https://challenges.cloudflare.com https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-av4TOR8a/DNAdFkL0Mam6jQUvhFPdeZMmR5skoQQQhA=' 'sha256-JdFLpZ7N40MAXVZpnkicpDEqTH8e7n9HfJv1+Ltj0xU=' 'sha256-lp+yQpgO+w809EdtuL1VNujsvV9p18rucWixnOX4fSo=' 'sha256-8XQEAZK2XXD4HLSV5+D1TGQOYntkd5gk4cepqhcFk54=' 'sha256-Uv0nezWPoVtP7NFtQBA69MibPjt/5vRUGwRJ2L44VMk=' 'sha256-RHfvPbDW3DvcAzHi3tYyEmBpGEYtSzwGtybT5b2NcB0=' 'sha256-NlK4WlEW0A38rzsr/tP1RJYqKUrkkb0EbsPk/syYQtA=' 'sha256-DXSZ6PwVpDhb70kLj8K4yy8GA/1sdbjI0EKxARsowKg=' 'sha256-O05q/A0PBpCNUET7Cr5j3Azmv9RNrZFSXY+ocy0efzI='; script-src-attr 'none'",
+      "cc": "public, max-age=0, s-maxage=60, stale-while-revalidate=120",
+      "st": "vyotish-edge;desc=\"MISS\""
+    },
+    "/horoscope/aries/daily/": {
+      "beacon": null,
+      "beaconTokenLen": 0,
+      "challengesCf": [],
+      "turnstileScriptTag": "<script src=\"/turnstile.js\" defer>",
+      "externalScripts": [],
+      "csp": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self' data: ; script-src 'self' https://challenges.cloudflare.com https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-av4TOR8a/DNAdFkL0Mam6jQUvhFPdeZMmR5skoQQQhA=' 'sha256-JdFLpZ7N40MAXVZpnkicpDEqTH8e7n9HfJv1+Ltj0xU=' 'sha256-lp+yQpgO+w809EdtuL1VNujsvV9p18rucWixnOX4fSo=' 'sha256-DXSZ6PwVpDhb70kLj8K4yy8GA/1sdbjI0EKxARsowKg=' 'sha256-O05q/A0PBpCNUET7Cr5j3Azmv9RNrZFSXY+ocy0efzI='; script-src-attr 'none'",
+      "cc": "public, max-age=0, s-maxage=60, stale-while-revalidate=120",
+      "st": "vyotish-edge;desc=\"HIT\""
+    },
+    "/hi/": {
+      "beacon": null,
+      "beaconTokenLen": 0,
+      "challengesCf": [],
+      "turnstileScriptTag": "<script src=\"/turnstile.js\" defer>",
+      "externalScripts": [],
+      "csp": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self' data: ; script-src 'self' https://challenges.cloudflare.com https://www.googletagmanager.com https://static.cloudflareinsights.com 'sha256-av4TOR8a/DNAdFkL0Mam6jQUvhFPdeZMmR5skoQQQhA=' 'sha256-JdFLpZ7N40MAXVZpnkicpDEqTH8e7n9HfJv1+Ltj0xU=' 'sha256-lp+yQpgO+w809EdtuL1VNujsvV9p18rucWixnOX4fSo=' 'sha256-9HRS0XqUxsU/0mESI5Gp9w3BD7pILC6NJceWrP7AolE=' 'sha256-kxGfwQQCiiN8XqAW2h2FOB9zNPc0lCSkgduTYRInnN8=' 'sha256-BvIW3yhCGnKxN6wIR1avssTWqAtWX+m9U42Xw9lI5AA=' 'sha256-mBvck4MUMNxTZGgU0OSFqU2RipoNtBYCMSKKRfRyz+s=' 'sha256-DXSZ6PwVpDhb70kLj8K4yy8GA/1sdbjI0EKxARsowKg=' 'sha256-O05q/A0PBpCNUET7Cr5j3Azmv9RNrZFSXY+ocy0efzI='; script-src-attr 'none'",
+      "cc": "public, max-age=0, s-maxage=60, stale-while-revalidate=120",
+      "st": "vyotish-edge;desc=\"MISS\""
+    },
+    "/contact/": {
+      "beacon": null,
+      "beaconTokenLen": 0,
+      "challengesCf": [
+        "challenges.cloudflare.com"
+      ],
+      "turnstileScriptTag": "<script src=\"/turnstile.js\" defer>",
+      "externalScripts": [],
+      "csp": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:",
+      "cc": "public, max-age=0, s-maxage=300, stale-while-revalidate=86400",
+      "st": null
+    },
+    "/calculators/rashi/": {
+      "beacon": null,
+      "beaconTokenLen": 0,
+      "challengesCf": [
+        "challenges.cloudflare.com"
+      ],
+      "turnstileScriptTag": "<script src=\"/turnstile.js\" defer>",
+      "externalScripts": [],
+      "csp": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:",
+      "cc": "public, max-age=0, s-maxage=300, stale-while-revalidate=86400",
+      "st": null
+    },
+    "/blog/": {
+      "beacon": null,
+      "beaconTokenLen": 0,
+      "challengesCf": [
+        "challenges.cloudflare.com"
+      ],
+      "turnstileScriptTag": "<script src=\"/turnstile.js\" defer>",
+      "externalScripts": [],
+      "csp": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:",
+      "cc": "public, max-age=0, s-maxage=300, stale-while-revalidate=86400",
+      "st": null
+    }
+  },
+  "dnsTxt": {
+    "vyotish.com": [
+      "\"verification-code-site-App_lark=2m2b0viRxruztWzqEkss\""
+    ],
+    "www.vyotish.com": []
+  },
+  "contact": {
+    "/contact/": {
+      "mailto": [],
+      "tel": [],
+      "wa": [],
+      "emails": [],
+      "cfEmailProtect": 0
+    },
+    "/about/": {
+      "mailto": [],
+      "tel": [],
+      "wa": [],
+      "emails": [],
+      "cfEmailProtect": 0
+    },
+    "/hi/contact/": {
+      "mailto": [],
+      "tel": [],
+      "wa": [],
+      "emails": [],
+      "cfEmailProtect": 0
+    },
+    "/hi/about/": {
+      "mailto": [],
+      "tel": [],
+      "wa": [],
+      "emails": [],
+      "cfEmailProtect": 0
+    },
+    "/consultations/": {
+      "mailto": [],
+      "tel": [],
+      "wa": [],
+      "emails": [],
+      "cfEmailProtect": 0
+    },
+    "/consultations/ananya-dave/": {
+      "mailto": [],
+      "tel": [],
+      "wa": [],
+      "emails": [],
+      "cfEmailProtect": 0
+    }
+  },
+  "status": {
+    "/this-page-does-not-exist-seo/": {
+      "status": 404,
+      "location": null,
+      "ct": "text/html; charset=utf-8"
+    },
+    "/about": {
+      "status": 301,
+      "location": "/about/",
+      "ct": null
+    },
+    "/about/index.html": {
+      "status": 301,
+      "location": "/about/",
+      "ct": null
+    },
+    "/sitemap.xml": {
+      "status": 200,
+      "location": null,
+      "ct": "application/xml"
+    },
+    "/robots.txt": {
+      "status": 200,
+      "location": null,
+      "ct": "text/plain; charset=utf-8"
+    },
+    "/blog/page/2/": {
+      "status": 301,
+      "location": "/blog/",
+      "ct": null
+    },
+    "/hi/this-page-does-not-exist-seo/": {
+      "status": 404,
+      "location": null,
+      "ct": "text/html; charset=utf-8"
+    },
+    "/admin/": {
+      "status": 302,
+      "location": "https://vyotish.cloudflareaccess.com/cdn-cgi/access/login/vyotish.com?kid=c9e4acc7c86f067a0dbaf34f98177625e2bee6d5fe53f4ffd7acf6593e61cbb8&meta=eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6ImIyMTg1YmZkM2I0ZDc1NDAzOTYxNDExNmU4ZmJkOTg1MWUwNDUxYmVmMzczNGJhMzE4Yzg4ZDMzZjMxNTM5OTcifQ.eyJ0eXBlIjoibWV0YSIsImF1ZCI6ImM5ZTRhY2M3Yzg2ZjA2N2EwZGJhZjM0Zjk4MTc3NjI1ZTJiZWU2ZDVmZTUzZjRmZmQ3YWNmNjU5M2U2MWNiYjgiLCJob3N0bmFtZSI6InZ5b3Rpc2guY29tIiwicmVkaXJlY3RfdXJsIjoiL2FkbWluLyIsInNlcnZpY2VfdG9rZW5fc3RhdHVzIjpmYWxzZSwiaXNfd2FycCI6ZmFsc2UsImlzX2dhdGV3YXkiOmZhbHNlLCJleHAiOjE3OTcyNzY0MTYsIm5iZiI6MTc5NzI3NjExNiwiaWF0IjoxNzk3Mjc2MTE2LCJhdXRoX3N0YXR1cyI6Ik5PTkUiLCJtdGxzX2F1dGgiOnsiY2VydF9pc3N1ZXJfZG4iOiIiLCJjZXJ0X3NlcmlhbCI6IiIsImNlcnRfaXNzdWVyX3NraSI6IiIsImNlcnRfcHJlc2VudGVkIjpmYWxzZSwiY29tbW9uX25hbWUiOiIiLCJhdXRoX3N0YXR1cyI6Ik5PTkUifSwicmVhbF9jb3VudHJ5IjoiSU4iLCJhcHBfc2Vzc2lvbl9oYXNoIjoiOTI0ZGQxODdjNDNhN2NmMTI4MjM2MWM4YTMwM2NmNjkxZDZmNTAyOWUxZDllNGFjNzgyNjNiODg0ZjUwZGM4MSJ9.eltgof0mlJnOoeUiS8h0OiPKNxXlKDvkBEN4O2ufLkHy1i1sYm6yS3yEQ3K8WDgH57KWAqwdpxyQuBggClC3Z73I8bM91Hkp7skLh3cWG27XMaB7PDiSsBxS_mQsjX5wcxV0EP1q7S6QpElQBF7915LOzOeIhZEeyiZo7nmU_MkIXQTrDbMjTi21_Z0Y0CweAPccxr9vRWMXQc9TRdlRwQmw5TSzLtowv-EQpGHPzSiZQ80xhJaOyx_kVpL72b9f00uv6CN3u-YiQ08k8_4MfCkQKpTFE9QBO1fO5_qDYo6LZdqfIQ6RRULvcEkKTcDyOkLcFOTMttlTT6ygF9EygQ&redirect_url=%2Fadmin%2F",
+      "ct": "text/html; charset=UTF-8"
+    },
+    "/feed.xml": {
+      "status": 404,
+      "location": null,
+      "ct": "text/html; charset=utf-8"
+    },
+    "/rss.xml": {
+      "status": 404,
+      "location": null,
+      "ct": "text/html; charset=utf-8"
+    },
+    "/manifest.json": {
+      "status": 404,
+      "location": null,
+      "ct": "text/html; charset=utf-8"
+    },
+    "/favicon.ico": {
+      "status": 404,
+      "location": null,
+      "ct": "text/html; charset=utf-8"
+    },
+    "/apple-touch-icon.png": {
+      "status": 404,
+      "location": null,
+      "ct": "text/html; charset=utf-8"
+    },
+    "/og-image.png": {
+      "status": 404,
+      "location": null,
+      "ct": "text/html; charset=utf-8"
+    }
+  },
+  "blogImages": {
+    "total": 11,
+    "high": 1,
+    "eager": 2,
+    "sampleHigh": [
+      "<img class=\"b-hero-img\" src=\"/images/blog/hero_cosmic_jyotish.jpg\" alt=\"Celestial planetary orbits and Nakshatra constellations in a deep midnight sky\" loading=\"eager\" fetchpriority=\"high\" width=\"1280\" height=\"420\" data-astro-cid-5tznm7mj>"
+    ]
+  },
+  "brandAssets": [
+    "/favicon.svg"
+  ],
+  "headIcons": [
+    "<link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\">"
+  ],
+  "sitemap": {
+    "urls": 777,
+    "withLastmod": 48,
+    "lastmodSamples": [
+      "https://vyotish.com/astrology/learn/the-12-rashis/ 2026-12-02T15:10:59.619422+00:00",
+      "https://vyotish.com/hi/astrology/learn/the-12-rashis/ 2026-12-02T15:10:59.619422+00:00",
+      "https://vyotish.com/astrology/learn/navagraha-nine-grahas/ 2026-12-02T15:10:59.619422+00:00"
+    ],
+    "format": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:xhtml=\"http://www.w3.org/1999/xhtml\">\n<url><loc>https://vyotish.com/</loc><xhtml:link rel=\"alternate\" hreflang=\"en\""
+  }
+}

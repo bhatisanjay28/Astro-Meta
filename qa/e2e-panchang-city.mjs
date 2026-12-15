@@ -16,7 +16,10 @@ try {
     ["new-york", "2026-10-28"],
     ["london", "2026-10-29"],
   ]) {
-    const response = await page.goto(`${base}/panchang/${city}?date=${date}`, { waitUntil: "domcontentloaded" });
+    // canonical slashed URL (S33) — the dev server does not redirect bare paths
+    const response = await page.goto(`${base}/panchang/${city}/?date=${date}`, {
+      waitUntil: "domcontentloaded",
+    });
     assert.equal(response.status(), 200, city);
     const festivals = page.locator("[data-pd-festivals]");
     const karwa = festivals.locator(".fest").filter({ hasText: "Karwa Chauth" });

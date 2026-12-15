@@ -7,6 +7,18 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### SEO overhaul (Epic 15 — S33–S42)
+
+- Released on 15 December 2026: frontend `dff733c` + follow-up `42c8002` on `main`, Cloudflare Pages production deployments `0e3db195` and `740bd975` (both successful, serving vyotish.com). Independent code review before the commit: approve with fixes, all findings applied. Production measurements: [BASELINE.md](qa/seo-2026-12-15/BASELINE.md) → [AFTER.md](qa/seo-2026-12-15/AFTER.md).
+- Researched current SEO practice with five parallel research agents, measured the live site as a baseline ([BASELINE.md](qa/seo-2026-12-15/BASELINE.md)), wrote and BMAD-reviewed one Epic with ten enriched stories ([seo-overhaul.md](docs/plan/seo-overhaul.md)), then implemented and released them as one frontend release.
+- **Links and index control (S33, S34):** every internal route href ends with a trailing slash (`withLang()` now normalises before its English early return), the mega menu no longer links `noindex` category archives, tag chips are `nofollow`; `/coming-soon/` and the gemstones pages are `noindex`; `robots.txt` states the AI-crawler policy (allowed).
+- **Titles, descriptions, trust copy (S35):** titles keep the brand and are cut only on word or clause boundaries, descriptions on sentence or word boundaries — no ellipsis, counted in graphemes; thin titles lengthened; pooja pages describe the pooja instead of its category label; Hindi profile/puja pages fall back to Hindi templates. "Verified scholars", the gemstone certification teaser and the "144 pairings" count were removed as unverifiable.
+- **Share cards, icons, manifest (S36):** generated from the existing `favicon.svg` — `favicon.ico`, touch icon, manifest icons and a 1200×630 card per language; every page emits Open Graph and Twitter image tags, `og:locale`, icon links, a web manifest and `max-image-preview:large`.
+- **Structured data (S37):** stable `@id`s for Organization, WebSite, WebPage, Article, Service and ProfilePage; `logo`, `contactPoint` and `alternateName` on the Organization; `Service.offers` where a price exists; breadcrumb trail on the 330 city pages; Hindi labels for chrome strings that were still English.
+- **Sitemap, feeds, linking depth (S38, S39):** one shared URL list drives the XML sitemap (`lastmod` only on date-keyed pages) and new HTML sitemaps at `/sitemap/` and `/hi/sitemap/`; a Hindi RSS feed and per-language autodiscovery; every blog post and all 78 compatibility pairs linked from their hubs.
+- **Content depth (S40):** explanatory "About this calculator" blocks on all 46 calculator pages, an "About this panchang" block on city pages and intros on four hubs, in English and Hindi, with engine facts cited in code comments.
+- **Caching and gate (S41, S42):** icons and share cards cached for seven days, the Turnstile loader and manifest for one day; `bun run check:seo` scans the build output for every regression above; owner register, KPIs and a monthly checklist in [seo-runbook.md](docs/seo-runbook.md).
+
 ### Website audit fix batch 2 (S31)
 
 - Completed the 2026-12-08 full-site audit ([AUDIT-REPORT.md](qa/audit-2026-12-08/AUDIT-REPORT.md)) and deployed all 22 owner-approved fixes (`AUD-003, 004, 005, 006, 008, 010, 012, 013, 014, 015, 016, 017, 018, 019, 020, 021, 022, 026, 028, 030, 031, 032`); the remaining 24 findings stay deferred per owner instruction. See [story-audit-fix-batch-2.md](docs/plan/story-audit-fix-batch-2.md).

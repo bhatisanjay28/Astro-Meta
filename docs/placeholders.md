@@ -9,7 +9,8 @@ Status: 🟡 placeholder in use · 🔴 blocks launch · ✅ resolved
 | # | Item | Where | Notes | Status |
 |---|------|-------|-------|--------|
 | P1 | Dummy Vyotish wordmark SVG | `frontend/src/assets/brand/vyotish-wordmark.svg` | Original placeholder wordmark; owner supplies final logo later. Single swappable file. | 🟡 |
-| P2 | Placeholder favicon + app icons | `frontend/public/favicon.svg` | Simple original glyph (re-coloured to D11 palette 2026-11-19 + a11y `<title>`); proper icon set later. | 🟡 |
+| P2 | Placeholder favicon + app icons | `frontend/public/favicon.svg` | Simple original glyph (re-coloured to D11 palette 2026-11-19 + a11y `<title>`). **Missing formats closed 2026-12-15 (Epic 15 S36):** `favicon.ico`, `apple-touch-icon.png`, manifest icons and two 1200×630 share cards are generated from this file by `bun scripts/build-brand-assets.ts`. The artwork itself stays a placeholder until the owner supplies the final logo (P1). | 🟡 |
+| P2b | Gemstones page ("Coming soon") | `frontend/src/pages/gemstones.astro` | Product placeholder kept in the header tab. `noindex` until `GEMSTONES_SITE_URL` is set (Epic 15 S34) and makes no certification claim; remove `noindex` when the store launches. | 🟡 |
 | P3 | Google Fonts hotlink (Cinzel, Poppins, JetBrains Mono, Noto Sans Devanagari + Material Symbols) | `frontend/src/layouts/Base.astro` | PRD §9 requires self-hosted, subsetted, Devanagari+Latin fonts with licences checked. D11 fonts hotlinked for design parity; self-host before launch. | 🔴 |
 | P4 | Launch date "January 1, 2027" | `frontend/src/pages/index.astro` (`LAUNCH_DATE`) | Business placeholder — owner may change the date. | 🟡 |
 | P5 | Notify-me via `mailto:vyotish@gmail.com` | `frontend/src/pages/index.astro` | Works today; replaced by newsletter signup (Supabase) in Epic 2/Epic 7 with proper transactional email. | 🟡 |

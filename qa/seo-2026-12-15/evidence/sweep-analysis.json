@@ -1,0 +1,6023 @@
+{
+ "fetched": 777,
+ "ok": 777,
+ "statusCodes": {
+  "200": 777
+ },
+ "redirected": [],
+ "errors": [],
+ "notInSitemapAnymore": [],
+ "byLang": {
+  "en": 389,
+  "hi": 388
+ },
+ "sections": {
+  "home": {
+   "n": 2,
+   "en": 1,
+   "hi": 1
+  },
+  "about": {
+   "n": 2,
+   "en": 1,
+   "hi": 1
+  },
+  "astrology/hub": {
+   "n": 2,
+   "en": 1,
+   "hi": 1
+  },
+  "astrology/item": {
+   "n": 16,
+   "en": 8,
+   "hi": 8
+  },
+  "blog/hub": {
+   "n": 2,
+   "en": 1,
+   "hi": 1
+  },
+  "blog/item": {
+   "n": 34,
+   "en": 17,
+   "hi": 17
+  },
+  "calculators/hub": {
+   "n": 2,
+   "en": 1,
+   "hi": 1
+  },
+  "calculators/item": {
+   "n": 46,
+   "en": 23,
+   "hi": 23
+  },
+  "coming-soon": {
+   "n": 1,
+   "en": 1,
+   "hi": 0
+  },
+  "compatibility/hub": {
+   "n": 2,
+   "en": 1,
+   "hi": 1
+  },
+  "compatibility/item": {
+   "n": 156,
+   "en": 78,
+   "hi": 78
+  },
+  "consultations/hub": {
+   "n": 2,
+   "en": 1,
+   "hi": 1
+  },
+  "consultations/item": {
+   "n": 6,
+   "en": 3,
+   "hi": 3
+  },
+  "contact": {
+   "n": 2,
+   "en": 1,
+   "hi": 1
+  },
+  "disclaimer": {
+   "n": 2,
+   "en": 1,
+   "hi": 1
+  },
+  "gemstones": {
+   "n": 2,
+   "en": 1,
+   "hi": 1
+  },
+  "horoscope/hub": {
+   "n": 2,
+   "en": 1,
+   "hi": 1
+  },
+  "horoscope/daily": {
+   "n": 24,
+   "en": 12,
+   "hi": 12
+  },
+  "horoscope/monthly": {
+   "n": 24,
+   "en": 12,
+   "hi": 12
+  },
+  "horoscope/tomorrow": {
+   "n": 24,
+   "en": 12,
+   "hi": 12
+  },
+  "horoscope/weekly": {
+   "n": 24,
+   "en": 12,
+   "hi": 12
+  },
+  "horoscope/yearly": {
+   "n": 24,
+   "en": 12,
+   "hi": 12
+  },
+  "horoscope/yesterday": {
+   "n": 24,
+   "en": 12,
+   "hi": 12
+  },
+  "kundli": {
+   "n": 2,
+   "en": 1,
+   "hi": 1
+  },
+  "matching": {
+   "n": 2,
+   "en": 1,
+   "hi": 1
+  },
+  "muhurat": {
+   "n": 2,
+   "en": 1,
+   "hi": 1
+  },
+  "panchang/hub": {
+   "n": 2,
+   "en": 1,
+   "hi": 1
+  },
+  "panchang/item": {
+   "n": 330,
+   "en": 165,
+   "hi": 165
+  },
+  "poojan/hub": {
+   "n": 2,
+   "en": 1,
+   "hi": 1
+  },
+  "poojan/item": {
+   "n": 6,
+   "en": 3,
+   "hi": 3
+  },
+  "privacy": {
+   "n": 2,
+   "en": 1,
+   "hi": 1
+  },
+  "refund": {
+   "n": 2,
+   "en": 1,
+   "hi": 1
+  },
+  "terms": {
+   "n": 2,
+   "en": 1,
+   "hi": 1
+  }
+ },
+ "title": {
+  "missing": [],
+  "dupGroups": [],
+  "dupEnGroups": [],
+  "len": {
+   "n": 777,
+   "p50": 42,
+   "p90": 58,
+   "max": 60,
+   "min": 13
+  },
+  "buckets": {
+   "lt15": 1,
+   "b15_60": 776,
+   "b61_70": 0,
+   "gt70": 0
+  },
+  "over70": [],
+  "under15": [
+   {
+    "url": "https://vyotish.com/about/",
+    "title": "About Vyotish"
+   }
+  ],
+  "noBrand": 89,
+  "bySectionMedian": {
+   "home": 52,
+   "about": 29,
+   "astrology/hub": 57,
+   "astrology/item": 54,
+   "blog/hub": 41,
+   "blog/item": 57,
+   "calculators/hub": 47,
+   "calculators/item": 48,
+   "coming-soon": 42,
+   "compatibility/hub": 58,
+   "compatibility/item": 58,
+   "consultations/hub": 58,
+   "consultations/item": 57,
+   "contact": 21,
+   "disclaimer": 33,
+   "gemstones": 36,
+   "horoscope/hub": 54,
+   "horoscope/daily": 42,
+   "horoscope/monthly": 46,
+   "horoscope/tomorrow": 44,
+   "horoscope/weekly": 47,
+   "horoscope/yearly": 46,
+   "horoscope/yesterday": 46,
+   "kundli": 51,
+   "matching": 49,
+   "muhurat": 38,
+   "panchang/hub": 30,
+   "panchang/item": 36,
+   "poojan/hub": 39,
+   "poojan/item": 53,
+   "privacy": 24,
+   "refund": 29,
+   "terms": 25
+  },
+  "samples": {
+   "home": [
+    "Vyotish — Authentic Vedic Astrology, Panchang Kundli"
+   ],
+   "about": [
+    "About Vyotish"
+   ],
+   "astrology/hub": [
+    "Astrology — Kundli, Matching, Calculators Learn | Vyotish"
+   ],
+   "astrology/item": [
+    "Learn Vedic Astrology — Original Articles | Vyotish",
+    "Doshas in the Chart — Mangal, Sade Sati, Kaal Sarp and…"
+   ],
+   "blog/hub": [
+    "Blog — Vedic Astrology Articles | Vyotish"
+   ],
+   "blog/item": [
+    "Ashtakoota Milan Beyond 36 Points | Vyotish Blog",
+    "Brahmasthan Directional Vastu Explained | Vyotish Blog"
+   ],
+   "calculators/hub": [
+    "Free Astrology Numerology Calculators | Vyotish"
+   ],
+   "calculators/item": [
+    "Age Calculator — Free Vedic Calculator | Vyotish",
+    "Destiny Number (Bhagyank) — Free Vedic Calculator | Vyotish"
+   ],
+   "coming-soon": [
+    "Coming Soon | Vedic Astrology Consultation"
+   ],
+   "compatibility/hub": [
+    "Zodiac Sign Compatibility — Check Your Sun Sign… | Vyotish"
+   ],
+   "compatibility/item": [
+    "Aquarius Aquarius Compatibility — Sun Sign… | Vyotish",
+    "Aquarius Pisces Compatibility — Sun Sign Match… | Vyotish"
+   ],
+   "consultations/hub": [
+    "Consult a Jyotish Scholar — Astrologer Directory | Vyotish"
+   ],
+   "consultations/item": [
+    "Acharya Ananya Dave — Kundli Matchi… | Vyotish Consultations",
+    "Dr. Rakesh Mishra — Vedic Vastu … | Vyotish Consultations"
+   ],
+   "contact": [
+    "Contact | Vyotish"
+   ],
+   "disclaimer": [
+    "Astrological Disclaimer | Vyotish"
+   ],
+   "gemstones": [
+    "Gemstones — Coming soon..! | Vyotish"
+   ],
+   "horoscope/hub": [
+    "Horoscope — Daily Rashiphal for All 12 Signs | Vyotish"
+   ],
+   "horoscope/daily": [
+    "Today s Rashiphal — Kumbha (Aquarius) | Vyotish",
+    "Today s Rashiphal — Mesh (Aries) | Vyotish"
+   ],
+   "horoscope/monthly": [
+    "This Month s Rashiphal — Kumbha (Aquarius) | Vyotish",
+    "This Month s Rashiphal — Mesh (Aries) | Vyotish"
+   ],
+   "horoscope/tomorrow": [
+    "Tomorrow s Rashiphal — Kumbha (Aquarius) | Vyotish",
+    "Tomorrow s Rashiphal — Mesh (Aries) | Vyotish"
+   ],
+   "horoscope/weekly": [
+    "This Week s Rashiphal — Kumbha (Aquarius) | Vyotish",
+    "This Week s Rashiphal — Mesh (Aries) | Vyotish"
+   ],
+   "horoscope/yearly": [
+    "This Year s Rashiphal — Kumbha (Aquarius) | Vyotish",
+    "This Year s Rashiphal — Mesh (Aries) | Vyotish"
+   ],
+   "horoscope/yesterday": [
+    "Yesterday s Rashiphal — Kumbha (Aquarius) | Vyotish",
+    "Yesterday s Rashiphal — Mesh (Aries) | Vyotish"
+   ],
+   "kundli": [
+    "Free Kundli (Janam Kundali) — No Signup | Vyotish"
+   ],
+   "matching": [
+    "Kundli Matching — Ashtakoota Guna Milan | Vyotish"
+   ],
+   "muhurat": [
+    "Muhurat Today Finder | Vyotish"
+   ],
+   "panchang/hub": [
+    "Panchang by City | Vyotish"
+   ],
+   "panchang/item": [
+    "Panchang for Abidjan — Today | Vyotish",
+    "Panchang for Agra — Today | Vyotish"
+   ],
+   "poojan/hub": [
+    "Poojan — Vedic Puja Catalogue | Vyotish"
+   ],
+   "poojan/item": [
+    "Griha Pravesh Vastu Shanti — Vedic Puja | Vyotish Poojan",
+    "Maha Rudrabhishek Pooja — Vedic Puja | Vyotish Poojan"
+   ],
+   "privacy": [
+    "Privacy Policy | Vyotish"
+   ],
+   "refund": [
+    "Refund Cancellation | Vyotish"
+   ],
+   "terms": [
+    "Terms of Use | Vyotish"
+   ]
+  }
+ },
+ "desc": {
+  "missing": [],
+  "empty": 0,
+  "dupGroups": [
+   {
+    "n": 2,
+    "sample": [
+     "https://vyotish.com/astrology/learn/the-27-nakshatras/",
+     "https://vyotish.com/calculators/moon-phase/"
+    ],
+    "desc": "The Moon"
+   },
+   {
+    "n": 2,
+    "sample": [
+     "https://vyotish.com/consultations/ananya-dave/",
+     "https://vyotish.com/hi/consultations/ananya-dave/"
+    ],
+    "desc": "Jyotish acharya specialising in Kundli matching and Prashna (horary). Twelve years of prac"
+   },
+   {
+    "n": 2,
+    "sample": [
+     "https://vyotish.com/consultations/rakesh-mishra/",
+     "https://vyotish.com/hi/consultations/rakesh-mishra/"
+    ],
+    "desc": "Vastu consultant and corporate astrologer with twenty-two years of experience. Advises on "
+   },
+   {
+    "n": 2,
+    "sample": [
+     "https://vyotish.com/consultations/vidyadhar-shastri/",
+     "https://vyotish.com/hi/consultations/vidyadhar-shastri/"
+    ],
+    "desc": "Traditional pandit practising Janam Kundli reading, career guidance and Vivah Muhurat sele"
+   },
+   {
+    "n": 2,
+    "sample": [
+     "https://vyotish.com/hi/poojan/griha-pravesh-vastu/",
+     "https://vyotish.com/poojan/griha-pravesh-vastu/"
+    ],
+    "desc": "Vastu &#38; Home"
+   },
+   {
+    "n": 2,
+    "sample": [
+     "https://vyotish.com/hi/poojan/maha-rudrabhishek/",
+     "https://vyotish.com/poojan/maha-rudrabhishek/"
+    ],
+    "desc": "Shiva Aradhana"
+   },
+   {
+    "n": 2,
+    "sample": [
+     "https://vyotish.com/hi/poojan/navagraha-shanti/",
+     "https://vyotish.com/poojan/navagraha-shanti/"
+    ],
+    "desc": "Graha Shanti"
+   },
+   {
+    "n": 178,
+    "sample": [
+     "https://vyotish.com/horoscope/aquarius/daily/",
+     "https://vyotish.com/horoscope/aries/daily/",
+     "https://vyotish.com/horoscope/cancer/daily/"
+    ],
+    "desc": "Today"
+   },
+   {
+    "n": 12,
+    "sample": [
+     "https://vyotish.com/horoscope/aquarius/monthly/",
+     "https://vyotish.com/horoscope/aries/monthly/",
+     "https://vyotish.com/horoscope/cancer/monthly/"
+    ],
+    "desc": "This Month"
+   },
+   {
+    "n": 12,
+    "sample": [
+     "https://vyotish.com/horoscope/aquarius/tomorrow/",
+     "https://vyotish.com/horoscope/aries/tomorrow/",
+     "https://vyotish.com/horoscope/cancer/tomorrow/"
+    ],
+    "desc": "Tomorrow"
+   },
+   {
+    "n": 12,
+    "sample": [
+     "https://vyotish.com/horoscope/aquarius/weekly/",
+     "https://vyotish.com/horoscope/aries/weekly/",
+     "https://vyotish.com/horoscope/cancer/weekly/"
+    ],
+    "desc": "This Week"
+   },
+   {
+    "n": 12,
+    "sample": [
+     "https://vyotish.com/horoscope/aquarius/yearly/",
+     "https://vyotish.com/horoscope/aries/yearly/",
+     "https://vyotish.com/horoscope/cancer/yearly/"
+    ],
+    "desc": "This Year"
+   },
+   {
+    "n": 12,
+    "sample": [
+     "https://vyotish.com/horoscope/aquarius/yesterday/",
+     "https://vyotish.com/horoscope/aries/yesterday/",
+     "https://vyotish.com/horoscope/cancer/yesterday/"
+    ],
+    "desc": "Yesterday"
+   }
+  ],
+  "dupEnGroups": [
+   {
+    "n": 2,
+    "sample": [
+     "https://vyotish.com/astrology/learn/the-27-nakshatras/",
+     "https://vyotish.com/calculators/moon-phase/"
+    ],
+    "desc": "The Moon"
+   },
+   {
+    "n": 178,
+    "sample": [
+     "https://vyotish.com/horoscope/aquarius/daily/",
+     "https://vyotish.com/horoscope/aries/daily/",
+     "https://vyotish.com/horoscope/cancer/daily/"
+    ],
+    "desc": "Today"
+   },
+   {
+    "n": 12,
+    "sample": [
+     "https://vyotish.com/horoscope/aquarius/monthly/",
+     "https://vyotish.com/horoscope/aries/monthly/",
+     "https://vyotish.com/horoscope/cancer/monthly/"
+    ],
+    "desc": "This Month"
+   },
+   {
+    "n": 12,
+    "sample": [
+     "https://vyotish.com/horoscope/aquarius/tomorrow/",
+     "https://vyotish.com/horoscope/aries/tomorrow/",
+     "https://vyotish.com/horoscope/cancer/tomorrow/"
+    ],
+    "desc": "Tomorrow"
+   },
+   {
+    "n": 12,
+    "sample": [
+     "https://vyotish.com/horoscope/aquarius/weekly/",
+     "https://vyotish.com/horoscope/aries/weekly/",
+     "https://vyotish.com/horoscope/cancer/weekly/"
+    ],
+    "desc": "This Week"
+   },
+   {
+    "n": 12,
+    "sample": [
+     "https://vyotish.com/horoscope/aquarius/yearly/",
+     "https://vyotish.com/horoscope/aries/yearly/",
+     "https://vyotish.com/horoscope/cancer/yearly/"
+    ],
+    "desc": "This Year"
+   },
+   {
+    "n": 12,
+    "sample": [
+     "https://vyotish.com/horoscope/aquarius/yesterday/",
+     "https://vyotish.com/horoscope/aries/yesterday/",
+     "https://vyotish.com/horoscope/cancer/yesterday/"
+    ],
+    "desc": "Yesterday"
+   }
+  ],
+  "len": {
+   "n": 777,
+   "p50": 134,
+   "p90": 152,
+   "max": 164,
+   "min": 2
+  },
+  "buckets": {
+   "lt70": 251,
+   "b70_160": 525,
+   "b161_200": 1,
+   "gt200": 0
+  },
+  "over200": [],
+  "lt70": [
+   {
+    "url": "https://vyotish.com/astrology/learn/the-27-nakshatras/",
+    "len": 8,
+    "desc": "The Moon"
+   },
+   {
+    "url": "https://vyotish.com/calculators/moon-phase/",
+    "len": 8,
+    "desc": "The Moon"
+   },
+   {
+    "url": "https://vyotish.com/calculators/sade-sati/",
+    "len": 6,
+    "desc": "Saturn"
+   },
+   {
+    "url": "https://vyotish.com/calculators/sun-sign/",
+    "len": 63,
+    "desc": "Your Western sun sign AND your Vedic Surya Rashi — with the Sun"
+   },
+   {
+    "url": "https://vyotish.com/hi/blog/%E0%A4%AE%E0%A4%95%E0%A4%B0-%E0%A4%B8%E0%A4%82%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%82%E0%A4%A4%E0%A4%BF-%E0%A4%95%E0%A4%BE-%E0%A4%97%E0%A4%A3%E0%A4%BF%E0%A4%A4/",
+    "len": 67,
+    "desc": "मकर संक्रांति का खगोलीय गणित — पूरा हिन्दी लेख शीघ्र प्रकाशित होगा।"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/xi-an/",
+    "len": 2,
+    "desc": "Xi"
+   },
+   {
+    "url": "https://vyotish.com/hi/poojan/griha-pravesh-vastu/",
+    "len": 16,
+    "desc": "Vastu &#38; Home"
+   },
+   {
+    "url": "https://vyotish.com/hi/poojan/maha-rudrabhishek/",
+    "len": 14,
+    "desc": "Shiva Aradhana"
+   },
+   {
+    "url": "https://vyotish.com/hi/poojan/navagraha-shanti/",
+    "len": 12,
+    "desc": "Graha Shanti"
+   },
+   {
+    "url": "https://vyotish.com/horoscope/aquarius/daily/",
+    "len": 5,
+    "desc": "Today"
+   },
+   {
+    "url": "https://vyotish.com/horoscope/aquarius/monthly/",
+    "len": 10,
+    "desc": "This Month"
+   },
+   {
+    "url": "https://vyotish.com/horoscope/aquarius/tomorrow/",
+    "len": 8,
+    "desc": "Tomorrow"
+   },
+   {
+    "url": "https://vyotish.com/horoscope/aquarius/weekly/",
+    "len": 9,
+    "desc": "This Week"
+   },
+   {
+    "url": "https://vyotish.com/horoscope/aquarius/yearly/",
+    "len": 9,
+    "desc": "This Year"
+   },
+   {
+    "url": "https://vyotish.com/horoscope/aquarius/yesterday/",
+    "len": 9,
+    "desc": "Yesterday"
+   },
+   {
+    "url": "https://vyotish.com/horoscope/aries/daily/",
+    "len": 5,
+    "desc": "Today"
+   },
+   {
+    "url": "https://vyotish.com/horoscope/aries/monthly/",
+    "len": 10,
+    "desc": "This Month"
+   },
+   {
+    "url": "https://vyotish.com/horoscope/aries/tomorrow/",
+    "len": 8,
+    "desc": "Tomorrow"
+   },
+   {
+    "url": "https://vyotish.com/horoscope/aries/weekly/",
+    "len": 9,
+    "desc": "This Week"
+   },
+   {
+    "url": "https://vyotish.com/horoscope/aries/yearly/",
+    "len": 9,
+    "desc": "This Year"
+   },
+   {
+    "url": "https://vyotish.com/horoscope/aries/yesterday/",
+    "len": 9,
+    "desc": "Yesterday"
+   },
+   {
+    "url": "https://vyotish.com/horoscope/cancer/daily/",
+    "len": 5,
+    "desc": "Today"
+   },
+   {
+    "url": "https://vyotish.com/horoscope/cancer/monthly/",
+    "len": 10,
+    "desc": "This Month"
+   },
+   {
+    "url": "https://vyotish.com/horoscope/cancer/tomorrow/",
+    "len": 8,
+    "desc": "Tomorrow"
+   },
+   {
+    "url": "https://vyotish.com/horoscope/cancer/weekly/",
+    "len": 9,
+    "desc": "This Week"
+   },
+   {
+    "url": "https://vyotish.com/horoscope/cancer/yearly/",
+    "len": 9,
+    "desc": "This Year"
+   },
+   {
+    "url": "https://vyotish.com/horoscope/cancer/yesterday/",
+    "len": 9,
+    "desc": "Yesterday"
+   },
+   {
+    "url": "https://vyotish.com/horoscope/capricorn/daily/",
+    "len": 5,
+    "desc": "Today"
+   },
+   {
+    "url": "https://vyotish.com/horoscope/capricorn/monthly/",
+    "len": 10,
+    "desc": "This Month"
+   },
+   {
+    "url": "https://vyotish.com/horoscope/capricorn/tomorrow/",
+    "len": 8,
+    "desc": "Tomorrow"
+   },
+   {
+    "url": "https://vyotish.com/horoscope/capricorn/weekly/",
+    "len": 9,
+    "desc": "This Week"
+   },
+   {
+    "url": "https://vyotish.com/horoscope/capricorn/yearly/",
+    "len": 9,
+    "desc": "This Year"
+   },
+   {
+    "url": "https://vyotish.com/horoscope/capricorn/yesterday/",
+    "len": 9,
+    "desc": "Yesterday"
+   },
+   {
+    "url": "https://vyotish.com/horoscope/gemini/daily/",
+    "len": 5,
+    "desc": "Today"
+   },
+   {
+    "url": "https://vyotish.com/horoscope/gemini/monthly/",
+    "len": 10,
+    "desc": "This Month"
+   },
+   {
+    "url": "https://vyotish.com/horoscope/gemini/tomorrow/",
+    "len": 8,
+    "desc": "Tomorrow"
+   },
+   {
+    "url": "https://vyotish.com/horoscope/gemini/weekly/",
+    "len": 9,
+    "desc": "This Week"
+   },
+   {
+    "url": "https://vyotish.com/horoscope/gemini/yearly/",
+    "len": 9,
+    "desc": "This Year"
+   },
+   {
+    "url": "https://vyotish.com/horoscope/gemini/yesterday/",
+    "len": 9,
+    "desc": "Yesterday"
+   },
+   {
+    "url": "https://vyotish.com/horoscope/leo/daily/",
+    "len": 5,
+    "desc": "Today"
+   }
+  ],
+  "hiPagesWithLatinDesc": [
+   {
+    "url": "https://vyotish.com/hi/consultations/ananya-dave/",
+    "ratio": 0,
+    "desc": "Jyotish acharya specialising in Kundli matching and Prashna (horary). Twelve yea"
+   },
+   {
+    "url": "https://vyotish.com/hi/consultations/rakesh-mishra/",
+    "ratio": 0,
+    "desc": "Vastu consultant and corporate astrologer with twenty-two years of experience. A"
+   },
+   {
+    "url": "https://vyotish.com/hi/consultations/vidyadhar-shastri/",
+    "ratio": 0,
+    "desc": "Traditional pandit practising Janam Kundli reading, career guidance and Vivah Mu"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/xi-an/",
+    "ratio": 0,
+    "desc": "Xi"
+   },
+   {
+    "url": "https://vyotish.com/hi/poojan/griha-pravesh-vastu/",
+    "ratio": 0,
+    "desc": "Vastu &#38; Home"
+   },
+   {
+    "url": "https://vyotish.com/hi/poojan/maha-rudrabhishek/",
+    "ratio": 0,
+    "desc": "Shiva Aradhana"
+   },
+   {
+    "url": "https://vyotish.com/hi/poojan/navagraha-shanti/",
+    "ratio": 0,
+    "desc": "Graha Shanti"
+   }
+  ],
+  "bySection": {
+   "home": {
+    "missing": 0,
+    "medianLen": 118,
+    "hiLatin": 0
+   },
+   "about": {
+    "missing": 0,
+    "medianLen": 125,
+    "hiLatin": 0
+   },
+   "astrology/hub": {
+    "missing": 0,
+    "medianLen": 132,
+    "hiLatin": 0
+   },
+   "astrology/item": {
+    "missing": 0,
+    "medianLen": 99,
+    "hiLatin": 0
+   },
+   "blog/hub": {
+    "missing": 0,
+    "medianLen": 139,
+    "hiLatin": 0
+   },
+   "blog/item": {
+    "missing": 0,
+    "medianLen": 157,
+    "hiLatin": 0
+   },
+   "calculators/hub": {
+    "missing": 0,
+    "medianLen": 155,
+    "hiLatin": 0
+   },
+   "calculators/item": {
+    "missing": 0,
+    "medianLen": 133,
+    "hiLatin": 0
+   },
+   "coming-soon": {
+    "missing": 0,
+    "medianLen": 115,
+    "hiLatin": 0
+   },
+   "compatibility/hub": {
+    "missing": 0,
+    "medianLen": 146,
+    "hiLatin": 0
+   },
+   "compatibility/item": {
+    "missing": 0,
+    "medianLen": 148,
+    "hiLatin": 0
+   },
+   "consultations/hub": {
+    "missing": 0,
+    "medianLen": 149,
+    "hiLatin": 0
+   },
+   "consultations/item": {
+    "missing": 0,
+    "medianLen": 150,
+    "hiLatin": 3
+   },
+   "contact": {
+    "missing": 0,
+    "medianLen": 110,
+    "hiLatin": 0
+   },
+   "disclaimer": {
+    "missing": 0,
+    "medianLen": 116,
+    "hiLatin": 0
+   },
+   "gemstones": {
+    "missing": 0,
+    "medianLen": 93,
+    "hiLatin": 0
+   },
+   "horoscope/hub": {
+    "missing": 0,
+    "medianLen": 123,
+    "hiLatin": 0
+   },
+   "horoscope/daily": {
+    "missing": 0,
+    "medianLen": 134,
+    "hiLatin": 0
+   },
+   "horoscope/monthly": {
+    "missing": 0,
+    "medianLen": 138,
+    "hiLatin": 0
+   },
+   "horoscope/tomorrow": {
+    "missing": 0,
+    "medianLen": 134,
+    "hiLatin": 0
+   },
+   "horoscope/weekly": {
+    "missing": 0,
+    "medianLen": 141,
+    "hiLatin": 0
+   },
+   "horoscope/yearly": {
+    "missing": 0,
+    "medianLen": 139,
+    "hiLatin": 0
+   },
+   "horoscope/yesterday": {
+    "missing": 0,
+    "medianLen": 139,
+    "hiLatin": 0
+   },
+   "kundli": {
+    "missing": 0,
+    "medianLen": 160,
+    "hiLatin": 0
+   },
+   "matching": {
+    "missing": 0,
+    "medianLen": 156,
+    "hiLatin": 0
+   },
+   "muhurat": {
+    "missing": 0,
+    "medianLen": 85,
+    "hiLatin": 0
+   },
+   "panchang/hub": {
+    "missing": 0,
+    "medianLen": 109,
+    "hiLatin": 0
+   },
+   "panchang/item": {
+    "missing": 0,
+    "medianLen": 5,
+    "hiLatin": 1
+   },
+   "poojan/hub": {
+    "missing": 0,
+    "medianLen": 141,
+    "hiLatin": 0
+   },
+   "poojan/item": {
+    "missing": 0,
+    "medianLen": 14,
+    "hiLatin": 3
+   },
+   "privacy": {
+    "missing": 0,
+    "medianLen": 158,
+    "hiLatin": 0
+   },
+   "refund": {
+    "missing": 0,
+    "medianLen": 143,
+    "hiLatin": 0
+   },
+   "terms": {
+    "missing": 0,
+    "medianLen": 110,
+    "hiLatin": 0
+   }
+  },
+  "samples": {
+   "home": [
+    "Authentic Vedic Astrology, high-precision Panchang, Shubh Muhurat finder, and free Janam Kundli with Lahiri Ayanamsha."
+   ],
+   "about": [
+    "Authentic Vedic astrology, calculated with modern astronomical rigor — free core tools, honest guidance, and no fear-selling."
+   ],
+   "astrology/hub": [
+    "Everything Vedic astrology on Vyotish: free kundli generation, Ashtakoota matching, free calculators and original learning articles."
+   ],
+   "astrology/item": [
+    "Original Vedic astrology scholarship: the 12 rashis, Navagraha, 27 nakshatras, houses, panchang yogas, doshas and Vimshottari dasha.",
+    "What Vedic doshas actually are, the classical cancellation rules, and how to read them without panic."
+   ],
+   "blog/hub": [
+    "Original astro-education articles: rashis, nakshatras, yogas, doshas, dasha, panchang and practical astrology guides from the Vyotish team."
+   ],
+   "blog/item": [
+    "Kundli matching beyond the guna score: the eight kootas, Nadi and Bhakoot doshas with their cancellations, and Navamsa confirmation for marriage matching.",
+    "The Brahmasthan in Vastu Shastra: why the centre stays open, the eight directions and their uses, and practical vastu alignment for modern homes."
+   ],
+   "calculators/hub": [
+    "Free Tier 1 and Tier 2 Vedic calculators — Rashi, Nakshatra, Sade Sati, Mangal Dosha, Kaal Sarp, numerology and more — computed live by the Vyotish engine."
+   ],
+   "calculators/item": [
+    "Exact calendar age — years, months, days, total weeks and hours, and your next birthday. Free, instant, no login — computed live by the Vyotish engine.",
+    "Bhagyank from your full date of birth, with Mulank (psychic number) and both planetary lords. Free, instant, no login — computed live by the Vyotish engine."
+   ],
+   "coming-soon": [
+    "Authentic Vedic astrology consultations. Kundli analysis, matchmaking, muhurat guidance &#38; more. Launching soon."
+   ],
+   "compatibility/hub": [
+    "Compare two Western Sun signs. See one editorial score, readings for love, sex, friendship, communication, trust and emotions, and practical tips."
+   ],
+   "compatibility/item": [
+    "Read the Aquarius–Aquarius sun-sign match: love, sexual, friendship, communication, trust and emotional compatibility with an overall score and original…",
+    "Read the Aquarius–Pisces sun-sign match: love, sexual, friendship, communication, trust and emotional compatibility with an overall score and original…"
+   ],
+   "consultations/hub": [
+    "Browse verified Vedic astrologers by expertise, language and experience — request a consultation directly; an astrologer responds within 24–48 hours."
+   ],
+   "consultations/item": [
+    "Jyotish acharya specialising in Kundli matching and Prashna (horary). Twelve years of practice guiding families through marriage matching and specific",
+    "Vastu consultant and corporate astrologer with twenty-two years of experience. Advises on homes, workplaces and business decisions using classical Vas"
+   ],
+   "contact": [
+    "Contact Vyotish — consultations, corrections, feedback or just a hello. Every genuine message reaches a human."
+   ],
+   "disclaimer": [
+    "What Vyotish astrology content is — and what it is not. Written plainly, because trust starts with honesty."
+   ],
+   "gemstones": [
+    "Vyotish gemstones recommendations — lab-certified stones with traditional Vedic energisation."
+   ],
+   "horoscope/hub": [
+    "Daily, yesterday, tomorrow, weekly, monthly and yearly Vedic horoscopes (rashiphal) for all 12 Moon signs — pick your sign."
+   ],
+   "horoscope/daily": [
+    "Today",
+    "Today"
+   ],
+   "horoscope/monthly": [
+    "This Month",
+    "This Month"
+   ],
+   "horoscope/tomorrow": [
+    "Tomorrow",
+    "Tomorrow"
+   ],
+   "horoscope/weekly": [
+    "This Week",
+    "This Week"
+   ],
+   "horoscope/yearly": [
+    "This Year",
+    "This Year"
+   ],
+   "horoscope/yesterday": [
+    "Yesterday",
+    "Yesterday"
+   ],
+   "kundli": [
+    "Generate a free Janam Kundli with D1 and D9 charts, birth Panchang, planetary positions, all three Vimshottari Dasha levels and dosha notes. No signup required."
+   ],
+   "matching": [
+    "36-guna Ashtakoota marriage matching with per-koota explanations, plus classical Manglik checks from Lagna, Moon and Venus — computed by the Vyotish engine."
+   ],
+   "muhurat": [
+    "Today"
+   ],
+   "panchang/hub": [
+    "Daily Vedic Panchang for your city — five limbs with start/end times, sunrise-based day, Rahu Kaal and more."
+   ],
+   "panchang/item": [
+    "Today",
+    "Today"
+   ],
+   "poojan/hub": [
+    "Vedic pujas with purpose, duration, mode and what"
+   ],
+   "poojan/item": [
+    "Vastu &#38; Home",
+    "Shiva Aradhana"
+   ],
+   "privacy": [
+    "How Vyotish collects, uses and protects personal data — written against India"
+   ],
+   "refund": [
+    "Our cancellation and refund commitments for consultations and poojas — published before payments even open, so you always know where you stand."
+   ],
+   "terms": [
+    "The rules for using vyotish.com — what we provide, how to use it fairly, and how disputes are handled."
+   ]
+  }
+ },
+ "canonical": {
+  "missing": [],
+  "mismatch": [],
+  "withQueryOrHash": [],
+  "nonHttps": 0
+ },
+ "robots": {
+  "meta": {
+   "(none)": 777
+  },
+  "googlebot": {
+   "(none)": 777
+  },
+  "noindex": [],
+  "googleVerify": {
+   "(none)": 777
+  },
+  "googleVerifyBySection": {
+   "home": 0,
+   "about": 0,
+   "astrology/hub": 0,
+   "astrology/item": 0,
+   "blog/hub": 0,
+   "blog/item": 0,
+   "calculators/hub": 0,
+   "calculators/item": 0,
+   "coming-soon": 0,
+   "compatibility/hub": 0,
+   "compatibility/item": 0,
+   "consultations/hub": 0,
+   "consultations/item": 0,
+   "contact": 0,
+   "disclaimer": 0,
+   "gemstones": 0,
+   "horoscope/hub": 0,
+   "horoscope/daily": 0,
+   "horoscope/monthly": 0,
+   "horoscope/tomorrow": 0,
+   "horoscope/weekly": 0,
+   "horoscope/yearly": 0,
+   "horoscope/yesterday": 0,
+   "kundli": 0,
+   "matching": 0,
+   "muhurat": 0,
+   "panchang/hub": 0,
+   "panchang/item": 0,
+   "poojan/hub": 0,
+   "poojan/item": 0,
+   "privacy": 0,
+   "refund": 0,
+   "terms": 0
+  },
+  "bingVerify": 0
+ },
+ "htmlLang": {
+  "values": {
+   "en": 389,
+   "hi": 388
+  },
+  "byLangSection": {
+   "home": {
+    "en": 1,
+    "hi": 1
+   },
+   "about": {
+    "en": 1,
+    "hi": 1
+   },
+   "astrology/hub": {
+    "en": 1,
+    "hi": 1
+   },
+   "astrology/item": {
+    "en": 8,
+    "hi": 8
+   },
+   "blog/hub": {
+    "en": 1,
+    "hi": 1
+   },
+   "blog/item": {
+    "en": 17,
+    "hi": 17
+   },
+   "calculators/hub": {
+    "en": 1,
+    "hi": 1
+   },
+   "calculators/item": {
+    "en": 23,
+    "hi": 23
+   },
+   "coming-soon": {
+    "en": 1
+   },
+   "compatibility/hub": {
+    "en": 1,
+    "hi": 1
+   },
+   "compatibility/item": {
+    "en": 78,
+    "hi": 78
+   },
+   "consultations/hub": {
+    "en": 1,
+    "hi": 1
+   },
+   "consultations/item": {
+    "en": 3,
+    "hi": 3
+   },
+   "contact": {
+    "en": 1,
+    "hi": 1
+   },
+   "disclaimer": {
+    "en": 1,
+    "hi": 1
+   },
+   "gemstones": {
+    "en": 1,
+    "hi": 1
+   },
+   "horoscope/hub": {
+    "hi": 1,
+    "en": 1
+   },
+   "horoscope/daily": {
+    "hi": 12,
+    "en": 12
+   },
+   "horoscope/monthly": {
+    "hi": 12,
+    "en": 12
+   },
+   "horoscope/tomorrow": {
+    "hi": 12,
+    "en": 12
+   },
+   "horoscope/weekly": {
+    "hi": 12,
+    "en": 12
+   },
+   "horoscope/yearly": {
+    "hi": 12,
+    "en": 12
+   },
+   "horoscope/yesterday": {
+    "hi": 12,
+    "en": 12
+   },
+   "kundli": {
+    "hi": 1,
+    "en": 1
+   },
+   "matching": {
+    "hi": 1,
+    "en": 1
+   },
+   "muhurat": {
+    "hi": 1,
+    "en": 1
+   },
+   "panchang/hub": {
+    "hi": 1,
+    "en": 1
+   },
+   "panchang/item": {
+    "hi": 165,
+    "en": 165
+   },
+   "poojan/hub": {
+    "hi": 1,
+    "en": 1
+   },
+   "poojan/item": {
+    "hi": 3,
+    "en": 3
+   },
+   "privacy": {
+    "hi": 1,
+    "en": 1
+   },
+   "refund": {
+    "hi": 1,
+    "en": 1
+   },
+   "terms": {
+    "hi": 1,
+    "en": 1
+   }
+  }
+ },
+ "hreflang": {
+  "perPageCount": {
+   "0": 1,
+   "3": 776
+  },
+  "issues": [
+   {
+    "url": "https://vyotish.com/coming-soon/",
+    "missing": "en",
+    "has": []
+   },
+   {
+    "url": "https://vyotish.com/coming-soon/",
+    "missing": "hi",
+    "has": []
+   },
+   {
+    "url": "https://vyotish.com/coming-soon/",
+    "missing": "x-default",
+    "has": []
+   }
+  ],
+  "issueCount": 3,
+  "nonReciprocal": [],
+  "nonReciprocalCount": 0,
+  "xDefaultTargets": {
+   "https://vyotish.com/": 2,
+   "https://vyotish.com/about/": 2,
+   "https://vyotish.com/astrology/": 2,
+   "https://vyotish.com/astrology/learn/": 2,
+   "https://vyotish.com/astrology/learn/doshas-in-the-chart/": 2,
+   "https://vyotish.com/astrology/learn/navagraha-nine-grahas/": 2,
+   "https://vyotish.com/astrology/learn/panchang-limbs-and-yogas/": 2,
+   "https://vyotish.com/astrology/learn/the-12-houses/": 2,
+   "https://vyotish.com/astrology/learn/the-12-rashis/": 2,
+   "https://vyotish.com/astrology/learn/the-27-nakshatras/": 2,
+   "https://vyotish.com/astrology/learn/vimshottari-dasha/": 2,
+   "https://vyotish.com/blog/": 2,
+   "https://vyotish.com/blog/ashtakoota-milan-beyond-36-points-nadi-bhakoot-navamsa/": 2,
+   "https://vyotish.com/blog/brahmasthan-and-directional-alignment-vastu-shastra/": 2,
+   "https://vyotish.com/blog/brihat-parashara-hora-shastra-foundations-of-predictive-astrology/": 2,
+   "https://vyotish.com/blog/choghadiya-abhijit-muhurat-everyday-decisions/": 2,
+   "https://vyotish.com/blog/demystifying-manglik-dosha/": 2,
+   "https://vyotish.com/blog/five-limbs-of-panchang-tithi-vara-nakshatra-yoga-karana/": 2,
+   "https://vyotish.com/blog/how-to-read-the-lagna-chart-ascendant-houses-strength/": 2,
+   "https://vyotish.com/blog/jupiter-in-cancer-expansive-wisdom-fourth-house-blessings/": 2,
+   "https://vyotish.com/blog/kharmas-meaning-significance-dates-dos-donots/": 2,
+   "https://vyotish.com/blog/mathematics-of-makar-sankranti-2/": 2,
+   "https://vyotish.com/blog/rohini-nakshatra-star-of-growth-and-creativity/": 2,
+   "https://vyotish.com/blog/saturn-transit-in-pisces-karmic-shifts-across-twelve-rashis/": 2,
+   "https://vyotish.com/blog/sidereal-vs-tropical-zodiac-why-ayanamsha-matters/": 2,
+   "https://vyotish.com/blog/the-twelve-rashis-a-computation-first-introduction/": 2,
+   "https://vyotish.com/blog/twelve-rashis-elements-planetary-rulers-sidereal-divisions/": 2,
+   "https://vyotish.com/blog/vimshottari-dasha-explained-mahadasha-antardasha/": 2,
+   "https://vyotish.com/blog/why-the-vedic-day-begins-at-sunrise/": 2,
+   "https://vyotish.com/calculators/": 2,
+   "https://vyotish.com/calculators/age/": 2,
+   "https://vyotish.com/calculators/destiny-number/": 2,
+   "https://vyotish.com/calculators/flames/": 2,
+   "https://vyotish.com/calculators/friendship/": 2,
+   "https://vyotish.com/calculators/ishta-devata/": 2,
+   "https://vyotish.com/calculators/kaal-sarp/": 2,
+   "https://vyotish.com/calculators/karakas/": 2,
+   "https://vyotish.com/calculators/lagna/": 2,
+   "https://vyotish.com/calculators/lo-shu/": 2,
+   "https://vyotish.com/calculators/love/": 2,
+   "https://vyotish.com/calculators/mangal-dosha/": 2,
+   "https://vyotish.com/calculators/mobile-numerology/": 2,
+   "https://vyotish.com/calculators/moon-phase/": 2,
+   "https://vyotish.com/calculators/nakshatra/": 2,
+   "https://vyotish.com/calculators/name-compatibility/": 2,
+   "https://vyotish.com/calculators/name-numerology/": 2,
+   "https://vyotish.com/calculators/numerology/": 2,
+   "https://vyotish.com/calculators/rashi/": 2,
+   "https://vyotish.com/calculators/sade-sati/": 2,
+   "https://vyotish.com/calculators/sun-sign/": 2,
+   "https://vyotish.com/calculators/transits/": 2,
+   "https://vyotish.com/calculators/vehicle-number/": 2,
+   "https://vyotish.com/calculators/vimshottari-dasha/": 2,
+   "https://vyotish.com/compatibility/": 2,
+   "https://vyotish.com/compatibility/aquarius/aquarius/": 2,
+   "https://vyotish.com/compatibility/aquarius/pisces/": 2,
+   "https://vyotish.com/compatibility/aries/aquarius/": 2,
+   "https://vyotish.com/compatibility/aries/aries/": 2,
+   "https://vyotish.com/compatibility/aries/cancer/": 2,
+   "https://vyotish.com/compatibility/aries/capricorn/": 2,
+   "https://vyotish.com/compatibility/aries/gemini/": 2,
+   "https://vyotish.com/compatibility/aries/leo/": 2,
+   "https://vyotish.com/compatibility/aries/libra/": 2,
+   "https://vyotish.com/compatibility/aries/pisces/": 2,
+   "https://vyotish.com/compatibility/aries/sagittarius/": 2,
+   "https://vyotish.com/compatibility/aries/scorpio/": 2,
+   "https://vyotish.com/compatibility/aries/taurus/": 2,
+   "https://vyotish.com/compatibility/aries/virgo/": 2,
+   "https://vyotish.com/compatibility/cancer/aquarius/": 2,
+   "https://vyotish.com/compatibility/cancer/cancer/": 2,
+   "https://vyotish.com/compatibility/cancer/capricorn/": 2,
+   "https://vyotish.com/compatibility/cancer/leo/": 2,
+   "https://vyotish.com/compatibility/cancer/libra/": 2,
+   "https://vyotish.com/compatibility/cancer/pisces/": 2,
+   "https://vyotish.com/compatibility/cancer/sagittarius/": 2,
+   "https://vyotish.com/compatibility/cancer/scorpio/": 2,
+   "https://vyotish.com/compatibility/cancer/virgo/": 2,
+   "https://vyotish.com/compatibility/capricorn/aquarius/": 2,
+   "https://vyotish.com/compatibility/capricorn/capricorn/": 2,
+   "https://vyotish.com/compatibility/capricorn/pisces/": 2,
+   "https://vyotish.com/compatibility/gemini/aquarius/": 2,
+   "https://vyotish.com/compatibility/gemini/cancer/": 2,
+   "https://vyotish.com/compatibility/gemini/capricorn/": 2,
+   "https://vyotish.com/compatibility/gemini/gemini/": 2,
+   "https://vyotish.com/compatibility/gemini/leo/": 2,
+   "https://vyotish.com/compatibility/gemini/libra/": 2,
+   "https://vyotish.com/compatibility/gemini/pisces/": 2,
+   "https://vyotish.com/compatibility/gemini/sagittarius/": 2,
+   "https://vyotish.com/compatibility/gemini/scorpio/": 2,
+   "https://vyotish.com/compatibility/gemini/virgo/": 2,
+   "https://vyotish.com/compatibility/leo/aquarius/": 2,
+   "https://vyotish.com/compatibility/leo/capricorn/": 2,
+   "https://vyotish.com/compatibility/leo/leo/": 2,
+   "https://vyotish.com/compatibility/leo/libra/": 2,
+   "https://vyotish.com/compatibility/leo/pisces/": 2,
+   "https://vyotish.com/compatibility/leo/sagittarius/": 2,
+   "https://vyotish.com/compatibility/leo/scorpio/": 2,
+   "https://vyotish.com/compatibility/leo/virgo/": 2,
+   "https://vyotish.com/compatibility/libra/aquarius/": 2,
+   "https://vyotish.com/compatibility/libra/capricorn/": 2,
+   "https://vyotish.com/compatibility/libra/libra/": 2,
+   "https://vyotish.com/compatibility/libra/pisces/": 2,
+   "https://vyotish.com/compatibility/libra/sagittarius/": 2,
+   "https://vyotish.com/compatibility/libra/scorpio/": 2,
+   "https://vyotish.com/compatibility/pisces/pisces/": 2,
+   "https://vyotish.com/compatibility/sagittarius/aquarius/": 2,
+   "https://vyotish.com/compatibility/sagittarius/capricorn/": 2,
+   "https://vyotish.com/compatibility/sagittarius/pisces/": 2,
+   "https://vyotish.com/compatibility/sagittarius/sagittarius/": 2,
+   "https://vyotish.com/compatibility/scorpio/aquarius/": 2,
+   "https://vyotish.com/compatibility/scorpio/capricorn/": 2,
+   "https://vyotish.com/compatibility/scorpio/pisces/": 2,
+   "https://vyotish.com/compatibility/scorpio/sagittarius/": 2,
+   "https://vyotish.com/compatibility/scorpio/scorpio/": 2,
+   "https://vyotish.com/compatibility/taurus/aquarius/": 2,
+   "https://vyotish.com/compatibility/taurus/cancer/": 2,
+   "https://vyotish.com/compatibility/taurus/capricorn/": 2,
+   "https://vyotish.com/compatibility/taurus/gemini/": 2,
+   "https://vyotish.com/compatibility/taurus/leo/": 2,
+   "https://vyotish.com/compatibility/taurus/libra/": 2,
+   "https://vyotish.com/compatibility/taurus/pisces/": 2,
+   "https://vyotish.com/compatibility/taurus/sagittarius/": 2,
+   "https://vyotish.com/compatibility/taurus/scorpio/": 2,
+   "https://vyotish.com/compatibility/taurus/taurus/": 2,
+   "https://vyotish.com/compatibility/taurus/virgo/": 2,
+   "https://vyotish.com/compatibility/virgo/aquarius/": 2,
+   "https://vyotish.com/compatibility/virgo/capricorn/": 2,
+   "https://vyotish.com/compatibility/virgo/libra/": 2,
+   "https://vyotish.com/compatibility/virgo/pisces/": 2,
+   "https://vyotish.com/compatibility/virgo/sagittarius/": 2,
+   "https://vyotish.com/compatibility/virgo/scorpio/": 2,
+   "https://vyotish.com/compatibility/virgo/virgo/": 2,
+   "https://vyotish.com/consultations/": 2,
+   "https://vyotish.com/consultations/ananya-dave/": 2,
+   "https://vyotish.com/consultations/rakesh-mishra/": 2,
+   "https://vyotish.com/consultations/vidyadhar-shastri/": 2,
+   "https://vyotish.com/contact/": 2,
+   "https://vyotish.com/disclaimer/": 2,
+   "https://vyotish.com/gemstones/": 2,
+   "https://vyotish.com/horoscope/": 2,
+   "https://vyotish.com/horoscope/aquarius/daily/": 2,
+   "https://vyotish.com/horoscope/aquarius/monthly/": 2,
+   "https://vyotish.com/horoscope/aquarius/tomorrow/": 2,
+   "https://vyotish.com/horoscope/aquarius/weekly/": 2,
+   "https://vyotish.com/horoscope/aquarius/yearly/": 2,
+   "https://vyotish.com/horoscope/aquarius/yesterday/": 2,
+   "https://vyotish.com/horoscope/aries/daily/": 2,
+   "https://vyotish.com/horoscope/aries/monthly/": 2,
+   "https://vyotish.com/horoscope/aries/tomorrow/": 2,
+   "https://vyotish.com/horoscope/aries/weekly/": 2,
+   "https://vyotish.com/horoscope/aries/yearly/": 2,
+   "https://vyotish.com/horoscope/aries/yesterday/": 2,
+   "https://vyotish.com/horoscope/cancer/daily/": 2,
+   "https://vyotish.com/horoscope/cancer/monthly/": 2,
+   "https://vyotish.com/horoscope/cancer/tomorrow/": 2,
+   "https://vyotish.com/horoscope/cancer/weekly/": 2,
+   "https://vyotish.com/horoscope/cancer/yearly/": 2,
+   "https://vyotish.com/horoscope/cancer/yesterday/": 2,
+   "https://vyotish.com/horoscope/capricorn/daily/": 2,
+   "https://vyotish.com/horoscope/capricorn/monthly/": 2,
+   "https://vyotish.com/horoscope/capricorn/tomorrow/": 2,
+   "https://vyotish.com/horoscope/capricorn/weekly/": 2,
+   "https://vyotish.com/horoscope/capricorn/yearly/": 2,
+   "https://vyotish.com/horoscope/capricorn/yesterday/": 2,
+   "https://vyotish.com/horoscope/gemini/daily/": 2,
+   "https://vyotish.com/horoscope/gemini/monthly/": 2,
+   "https://vyotish.com/horoscope/gemini/tomorrow/": 2,
+   "https://vyotish.com/horoscope/gemini/weekly/": 2,
+   "https://vyotish.com/horoscope/gemini/yearly/": 2,
+   "https://vyotish.com/horoscope/gemini/yesterday/": 2,
+   "https://vyotish.com/horoscope/leo/daily/": 2,
+   "https://vyotish.com/horoscope/leo/monthly/": 2,
+   "https://vyotish.com/horoscope/leo/tomorrow/": 2,
+   "https://vyotish.com/horoscope/leo/weekly/": 2,
+   "https://vyotish.com/horoscope/leo/yearly/": 2,
+   "https://vyotish.com/horoscope/leo/yesterday/": 2,
+   "https://vyotish.com/horoscope/libra/daily/": 2,
+   "https://vyotish.com/horoscope/libra/monthly/": 2,
+   "https://vyotish.com/horoscope/libra/tomorrow/": 2,
+   "https://vyotish.com/horoscope/libra/weekly/": 2,
+   "https://vyotish.com/horoscope/libra/yearly/": 2,
+   "https://vyotish.com/horoscope/libra/yesterday/": 2,
+   "https://vyotish.com/horoscope/pisces/daily/": 2,
+   "https://vyotish.com/horoscope/pisces/monthly/": 2,
+   "https://vyotish.com/horoscope/pisces/tomorrow/": 2,
+   "https://vyotish.com/horoscope/pisces/weekly/": 2,
+   "https://vyotish.com/horoscope/pisces/yearly/": 2,
+   "https://vyotish.com/horoscope/pisces/yesterday/": 2,
+   "https://vyotish.com/horoscope/sagittarius/daily/": 2,
+   "https://vyotish.com/horoscope/sagittarius/monthly/": 2,
+   "https://vyotish.com/horoscope/sagittarius/tomorrow/": 2,
+   "https://vyotish.com/horoscope/sagittarius/weekly/": 2,
+   "https://vyotish.com/horoscope/sagittarius/yearly/": 2,
+   "https://vyotish.com/horoscope/sagittarius/yesterday/": 2,
+   "https://vyotish.com/horoscope/scorpio/daily/": 2,
+   "https://vyotish.com/horoscope/scorpio/monthly/": 2,
+   "https://vyotish.com/horoscope/scorpio/tomorrow/": 2,
+   "https://vyotish.com/horoscope/scorpio/weekly/": 2,
+   "https://vyotish.com/horoscope/scorpio/yearly/": 2,
+   "https://vyotish.com/horoscope/scorpio/yesterday/": 2,
+   "https://vyotish.com/horoscope/taurus/daily/": 2,
+   "https://vyotish.com/horoscope/taurus/monthly/": 2,
+   "https://vyotish.com/horoscope/taurus/tomorrow/": 2,
+   "https://vyotish.com/horoscope/taurus/weekly/": 2,
+   "https://vyotish.com/horoscope/taurus/yearly/": 2,
+   "https://vyotish.com/horoscope/taurus/yesterday/": 2,
+   "https://vyotish.com/horoscope/virgo/daily/": 2,
+   "https://vyotish.com/horoscope/virgo/monthly/": 2,
+   "https://vyotish.com/horoscope/virgo/tomorrow/": 2,
+   "https://vyotish.com/horoscope/virgo/weekly/": 2,
+   "https://vyotish.com/horoscope/virgo/yearly/": 2,
+   "https://vyotish.com/horoscope/virgo/yesterday/": 2,
+   "https://vyotish.com/kundli/": 2,
+   "https://vyotish.com/matching/": 2,
+   "https://vyotish.com/muhurat/": 2,
+   "https://vyotish.com/panchang/": 2,
+   "https://vyotish.com/panchang/abidjan/": 2,
+   "https://vyotish.com/panchang/agra/": 2,
+   "https://vyotish.com/panchang/ahmedabad/": 2,
+   "https://vyotish.com/panchang/ajmer/": 2,
+   "https://vyotish.com/panchang/aligarh/": 2,
+   "https://vyotish.com/panchang/amravati/": 2,
+   "https://vyotish.com/panchang/amritsar/": 2,
+   "https://vyotish.com/panchang/asansol/": 2,
+   "https://vyotish.com/panchang/aurangabad/": 2,
+   "https://vyotish.com/panchang/baghdad/": 2,
+   "https://vyotish.com/panchang/bareilly/": 2,
+   "https://vyotish.com/panchang/beijing/": 2,
+   "https://vyotish.com/panchang/bengaluru/": 2,
+   "https://vyotish.com/panchang/bhavnagar/": 2,
+   "https://vyotish.com/panchang/bhayandar/": 2,
+   "https://vyotish.com/panchang/bhilai/": 2,
+   "https://vyotish.com/panchang/bhiwandi/": 2,
+   "https://vyotish.com/panchang/bhopal/": 2,
+   "https://vyotish.com/panchang/bhubaneswar/": 2,
+   "https://vyotish.com/panchang/bikaner/": 2,
+   "https://vyotish.com/panchang/bilimora/": 2,
+   "https://vyotish.com/panchang/bogota/": 2,
+   "https://vyotish.com/panchang/bokaro/": 2,
+   "https://vyotish.com/panchang/borivli/": 2,
+   "https://vyotish.com/panchang/cairo/": 2,
+   "https://vyotish.com/panchang/chandigarh/": 2,
+   "https://vyotish.com/panchang/changchun/": 2,
+   "https://vyotish.com/panchang/chengdu/": 2,
+   "https://vyotish.com/panchang/chennai/": 2,
+   "https://vyotish.com/panchang/chongqing/": 2,
+   "https://vyotish.com/panchang/coimbatore/": 2,
+   "https://vyotish.com/panchang/cuttack/": 2,
+   "https://vyotish.com/panchang/dalian/": 2,
+   "https://vyotish.com/panchang/dehradun/": 2,
+   "https://vyotish.com/panchang/dhaka/": 2,
+   "https://vyotish.com/panchang/dhanbad/": 2,
+   "https://vyotish.com/panchang/dharavi/": 2,
+   "https://vyotish.com/panchang/dombivali/": 2,
+   "https://vyotish.com/panchang/dongguan/": 2,
+   "https://vyotish.com/panchang/durgapur/": 2,
+   "https://vyotish.com/panchang/erode/": 2,
+   "https://vyotish.com/panchang/faridabad/": 2,
+   "https://vyotish.com/panchang/foshan/": 2,
+   "https://vyotish.com/panchang/ghaziabad/": 2,
+   "https://vyotish.com/panchang/gorakhpur/": 2,
+   "https://vyotish.com/panchang/guangzhou/": 2,
+   "https://vyotish.com/panchang/guntur/": 2,
+   "https://vyotish.com/panchang/gurugram/": 2,
+   "https://vyotish.com/panchang/guwahati/": 2,
+   "https://vyotish.com/panchang/gwalior/": 2,
+   "https://vyotish.com/panchang/hangzhou/": 2,
+   "https://vyotish.com/panchang/hanoi/": 2,
+   "https://vyotish.com/panchang/harbin/": 2,
+   "https://vyotish.com/panchang/hefei/": 2,
+   "https://vyotish.com/panchang/ho-chi-minh-city/": 2,
+   "https://vyotish.com/panchang/hong-kong/": 2,
+   "https://vyotish.com/panchang/howrah/": 2,
+   "https://vyotish.com/panchang/hubballi/": 2,
+   "https://vyotish.com/panchang/hyderabad/": 2,
+   "https://vyotish.com/panchang/indore/": 2,
+   "https://vyotish.com/panchang/istanbul/": 2,
+   "https://vyotish.com/panchang/jabalpur/": 2,
+   "https://vyotish.com/panchang/jaipur/": 2,
+   "https://vyotish.com/panchang/jajmau/": 2,
+   "https://vyotish.com/panchang/jakarta/": 2,
+   "https://vyotish.com/panchang/jalandhar/": 2,
+   "https://vyotish.com/panchang/jammu/": 2,
+   "https://vyotish.com/panchang/jamnagar/": 2,
+   "https://vyotish.com/panchang/jamshedpur/": 2,
+   "https://vyotish.com/panchang/jinan/": 2,
+   "https://vyotish.com/panchang/jodhpur/": 2,
+   "https://vyotish.com/panchang/johannesburg/": 2,
+   "https://vyotish.com/panchang/kalaburagi/": 2,
+   "https://vyotish.com/panchang/kallakurichi/": 2,
+   "https://vyotish.com/panchang/kalyan/": 2,
+   "https://vyotish.com/panchang/kanayannur/": 2,
+   "https://vyotish.com/panchang/kanpur/": 2,
+   "https://vyotish.com/panchang/karachi/": 2,
+   "https://vyotish.com/panchang/karol-bagh/": 2,
+   "https://vyotish.com/panchang/kinshasa/": 2,
+   "https://vyotish.com/panchang/kochi/": 2,
+   "https://vyotish.com/panchang/kolhapur/": 2,
+   "https://vyotish.com/panchang/kolkata/": 2,
+   "https://vyotish.com/panchang/kota/": 2,
+   "https://vyotish.com/panchang/kozhikode/": 2,
+   "https://vyotish.com/panchang/kunming/": 2,
+   "https://vyotish.com/panchang/lagos/": 2,
+   "https://vyotish.com/panchang/lahore/": 2,
+   "https://vyotish.com/panchang/lima/": 2,
+   "https://vyotish.com/panchang/london/": 2,
+   "https://vyotish.com/panchang/loni/": 2,
+   "https://vyotish.com/panchang/lucknow/": 2,
+   "https://vyotish.com/panchang/ludhiana/": 2,
+   "https://vyotish.com/panchang/madurai/": 2,
+   "https://vyotish.com/panchang/mangaluru/": 2,
+   "https://vyotish.com/panchang/meerut/": 2,
+   "https://vyotish.com/panchang/mexico-city/": 2,
+   "https://vyotish.com/panchang/moradabad/": 2,
+   "https://vyotish.com/panchang/moscow/": 2,
+   "https://vyotish.com/panchang/mumbai/": 2,
+   "https://vyotish.com/panchang/mysuru/": 2,
+   "https://vyotish.com/panchang/nagpur/": 2,
+   "https://vyotish.com/panchang/najafgarh/": 2,
+   "https://vyotish.com/panchang/nanded/": 2,
+   "https://vyotish.com/panchang/nanjing/": 2,
+   "https://vyotish.com/panchang/nanning/": 2,
+   "https://vyotish.com/panchang/narela/": 2,
+   "https://vyotish.com/panchang/nashik/": 2,
+   "https://vyotish.com/panchang/navi-mumbai/": 2,
+   "https://vyotish.com/panchang/nellore/": 2,
+   "https://vyotish.com/panchang/new-delhi/": 2,
+   "https://vyotish.com/panchang/new-york/": 2,
+   "https://vyotish.com/panchang/nowrangapur/": 2,
+   "https://vyotish.com/panchang/patna/": 2,
+   "https://vyotish.com/panchang/pimpri-chinchwad/": 2,
+   "https://vyotish.com/panchang/pimpri/": 2,
+   "https://vyotish.com/panchang/prayagraj/": 2,
+   "https://vyotish.com/panchang/puducherry/": 2,
+   "https://vyotish.com/panchang/pune/": 2,
+   "https://vyotish.com/panchang/puxi/": 2,
+   "https://vyotish.com/panchang/qingdao/": 2,
+   "https://vyotish.com/panchang/raipur/": 2,
+   "https://vyotish.com/panchang/rajkot/": 2,
+   "https://vyotish.com/panchang/ranchi/": 2,
+   "https://vyotish.com/panchang/rasapudipalem/": 2,
+   "https://vyotish.com/panchang/rio-de-janeiro/": 2,
+   "https://vyotish.com/panchang/rohini/": 2,
+   "https://vyotish.com/panchang/salem/": 2,
+   "https://vyotish.com/panchang/sangli/": 2,
+   "https://vyotish.com/panchang/sao-paulo/": 2,
+   "https://vyotish.com/panchang/seoul/": 2,
+   "https://vyotish.com/panchang/shanghai/": 2,
+   "https://vyotish.com/panchang/shenyang/": 2,
+   "https://vyotish.com/panchang/shenzhen/": 2,
+   "https://vyotish.com/panchang/shijiazhuang/": 2,
+   "https://vyotish.com/panchang/shivaji-nagar/": 2,
+   "https://vyotish.com/panchang/sholapur/": 2,
+   "https://vyotish.com/panchang/siliguri/": 2,
+   "https://vyotish.com/panchang/srinagar/": 2,
+   "https://vyotish.com/panchang/surat/": 2,
+   "https://vyotish.com/panchang/suzhou-jiangsu/": 2,
+   "https://vyotish.com/panchang/taipei/": 2,
+   "https://vyotish.com/panchang/tehran/": 2,
+   "https://vyotish.com/panchang/teni/": 2,
+   "https://vyotish.com/panchang/thane/": 2,
+   "https://vyotish.com/panchang/thiruvananthapuram/": 2,
+   "https://vyotish.com/panchang/tianjin/": 2,
+   "https://vyotish.com/panchang/tiruchirappalli/": 2,
+   "https://vyotish.com/panchang/tirunelveli/": 2,
+   "https://vyotish.com/panchang/tiruppur/": 2,
+   "https://vyotish.com/panchang/tokyo/": 2,
+   "https://vyotish.com/panchang/ujjain/": 2,
+   "https://vyotish.com/panchang/ulhasnagar/": 2,
+   "https://vyotish.com/panchang/vadodara/": 2,
+   "https://vyotish.com/panchang/varanasi/": 2,
+   "https://vyotish.com/panchang/vijayawada/": 2,
+   "https://vyotish.com/panchang/virar/": 2,
+   "https://vyotish.com/panchang/visakhapatnam/": 2,
+   "https://vyotish.com/panchang/warangal/": 2,
+   "https://vyotish.com/panchang/weifang/": 2,
+   "https://vyotish.com/panchang/wuhan/": 2,
+   "https://vyotish.com/panchang/wuzhong/": 2,
+   "https://vyotish.com/panchang/xi-an/": 2,
+   "https://vyotish.com/panchang/yantai/": 2,
+   "https://vyotish.com/panchang/zhengzhou/": 2,
+   "https://vyotish.com/poojan/": 2,
+   "https://vyotish.com/poojan/griha-pravesh-vastu/": 2,
+   "https://vyotish.com/poojan/maha-rudrabhishek/": 2,
+   "https://vyotish.com/poojan/navagraha-shanti/": 2,
+   "https://vyotish.com/privacy/": 2,
+   "https://vyotish.com/refund/": 2,
+   "https://vyotish.com/terms/": 2
+  },
+  "sitemapMissing": [
+   {
+    "loc": "https://vyotish.com/coming-soon/",
+    "missing": "en"
+   },
+   {
+    "loc": "https://vyotish.com/coming-soon/",
+    "missing": "hi"
+   },
+   {
+    "loc": "https://vyotish.com/coming-soon/",
+    "missing": "x-default"
+   }
+  ],
+  "sitemapXDefault": {
+   "https://vyotish.com/": 2,
+   "https://vyotish.com/about/": 2,
+   "https://vyotish.com/astrology/": 2,
+   "https://vyotish.com/astrology/learn/": 2,
+   "https://vyotish.com/blog/": 2,
+   "https://vyotish.com/calculators/": 2,
+   "https://vyotish.com/compatibility/": 2,
+   "https://vyotish.com/consultations/": 2,
+   "https://vyotish.com/contact/": 2,
+   "https://vyotish.com/disclaimer/": 2,
+   "https://vyotish.com/gemstones/": 2,
+   "https://vyotish.com/horoscope/": 2,
+   "https://vyotish.com/kundli/": 2,
+   "https://vyotish.com/matching/": 2,
+   "https://vyotish.com/muhurat/": 2,
+   "https://vyotish.com/panchang/": 2,
+   "https://vyotish.com/poojan/": 2,
+   "https://vyotish.com/privacy/": 2,
+   "https://vyotish.com/refund/": 2,
+   "https://vyotish.com/terms/": 2,
+   "https://vyotish.com/horoscope/aries/yesterday/": 2,
+   "https://vyotish.com/horoscope/aries/daily/": 2,
+   "https://vyotish.com/horoscope/aries/tomorrow/": 2,
+   "https://vyotish.com/horoscope/aries/weekly/": 2,
+   "https://vyotish.com/horoscope/aries/monthly/": 2,
+   "https://vyotish.com/horoscope/aries/yearly/": 2,
+   "https://vyotish.com/horoscope/taurus/yesterday/": 2,
+   "https://vyotish.com/horoscope/taurus/daily/": 2,
+   "https://vyotish.com/horoscope/taurus/tomorrow/": 2,
+   "https://vyotish.com/horoscope/taurus/weekly/": 2,
+   "https://vyotish.com/horoscope/taurus/monthly/": 2,
+   "https://vyotish.com/horoscope/taurus/yearly/": 2,
+   "https://vyotish.com/horoscope/gemini/yesterday/": 2,
+   "https://vyotish.com/horoscope/gemini/daily/": 2,
+   "https://vyotish.com/horoscope/gemini/tomorrow/": 2,
+   "https://vyotish.com/horoscope/gemini/weekly/": 2,
+   "https://vyotish.com/horoscope/gemini/monthly/": 2,
+   "https://vyotish.com/horoscope/gemini/yearly/": 2,
+   "https://vyotish.com/horoscope/cancer/yesterday/": 2,
+   "https://vyotish.com/horoscope/cancer/daily/": 2,
+   "https://vyotish.com/horoscope/cancer/tomorrow/": 2,
+   "https://vyotish.com/horoscope/cancer/weekly/": 2,
+   "https://vyotish.com/horoscope/cancer/monthly/": 2,
+   "https://vyotish.com/horoscope/cancer/yearly/": 2,
+   "https://vyotish.com/horoscope/leo/yesterday/": 2,
+   "https://vyotish.com/horoscope/leo/daily/": 2,
+   "https://vyotish.com/horoscope/leo/tomorrow/": 2,
+   "https://vyotish.com/horoscope/leo/weekly/": 2,
+   "https://vyotish.com/horoscope/leo/monthly/": 2,
+   "https://vyotish.com/horoscope/leo/yearly/": 2,
+   "https://vyotish.com/horoscope/virgo/yesterday/": 2,
+   "https://vyotish.com/horoscope/virgo/daily/": 2,
+   "https://vyotish.com/horoscope/virgo/tomorrow/": 2,
+   "https://vyotish.com/horoscope/virgo/weekly/": 2,
+   "https://vyotish.com/horoscope/virgo/monthly/": 2,
+   "https://vyotish.com/horoscope/virgo/yearly/": 2,
+   "https://vyotish.com/horoscope/libra/yesterday/": 2,
+   "https://vyotish.com/horoscope/libra/daily/": 2,
+   "https://vyotish.com/horoscope/libra/tomorrow/": 2,
+   "https://vyotish.com/horoscope/libra/weekly/": 2,
+   "https://vyotish.com/horoscope/libra/monthly/": 2,
+   "https://vyotish.com/horoscope/libra/yearly/": 2,
+   "https://vyotish.com/horoscope/scorpio/yesterday/": 2,
+   "https://vyotish.com/horoscope/scorpio/daily/": 2,
+   "https://vyotish.com/horoscope/scorpio/tomorrow/": 2,
+   "https://vyotish.com/horoscope/scorpio/weekly/": 2,
+   "https://vyotish.com/horoscope/scorpio/monthly/": 2,
+   "https://vyotish.com/horoscope/scorpio/yearly/": 2,
+   "https://vyotish.com/horoscope/sagittarius/yesterday/": 2,
+   "https://vyotish.com/horoscope/sagittarius/daily/": 2,
+   "https://vyotish.com/horoscope/sagittarius/tomorrow/": 2,
+   "https://vyotish.com/horoscope/sagittarius/weekly/": 2,
+   "https://vyotish.com/horoscope/sagittarius/monthly/": 2,
+   "https://vyotish.com/horoscope/sagittarius/yearly/": 2,
+   "https://vyotish.com/horoscope/capricorn/yesterday/": 2,
+   "https://vyotish.com/horoscope/capricorn/daily/": 2,
+   "https://vyotish.com/horoscope/capricorn/tomorrow/": 2,
+   "https://vyotish.com/horoscope/capricorn/weekly/": 2,
+   "https://vyotish.com/horoscope/capricorn/monthly/": 2,
+   "https://vyotish.com/horoscope/capricorn/yearly/": 2,
+   "https://vyotish.com/horoscope/aquarius/yesterday/": 2,
+   "https://vyotish.com/horoscope/aquarius/daily/": 2,
+   "https://vyotish.com/horoscope/aquarius/tomorrow/": 2,
+   "https://vyotish.com/horoscope/aquarius/weekly/": 2,
+   "https://vyotish.com/horoscope/aquarius/monthly/": 2,
+   "https://vyotish.com/horoscope/aquarius/yearly/": 2,
+   "https://vyotish.com/horoscope/pisces/yesterday/": 2,
+   "https://vyotish.com/horoscope/pisces/daily/": 2,
+   "https://vyotish.com/horoscope/pisces/tomorrow/": 2,
+   "https://vyotish.com/horoscope/pisces/weekly/": 2,
+   "https://vyotish.com/horoscope/pisces/monthly/": 2,
+   "https://vyotish.com/horoscope/pisces/yearly/": 2,
+   "https://vyotish.com/calculators/rashi/": 2,
+   "https://vyotish.com/calculators/nakshatra/": 2,
+   "https://vyotish.com/calculators/lagna/": 2,
+   "https://vyotish.com/calculators/vimshottari-dasha/": 2,
+   "https://vyotish.com/calculators/sade-sati/": 2,
+   "https://vyotish.com/calculators/mangal-dosha/": 2,
+   "https://vyotish.com/calculators/kaal-sarp/": 2,
+   "https://vyotish.com/calculators/karakas/": 2,
+   "https://vyotish.com/calculators/ishta-devata/": 2,
+   "https://vyotish.com/calculators/transits/": 2,
+   "https://vyotish.com/calculators/moon-phase/": 2,
+   "https://vyotish.com/calculators/sun-sign/": 2,
+   "https://vyotish.com/calculators/numerology/": 2,
+   "https://vyotish.com/calculators/destiny-number/": 2,
+   "https://vyotish.com/calculators/lo-shu/": 2,
+   "https://vyotish.com/calculators/vehicle-number/": 2,
+   "https://vyotish.com/calculators/name-numerology/": 2,
+   "https://vyotish.com/calculators/mobile-numerology/": 2,
+   "https://vyotish.com/calculators/age/": 2,
+   "https://vyotish.com/calculators/name-compatibility/": 2,
+   "https://vyotish.com/calculators/love/": 2,
+   "https://vyotish.com/calculators/friendship/": 2,
+   "https://vyotish.com/calculators/flames/": 2,
+   "https://vyotish.com/compatibility/aries/aries/": 2,
+   "https://vyotish.com/compatibility/aries/taurus/": 2,
+   "https://vyotish.com/compatibility/aries/gemini/": 2,
+   "https://vyotish.com/compatibility/aries/cancer/": 2,
+   "https://vyotish.com/compatibility/aries/leo/": 2,
+   "https://vyotish.com/compatibility/aries/virgo/": 2,
+   "https://vyotish.com/compatibility/aries/libra/": 2,
+   "https://vyotish.com/compatibility/aries/scorpio/": 2,
+   "https://vyotish.com/compatibility/aries/sagittarius/": 2,
+   "https://vyotish.com/compatibility/aries/capricorn/": 2,
+   "https://vyotish.com/compatibility/aries/aquarius/": 2,
+   "https://vyotish.com/compatibility/aries/pisces/": 2,
+   "https://vyotish.com/compatibility/taurus/taurus/": 2,
+   "https://vyotish.com/compatibility/taurus/gemini/": 2,
+   "https://vyotish.com/compatibility/taurus/cancer/": 2,
+   "https://vyotish.com/compatibility/taurus/leo/": 2,
+   "https://vyotish.com/compatibility/taurus/virgo/": 2,
+   "https://vyotish.com/compatibility/taurus/libra/": 2,
+   "https://vyotish.com/compatibility/taurus/scorpio/": 2,
+   "https://vyotish.com/compatibility/taurus/sagittarius/": 2,
+   "https://vyotish.com/compatibility/taurus/capricorn/": 2,
+   "https://vyotish.com/compatibility/taurus/aquarius/": 2,
+   "https://vyotish.com/compatibility/taurus/pisces/": 2,
+   "https://vyotish.com/compatibility/gemini/gemini/": 2,
+   "https://vyotish.com/compatibility/gemini/cancer/": 2,
+   "https://vyotish.com/compatibility/gemini/leo/": 2,
+   "https://vyotish.com/compatibility/gemini/virgo/": 2,
+   "https://vyotish.com/compatibility/gemini/libra/": 2,
+   "https://vyotish.com/compatibility/gemini/scorpio/": 2,
+   "https://vyotish.com/compatibility/gemini/sagittarius/": 2,
+   "https://vyotish.com/compatibility/gemini/capricorn/": 2,
+   "https://vyotish.com/compatibility/gemini/aquarius/": 2,
+   "https://vyotish.com/compatibility/gemini/pisces/": 2,
+   "https://vyotish.com/compatibility/cancer/cancer/": 2,
+   "https://vyotish.com/compatibility/cancer/leo/": 2,
+   "https://vyotish.com/compatibility/cancer/virgo/": 2,
+   "https://vyotish.com/compatibility/cancer/libra/": 2,
+   "https://vyotish.com/compatibility/cancer/scorpio/": 2,
+   "https://vyotish.com/compatibility/cancer/sagittarius/": 2,
+   "https://vyotish.com/compatibility/cancer/capricorn/": 2,
+   "https://vyotish.com/compatibility/cancer/aquarius/": 2,
+   "https://vyotish.com/compatibility/cancer/pisces/": 2,
+   "https://vyotish.com/compatibility/leo/leo/": 2,
+   "https://vyotish.com/compatibility/leo/virgo/": 2,
+   "https://vyotish.com/compatibility/leo/libra/": 2,
+   "https://vyotish.com/compatibility/leo/scorpio/": 2,
+   "https://vyotish.com/compatibility/leo/sagittarius/": 2,
+   "https://vyotish.com/compatibility/leo/capricorn/": 2,
+   "https://vyotish.com/compatibility/leo/aquarius/": 2,
+   "https://vyotish.com/compatibility/leo/pisces/": 2,
+   "https://vyotish.com/compatibility/virgo/virgo/": 2,
+   "https://vyotish.com/compatibility/virgo/libra/": 2,
+   "https://vyotish.com/compatibility/virgo/scorpio/": 2,
+   "https://vyotish.com/compatibility/virgo/sagittarius/": 2,
+   "https://vyotish.com/compatibility/virgo/capricorn/": 2,
+   "https://vyotish.com/compatibility/virgo/aquarius/": 2,
+   "https://vyotish.com/compatibility/virgo/pisces/": 2,
+   "https://vyotish.com/compatibility/libra/libra/": 2,
+   "https://vyotish.com/compatibility/libra/scorpio/": 2,
+   "https://vyotish.com/compatibility/libra/sagittarius/": 2,
+   "https://vyotish.com/compatibility/libra/capricorn/": 2,
+   "https://vyotish.com/compatibility/libra/aquarius/": 2,
+   "https://vyotish.com/compatibility/libra/pisces/": 2,
+   "https://vyotish.com/compatibility/scorpio/scorpio/": 2,
+   "https://vyotish.com/compatibility/scorpio/sagittarius/": 2,
+   "https://vyotish.com/compatibility/scorpio/capricorn/": 2,
+   "https://vyotish.com/compatibility/scorpio/aquarius/": 2,
+   "https://vyotish.com/compatibility/scorpio/pisces/": 2,
+   "https://vyotish.com/compatibility/sagittarius/sagittarius/": 2,
+   "https://vyotish.com/compatibility/sagittarius/capricorn/": 2,
+   "https://vyotish.com/compatibility/sagittarius/aquarius/": 2,
+   "https://vyotish.com/compatibility/sagittarius/pisces/": 2,
+   "https://vyotish.com/compatibility/capricorn/capricorn/": 2,
+   "https://vyotish.com/compatibility/capricorn/aquarius/": 2,
+   "https://vyotish.com/compatibility/capricorn/pisces/": 2,
+   "https://vyotish.com/compatibility/aquarius/aquarius/": 2,
+   "https://vyotish.com/compatibility/aquarius/pisces/": 2,
+   "https://vyotish.com/compatibility/pisces/pisces/": 2,
+   "https://vyotish.com/consultations/vidyadhar-shastri/": 2,
+   "https://vyotish.com/consultations/ananya-dave/": 2,
+   "https://vyotish.com/consultations/rakesh-mishra/": 2,
+   "https://vyotish.com/poojan/navagraha-shanti/": 2,
+   "https://vyotish.com/poojan/maha-rudrabhishek/": 2,
+   "https://vyotish.com/poojan/griha-pravesh-vastu/": 2,
+   "https://vyotish.com/panchang/mumbai/": 2,
+   "https://vyotish.com/panchang/new-delhi/": 2,
+   "https://vyotish.com/panchang/bengaluru/": 2,
+   "https://vyotish.com/panchang/hyderabad/": 2,
+   "https://vyotish.com/panchang/ahmedabad/": 2,
+   "https://vyotish.com/panchang/chennai/": 2,
+   "https://vyotish.com/panchang/kolkata/": 2,
+   "https://vyotish.com/panchang/surat/": 2,
+   "https://vyotish.com/panchang/pune/": 2,
+   "https://vyotish.com/panchang/jaipur/": 2,
+   "https://vyotish.com/panchang/kanpur/": 2,
+   "https://vyotish.com/panchang/navi-mumbai/": 2,
+   "https://vyotish.com/panchang/lucknow/": 2,
+   "https://vyotish.com/panchang/nagpur/": 2,
+   "https://vyotish.com/panchang/coimbatore/": 2,
+   "https://vyotish.com/panchang/indore/": 2,
+   "https://vyotish.com/panchang/thane/": 2,
+   "https://vyotish.com/panchang/vadodara/": 2,
+   "https://vyotish.com/panchang/bhopal/": 2,
+   "https://vyotish.com/panchang/rasapudipalem/": 2,
+   "https://vyotish.com/panchang/pimpri-chinchwad/": 2,
+   "https://vyotish.com/panchang/patna/": 2,
+   "https://vyotish.com/panchang/kallakurichi/": 2,
+   "https://vyotish.com/panchang/ludhiana/": 2,
+   "https://vyotish.com/panchang/nashik/": 2,
+   "https://vyotish.com/panchang/madurai/": 2,
+   "https://vyotish.com/panchang/tirunelveli/": 2,
+   "https://vyotish.com/panchang/agra/": 2,
+   "https://vyotish.com/panchang/faridabad/": 2,
+   "https://vyotish.com/panchang/rajkot/": 2,
+   "https://vyotish.com/panchang/najafgarh/": 2,
+   "https://vyotish.com/panchang/jamshedpur/": 2,
+   "https://vyotish.com/panchang/pimpri/": 2,
+   "https://vyotish.com/panchang/kalyan/": 2,
+   "https://vyotish.com/panchang/dombivali/": 2,
+   "https://vyotish.com/panchang/meerut/": 2,
+   "https://vyotish.com/panchang/virar/": 2,
+   "https://vyotish.com/panchang/nowrangapur/": 2,
+   "https://vyotish.com/panchang/srinagar/": 2,
+   "https://vyotish.com/panchang/ghaziabad/": 2,
+   "https://vyotish.com/panchang/dhanbad/": 2,
+   "https://vyotish.com/panchang/aurangabad/": 2,
+   "https://vyotish.com/panchang/varanasi/": 2,
+   "https://vyotish.com/panchang/amritsar/": 2,
+   "https://vyotish.com/panchang/vijayawada/": 2,
+   "https://vyotish.com/panchang/ranchi/": 2,
+   "https://vyotish.com/panchang/jabalpur/": 2,
+   "https://vyotish.com/panchang/prayagraj/": 2,
+   "https://vyotish.com/panchang/visakhapatnam/": 2,
+   "https://vyotish.com/panchang/jodhpur/": 2,
+   "https://vyotish.com/panchang/gwalior/": 2,
+   "https://vyotish.com/panchang/teni/": 2,
+   "https://vyotish.com/panchang/howrah/": 2,
+   "https://vyotish.com/panchang/raipur/": 2,
+   "https://vyotish.com/panchang/tiruchirappalli/": 2,
+   "https://vyotish.com/panchang/kota/": 2,
+   "https://vyotish.com/panchang/shivaji-nagar/": 2,
+   "https://vyotish.com/panchang/sholapur/": 2,
+   "https://vyotish.com/panchang/chandigarh/": 2,
+   "https://vyotish.com/panchang/tiruppur/": 2,
+   "https://vyotish.com/panchang/guwahati/": 2,
+   "https://vyotish.com/panchang/hubballi/": 2,
+   "https://vyotish.com/panchang/mysuru/": 2,
+   "https://vyotish.com/panchang/salem/": 2,
+   "https://vyotish.com/panchang/gurugram/": 2,
+   "https://vyotish.com/panchang/bhubaneswar/": 2,
+   "https://vyotish.com/panchang/bhiwandi/": 2,
+   "https://vyotish.com/panchang/jalandhar/": 2,
+   "https://vyotish.com/panchang/rohini/": 2,
+   "https://vyotish.com/panchang/kanayannur/": 2,
+   "https://vyotish.com/panchang/bhayandar/": 2,
+   "https://vyotish.com/panchang/narela/": 2,
+   "https://vyotish.com/panchang/thiruvananthapuram/": 2,
+   "https://vyotish.com/panchang/aligarh/": 2,
+   "https://vyotish.com/panchang/bareilly/": 2,
+   "https://vyotish.com/panchang/moradabad/": 2,
+   "https://vyotish.com/panchang/warangal/": 2,
+   "https://vyotish.com/panchang/dharavi/": 2,
+   "https://vyotish.com/panchang/gorakhpur/": 2,
+   "https://vyotish.com/panchang/guntur/": 2,
+   "https://vyotish.com/panchang/puducherry/": 2,
+   "https://vyotish.com/panchang/jajmau/": 2,
+   "https://vyotish.com/panchang/amravati/": 2,
+   "https://vyotish.com/panchang/bikaner/": 2,
+   "https://vyotish.com/panchang/kochi/": 2,
+   "https://vyotish.com/panchang/bhilai/": 2,
+   "https://vyotish.com/panchang/cuttack/": 2,
+   "https://vyotish.com/panchang/borivli/": 2,
+   "https://vyotish.com/panchang/bhavnagar/": 2,
+   "https://vyotish.com/panchang/sangli/": 2,
+   "https://vyotish.com/panchang/jamnagar/": 2,
+   "https://vyotish.com/panchang/jammu/": 2,
+   "https://vyotish.com/panchang/bokaro/": 2,
+   "https://vyotish.com/panchang/nanded/": 2,
+   "https://vyotish.com/panchang/kozhikode/": 2,
+   "https://vyotish.com/panchang/kolhapur/": 2,
+   "https://vyotish.com/panchang/nellore/": 2,
+   "https://vyotish.com/panchang/kalaburagi/": 2,
+   "https://vyotish.com/panchang/ajmer/": 2,
+   "https://vyotish.com/panchang/dehradun/": 2,
+   "https://vyotish.com/panchang/erode/": 2,
+   "https://vyotish.com/panchang/durgapur/": 2,
+   "https://vyotish.com/panchang/ulhasnagar/": 2,
+   "https://vyotish.com/panchang/loni/": 2,
+   "https://vyotish.com/panchang/siliguri/": 2,
+   "https://vyotish.com/panchang/ujjain/": 2,
+   "https://vyotish.com/panchang/bilimora/": 2,
+   "https://vyotish.com/panchang/karol-bagh/": 2,
+   "https://vyotish.com/panchang/asansol/": 2,
+   "https://vyotish.com/panchang/mangaluru/": 2,
+   "https://vyotish.com/panchang/shanghai/": 2,
+   "https://vyotish.com/panchang/chongqing/": 2,
+   "https://vyotish.com/panchang/chengdu/": 2,
+   "https://vyotish.com/panchang/beijing/": 2,
+   "https://vyotish.com/panchang/guangzhou/": 2,
+   "https://vyotish.com/panchang/shenzhen/": 2,
+   "https://vyotish.com/panchang/kinshasa/": 2,
+   "https://vyotish.com/panchang/istanbul/": 2,
+   "https://vyotish.com/panchang/lagos/": 2,
+   "https://vyotish.com/panchang/ho-chi-minh-city/": 2,
+   "https://vyotish.com/panchang/tianjin/": 2,
+   "https://vyotish.com/panchang/wuhan/": 2,
+   "https://vyotish.com/panchang/lahore/": 2,
+   "https://vyotish.com/panchang/xi-an/": 2,
+   "https://vyotish.com/panchang/sao-paulo/": 2,
+   "https://vyotish.com/panchang/mexico-city/": 2,
+   "https://vyotish.com/panchang/hangzhou/": 2,
+   "https://vyotish.com/panchang/karachi/": 2,
+   "https://vyotish.com/panchang/moscow/": 2,
+   "https://vyotish.com/panchang/dhaka/": 2,
+   "https://vyotish.com/panchang/seoul/": 2,
+   "https://vyotish.com/panchang/harbin/": 2,
+   "https://vyotish.com/panchang/tokyo/": 2,
+   "https://vyotish.com/panchang/dongguan/": 2,
+   "https://vyotish.com/panchang/cairo/": 2,
+   "https://vyotish.com/panchang/hefei/": 2,
+   "https://vyotish.com/panchang/johannesburg/": 2,
+   "https://vyotish.com/panchang/weifang/": 2,
+   "https://vyotish.com/panchang/nanjing/": 2,
+   "https://vyotish.com/panchang/shenyang/": 2,
+   "https://vyotish.com/panchang/foshan/": 2,
+   "https://vyotish.com/panchang/london/": 2,
+   "https://vyotish.com/panchang/new-york/": 2,
+   "https://vyotish.com/panchang/jakarta/": 2,
+   "https://vyotish.com/panchang/jinan/": 2,
+   "https://vyotish.com/panchang/hanoi/": 2,
+   "https://vyotish.com/panchang/taipei/": 2,
+   "https://vyotish.com/panchang/lima/": 2,
+   "https://vyotish.com/panchang/bogota/": 2,
+   "https://vyotish.com/panchang/dalian/": 2,
+   "https://vyotish.com/panchang/hong-kong/": 2,
+   "https://vyotish.com/panchang/baghdad/": 2,
+   "https://vyotish.com/panchang/wuzhong/": 2,
+   "https://vyotish.com/panchang/qingdao/": 2,
+   "https://vyotish.com/panchang/tehran/": 2,
+   "https://vyotish.com/panchang/yantai/": 2,
+   "https://vyotish.com/panchang/rio-de-janeiro/": 2,
+   "https://vyotish.com/panchang/suzhou-jiangsu/": 2,
+   "https://vyotish.com/panchang/puxi/": 2,
+   "https://vyotish.com/panchang/zhengzhou/": 2,
+   "https://vyotish.com/panchang/abidjan/": 2,
+   "https://vyotish.com/panchang/nanning/": 2,
+   "https://vyotish.com/panchang/kunming/": 2,
+   "https://vyotish.com/panchang/shijiazhuang/": 2,
+   "https://vyotish.com/panchang/changchun/": 2,
+   "https://vyotish.com/astrology/learn/the-12-rashis/": 2,
+   "https://vyotish.com/astrology/learn/navagraha-nine-grahas/": 2,
+   "https://vyotish.com/astrology/learn/the-27-nakshatras/": 2,
+   "https://vyotish.com/astrology/learn/the-12-houses/": 2,
+   "https://vyotish.com/astrology/learn/panchang-limbs-and-yogas/": 2,
+   "https://vyotish.com/astrology/learn/doshas-in-the-chart/": 2,
+   "https://vyotish.com/astrology/learn/vimshottari-dasha/": 2,
+   "https://vyotish.com/blog/kharmas-meaning-significance-dates-dos-donots/": 2,
+   "https://vyotish.com/blog/mathematics-of-makar-sankranti-2/": 2,
+   "https://vyotish.com/blog/saturn-transit-in-pisces-karmic-shifts-across-twelve-rashis/": 2,
+   "https://vyotish.com/blog/the-twelve-rashis-a-computation-first-introduction/": 2,
+   "https://vyotish.com/blog/rohini-nakshatra-star-of-growth-and-creativity/": 2,
+   "https://vyotish.com/blog/why-the-vedic-day-begins-at-sunrise/": 2,
+   "https://vyotish.com/blog/how-to-read-the-lagna-chart-ascendant-houses-strength/": 2,
+   "https://vyotish.com/blog/demystifying-manglik-dosha/": 2,
+   "https://vyotish.com/blog/five-limbs-of-panchang-tithi-vara-nakshatra-yoga-karana/": 2,
+   "https://vyotish.com/blog/choghadiya-abhijit-muhurat-everyday-decisions/": 2,
+   "https://vyotish.com/blog/sidereal-vs-tropical-zodiac-why-ayanamsha-matters/": 2,
+   "https://vyotish.com/blog/brahmasthan-and-directional-alignment-vastu-shastra/": 2,
+   "https://vyotish.com/blog/brihat-parashara-hora-shastra-foundations-of-predictive-astrology/": 2,
+   "https://vyotish.com/blog/vimshottari-dasha-explained-mahadasha-antardasha/": 2,
+   "https://vyotish.com/blog/ashtakoota-milan-beyond-36-points-nadi-bhakoot-navamsa/": 2,
+   "https://vyotish.com/blog/jupiter-in-cancer-expansive-wisdom-fourth-house-blessings/": 2,
+   "https://vyotish.com/blog/twelve-rashis-elements-planetary-rulers-sidereal-divisions/": 2
+  },
+  "htmlVsSitemapMismatch": []
+ },
+ "sitemap": {
+  "urls": 777,
+  "missingHiTwin": [
+   "/coming-soon/",
+   "/blog/kharmas-meaning-significance-dates-dos-donots/",
+   "/blog/mathematics-of-makar-sankranti-2/",
+   "/blog/saturn-transit-in-pisces-karmic-shifts-across-twelve-rashis/",
+   "/blog/the-twelve-rashis-a-computation-first-introduction/",
+   "/blog/rohini-nakshatra-star-of-growth-and-creativity/",
+   "/blog/why-the-vedic-day-begins-at-sunrise/",
+   "/blog/how-to-read-the-lagna-chart-ascendant-houses-strength/",
+   "/blog/demystifying-manglik-dosha/",
+   "/blog/five-limbs-of-panchang-tithi-vara-nakshatra-yoga-karana/",
+   "/blog/choghadiya-abhijit-muhurat-everyday-decisions/",
+   "/blog/sidereal-vs-tropical-zodiac-why-ayanamsha-matters/",
+   "/blog/brahmasthan-and-directional-alignment-vastu-shastra/",
+   "/blog/brihat-parashara-hora-shastra-foundations-of-predictive-astrology/",
+   "/blog/vimshottari-dasha-explained-mahadasha-antardasha/",
+   "/blog/ashtakoota-milan-beyond-36-points-nadi-bhakoot-navamsa/",
+   "/blog/jupiter-in-cancer-expansive-wisdom-fourth-house-blessings/",
+   "/blog/twelve-rashis-elements-planetary-rulers-sidereal-divisions/"
+  ],
+  "lastmodBySection": {
+   "home": {
+    "urls": 2,
+    "withLastmod": 0
+   },
+   "about": {
+    "urls": 2,
+    "withLastmod": 0
+   },
+   "astrology/hub": {
+    "urls": 2,
+    "withLastmod": 0
+   },
+   "astrology/item": {
+    "urls": 16,
+    "withLastmod": 14
+   },
+   "blog/hub": {
+    "urls": 2,
+    "withLastmod": 0
+   },
+   "calculators/hub": {
+    "urls": 2,
+    "withLastmod": 0
+   },
+   "compatibility/hub": {
+    "urls": 2,
+    "withLastmod": 0
+   },
+   "consultations/hub": {
+    "urls": 2,
+    "withLastmod": 0
+   },
+   "contact": {
+    "urls": 2,
+    "withLastmod": 0
+   },
+   "disclaimer": {
+    "urls": 2,
+    "withLastmod": 0
+   },
+   "gemstones": {
+    "urls": 2,
+    "withLastmod": 0
+   },
+   "horoscope/hub": {
+    "urls": 2,
+    "withLastmod": 0
+   },
+   "kundli": {
+    "urls": 2,
+    "withLastmod": 0
+   },
+   "matching": {
+    "urls": 2,
+    "withLastmod": 0
+   },
+   "muhurat": {
+    "urls": 2,
+    "withLastmod": 0
+   },
+   "panchang/hub": {
+    "urls": 2,
+    "withLastmod": 0
+   },
+   "poojan/hub": {
+    "urls": 2,
+    "withLastmod": 0
+   },
+   "privacy": {
+    "urls": 2,
+    "withLastmod": 0
+   },
+   "refund": {
+    "urls": 2,
+    "withLastmod": 0
+   },
+   "terms": {
+    "urls": 2,
+    "withLastmod": 0
+   },
+   "coming-soon": {
+    "urls": 1,
+    "withLastmod": 0
+   },
+   "horoscope/yesterday": {
+    "urls": 24,
+    "withLastmod": 0
+   },
+   "horoscope/daily": {
+    "urls": 24,
+    "withLastmod": 0
+   },
+   "horoscope/tomorrow": {
+    "urls": 24,
+    "withLastmod": 0
+   },
+   "horoscope/weekly": {
+    "urls": 24,
+    "withLastmod": 0
+   },
+   "horoscope/monthly": {
+    "urls": 24,
+    "withLastmod": 0
+   },
+   "horoscope/yearly": {
+    "urls": 24,
+    "withLastmod": 0
+   },
+   "calculators/item": {
+    "urls": 46,
+    "withLastmod": 0
+   },
+   "compatibility/item": {
+    "urls": 156,
+    "withLastmod": 0
+   },
+   "consultations/item": {
+    "urls": 6,
+    "withLastmod": 0
+   },
+   "poojan/item": {
+    "urls": 6,
+    "withLastmod": 0
+   },
+   "panchang/item": {
+    "urls": 330,
+    "withLastmod": 0
+   },
+   "blog/item": {
+    "urls": 34,
+    "withLastmod": 34
+   }
+  },
+  "lastmodTotal": 48,
+  "imageTags": 0,
+  "hasIndex": false
+ },
+ "og": {
+  "type": {
+   "website": 729,
+   "article": 48
+  },
+  "typeBySection": {
+   "home": {
+    "website": 2
+   },
+   "about": {
+    "website": 2
+   },
+   "astrology/hub": {
+    "website": 2
+   },
+   "astrology/item": {
+    "article": 14,
+    "website": 2
+   },
+   "blog/hub": {
+    "website": 2
+   },
+   "blog/item": {
+    "article": 34
+   },
+   "calculators/hub": {
+    "website": 2
+   },
+   "calculators/item": {
+    "website": 46
+   },
+   "coming-soon": {
+    "website": 1
+   },
+   "compatibility/hub": {
+    "website": 2
+   },
+   "compatibility/item": {
+    "website": 156
+   },
+   "consultations/hub": {
+    "website": 2
+   },
+   "consultations/item": {
+    "website": 6
+   },
+   "contact": {
+    "website": 2
+   },
+   "disclaimer": {
+    "website": 2
+   },
+   "gemstones": {
+    "website": 2
+   },
+   "horoscope/hub": {
+    "website": 2
+   },
+   "horoscope/daily": {
+    "website": 24
+   },
+   "horoscope/monthly": {
+    "website": 24
+   },
+   "horoscope/tomorrow": {
+    "website": 24
+   },
+   "horoscope/weekly": {
+    "website": 24
+   },
+   "horoscope/yearly": {
+    "website": 24
+   },
+   "horoscope/yesterday": {
+    "website": 24
+   },
+   "kundli": {
+    "website": 2
+   },
+   "matching": {
+    "website": 2
+   },
+   "muhurat": {
+    "website": 2
+   },
+   "panchang/hub": {
+    "website": 2
+   },
+   "panchang/item": {
+    "website": 330
+   },
+   "poojan/hub": {
+    "website": 2
+   },
+   "poojan/item": {
+    "website": 6
+   },
+   "privacy": {
+    "website": 2
+   },
+   "refund": {
+    "website": 2
+   },
+   "terms": {
+    "website": 2
+   }
+  },
+  "image": {
+   "present": 34,
+   "missing": 743,
+   "missingBySection": {
+    "home": {
+     "missing": 2,
+     "en": 1,
+     "hi": 1
+    },
+    "about": {
+     "missing": 2,
+     "en": 1,
+     "hi": 1
+    },
+    "astrology/hub": {
+     "missing": 2,
+     "en": 1,
+     "hi": 1
+    },
+    "astrology/item": {
+     "missing": 16,
+     "en": 8,
+     "hi": 8
+    },
+    "blog/hub": {
+     "missing": 2,
+     "en": 1,
+     "hi": 1
+    },
+    "blog/item": {
+     "missing": 0,
+     "en": 0,
+     "hi": 0
+    },
+    "calculators/hub": {
+     "missing": 2,
+     "en": 1,
+     "hi": 1
+    },
+    "calculators/item": {
+     "missing": 46,
+     "en": 23,
+     "hi": 23
+    },
+    "coming-soon": {
+     "missing": 1,
+     "en": 1,
+     "hi": 0
+    },
+    "compatibility/hub": {
+     "missing": 2,
+     "en": 1,
+     "hi": 1
+    },
+    "compatibility/item": {
+     "missing": 156,
+     "en": 78,
+     "hi": 78
+    },
+    "consultations/hub": {
+     "missing": 2,
+     "en": 1,
+     "hi": 1
+    },
+    "consultations/item": {
+     "missing": 6,
+     "en": 3,
+     "hi": 3
+    },
+    "contact": {
+     "missing": 2,
+     "en": 1,
+     "hi": 1
+    },
+    "disclaimer": {
+     "missing": 2,
+     "en": 1,
+     "hi": 1
+    },
+    "gemstones": {
+     "missing": 2,
+     "en": 1,
+     "hi": 1
+    },
+    "horoscope/hub": {
+     "missing": 2,
+     "en": 1,
+     "hi": 1
+    },
+    "horoscope/daily": {
+     "missing": 24,
+     "en": 12,
+     "hi": 12
+    },
+    "horoscope/monthly": {
+     "missing": 24,
+     "en": 12,
+     "hi": 12
+    },
+    "horoscope/tomorrow": {
+     "missing": 24,
+     "en": 12,
+     "hi": 12
+    },
+    "horoscope/weekly": {
+     "missing": 24,
+     "en": 12,
+     "hi": 12
+    },
+    "horoscope/yearly": {
+     "missing": 24,
+     "en": 12,
+     "hi": 12
+    },
+    "horoscope/yesterday": {
+     "missing": 24,
+     "en": 12,
+     "hi": 12
+    },
+    "kundli": {
+     "missing": 2,
+     "en": 1,
+     "hi": 1
+    },
+    "matching": {
+     "missing": 2,
+     "en": 1,
+     "hi": 1
+    },
+    "muhurat": {
+     "missing": 2,
+     "en": 1,
+     "hi": 1
+    },
+    "panchang/hub": {
+     "missing": 2,
+     "en": 1,
+     "hi": 1
+    },
+    "panchang/item": {
+     "missing": 330,
+     "en": 165,
+     "hi": 165
+    },
+    "poojan/hub": {
+     "missing": 2,
+     "en": 1,
+     "hi": 1
+    },
+    "poojan/item": {
+     "missing": 6,
+     "en": 3,
+     "hi": 3
+    },
+    "privacy": {
+     "missing": 2,
+     "en": 1,
+     "hi": 1
+    },
+    "refund": {
+     "missing": 2,
+     "en": 1,
+     "hi": 1
+    },
+    "terms": {
+     "missing": 2,
+     "en": 1,
+     "hi": 1
+    }
+   }
+  },
+  "imageSamples": {
+   "home": [],
+   "about": [],
+   "astrology/hub": [],
+   "astrology/item": [],
+   "blog/hub": [],
+   "blog/item": [
+    "https://vyotish.com/images/blog/thumb_marriage_kundli.jpg",
+    "https://vyotish.com/images/blog/thumb_vastu_courtyard.jpg",
+    "https://vyotish.com/images/blog/thumb_ancient_scriptures.jpg"
+   ],
+   "calculators/hub": [],
+   "calculators/item": [],
+   "coming-soon": [],
+   "compatibility/hub": [],
+   "compatibility/item": [],
+   "consultations/hub": [],
+   "consultations/item": [],
+   "contact": [],
+   "disclaimer": [],
+   "gemstones": [],
+   "horoscope/hub": [],
+   "horoscope/daily": [],
+   "horoscope/monthly": [],
+   "horoscope/tomorrow": [],
+   "horoscope/weekly": [],
+   "horoscope/yearly": [],
+   "horoscope/yesterday": [],
+   "kundli": [],
+   "matching": [],
+   "muhurat": [],
+   "panchang/hub": [],
+   "panchang/item": [],
+   "poojan/hub": [],
+   "poojan/item": [],
+   "privacy": [],
+   "refund": [],
+   "terms": []
+  },
+  "imageDistinct": 13,
+  "imageDims": {
+   "withW": 0,
+   "withH": 0,
+   "withAlt": 0
+  },
+  "imageType": {
+   "(none)": 777
+  },
+  "urlMissing": 0,
+  "urlNotCanonical": [],
+  "titleMissing": 0,
+  "titleDiffersFromTitle": 172,
+  "locale": {
+   "(none)": 777
+  },
+  "siteName": {
+   "Vyotish": 777
+  },
+  "twitterCard": {
+   "summary": 743,
+   "summary_large_image": 34
+  },
+  "twitterImageMissing": 777
+ },
+ "headings": {
+  "h1Zero": [],
+  "h1Multi": [],
+  "h1DupGroups": [
+   {
+    "h1": "Acharya Ananya Dave (ज्योतिषी)",
+    "n": 2,
+    "sample": [
+     "https://vyotish.com/consultations/ananya-dave/",
+     "https://vyotish.com/hi/consultations/ananya-dave/"
+    ]
+   },
+   {
+    "h1": "Dr. Rakesh Mishra (ज्योतिषी)",
+    "n": 2,
+    "sample": [
+     "https://vyotish.com/consultations/rakesh-mishra/",
+     "https://vyotish.com/hi/consultations/rakesh-mishra/"
+    ]
+   },
+   {
+    "h1": "Pt. Vidyadhar Shastri (ज्योतिषी)",
+    "n": 2,
+    "sample": [
+     "https://vyotish.com/consultations/vidyadhar-shastri/",
+     "https://vyotish.com/hi/consultations/vidyadhar-shastri/"
+    ]
+   },
+   {
+    "h1": "Griha Pravesh Vastu Shanti (पूजा)",
+    "n": 2,
+    "sample": [
+     "https://vyotish.com/hi/poojan/griha-pravesh-vastu/",
+     "https://vyotish.com/poojan/griha-pravesh-vastu/"
+    ]
+   },
+   {
+    "h1": "Maha Rudrabhishek Pooja (पूजा)",
+    "n": 2,
+    "sample": [
+     "https://vyotish.com/hi/poojan/maha-rudrabhishek/",
+     "https://vyotish.com/poojan/maha-rudrabhishek/"
+    ]
+   },
+   {
+    "h1": "Navagraha Shanti Pooja (पूजा)",
+    "n": 2,
+    "sample": [
+     "https://vyotish.com/hi/poojan/navagraha-shanti/",
+     "https://vyotish.com/poojan/navagraha-shanti/"
+    ]
+   }
+  ],
+  "h2Zero": [
+   "https://vyotish.com/coming-soon/"
+  ],
+  "h2BySection": {
+   "home": {
+    "n": 2,
+    "p50": 14,
+    "p90": 14,
+    "max": 14,
+    "min": 14
+   },
+   "about": {
+    "n": 2,
+    "p50": 11,
+    "p90": 11,
+    "max": 11,
+    "min": 11
+   },
+   "astrology/hub": {
+    "n": 2,
+    "p50": 3,
+    "p90": 3,
+    "max": 3,
+    "min": 3
+   },
+   "astrology/item": {
+    "n": 16,
+    "p50": 8,
+    "p90": 8,
+    "max": 8,
+    "min": 3
+   },
+   "blog/hub": {
+    "n": 2,
+    "p50": 4,
+    "p90": 4,
+    "max": 4,
+    "min": 4
+   },
+   "blog/item": {
+    "n": 34,
+    "p50": 10,
+    "p90": 13,
+    "max": 16,
+    "min": 4
+   },
+   "calculators/hub": {
+    "n": 2,
+    "p50": 5,
+    "p90": 5,
+    "max": 5,
+    "min": 5
+   },
+   "calculators/item": {
+    "n": 46,
+    "p50": 4,
+    "p90": 4,
+    "max": 4,
+    "min": 4
+   },
+   "coming-soon": {
+    "n": 1,
+    "p50": 0,
+    "p90": 0,
+    "max": 0,
+    "min": 0
+   },
+   "compatibility/hub": {
+    "n": 2,
+    "p50": 6,
+    "p90": 6,
+    "max": 6,
+    "min": 6
+   },
+   "compatibility/item": {
+    "n": 156,
+    "p50": 7,
+    "p90": 7,
+    "max": 7,
+    "min": 7
+   },
+   "consultations/hub": {
+    "n": 2,
+    "p50": 4,
+    "p90": 4,
+    "max": 4,
+    "min": 4
+   },
+   "consultations/item": {
+    "n": 6,
+    "p50": 5,
+    "p90": 5,
+    "max": 5,
+    "min": 5
+   },
+   "contact": {
+    "n": 2,
+    "p50": 7,
+    "p90": 7,
+    "max": 7,
+    "min": 7
+   },
+   "disclaimer": {
+    "n": 2,
+    "p50": 17,
+    "p90": 17,
+    "max": 17,
+    "min": 17
+   },
+   "gemstones": {
+    "n": 2,
+    "p50": 3,
+    "p90": 3,
+    "max": 3,
+    "min": 3
+   },
+   "horoscope/hub": {
+    "n": 2,
+    "p50": 3,
+    "p90": 3,
+    "max": 3,
+    "min": 3
+   },
+   "horoscope/daily": {
+    "n": 24,
+    "p50": 8,
+    "p90": 8,
+    "max": 8,
+    "min": 8
+   },
+   "horoscope/monthly": {
+    "n": 24,
+    "p50": 9,
+    "p90": 9,
+    "max": 9,
+    "min": 9
+   },
+   "horoscope/tomorrow": {
+    "n": 24,
+    "p50": 8,
+    "p90": 8,
+    "max": 8,
+    "min": 8
+   },
+   "horoscope/weekly": {
+    "n": 24,
+    "p50": 8,
+    "p90": 8,
+    "max": 8,
+    "min": 8
+   },
+   "horoscope/yearly": {
+    "n": 24,
+    "p50": 8,
+    "p90": 9,
+    "max": 9,
+    "min": 8
+   },
+   "horoscope/yesterday": {
+    "n": 24,
+    "p50": 8,
+    "p90": 8,
+    "max": 8,
+    "min": 8
+   },
+   "kundli": {
+    "n": 2,
+    "p50": 4,
+    "p90": 4,
+    "max": 4,
+    "min": 4
+   },
+   "matching": {
+    "n": 2,
+    "p50": 3,
+    "p90": 3,
+    "max": 3,
+    "min": 3
+   },
+   "muhurat": {
+    "n": 2,
+    "p50": 5,
+    "p90": 5,
+    "max": 5,
+    "min": 5
+   },
+   "panchang/hub": {
+    "n": 2,
+    "p50": 3,
+    "p90": 3,
+    "max": 3,
+    "min": 3
+   },
+   "panchang/item": {
+    "n": 330,
+    "p50": 3,
+    "p90": 3,
+    "max": 3,
+    "min": 3
+   },
+   "poojan/hub": {
+    "n": 2,
+    "p50": 4,
+    "p90": 4,
+    "max": 4,
+    "min": 4
+   },
+   "poojan/item": {
+    "n": 6,
+    "p50": 6,
+    "p90": 6,
+    "max": 6,
+    "min": 5
+   },
+   "privacy": {
+    "n": 2,
+    "p50": 16,
+    "p90": 16,
+    "max": 16,
+    "min": 16
+   },
+   "refund": {
+    "n": 2,
+    "p50": 14,
+    "p90": 14,
+    "max": 14,
+    "min": 14
+   },
+   "terms": {
+    "n": 2,
+    "p50": 22,
+    "p90": 22,
+    "max": 22,
+    "min": 22
+   }
+  },
+  "noMain": [],
+  "samples": {
+   "home": [
+    "Authentic Vedic Wisdom, Calculated with Astronomical Precision."
+   ],
+   "about": [
+    "About Vyotish"
+   ],
+   "astrology/hub": [
+    "Astrology"
+   ],
+   "astrology/item": [
+    "Learn Vedic Astrology",
+    "Doshas in the Chart — Mangal, Sade Sati, Kaal Sarp and Friends",
+    "Navagraha — The Nine Grahas of Jyotish"
+   ],
+   "blog/hub": [
+    "Vyotish Blog"
+   ],
+   "blog/item": [
+    "Ashtakoota Milan Beyond the 36-Point Score: Nadi, Bhakoot Navamsa",
+    "Brahmasthan and Directional Alignment in Classical Vastu Shastra",
+    "Brihat Parashara Hora Shastra: Foundations of Predictive Astrology"
+   ],
+   "calculators/hub": [
+    "Free calculators"
+   ],
+   "calculators/item": [
+    "Age Calculator (आयु गणना)",
+    "Destiny Number (Bhagyank) (भाग्यांक)",
+    "FLAMES (fun) (फ्लेम्स)"
+   ],
+   "coming-soon": [
+    "The stars are aligning. Something divine is coming soon"
+   ],
+   "compatibility/hub": [
+    "Zodiac Sign Compatibility"
+   ],
+   "compatibility/item": [
+    "Aquarius Aquarius Compatibility ♒",
+    "Aquarius Pisces Compatibility ♒♓",
+    "Aries Aquarius Compatibility ♈♒"
+   ],
+   "consultations/hub": [
+    "Consultations"
+   ],
+   "consultations/item": [
+    "Acharya Ananya Dave (ज्योतिषी)",
+    "Dr. Rakesh Mishra (ज्योतिषी)",
+    "Pt. Vidyadhar Shastri (ज्योतिषी)"
+   ],
+   "contact": [
+    "Contact Vyotish"
+   ],
+   "disclaimer": [
+    "Astrological Disclaimer"
+   ],
+   "gemstones": [
+    "Coming soon..!"
+   ],
+   "horoscope/hub": [
+    "Horoscope — Rashiphal"
+   ],
+   "horoscope/daily": [
+    "♒ Today s Rashiphal — Kumbha (Aquarius) (कुम्भ)",
+    "♈ Today s Rashiphal — Mesh (Aries) (मेष)",
+    "♋ Today s Rashiphal — Karka (Cancer) (कर्क)"
+   ],
+   "horoscope/monthly": [
+    "♒ This Month s Rashiphal — Kumbha (Aquarius) (कुम्भ)",
+    "♈ This Month s Rashiphal — Mesh (Aries) (मेष)",
+    "♋ This Month s Rashiphal — Karka (Cancer) (कर्क)"
+   ],
+   "horoscope/tomorrow": [
+    "♒ Tomorrow s Rashiphal — Kumbha (Aquarius) (कुम्भ)",
+    "♈ Tomorrow s Rashiphal — Mesh (Aries) (मेष)",
+    "♋ Tomorrow s Rashiphal — Karka (Cancer) (कर्क)"
+   ],
+   "horoscope/weekly": [
+    "♒ This Week s Rashiphal — Kumbha (Aquarius) (कुम्भ)",
+    "♈ This Week s Rashiphal — Mesh (Aries) (मेष)",
+    "♋ This Week s Rashiphal — Karka (Cancer) (कर्क)"
+   ],
+   "horoscope/yearly": [
+    "♒ This Year s Rashiphal — Kumbha (Aquarius) (कुम्भ)",
+    "♈ This Year s Rashiphal — Mesh (Aries) (मेष)",
+    "♋ This Year s Rashiphal — Karka (Cancer) (कर्क)"
+   ],
+   "horoscope/yesterday": [
+    "♒ Yesterday s Rashiphal — Kumbha (Aquarius) (कुम्भ)",
+    "♈ Yesterday s Rashiphal — Mesh (Aries) (मेष)",
+    "♋ Yesterday s Rashiphal — Karka (Cancer) (कर्क)"
+   ],
+   "kundli": [
+    "Free Kundli"
+   ],
+   "matching": [
+    "Kundli Matching"
+   ],
+   "muhurat": [
+    "Muhurat"
+   ],
+   "panchang/hub": [
+    "Panchang"
+   ],
+   "panchang/item": [
+    "Panchang — Abidjan",
+    "Panchang — Agra",
+    "Panchang — Ahmedabad (अहमदाबाद)"
+   ],
+   "poojan/hub": [
+    "Poojan"
+   ],
+   "poojan/item": [
+    "Griha Pravesh Vastu Shanti (पूजा)",
+    "Maha Rudrabhishek Pooja (पूजा)",
+    "Navagraha Shanti Pooja (पूजा)"
+   ],
+   "privacy": [
+    "Privacy Policy"
+   ],
+   "refund": [
+    "Refund Cancellation"
+   ],
+   "terms": [
+    "Terms of Use"
+   ]
+  }
+ },
+ "words": {
+  "overall": {
+   "n": 777,
+   "p50": 188,
+   "p90": 1003,
+   "max": 2745,
+   "min": 41
+  },
+  "bySection": {
+   "home": {
+    "n": 2,
+    "p50": 1836,
+    "p90": 1836,
+    "max": 1836,
+    "min": 1803,
+    "enMedian": 1836,
+    "hiMedian": 1803,
+    "lt300": 0,
+    "lt150": 0
+   },
+   "about": {
+    "n": 2,
+    "p50": 887,
+    "p90": 887,
+    "max": 887,
+    "min": 808,
+    "enMedian": 808,
+    "hiMedian": 887,
+    "lt300": 0,
+    "lt150": 0
+   },
+   "astrology/hub": {
+    "n": 2,
+    "p50": 127,
+    "p90": 127,
+    "max": 127,
+    "min": 123,
+    "enMedian": 123,
+    "hiMedian": 127,
+    "lt300": 2,
+    "lt150": 2
+   },
+   "astrology/item": {
+    "n": 16,
+    "p50": 396,
+    "p90": 418,
+    "max": 447,
+    "min": 221,
+    "enMedian": 407,
+    "hiMedian": 395,
+    "lt300": 2,
+    "lt150": 0
+   },
+   "blog/hub": {
+    "n": 2,
+    "p50": 918,
+    "p90": 918,
+    "max": 918,
+    "min": 622,
+    "enMedian": 622,
+    "hiMedian": 918,
+    "lt300": 0,
+    "lt150": 0
+   },
+   "blog/item": {
+    "n": 34,
+    "p50": 925,
+    "p90": 1608,
+    "max": 2745,
+    "min": 140,
+    "enMedian": 924,
+    "hiMedian": 927,
+    "lt300": 1,
+    "lt150": 1
+   },
+   "calculators/hub": {
+    "n": 2,
+    "p50": 340,
+    "p90": 340,
+    "max": 340,
+    "min": 297,
+    "enMedian": 340,
+    "hiMedian": 297,
+    "lt300": 1,
+    "lt150": 0
+   },
+   "calculators/item": {
+    "n": 46,
+    "p50": 166,
+    "p90": 193,
+    "max": 207,
+    "min": 108,
+    "enMedian": 162,
+    "hiMedian": 166,
+    "lt300": 46,
+    "lt150": 18
+   },
+   "coming-soon": {
+    "n": 1,
+    "p50": 87,
+    "p90": 87,
+    "max": 87,
+    "min": 87,
+    "enMedian": 87,
+    "hiMedian": null,
+    "lt300": 1,
+    "lt150": 1
+   },
+   "compatibility/hub": {
+    "n": 2,
+    "p50": 512,
+    "p90": 512,
+    "max": 512,
+    "min": 463,
+    "enMedian": 463,
+    "hiMedian": 512,
+    "lt300": 0,
+    "lt150": 0
+   },
+   "compatibility/item": {
+    "n": 156,
+    "p50": 710,
+    "p90": 783,
+    "max": 841,
+    "min": 639,
+    "enMedian": 751,
+    "hiMedian": 679,
+    "lt300": 0,
+    "lt150": 0
+   },
+   "consultations/hub": {
+    "n": 2,
+    "p50": 334,
+    "p90": 334,
+    "max": 334,
+    "min": 314,
+    "enMedian": 314,
+    "hiMedian": 334,
+    "lt300": 0,
+    "lt150": 0
+   },
+   "consultations/item": {
+    "n": 6,
+    "p50": 206,
+    "p90": 208,
+    "max": 208,
+    "min": 187,
+    "enMedian": 188,
+    "hiMedian": 207,
+    "lt300": 6,
+    "lt150": 0
+   },
+   "contact": {
+    "n": 2,
+    "p50": 146,
+    "p90": 146,
+    "max": 146,
+    "min": 123,
+    "enMedian": 123,
+    "hiMedian": 146,
+    "lt300": 2,
+    "lt150": 2
+   },
+   "disclaimer": {
+    "n": 2,
+    "p50": 1004,
+    "p90": 1004,
+    "max": 1004,
+    "min": 950,
+    "enMedian": 950,
+    "hiMedian": 1004,
+    "lt300": 0,
+    "lt150": 0
+   },
+   "gemstones": {
+    "n": 2,
+    "p50": 46,
+    "p90": 46,
+    "max": 46,
+    "min": 41,
+    "enMedian": 41,
+    "hiMedian": 46,
+    "lt300": 2,
+    "lt150": 2
+   },
+   "horoscope/hub": {
+    "n": 2,
+    "p50": 119,
+    "p90": 119,
+    "max": 119,
+    "min": 119,
+    "enMedian": 119,
+    "hiMedian": 119,
+    "lt300": 2,
+    "lt150": 2
+   },
+   "horoscope/daily": {
+    "n": 24,
+    "p50": 949,
+    "p90": 964,
+    "max": 972,
+    "min": 801,
+    "enMedian": 814,
+    "hiMedian": 962,
+    "lt300": 0,
+    "lt150": 0
+   },
+   "horoscope/monthly": {
+    "n": 24,
+    "p50": 1231,
+    "p90": 1253,
+    "max": 1254,
+    "min": 1186,
+    "enMedian": 1197,
+    "hiMedian": 1243,
+    "lt300": 0,
+    "lt150": 0
+   },
+   "horoscope/tomorrow": {
+    "n": 24,
+    "p50": 947,
+    "p90": 966,
+    "max": 970,
+    "min": 803,
+    "enMedian": 811,
+    "hiMedian": 962,
+    "lt300": 0,
+    "lt150": 0
+   },
+   "horoscope/weekly": {
+    "n": 24,
+    "p50": 1020,
+    "p90": 1051,
+    "max": 1071,
+    "min": 850,
+    "enMedian": 866,
+    "hiMedian": 1043,
+    "lt300": 0,
+    "lt150": 0
+   },
+   "horoscope/yearly": {
+    "n": 24,
+    "p50": 2171,
+    "p90": 2302,
+    "max": 2398,
+    "min": 1874,
+    "enMedian": 1973,
+    "hiMedian": 2289,
+    "lt300": 0,
+    "lt150": 0
+   },
+   "horoscope/yesterday": {
+    "n": 24,
+    "p50": 959,
+    "p90": 972,
+    "max": 984,
+    "min": 803,
+    "enMedian": 816,
+    "hiMedian": 971,
+    "lt300": 0,
+    "lt150": 0
+   },
+   "kundli": {
+    "n": 2,
+    "p50": 614,
+    "p90": 614,
+    "max": 614,
+    "min": 545,
+    "enMedian": 545,
+    "hiMedian": 614,
+    "lt300": 0,
+    "lt150": 0
+   },
+   "matching": {
+    "n": 2,
+    "p50": 206,
+    "p90": 206,
+    "max": 206,
+    "min": 180,
+    "enMedian": 180,
+    "hiMedian": 206,
+    "lt300": 2,
+    "lt150": 0
+   },
+   "muhurat": {
+    "n": 2,
+    "p50": 106,
+    "p90": 106,
+    "max": 106,
+    "min": 105,
+    "enMedian": 106,
+    "hiMedian": 105,
+    "lt300": 2,
+    "lt150": 2
+   },
+   "panchang/hub": {
+    "n": 2,
+    "p50": 219,
+    "p90": 219,
+    "max": 219,
+    "min": 195,
+    "enMedian": 219,
+    "hiMedian": 195,
+    "lt300": 2,
+    "lt150": 0
+   },
+   "panchang/item": {
+    "n": 330,
+    "p50": 74,
+    "p90": 75,
+    "max": 77,
+    "min": 63,
+    "enMedian": 63,
+    "hiMedian": 74,
+    "lt300": 330,
+    "lt150": 330
+   },
+   "poojan/hub": {
+    "n": 2,
+    "p50": 298,
+    "p90": 298,
+    "max": 298,
+    "min": 270,
+    "enMedian": 270,
+    "hiMedian": 298,
+    "lt300": 2,
+    "lt150": 0
+   },
+   "poojan/item": {
+    "n": 6,
+    "p50": 191,
+    "p90": 200,
+    "max": 200,
+    "min": 172,
+    "enMedian": 177,
+    "hiMedian": 196,
+    "lt300": 6,
+    "lt150": 0
+   },
+   "privacy": {
+    "n": 2,
+    "p50": 1693,
+    "p90": 1693,
+    "max": 1693,
+    "min": 1521,
+    "enMedian": 1521,
+    "hiMedian": 1693,
+    "lt300": 0,
+    "lt150": 0
+   },
+   "refund": {
+    "n": 2,
+    "p50": 848,
+    "p90": 848,
+    "max": 848,
+    "min": 777,
+    "enMedian": 777,
+    "hiMedian": 848,
+    "lt300": 0,
+    "lt150": 0
+   },
+   "terms": {
+    "n": 2,
+    "p50": 1533,
+    "p90": 1533,
+    "max": 1533,
+    "min": 1438,
+    "enMedian": 1438,
+    "hiMedian": 1533,
+    "lt300": 0,
+    "lt150": 0
+   }
+  },
+  "thin300": [
+   {
+    "url": "https://vyotish.com/astrology/",
+    "words": 123
+   },
+   {
+    "url": "https://vyotish.com/astrology/learn/",
+    "words": 221
+   },
+   {
+    "url": "https://vyotish.com/calculators/age/",
+    "words": 169
+   },
+   {
+    "url": "https://vyotish.com/calculators/destiny-number/",
+    "words": 131
+   },
+   {
+    "url": "https://vyotish.com/calculators/flames/",
+    "words": 118
+   },
+   {
+    "url": "https://vyotish.com/calculators/friendship/",
+    "words": 128
+   },
+   {
+    "url": "https://vyotish.com/calculators/ishta-devata/",
+    "words": 185
+   },
+   {
+    "url": "https://vyotish.com/calculators/kaal-sarp/",
+    "words": 171
+   },
+   {
+    "url": "https://vyotish.com/calculators/karakas/",
+    "words": 158
+   },
+   {
+    "url": "https://vyotish.com/calculators/lagna/",
+    "words": 170
+   },
+   {
+    "url": "https://vyotish.com/calculators/lo-shu/",
+    "words": 126
+   },
+   {
+    "url": "https://vyotish.com/calculators/love/",
+    "words": 128
+   },
+   {
+    "url": "https://vyotish.com/calculators/mangal-dosha/",
+    "words": 185
+   },
+   {
+    "url": "https://vyotish.com/calculators/mobile-numerology/",
+    "words": 127
+   },
+   {
+    "url": "https://vyotish.com/calculators/moon-phase/",
+    "words": 159
+   },
+   {
+    "url": "https://vyotish.com/calculators/nakshatra/",
+    "words": 162
+   },
+   {
+    "url": "https://vyotish.com/calculators/name-compatibility/",
+    "words": 108
+   },
+   {
+    "url": "https://vyotish.com/calculators/name-numerology/",
+    "words": 172
+   },
+   {
+    "url": "https://vyotish.com/calculators/numerology/",
+    "words": 127
+   },
+   {
+    "url": "https://vyotish.com/calculators/rashi/",
+    "words": 167
+   },
+   {
+    "url": "https://vyotish.com/calculators/sade-sati/",
+    "words": 203
+   },
+   {
+    "url": "https://vyotish.com/calculators/sun-sign/",
+    "words": 193
+   },
+   {
+    "url": "https://vyotish.com/calculators/transits/",
+    "words": 114
+   },
+   {
+    "url": "https://vyotish.com/calculators/vehicle-number/",
+    "words": 179
+   },
+   {
+    "url": "https://vyotish.com/calculators/vimshottari-dasha/",
+    "words": 169
+   },
+   {
+    "url": "https://vyotish.com/coming-soon/",
+    "words": 87
+   },
+   {
+    "url": "https://vyotish.com/consultations/ananya-dave/",
+    "words": 189
+   },
+   {
+    "url": "https://vyotish.com/consultations/rakesh-mishra/",
+    "words": 187
+   },
+   {
+    "url": "https://vyotish.com/consultations/vidyadhar-shastri/",
+    "words": 188
+   },
+   {
+    "url": "https://vyotish.com/contact/",
+    "words": 123
+   },
+   {
+    "url": "https://vyotish.com/gemstones/",
+    "words": 41
+   },
+   {
+    "url": "https://vyotish.com/hi/astrology/",
+    "words": 127
+   },
+   {
+    "url": "https://vyotish.com/hi/astrology/learn/",
+    "words": 225
+   },
+   {
+    "url": "https://vyotish.com/hi/blog/%E0%A4%AE%E0%A4%95%E0%A4%B0-%E0%A4%B8%E0%A4%82%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%82%E0%A4%A4%E0%A4%BF-%E0%A4%95%E0%A4%BE-%E0%A4%97%E0%A4%A3%E0%A4%BF%E0%A4%A4/",
+    "words": 140
+   },
+   {
+    "url": "https://vyotish.com/hi/calculators/",
+    "words": 297
+   },
+   {
+    "url": "https://vyotish.com/hi/calculators/age/",
+    "words": 169
+   },
+   {
+    "url": "https://vyotish.com/hi/calculators/destiny-number/",
+    "words": 127
+   },
+   {
+    "url": "https://vyotish.com/hi/calculators/flames/",
+    "words": 118
+   },
+   {
+    "url": "https://vyotish.com/hi/calculators/friendship/",
+    "words": 135
+   },
+   {
+    "url": "https://vyotish.com/hi/calculators/ishta-devata/",
+    "words": 183
+   },
+   {
+    "url": "https://vyotish.com/hi/calculators/kaal-sarp/",
+    "words": 174
+   },
+   {
+    "url": "https://vyotish.com/hi/calculators/karakas/",
+    "words": 168
+   },
+   {
+    "url": "https://vyotish.com/hi/calculators/lagna/",
+    "words": 164
+   },
+   {
+    "url": "https://vyotish.com/hi/calculators/lo-shu/",
+    "words": 130
+   },
+   {
+    "url": "https://vyotish.com/hi/calculators/love/",
+    "words": 135
+   },
+   {
+    "url": "https://vyotish.com/hi/calculators/mangal-dosha/",
+    "words": 199
+   },
+   {
+    "url": "https://vyotish.com/hi/calculators/mobile-numerology/",
+    "words": 126
+   },
+   {
+    "url": "https://vyotish.com/hi/calculators/moon-phase/",
+    "words": 166
+   },
+   {
+    "url": "https://vyotish.com/hi/calculators/nakshatra/",
+    "words": 165
+   },
+   {
+    "url": "https://vyotish.com/hi/calculators/name-compatibility/",
+    "words": 113
+   },
+   {
+    "url": "https://vyotish.com/hi/calculators/name-numerology/",
+    "words": 179
+   },
+   {
+    "url": "https://vyotish.com/hi/calculators/numerology/",
+    "words": 127
+   },
+   {
+    "url": "https://vyotish.com/hi/calculators/rashi/",
+    "words": 169
+   },
+   {
+    "url": "https://vyotish.com/hi/calculators/sade-sati/",
+    "words": 207
+   },
+   {
+    "url": "https://vyotish.com/hi/calculators/sun-sign/",
+    "words": 195
+   },
+   {
+    "url": "https://vyotish.com/hi/calculators/transits/",
+    "words": 112
+   },
+   {
+    "url": "https://vyotish.com/hi/calculators/vehicle-number/",
+    "words": 187
+   },
+   {
+    "url": "https://vyotish.com/hi/calculators/vimshottari-dasha/",
+    "words": 167
+   },
+   {
+    "url": "https://vyotish.com/hi/consultations/ananya-dave/",
+    "words": 208
+   },
+   {
+    "url": "https://vyotish.com/hi/consultations/rakesh-mishra/",
+    "words": 206
+   }
+  ],
+  "thin150Count": 360
+ },
+ "langPurity": {
+  "hiLowRatio": [
+   {
+    "url": "https://vyotish.com/hi/",
+    "ratio": 0.537
+   },
+   {
+    "url": "https://vyotish.com/hi/calculators/",
+    "ratio": 0.665
+   },
+   {
+    "url": "https://vyotish.com/hi/consultations/",
+    "ratio": 0.668
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/",
+    "ratio": 0.588
+   },
+   {
+    "url": "https://vyotish.com/hi/poojan/",
+    "ratio": 0.687
+   }
+  ],
+  "hiLowRatioCount": 5,
+  "hiRatioBySection": {
+   "home": 0.537,
+   "about": 0.907,
+   "astrology/hub": 0.866,
+   "astrology/item": 0.876,
+   "blog/hub": 0.871,
+   "blog/item": 0.854,
+   "calculators/hub": 0.665,
+   "calculators/item": 0.855,
+   "coming-soon": null,
+   "compatibility/hub": 0.831,
+   "compatibility/item": 0.865,
+   "consultations/hub": 0.668,
+   "consultations/item": 0.765,
+   "contact": 0.846,
+   "disclaimer": 0.911,
+   "gemstones": 0.855,
+   "horoscope/hub": 0.813,
+   "horoscope/daily": 0.896,
+   "horoscope/monthly": 0.908,
+   "horoscope/tomorrow": 0.896,
+   "horoscope/weekly": 0.9,
+   "horoscope/yearly": 0.941,
+   "horoscope/yesterday": 0.896,
+   "kundli": 0.899,
+   "matching": 0.873,
+   "muhurat": 0.866,
+   "panchang/hub": 0.588,
+   "panchang/item": 0.847,
+   "poojan/hub": 0.687,
+   "poojan/item": 0.756,
+   "privacy": 0.901,
+   "refund": 0.911,
+   "terms": 0.921
+  },
+  "hiLatinTitle": [
+   {
+    "url": "https://vyotish.com/hi/consultations/ananya-dave/",
+    "title": "Acharya Ananya Dave — Kundli Matching … | व्योतिष परामर्श"
+   },
+   {
+    "url": "https://vyotish.com/hi/consultations/rakesh-mishra/",
+    "title": "Dr. Rakesh Mishra — Vedic Vastu Corpora… | व्योतिष परामर्श"
+   },
+   {
+    "url": "https://vyotish.com/hi/consultations/vidyadhar-shastri/",
+    "title": "Pt. Vidyadhar Shastri — Vedic Jyotish … | व्योतिष परामर्श"
+   },
+   {
+    "url": "https://vyotish.com/hi/contact/",
+    "title": "संपर्क करें | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/abidjan/",
+    "title": "Abidjan का पंचांग — आज | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/agra/",
+    "title": "Agra का पंचांग — आज | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/ajmer/",
+    "title": "Ajmer का पंचांग — आज | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/aligarh/",
+    "title": "Aligarh का पंचांग — आज | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/amravati/",
+    "title": "Amravati का पंचांग — आज | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/asansol/",
+    "title": "Asansol का पंचांग — आज | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/aurangabad/",
+    "title": "Aurangabad का पंचांग — आज | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/baghdad/",
+    "title": "Baghdad का पंचांग — आज | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/bareilly/",
+    "title": "Bareilly का पंचांग — आज | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/beijing/",
+    "title": "Beijing का पंचांग — आज | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/bhavnagar/",
+    "title": "Bhavnagar का पंचांग — आज | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/bhayandar/",
+    "title": "Bhayandar का पंचांग — आज | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/bhilai/",
+    "title": "Bhilai का पंचांग — आज | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/bhiwandi/",
+    "title": "Bhiwandi का पंचांग — आज | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/bhubaneswar/",
+    "title": "Bhubaneswar का पंचांग — आज | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/bikaner/",
+    "title": "Bikaner का पंचांग — आज | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/bilimora/",
+    "title": "Bilimora का पंचांग — आज | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/bogota/",
+    "title": "Bogota का पंचांग — आज | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/bokaro/",
+    "title": "Bokaro का पंचांग — आज | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/borivli/",
+    "title": "Borivli का पंचांग — आज | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/cairo/",
+    "title": "Cairo का पंचांग — आज | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/changchun/",
+    "title": "Changchun का पंचांग — आज | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/chengdu/",
+    "title": "Chengdu का पंचांग — आज | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/chongqing/",
+    "title": "Chongqing का पंचांग — आज | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/coimbatore/",
+    "title": "Coimbatore का पंचांग — आज | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/cuttack/",
+    "title": "Cuttack का पंचांग — आज | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/dalian/",
+    "title": "Dalian का पंचांग — आज | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/dhaka/",
+    "title": "Dhaka का पंचांग — आज | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/dhanbad/",
+    "title": "Dhanbad का पंचांग — आज | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/dharavi/",
+    "title": "Dharavi का पंचांग — आज | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/dombivali/",
+    "title": "Dombivali का पंचांग — आज | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/dongguan/",
+    "title": "Dongguan का पंचांग — आज | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/durgapur/",
+    "title": "Durgapur का पंचांग — आज | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/erode/",
+    "title": "Erode का पंचांग — आज | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/faridabad/",
+    "title": "Faridabad का पंचांग — आज | Vyotish"
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/foshan/",
+    "title": "Foshan का पंचांग — आज | Vyotish"
+   }
+  ],
+  "enWithDeva": []
+ },
+ "images": {
+  "total": 77,
+  "noAlt": 1,
+  "emptyAlt": 39,
+  "noDims": 1,
+  "eagerNoDims": 0,
+  "lazy": 19,
+  "fetchpriorityHigh": 36,
+  "hosts": {
+   "vyotish.com": 66,
+   "owgszyhxvyomxyxhoeed.supabase.co": 11
+  },
+  "pagesNoImg": 721,
+  "bySection": {
+   "home": {
+    "imgs": 2,
+    "noAlt": 0,
+    "noDims": 0,
+    "pagesNoImg": 0
+   },
+   "about": {
+    "imgs": 0,
+    "noAlt": 0,
+    "noDims": 0,
+    "pagesNoImg": 2
+   },
+   "astrology/hub": {
+    "imgs": 0,
+    "noAlt": 0,
+    "noDims": 0,
+    "pagesNoImg": 2
+   },
+   "astrology/item": {
+    "imgs": 0,
+    "noAlt": 0,
+    "noDims": 0,
+    "pagesNoImg": 16
+   },
+   "blog/hub": {
+    "imgs": 22,
+    "noAlt": 0,
+    "noDims": 0,
+    "pagesNoImg": 0
+   },
+   "blog/item": {
+    "imgs": 35,
+    "noAlt": 1,
+    "noDims": 1,
+    "pagesNoImg": 0
+   },
+   "calculators/hub": {
+    "imgs": 0,
+    "noAlt": 0,
+    "noDims": 0,
+    "pagesNoImg": 2
+   },
+   "calculators/item": {
+    "imgs": 2,
+    "noAlt": 0,
+    "noDims": 0,
+    "pagesNoImg": 44
+   },
+   "coming-soon": {
+    "imgs": 0,
+    "noAlt": 0,
+    "noDims": 0,
+    "pagesNoImg": 1
+   },
+   "compatibility/hub": {
+    "imgs": 0,
+    "noAlt": 0,
+    "noDims": 0,
+    "pagesNoImg": 2
+   },
+   "compatibility/item": {
+    "imgs": 0,
+    "noAlt": 0,
+    "noDims": 0,
+    "pagesNoImg": 156
+   },
+   "consultations/hub": {
+    "imgs": 2,
+    "noAlt": 0,
+    "noDims": 0,
+    "pagesNoImg": 0
+   },
+   "consultations/item": {
+    "imgs": 6,
+    "noAlt": 0,
+    "noDims": 0,
+    "pagesNoImg": 0
+   },
+   "contact": {
+    "imgs": 0,
+    "noAlt": 0,
+    "noDims": 0,
+    "pagesNoImg": 2
+   },
+   "disclaimer": {
+    "imgs": 0,
+    "noAlt": 0,
+    "noDims": 0,
+    "pagesNoImg": 2
+   },
+   "gemstones": {
+    "imgs": 0,
+    "noAlt": 0,
+    "noDims": 0,
+    "pagesNoImg": 2
+   },
+   "horoscope/hub": {
+    "imgs": 0,
+    "noAlt": 0,
+    "noDims": 0,
+    "pagesNoImg": 2
+   },
+   "horoscope/daily": {
+    "imgs": 0,
+    "noAlt": 0,
+    "noDims": 0,
+    "pagesNoImg": 24
+   },
+   "horoscope/monthly": {
+    "imgs": 0,
+    "noAlt": 0,
+    "noDims": 0,
+    "pagesNoImg": 24
+   },
+   "horoscope/tomorrow": {
+    "imgs": 0,
+    "noAlt": 0,
+    "noDims": 0,
+    "pagesNoImg": 24
+   },
+   "horoscope/weekly": {
+    "imgs": 0,
+    "noAlt": 0,
+    "noDims": 0,
+    "pagesNoImg": 24
+   },
+   "horoscope/yearly": {
+    "imgs": 0,
+    "noAlt": 0,
+    "noDims": 0,
+    "pagesNoImg": 24
+   },
+   "horoscope/yesterday": {
+    "imgs": 0,
+    "noAlt": 0,
+    "noDims": 0,
+    "pagesNoImg": 24
+   },
+   "kundli": {
+    "imgs": 0,
+    "noAlt": 0,
+    "noDims": 0,
+    "pagesNoImg": 2
+   },
+   "matching": {
+    "imgs": 0,
+    "noAlt": 0,
+    "noDims": 0,
+    "pagesNoImg": 2
+   },
+   "muhurat": {
+    "imgs": 0,
+    "noAlt": 0,
+    "noDims": 0,
+    "pagesNoImg": 2
+   },
+   "panchang/hub": {
+    "imgs": 0,
+    "noAlt": 0,
+    "noDims": 0,
+    "pagesNoImg": 2
+   },
+   "panchang/item": {
+    "imgs": 0,
+    "noAlt": 0,
+    "noDims": 0,
+    "pagesNoImg": 330
+   },
+   "poojan/hub": {
+    "imgs": 2,
+    "noAlt": 0,
+    "noDims": 0,
+    "pagesNoImg": 0
+   },
+   "poojan/item": {
+    "imgs": 6,
+    "noAlt": 0,
+    "noDims": 0,
+    "pagesNoImg": 0
+   },
+   "privacy": {
+    "imgs": 0,
+    "noAlt": 0,
+    "noDims": 0,
+    "pagesNoImg": 2
+   },
+   "refund": {
+    "imgs": 0,
+    "noAlt": 0,
+    "noDims": 0,
+    "pagesNoImg": 2
+   },
+   "terms": {
+    "imgs": 0,
+    "noAlt": 0,
+    "noDims": 0,
+    "pagesNoImg": 2
+   }
+  }
+ },
+ "resources": {
+  "scriptHosts": {
+   "self": 2884
+  },
+  "extInline": {
+   "n": 777,
+   "p50": 6,
+   "p90": 7,
+   "max": 10,
+   "min": 2
+  },
+  "pagesTurnstile": 631,
+  "turnstileSections": {
+   "about": 2,
+   "astrology/hub": 2,
+   "astrology/item": 16,
+   "blog/hub": 2,
+   "blog/item": 34,
+   "calculators/hub": 2,
+   "calculators/item": 46,
+   "coming-soon": 1,
+   "compatibility/hub": 2,
+   "compatibility/item": 156,
+   "consultations/hub": 2,
+   "consultations/item": 6,
+   "contact": 2,
+   "disclaimer": 2,
+   "gemstones": 2,
+   "horoscope/hub": 2,
+   "kundli": 2,
+   "matching": 2,
+   "muhurat": 2,
+   "panchang/hub": 2,
+   "panchang/item": 330,
+   "poojan/hub": 2,
+   "poojan/item": 6,
+   "privacy": 2,
+   "refund": 2,
+   "terms": 2
+  },
+  "pagesGtmRef": 777,
+  "pagesCfInsights": 631,
+  "preloads": {
+   "/fonts/cinzel-600-latin.woff2": 777,
+   "/fonts/poppins-400-latin.woff2": 777,
+   "/fonts/poppins-600-latin.woff2": 777,
+   "/fonts/noto-sans-devanagari-400-devanagari.woff2": 388
+  },
+  "preloadCountPerPage": {
+   "3": 389,
+   "4": 388
+  },
+  "preconnects": {},
+  "stylesheets": {
+   "2": 47,
+   "3": 728,
+   "4": 2
+  },
+  "inlineStyleBytes": {
+   "n": 777,
+   "p50": 5519,
+   "p90": 5519,
+   "max": 10843,
+   "min": 0
+  },
+  "iframes": 0,
+  "viewportMissing": 0
+ },
+ "jsonLd": {
+  "pagesNone": 1,
+  "pagesNoneBySection": {
+   "coming-soon": 1
+  },
+  "pagesNoneSamples": [
+   "https://vyotish.com/coming-soon/"
+  ],
+  "types": {
+   "WebPage": 714,
+   "BreadcrumbList": 408,
+   "Article": 48,
+   "ProfilePage": 6,
+   "Service": 6,
+   "Organization": 2,
+   "WebSite": 2,
+   "FAQPage": 2
+  },
+  "bySection": {
+   "home": {
+    "Organization": 2,
+    "WebSite": 2,
+    "FAQPage": 2
+   },
+   "about": {
+    "WebPage": 2
+   },
+   "astrology/hub": {
+    "WebPage": 2
+   },
+   "astrology/item": {
+    "Article": 14,
+    "BreadcrumbList": 14,
+    "WebPage": 2
+   },
+   "blog/hub": {
+    "WebPage": 2
+   },
+   "blog/item": {
+    "Article": 34,
+    "BreadcrumbList": 34
+   },
+   "calculators/hub": {
+    "WebPage": 2
+   },
+   "calculators/item": {
+    "WebPage": 46,
+    "BreadcrumbList": 46
+   },
+   "coming-soon": {},
+   "compatibility/hub": {
+    "WebPage": 2,
+    "BreadcrumbList": 2
+   },
+   "compatibility/item": {
+    "WebPage": 156,
+    "BreadcrumbList": 156
+   },
+   "consultations/hub": {
+    "WebPage": 2
+   },
+   "consultations/item": {
+    "ProfilePage": 6,
+    "BreadcrumbList": 6
+   },
+   "contact": {
+    "WebPage": 2
+   },
+   "disclaimer": {
+    "WebPage": 2
+   },
+   "gemstones": {
+    "WebPage": 2
+   },
+   "horoscope/hub": {
+    "WebPage": 2
+   },
+   "horoscope/daily": {
+    "WebPage": 24,
+    "BreadcrumbList": 24
+   },
+   "horoscope/monthly": {
+    "WebPage": 24,
+    "BreadcrumbList": 24
+   },
+   "horoscope/tomorrow": {
+    "WebPage": 24,
+    "BreadcrumbList": 24
+   },
+   "horoscope/weekly": {
+    "WebPage": 24,
+    "BreadcrumbList": 24
+   },
+   "horoscope/yearly": {
+    "WebPage": 24,
+    "BreadcrumbList": 24
+   },
+   "horoscope/yesterday": {
+    "WebPage": 24,
+    "BreadcrumbList": 24
+   },
+   "kundli": {
+    "WebPage": 2
+   },
+   "matching": {
+    "WebPage": 2
+   },
+   "muhurat": {
+    "WebPage": 2
+   },
+   "panchang/hub": {
+    "WebPage": 2
+   },
+   "panchang/item": {
+    "WebPage": 330
+   },
+   "poojan/hub": {
+    "WebPage": 2
+   },
+   "poojan/item": {
+    "Service": 6,
+    "BreadcrumbList": 6
+   },
+   "privacy": {
+    "WebPage": 2
+   },
+   "refund": {
+    "WebPage": 2
+   },
+   "terms": {
+    "WebPage": 2
+   }
+  },
+  "parseErrors": [],
+  "articles": {
+   "n": 48,
+   "authorTypes": {
+    "Organization": 48
+   },
+   "authorNames": {
+    "Team Vyotish": 30,
+    "Vyotish": 14,
+    "Sanjay": 2,
+    "Sagar Waters": 2
+   },
+   "publisher": {
+    "Organization": 48
+   },
+   "withDateModified": 48,
+   "withDatePublished": 48,
+   "withImage": 34,
+   "withWordCount": 0,
+   "mainEntity": {
+    "id": 48
+   },
+   "inLanguage": {
+    "en": 24,
+    "hi": 24
+   },
+   "about": 0,
+   "publishedRange": [
+    "2026-10-14T01:00:00+00:00",
+    "2026-12-02T15:14:47.904076+00:00"
+   ],
+   "sample": {
+    "type": "Article",
+    "id": null,
+    "headline": "Doshas in the Chart — Mangal, Sade Sati, Kaal Sarp and Friends",
+    "datePublished": "2026-12-02T15:11:16.32362+00:00",
+    "dateModified": "2026-12-02T15:11:16.32362+00:00",
+    "authorType": "Organization",
+    "authorName": "Vyotish",
+    "image": 0,
+    "wordCount": null,
+    "publisherType": "Organization",
+    "mainEntityOfPage": "id",
+    "about": 0,
+    "inLanguage": "en",
+    "url": "https://vyotish.com/astrology/learn/doshas-in-the-chart/"
+   }
+  },
+  "breadcrumbs": {
+   "n": 408,
+   "items": {
+    "2": 14,
+    "3": 226,
+    "4": 168
+   },
+   "sections": {
+    "compatibility/item": 156,
+    "calculators/item": 46,
+    "blog/item": 34,
+    "horoscope/daily": 24,
+    "horoscope/monthly": 24,
+    "horoscope/tomorrow": 24,
+    "horoscope/weekly": 24,
+    "horoscope/yearly": 24,
+    "horoscope/yesterday": 24,
+    "astrology/item": 14,
+    "consultations/item": 6,
+    "poojan/item": 6,
+    "compatibility/hub": 2
+   }
+  },
+  "faq": {
+   "n": 2,
+   "questions": {
+    "1": 1,
+    "4": 1
+   },
+   "sections": {
+    "home": 2
+   },
+   "urls": [
+    "https://vyotish.com/",
+    "https://vyotish.com/hi/"
+   ]
+  },
+  "org": {
+   "n": 2,
+   "names": {
+    "Vyotish": 2
+   },
+   "sameAs": {
+    "0": 2
+   },
+   "logo": 0,
+   "url": {
+    "https://vyotish.com/": 1,
+    "https://vyotish.com/hi/": 1
+   },
+   "sections": {
+    "home": 2
+   }
+  },
+  "person": {
+   "n": 0,
+   "names": {},
+   "jobTitle": {},
+   "sameAs": {},
+   "image": 0,
+   "urls": []
+  },
+  "website": {
+   "n": 2,
+   "names": {
+    "Vyotish": 2
+   },
+   "searchAction": 0,
+   "inLanguage": {
+    "(none)": 2
+   },
+   "urls": [
+    "https://vyotish.com/",
+    "https://vyotish.com/hi/"
+   ]
+  },
+  "webPage": {
+   "n": 714,
+   "dateModified": 0,
+   "inLanguage": {
+    "en": 357,
+    "hi": 357
+   },
+   "sections": {
+    "panchang/item": 330,
+    "compatibility/item": 156,
+    "calculators/item": 46,
+    "horoscope/daily": 24,
+    "horoscope/monthly": 24,
+    "horoscope/tomorrow": 24,
+    "horoscope/weekly": 24,
+    "horoscope/yearly": 24,
+    "horoscope/yesterday": 24,
+    "about": 2,
+    "astrology/hub": 2,
+    "astrology/item": 2,
+    "blog/hub": 2,
+    "calculators/hub": 2,
+    "compatibility/hub": 2,
+    "consultations/hub": 2,
+    "contact": 2,
+    "disclaimer": 2,
+    "gemstones": 2,
+    "horoscope/hub": 2,
+    "kundli": 2,
+    "matching": 2,
+    "muhurat": 2,
+    "panchang/hub": 2,
+    "poojan/hub": 2,
+    "privacy": 2,
+    "refund": 2,
+    "terms": 2
+   }
+  },
+  "service": {
+   "n": 6,
+   "list": [
+    {
+     "url": "https://vyotish.com/hi/poojan/griha-pravesh-vastu/",
+     "type": "Service",
+     "name": "Griha Pravesh & Vastu Shanti",
+     "offers": 0,
+     "provider": 1,
+     "price": null
+    },
+    {
+     "url": "https://vyotish.com/hi/poojan/maha-rudrabhishek/",
+     "type": "Service",
+     "name": "Maha Rudrabhishek Pooja",
+     "offers": 0,
+     "provider": 1,
+     "price": null
+    },
+    {
+     "url": "https://vyotish.com/hi/poojan/navagraha-shanti/",
+     "type": "Service",
+     "name": "Navagraha Shanti Pooja",
+     "offers": 0,
+     "provider": 1,
+     "price": null
+    },
+    {
+     "url": "https://vyotish.com/poojan/griha-pravesh-vastu/",
+     "type": "Service",
+     "name": "Griha Pravesh & Vastu Shanti",
+     "offers": 0,
+     "provider": 1,
+     "price": null
+    },
+    {
+     "url": "https://vyotish.com/poojan/maha-rudrabhishek/",
+     "type": "Service",
+     "name": "Maha Rudrabhishek Pooja",
+     "offers": 0,
+     "provider": 1,
+     "price": null
+    },
+    {
+     "url": "https://vyotish.com/poojan/navagraha-shanti/",
+     "type": "Service",
+     "name": "Navagraha Shanti Pooja",
+     "offers": 0,
+     "provider": 1,
+     "price": null
+    }
+   ]
+  },
+  "other": [
+   {
+    "type": "ProfilePage",
+    "id": null,
+    "url": "https://vyotish.com/consultations/ananya-dave/"
+   },
+   {
+    "type": "ProfilePage",
+    "id": null,
+    "url": "https://vyotish.com/consultations/rakesh-mishra/"
+   },
+   {
+    "type": "ProfilePage",
+    "id": null,
+    "url": "https://vyotish.com/consultations/vidyadhar-shastri/"
+   },
+   {
+    "type": "ProfilePage",
+    "id": null,
+    "url": "https://vyotish.com/hi/consultations/ananya-dave/"
+   },
+   {
+    "type": "ProfilePage",
+    "id": null,
+    "url": "https://vyotish.com/hi/consultations/rakesh-mishra/"
+   },
+   {
+    "type": "ProfilePage",
+    "id": null,
+    "url": "https://vyotish.com/hi/consultations/vidyadhar-shastri/"
+   }
+  ]
+ },
+ "links": {
+  "inbound": {
+   "n": 777,
+   "p50": 2,
+   "p90": 389,
+   "max": 461,
+   "min": 0
+  },
+  "orphans": [
+   "/coming-soon/"
+  ],
+  "weak1": 145,
+  "inboundBySection": {
+   "home": {
+    "n": 1,
+    "zero": 0,
+    "median": 389,
+    "min": 389,
+    "max": 389
+   },
+   "about": {
+    "n": 1,
+    "zero": 0,
+    "median": 389,
+    "min": 389,
+    "max": 389
+   },
+   "astrology/hub": {
+    "n": 1,
+    "zero": 0,
+    "median": 389,
+    "min": 389,
+    "max": 389
+   },
+   "astrology/item": {
+    "n": 8,
+    "zero": 0,
+    "median": 389,
+    "min": 2,
+    "max": 389
+   },
+   "blog/hub": {
+    "n": 1,
+    "zero": 0,
+    "median": 389,
+    "min": 389,
+    "max": 389
+   },
+   "calculators/hub": {
+    "n": 1,
+    "zero": 0,
+    "median": 389,
+    "min": 389,
+    "max": 389
+   },
+   "compatibility/hub": {
+    "n": 1,
+    "zero": 0,
+    "median": 389,
+    "min": 389,
+    "max": 389
+   },
+   "consultations/hub": {
+    "n": 1,
+    "zero": 0,
+    "median": 461,
+    "min": 461,
+    "max": 461
+   },
+   "contact": {
+    "n": 1,
+    "zero": 0,
+    "median": 389,
+    "min": 389,
+    "max": 389
+   },
+   "disclaimer": {
+    "n": 1,
+    "zero": 0,
+    "median": 389,
+    "min": 389,
+    "max": 389
+   },
+   "gemstones": {
+    "n": 1,
+    "zero": 0,
+    "median": 389,
+    "min": 389,
+    "max": 389
+   },
+   "horoscope/hub": {
+    "n": 1,
+    "zero": 0,
+    "median": 389,
+    "min": 389,
+    "max": 389
+   },
+   "kundli": {
+    "n": 1,
+    "zero": 0,
+    "median": 389,
+    "min": 389,
+    "max": 389
+   },
+   "matching": {
+    "n": 1,
+    "zero": 0,
+    "median": 389,
+    "min": 389,
+    "max": 389
+   },
+   "muhurat": {
+    "n": 1,
+    "zero": 0,
+    "median": 389,
+    "min": 389,
+    "max": 389
+   },
+   "panchang/hub": {
+    "n": 1,
+    "zero": 0,
+    "median": 389,
+    "min": 389,
+    "max": 389
+   },
+   "poojan/hub": {
+    "n": 1,
+    "zero": 0,
+    "median": 389,
+    "min": 389,
+    "max": 389
+   },
+   "privacy": {
+    "n": 1,
+    "zero": 0,
+    "median": 389,
+    "min": 389,
+    "max": 389
+   },
+   "refund": {
+    "n": 1,
+    "zero": 0,
+    "median": 389,
+    "min": 389,
+    "max": 389
+   },
+   "terms": {
+    "n": 1,
+    "zero": 0,
+    "median": 389,
+    "min": 389,
+    "max": 389
+   },
+   "coming-soon": {
+    "n": 1,
+    "zero": 1,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "horoscope/yesterday": {
+    "n": 12,
+    "zero": 0,
+    "median": 18,
+    "min": 18,
+    "max": 18
+   },
+   "horoscope/daily": {
+    "n": 12,
+    "zero": 0,
+    "median": 389,
+    "min": 389,
+    "max": 389
+   },
+   "horoscope/tomorrow": {
+    "n": 12,
+    "zero": 0,
+    "median": 18,
+    "min": 18,
+    "max": 18
+   },
+   "horoscope/weekly": {
+    "n": 12,
+    "zero": 0,
+    "median": 18,
+    "min": 18,
+    "max": 18
+   },
+   "horoscope/monthly": {
+    "n": 12,
+    "zero": 0,
+    "median": 18,
+    "min": 18,
+    "max": 18
+   },
+   "horoscope/yearly": {
+    "n": 12,
+    "zero": 0,
+    "median": 18,
+    "min": 18,
+    "max": 18
+   },
+   "calculators/item": {
+    "n": 23,
+    "zero": 0,
+    "median": 389,
+    "min": 389,
+    "max": 389
+   },
+   "compatibility/item": {
+    "n": 78,
+    "zero": 0,
+    "median": 1,
+    "min": 1,
+    "max": 2
+   },
+   "consultations/item": {
+    "n": 3,
+    "zero": 0,
+    "median": 2,
+    "min": 2,
+    "max": 2
+   },
+   "poojan/item": {
+    "n": 3,
+    "zero": 0,
+    "median": 389,
+    "min": 389,
+    "max": 389
+   },
+   "panchang/item": {
+    "n": 165,
+    "zero": 0,
+    "median": 2,
+    "min": 2,
+    "max": 389
+   },
+   "blog/item": {
+    "n": 17,
+    "zero": 0,
+    "median": 2,
+    "min": 1,
+    "max": 4
+   }
+  },
+  "topInbound": [
+   [
+    "/blog/category/vedic-astrology-basics/",
+    776
+   ],
+   [
+    "/blog/category/panchang-hindu-calendar/",
+    776
+   ],
+   [
+    "/blog/rss.xml",
+    776
+   ],
+   [
+    "/consultations/",
+    461
+   ],
+   [
+    "/hi/",
+    389
+   ],
+   [
+    "/",
+    389
+   ],
+   [
+    "/horoscope/",
+    389
+   ],
+   [
+    "/horoscope/aries/daily/",
+    389
+   ],
+   [
+    "/horoscope/taurus/daily/",
+    389
+   ],
+   [
+    "/horoscope/gemini/daily/",
+    389
+   ],
+   [
+    "/horoscope/cancer/daily/",
+    389
+   ],
+   [
+    "/horoscope/leo/daily/",
+    389
+   ],
+   [
+    "/horoscope/virgo/daily/",
+    389
+   ],
+   [
+    "/horoscope/libra/daily/",
+    389
+   ],
+   [
+    "/horoscope/scorpio/daily/",
+    389
+   ],
+   [
+    "/horoscope/sagittarius/daily/",
+    389
+   ],
+   [
+    "/horoscope/capricorn/daily/",
+    389
+   ],
+   [
+    "/horoscope/aquarius/daily/",
+    389
+   ],
+   [
+    "/horoscope/pisces/daily/",
+    389
+   ],
+   [
+    "/panchang/",
+    389
+   ],
+   [
+    "/panchang/new-delhi/",
+    389
+   ],
+   [
+    "/panchang/mumbai/",
+    389
+   ],
+   [
+    "/panchang/bengaluru/",
+    389
+   ],
+   [
+    "/panchang/hyderabad/",
+    389
+   ],
+   [
+    "/panchang/chennai/",
+    389
+   ]
+  ],
+  "offSitemapTargets": [
+   {
+    "path": "/blog/category/vedic-astrology-basics/",
+    "count": 776,
+    "sample": "https://vyotish.com/"
+   },
+   {
+    "path": "/blog/category/panchang-hindu-calendar/",
+    "count": 776,
+    "sample": "https://vyotish.com/"
+   },
+   {
+    "path": "/cdn-cgi/l/email-protection/",
+    "count": 13,
+    "sample": "https://vyotish.com/about/"
+   },
+   {
+    "path": "/blog/tag/panchang/",
+    "count": 6,
+    "sample": "https://vyotish.com/blog/choghadiya-abhijit-muhurat-everyday-decisions/"
+   },
+   {
+    "path": "/blog/tag/muhurat/",
+    "count": 4,
+    "sample": "https://vyotish.com/blog/choghadiya-abhijit-muhurat-everyday-decisions/"
+   },
+   {
+    "path": "/blog/category/planetary-transits/",
+    "count": 3,
+    "sample": "https://vyotish.com/blog/"
+   },
+   {
+    "path": "/blog/category/kundli-birth-chart/",
+    "count": 2,
+    "sample": "https://vyotish.com/blog/"
+   },
+   {
+    "path": "/blog/category/dasha-planetary-periods/",
+    "count": 2,
+    "sample": "https://vyotish.com/blog/"
+   },
+   {
+    "path": "/blog/category/nakshatra-astrology/",
+    "count": 2,
+    "sample": "https://vyotish.com/blog/"
+   },
+   {
+    "path": "/blog/category/zodiac-signs-rashis/",
+    "count": 2,
+    "sample": "https://vyotish.com/blog/"
+   },
+   {
+    "path": "/blog/category/marriage-kundli-matching/",
+    "count": 2,
+    "sample": "https://vyotish.com/blog/"
+   },
+   {
+    "path": "/blog/category/vastu-architecture/",
+    "count": 2,
+    "sample": "https://vyotish.com/blog/"
+   },
+   {
+    "path": "/blog/category/hindu-festivals-traditions/",
+    "count": 2,
+    "sample": "https://vyotish.com/blog/"
+   },
+   {
+    "path": "/blog/category/ancient-texts-scriptures/",
+    "count": 2,
+    "sample": "https://vyotish.com/blog/"
+   },
+   {
+    "path": "/blog/tag/choghadiya/",
+    "count": 2,
+    "sample": "https://vyotish.com/blog/choghadiya-abhijit-muhurat-everyday-decisions/"
+   },
+   {
+    "path": "/blog/tag/kundli/",
+    "count": 2,
+    "sample": "https://vyotish.com/blog/demystifying-manglik-dosha/"
+   },
+   {
+    "path": "/blog/tag/rashi/",
+    "count": 2,
+    "sample": "https://vyotish.com/blog/the-twelve-rashis-a-computation-first-introduction/"
+   },
+   {
+    "path": "/blog/category/muhurat-auspicious-timing/",
+    "count": 1,
+    "sample": "https://vyotish.com/blog/"
+   },
+   {
+    "path": "/blog/category/houses-bhava-analysis/",
+    "count": 1,
+    "sample": "https://vyotish.com/blog/"
+   },
+   {
+    "path": "/blog/category/yogas-doshas/",
+    "count": 1,
+    "sample": "https://vyotish.com/blog/"
+   },
+   {
+    "path": "/blog/category/remedies-rituals/",
+    "count": 1,
+    "sample": "https://vyotish.com/blog/"
+   },
+   {
+    "path": "/blog/category/gemstones-astrology/",
+    "count": 1,
+    "sample": "https://vyotish.com/blog/"
+   },
+   {
+    "path": "/blog/category/numerology/",
+    "count": 1,
+    "sample": "https://vyotish.com/blog/"
+   },
+   {
+    "path": "/blog/category/mythology-ancient-stories/",
+    "count": 1,
+    "sample": "https://vyotish.com/blog/"
+   },
+   {
+    "path": "/blog/tag/dosha/",
+    "count": 1,
+    "sample": "https://vyotish.com/blog/demystifying-manglik-dosha/"
+   },
+   {
+    "path": "/blog/tag/manglik/",
+    "count": 1,
+    "sample": "https://vyotish.com/blog/demystifying-manglik-dosha/"
+   },
+   {
+    "path": "/blog/tag/hindu-festival/",
+    "count": 1,
+    "sample": "https://vyotish.com/blog/mathematics-of-makar-sankranti-2/"
+   },
+   {
+    "path": "/blog/tag/tradition/",
+    "count": 1,
+    "sample": "https://vyotish.com/blog/mathematics-of-makar-sankranti-2/"
+   },
+   {
+    "path": "/blog/tag/vedic-basics/",
+    "count": 1,
+    "sample": "https://vyotish.com/blog/the-twelve-rashis-a-computation-first-introduction/"
+   },
+   {
+    "path": "/blog/tag/sunrise/",
+    "count": 1,
+    "sample": "https://vyotish.com/blog/why-the-vedic-day-begins-at-sunrise/"
+   },
+   {
+    "path": "/blog/tag/time-keeping/",
+    "count": 1,
+    "sample": "https://vyotish.com/blog/why-the-vedic-day-begins-at-sunrise/"
+   },
+   {
+    "path": "/hi/blog/category/%E0%A4%B5%E0%A5%88%E0%A4%A6%E0%A4%BF%E0%A4%95-%E0%A4%9C%E0%A5%8D%E0%A4%AF%E0%A5%8B%E0%A4%A4%E0%A4%BF%E0%A4%B7-%E0%A4%95%E0%A5%80-%E0%A4%AE%E0%A5%82%E0%A4%B2-%E0%A4%AC%E0%A4%BE%E0%A4%A4%E0%A5%87%E0%A4%82/",
+    "count": 1,
+    "sample": "https://vyotish.com/hi/blog/"
+   },
+   {
+    "path": "/hi/blog/category/%E0%A4%95%E0%A5%81%E0%A4%82%E0%A4%A1%E0%A4%B2%E0%A5%80-%E0%A4%8F%E0%A4%B5%E0%A4%82-%E0%A4%9C%E0%A4%A8%E0%A5%8D%E0%A4%AE-%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%95%E0%A4%BE/",
+    "count": 1,
+    "sample": "https://vyotish.com/hi/blog/"
+   },
+   {
+    "path": "/hi/blog/category/%E0%A4%AA%E0%A4%82%E0%A4%9A%E0%A4%BE%E0%A4%82%E0%A4%97-%E0%A4%8F%E0%A4%B5%E0%A4%82-%E0%A4%B9%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A5%82-%E0%A4%95%E0%A5%88%E0%A4%B2%E0%A5%87%E0%A4%82%E0%A4%A1%E0%A4%B0/",
+    "count": 1,
+    "sample": "https://vyotish.com/hi/blog/"
+   },
+   {
+    "path": "/hi/blog/category/%E0%A4%AE%E0%A5%81%E0%A4%B9%E0%A5%82%E0%A4%B0%E0%A5%8D%E0%A4%A4-%E0%A4%8F%E0%A4%B5%E0%A4%82-%E0%A4%B6%E0%A5%81%E0%A4%AD-%E0%A4%B8%E0%A4%AE%E0%A4%AF/",
+    "count": 1,
+    "sample": "https://vyotish.com/hi/blog/"
+   },
+   {
+    "path": "/hi/blog/category/%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A4%B9-%E0%A4%97%E0%A5%8B%E0%A4%9A%E0%A4%B0/",
+    "count": 1,
+    "sample": "https://vyotish.com/hi/blog/"
+   },
+   {
+    "path": "/hi/blog/category/%E0%A4%A6%E0%A4%B6%E0%A4%BE-%E0%A4%8F%E0%A4%B5%E0%A4%82-%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A4%B9%E0%A5%8B%E0%A4%82-%E0%A4%95%E0%A4%BE-%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%AD%E0%A4%BE%E0%A4%B5/",
+    "count": 1,
+    "sample": "https://vyotish.com/hi/blog/"
+   },
+   {
+    "path": "/hi/blog/category/%E0%A4%A8%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%A4%E0%A5%8D%E0%A4%B0-%E0%A4%9C%E0%A5%8D%E0%A4%AF%E0%A5%8B%E0%A4%A4%E0%A4%BF%E0%A4%B7/",
+    "count": 1,
+    "sample": "https://vyotish.com/hi/blog/"
+   },
+   {
+    "path": "/hi/blog/category/%E0%A4%B0%E0%A4%BE%E0%A4%B6%E0%A4%BF-%E0%A4%8F%E0%A4%B5%E0%A4%82-%E0%A4%B0%E0%A4%BE%E0%A4%B6%E0%A4%BF%E0%A4%9A%E0%A4%95%E0%A5%8D%E0%A4%B0/",
+    "count": 1,
+    "sample": "https://vyotish.com/hi/blog/"
+   },
+   {
+    "path": "/hi/blog/category/%E0%A4%AD%E0%A4%BE%E0%A4%B5-%E0%A4%8F%E0%A4%B5%E0%A4%82-%E0%A4%AD%E0%A4%BE%E0%A4%B5-%E0%A4%B5%E0%A4%BF%E0%A4%B6%E0%A5%8D%E0%A4%B2%E0%A5%87%E0%A4%B7%E0%A4%A3/",
+    "count": 1,
+    "sample": "https://vyotish.com/hi/blog/"
+   },
+   {
+    "path": "/hi/blog/category/%E0%A4%AF%E0%A5%8B%E0%A4%97-%E0%A4%8F%E0%A4%B5%E0%A4%82-%E0%A4%A6%E0%A5%8B%E0%A4%B7/",
+    "count": 1,
+    "sample": "https://vyotish.com/hi/blog/"
+   },
+   {
+    "path": "/hi/blog/category/%E0%A4%B5%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B9-%E0%A4%8F%E0%A4%B5%E0%A4%82-%E0%A4%95%E0%A5%81%E0%A4%82%E0%A4%A1%E0%A4%B2%E0%A5%80-%E0%A4%AE%E0%A4%BF%E0%A4%B2%E0%A4%BE%E0%A4%A8/",
+    "count": 1,
+    "sample": "https://vyotish.com/hi/blog/"
+   },
+   {
+    "path": "/hi/blog/category/%E0%A4%9C%E0%A5%8D%E0%A4%AF%E0%A5%8B%E0%A4%A4%E0%A4%BF%E0%A4%B7%E0%A5%80%E0%A4%AF-%E0%A4%89%E0%A4%AA%E0%A4%BE%E0%A4%AF-%E0%A4%8F%E0%A4%B5%E0%A4%82-%E0%A4%85%E0%A4%A8%E0%A5%81%E0%A4%B7%E0%A5%8D%E0%A4%A0%E0%A4%BE%E0%A4%A8/",
+    "count": 1,
+    "sample": "https://vyotish.com/hi/blog/"
+   },
+   {
+    "path": "/hi/blog/category/%E0%A4%B5%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%81-%E0%A4%B6%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0-%E0%A4%8F%E0%A4%B5%E0%A4%82-%E0%A4%B5%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%81%E0%A4%95%E0%A4%B2%E0%A4%BE/",
+    "count": 1,
+    "sample": "https://vyotish.com/hi/blog/"
+   },
+   {
+    "path": "/hi/blog/category/%E0%A4%B0%E0%A4%A4%E0%A5%8D%E0%A4%A8-%E0%A4%8F%E0%A4%B5%E0%A4%82-%E0%A4%9C%E0%A5%8D%E0%A4%AF%E0%A5%8B%E0%A4%A4%E0%A4%BF%E0%A4%B7/",
+    "count": 1,
+    "sample": "https://vyotish.com/hi/blog/"
+   },
+   {
+    "path": "/hi/blog/category/%E0%A4%85%E0%A4%82%E0%A4%95-%E0%A4%9C%E0%A5%8D%E0%A4%AF%E0%A5%8B%E0%A4%A4%E0%A4%BF%E0%A4%B7/",
+    "count": 1,
+    "sample": "https://vyotish.com/hi/blog/"
+   },
+   {
+    "path": "/hi/blog/category/%E0%A4%B9%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A5%82-%E0%A4%AA%E0%A4%B0%E0%A5%8D%E0%A4%B5-%E0%A4%8F%E0%A4%B5%E0%A4%82-%E0%A4%AA%E0%A4%B0%E0%A4%82%E0%A4%AA%E0%A4%B0%E0%A4%BE%E0%A4%8F%E0%A4%81/",
+    "count": 1,
+    "sample": "https://vyotish.com/hi/blog/"
+   },
+   {
+    "path": "/hi/blog/category/%E0%A4%AA%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%A3%E0%A4%BF%E0%A4%95-%E0%A4%95%E0%A4%A5%E0%A4%BE%E0%A4%8F%E0%A4%81-%E0%A4%8F%E0%A4%B5%E0%A4%82-%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%9A%E0%A5%80%E0%A4%A8-%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B8%E0%A4%82%E0%A4%97/",
+    "count": 1,
+    "sample": "https://vyotish.com/hi/blog/"
+   },
+   {
+    "path": "/hi/blog/category/%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%9A%E0%A5%80%E0%A4%A8-%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A4%82%E0%A4%A5-%E0%A4%8F%E0%A4%B5%E0%A4%82-%E0%A4%B6%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0/",
+    "count": 1,
+    "sample": "https://vyotish.com/hi/blog/"
+   },
+   {
+    "path": "/blog/tag/astrology/",
+    "count": 1,
+    "sample": "https://vyotish.com/hi/blog/%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A4%B9-%E0%A4%B0%E0%A4%BE%E0%A4%B6%E0%A4%BF%E0%A4%AF%E0%A4%BE%E0%A4%81-%E0%A4%8F%E0%A4%95-%E0%A4%97%E0%A4%A3%E0%A4%A8%E0%A4%BE-%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A5%E0%A4%AE-%E0%A4%AA%E0%A4%B0%E0%A4%BF%E0%A4%9A%E0%A4%AF/"
+   },
+   {
+    "path": "/blog/tag/rashis/",
+    "count": 1,
+    "sample": "https://vyotish.com/hi/blog/%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A4%B9-%E0%A4%B0%E0%A4%BE%E0%A4%B6%E0%A4%BF%E0%A4%AF%E0%A4%BE%E0%A4%81-%E0%A4%8F%E0%A4%95-%E0%A4%97%E0%A4%A3%E0%A4%A8%E0%A4%BE-%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A5%E0%A4%AE-%E0%A4%AA%E0%A4%B0%E0%A4%BF%E0%A4%9A%E0%A4%AF/"
+   },
+   {
+    "path": "/blog/tag/vedic/",
+    "count": 1,
+    "sample": "https://vyotish.com/hi/blog/%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A4%B9-%E0%A4%B0%E0%A4%BE%E0%A4%B6%E0%A4%BF%E0%A4%AF%E0%A4%BE%E0%A4%81-%E0%A4%8F%E0%A4%95-%E0%A4%97%E0%A4%A3%E0%A4%A8%E0%A4%BE-%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A5%E0%A4%AE-%E0%A4%AA%E0%A4%B0%E0%A4%BF%E0%A4%9A%E0%A4%AF/"
+   },
+   {
+    "path": "/blog/tag/zodiac-sign/",
+    "count": 1,
+    "sample": "https://vyotish.com/hi/blog/%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A4%B9-%E0%A4%B0%E0%A4%BE%E0%A4%B6%E0%A4%BF%E0%A4%AF%E0%A4%BE%E0%A4%81-%E0%A4%A4%E0%A4%A4%E0%A5%8D%E0%A4%B5-%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A4%B9-%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%AE%E0%A5%80-%E0%A4%94%E0%A4%B0-%E0%A4%A8%E0%A4%BF%E0%A4%B0%E0%A4%AF%E0%A4%A3-%E0%A4%B5%E0%A4%BF%E0%A4%AD%E0%A4%BE%E0%A4%9C%E0%A4%A8/"
+   }
+  ],
+  "bareRedirectHops": [
+   {
+    "path": "/blog/category/vedic-astrology-basics/",
+    "count": 776,
+    "sample": "https://vyotish.com/"
+   },
+   {
+    "path": "/blog/category/panchang-hindu-calendar/",
+    "count": 776,
+    "sample": "https://vyotish.com/"
+   },
+   {
+    "path": "/consultations/",
+    "count": 388,
+    "sample": "https://vyotish.com/"
+   },
+   {
+    "path": "/horoscope/",
+    "count": 388,
+    "sample": "https://vyotish.com/"
+   },
+   {
+    "path": "/horoscope/aries/daily/",
+    "count": 388,
+    "sample": "https://vyotish.com/"
+   },
+   {
+    "path": "/horoscope/taurus/daily/",
+    "count": 388,
+    "sample": "https://vyotish.com/"
+   },
+   {
+    "path": "/horoscope/gemini/daily/",
+    "count": 388,
+    "sample": "https://vyotish.com/"
+   },
+   {
+    "path": "/horoscope/cancer/daily/",
+    "count": 388,
+    "sample": "https://vyotish.com/"
+   },
+   {
+    "path": "/horoscope/leo/daily/",
+    "count": 388,
+    "sample": "https://vyotish.com/"
+   },
+   {
+    "path": "/horoscope/virgo/daily/",
+    "count": 388,
+    "sample": "https://vyotish.com/"
+   },
+   {
+    "path": "/horoscope/libra/daily/",
+    "count": 388,
+    "sample": "https://vyotish.com/"
+   },
+   {
+    "path": "/horoscope/scorpio/daily/",
+    "count": 388,
+    "sample": "https://vyotish.com/"
+   },
+   {
+    "path": "/horoscope/sagittarius/daily/",
+    "count": 388,
+    "sample": "https://vyotish.com/"
+   },
+   {
+    "path": "/horoscope/capricorn/daily/",
+    "count": 388,
+    "sample": "https://vyotish.com/"
+   },
+   {
+    "path": "/horoscope/aquarius/daily/",
+    "count": 388,
+    "sample": "https://vyotish.com/"
+   },
+   {
+    "path": "/horoscope/pisces/daily/",
+    "count": 388,
+    "sample": "https://vyotish.com/"
+   },
+   {
+    "path": "/panchang/",
+    "count": 388,
+    "sample": "https://vyotish.com/"
+   },
+   {
+    "path": "/panchang/new-delhi/",
+    "count": 388,
+    "sample": "https://vyotish.com/"
+   },
+   {
+    "path": "/panchang/mumbai/",
+    "count": 388,
+    "sample": "https://vyotish.com/"
+   },
+   {
+    "path": "/panchang/bengaluru/",
+    "count": 388,
+    "sample": "https://vyotish.com/"
+   },
+   {
+    "path": "/panchang/hyderabad/",
+    "count": 388,
+    "sample": "https://vyotish.com/"
+   },
+   {
+    "path": "/panchang/chennai/",
+    "count": 388,
+    "sample": "https://vyotish.com/"
+   },
+   {
+    "path": "/panchang/kolkata/",
+    "count": 388,
+    "sample": "https://vyotish.com/"
+   },
+   {
+    "path": "/panchang/pune/",
+    "count": 388,
+    "sample": "https://vyotish.com/"
+   },
+   {
+    "path": "/panchang/ahmedabad/",
+    "count": 388,
+    "sample": "https://vyotish.com/"
+   },
+   {
+    "path": "/muhurat/",
+    "count": 388,
+    "sample": "https://vyotish.com/"
+   },
+   {
+    "path": "/astrology/",
+    "count": 388,
+    "sample": "https://vyotish.com/"
+   },
+   {
+    "path": "/kundli/",
+    "count": 388,
+    "sample": "https://vyotish.com/"
+   },
+   {
+    "path": "/matching/",
+    "count": 388,
+    "sample": "https://vyotish.com/"
+   },
+   {
+    "path": "/compatibility/",
+    "count": 388,
+    "sample": "https://vyotish.com/"
+   }
+  ],
+  "bareHopCount": 649,
+  "withQuery": [],
+  "external": [
+   [
+    "wa.me",
+    34
+   ],
+   [
+    "twitter.com",
+    34
+   ],
+   [
+    "t.me",
+    34
+   ],
+   [
+    "www.facebook.com",
+    34
+   ]
+  ],
+  "extDistinct": 4,
+  "crossLang": {
+   "enToHi": 388,
+   "hiToEn": 1645
+  },
+  "homeLinks": 77
+ },
+ "headers": {
+  "cacheControl": {
+   "public, max-age=0, s-maxage=300, stale-while-revalidate=86400": 631,
+   "public, max-age=0, s-maxage=60, stale-while-revalidate=120": 146
+  },
+  "cacheBySection": {
+   "home": {
+    "s-maxage=60, stale-while-revalidate=120 | \"MISS\"": 2
+   },
+   "about": {
+    "s-maxage=300, stale-while-revalidate=86400 | cf:HIT": 1,
+    "s-maxage=300, stale-while-revalidate=86400 | cf:MISS": 1
+   },
+   "astrology/hub": {
+    "s-maxage=300, stale-while-revalidate=86400 | cf:MISS": 2
+   },
+   "astrology/item": {
+    "s-maxage=300, stale-while-revalidate=86400 | cf:EXPIRED": 7,
+    "s-maxage=300, stale-while-revalidate=86400 | cf:MISS": 7,
+    "s-maxage=300, stale-while-revalidate=86400 | cf:HIT": 2
+   },
+   "blog/hub": {
+    "s-maxage=300, stale-while-revalidate=86400 | cf:EXPIRED": 2
+   },
+   "blog/item": {
+    "s-maxage=300, stale-while-revalidate=86400 | cf:MISS": 32,
+    "s-maxage=300, stale-while-revalidate=86400 | cf:EXPIRED": 2
+   },
+   "calculators/hub": {
+    "s-maxage=300, stale-while-revalidate=86400 | cf:MISS": 2
+   },
+   "calculators/item": {
+    "s-maxage=300, stale-while-revalidate=86400 | cf:MISS": 45,
+    "s-maxage=300, stale-while-revalidate=86400 | cf:EXPIRED": 1
+   },
+   "coming-soon": {
+    "s-maxage=300, stale-while-revalidate=86400 | cf:HIT": 1
+   },
+   "compatibility/hub": {
+    "s-maxage=300, stale-while-revalidate=86400 | cf:MISS": 2
+   },
+   "compatibility/item": {
+    "s-maxage=300, stale-while-revalidate=86400 | cf:MISS": 156
+   },
+   "consultations/hub": {
+    "s-maxage=300, stale-while-revalidate=86400 | cf:MISS": 2
+   },
+   "consultations/item": {
+    "s-maxage=300, stale-while-revalidate=86400 | cf:MISS": 6
+   },
+   "contact": {
+    "s-maxage=300, stale-while-revalidate=86400 | cf:MISS": 2
+   },
+   "disclaimer": {
+    "s-maxage=300, stale-while-revalidate=86400 | cf:MISS": 2
+   },
+   "gemstones": {
+    "s-maxage=300, stale-while-revalidate=86400 | cf:MISS": 2
+   },
+   "horoscope/hub": {
+    "s-maxage=300, stale-while-revalidate=86400 | cf:MISS": 2
+   },
+   "horoscope/daily": {
+    "s-maxage=60, stale-while-revalidate=120 | \"MISS\"": 24
+   },
+   "horoscope/monthly": {
+    "s-maxage=60, stale-while-revalidate=120 | \"MISS\"": 24
+   },
+   "horoscope/tomorrow": {
+    "s-maxage=60, stale-while-revalidate=120 | \"MISS\"": 24
+   },
+   "horoscope/weekly": {
+    "s-maxage=60, stale-while-revalidate=120 | \"MISS\"": 24
+   },
+   "horoscope/yearly": {
+    "s-maxage=60, stale-while-revalidate=120 | \"MISS\"": 24
+   },
+   "horoscope/yesterday": {
+    "s-maxage=60, stale-while-revalidate=120 | \"MISS\"": 24
+   },
+   "kundli": {
+    "s-maxage=300, stale-while-revalidate=86400 | cf:EXPIRED": 1,
+    "s-maxage=300, stale-while-revalidate=86400 | cf:MISS": 1
+   },
+   "matching": {
+    "s-maxage=300, stale-while-revalidate=86400 | cf:MISS": 2
+   },
+   "muhurat": {
+    "s-maxage=300, stale-while-revalidate=86400 | cf:MISS": 2
+   },
+   "panchang/hub": {
+    "s-maxage=300, stale-while-revalidate=86400 | cf:MISS": 2
+   },
+   "panchang/item": {
+    "s-maxage=300, stale-while-revalidate=86400 | cf:MISS": 330
+   },
+   "poojan/hub": {
+    "s-maxage=300, stale-while-revalidate=86400 | cf:MISS": 2
+   },
+   "poojan/item": {
+    "s-maxage=300, stale-while-revalidate=86400 | cf:MISS": 6
+   },
+   "privacy": {
+    "s-maxage=300, stale-while-revalidate=86400 | cf:MISS": 2
+   },
+   "refund": {
+    "s-maxage=300, stale-while-revalidate=86400 | cf:MISS": 2
+   },
+   "terms": {
+    "s-maxage=300, stale-while-revalidate=86400 | cf:MISS": 2
+   }
+  },
+  "serverTiming": {
+   "(none)": 631,
+   "vyotish-edge;desc=\"MISS\"": 146
+  },
+  "cfCacheStatus": {
+   "MISS": 614,
+   "DYNAMIC": 146,
+   "EXPIRED": 13,
+   "HIT": 4
+  },
+  "lastModifiedHeader": 631,
+  "contentType": {
+   "text/html; charset=utf-8": 777
+  }
+ },
+ "perf": {
+  "ttfb": {
+   "n": 777,
+   "p50": 333,
+   "p90": 586,
+   "max": 5310,
+   "min": 54
+  },
+  "bytes": {
+   "n": 777,
+   "p50": 100470,
+   "p90": 105143,
+   "max": 223069,
+   "min": 10522
+  },
+  "bySection": {
+   "home": {
+    "ttfb": {
+     "n": 2,
+     "p50": 825,
+     "p90": 825,
+     "max": 825,
+     "min": 478
+    },
+    "bytes": {
+     "n": 2,
+     "p50": 223069,
+     "p90": 223069,
+     "max": 223069,
+     "min": 215197
+    }
+   },
+   "about": {
+    "ttfb": {
+     "n": 2,
+     "p50": 605,
+     "p90": 605,
+     "max": 605,
+     "min": 243
+    },
+    "bytes": {
+     "n": 2,
+     "p50": 95048,
+     "p90": 95048,
+     "max": 95048,
+     "min": 90996
+    }
+   },
+   "astrology/hub": {
+    "ttfb": {
+     "n": 2,
+     "p50": 455,
+     "p90": 455,
+     "max": 455,
+     "min": 433
+    },
+    "bytes": {
+     "n": 2,
+     "p50": 84600,
+     "p90": 84600,
+     "max": 84600,
+     "min": 80279
+    }
+   },
+   "astrology/item": {
+    "ttfb": {
+     "n": 16,
+     "p50": 109,
+     "p90": 343,
+     "max": 429,
+     "min": 69
+    },
+    "bytes": {
+     "n": 16,
+     "p50": 86184,
+     "p90": 89927,
+     "max": 90357,
+     "min": 82067
+    }
+   },
+   "blog/hub": {
+    "ttfb": {
+     "n": 2,
+     "p50": 92,
+     "p90": 92,
+     "max": 92,
+     "min": 92
+    },
+    "bytes": {
+     "n": 2,
+     "p50": 104230,
+     "p90": 104230,
+     "max": 104230,
+     "min": 100694
+    }
+   },
+   "blog/item": {
+    "ttfb": {
+     "n": 34,
+     "p50": 338,
+     "p90": 531,
+     "max": 797,
+     "min": 71
+    },
+    "bytes": {
+     "n": 34,
+     "p50": 96456,
+     "p90": 101640,
+     "max": 108984,
+     "min": 86224
+    }
+   },
+   "calculators/hub": {
+    "ttfb": {
+     "n": 2,
+     "p50": 304,
+     "p90": 304,
+     "max": 304,
+     "min": 265
+    },
+    "bytes": {
+     "n": 2,
+     "p50": 91372,
+     "p90": 91372,
+     "max": 91372,
+     "min": 86320
+    }
+   },
+   "calculators/item": {
+    "ttfb": {
+     "n": 46,
+     "p50": 302,
+     "p90": 706,
+     "max": 5064,
+     "min": 74
+    },
+    "bytes": {
+     "n": 46,
+     "p50": 95788,
+     "p90": 99996,
+     "max": 103646,
+     "min": 88628
+    }
+   },
+   "coming-soon": {
+    "ttfb": {
+     "n": 1,
+     "p50": 54,
+     "p90": 54,
+     "max": 54,
+     "min": 54
+    },
+    "bytes": {
+     "n": 1,
+     "p50": 10522,
+     "p90": 10522,
+     "max": 10522,
+     "min": 10522
+    }
+   },
+   "compatibility/hub": {
+    "ttfb": {
+     "n": 2,
+     "p50": 578,
+     "p90": 578,
+     "max": 578,
+     "min": 374
+    },
+    "bytes": {
+     "n": 2,
+     "p50": 91673,
+     "p90": 91673,
+     "max": 91673,
+     "min": 87914
+    }
+   },
+   "compatibility/item": {
+    "ttfb": {
+     "n": 156,
+     "p50": 402,
+     "p90": 677,
+     "max": 2623,
+     "min": 246
+    },
+    "bytes": {
+     "n": 156,
+     "p50": 91751,
+     "p90": 92296,
+     "max": 92512,
+     "min": 86639
+    }
+   },
+   "consultations/hub": {
+    "ttfb": {
+     "n": 2,
+     "p50": 403,
+     "p90": 403,
+     "max": 403,
+     "min": 254
+    },
+    "bytes": {
+     "n": 2,
+     "p50": 106929,
+     "p90": 106929,
+     "max": 106929,
+     "min": 102961
+    }
+   },
+   "consultations/item": {
+    "ttfb": {
+     "n": 6,
+     "p50": 890,
+     "p90": 5140,
+     "max": 5140,
+     "min": 269
+    },
+    "bytes": {
+     "n": 6,
+     "p50": 104836,
+     "p90": 104934,
+     "max": 104934,
+     "min": 100835
+    }
+   },
+   "contact": {
+    "ttfb": {
+     "n": 2,
+     "p50": 368,
+     "p90": 368,
+     "max": 368,
+     "min": 273
+    },
+    "bytes": {
+     "n": 2,
+     "p50": 93167,
+     "p90": 93167,
+     "max": 93167,
+     "min": 89382
+    }
+   },
+   "disclaimer": {
+    "ttfb": {
+     "n": 2,
+     "p50": 355,
+     "p90": 355,
+     "max": 355,
+     "min": 301
+    },
+    "bytes": {
+     "n": 2,
+     "p50": 98047,
+     "p90": 98047,
+     "max": 98047,
+     "min": 93815
+    }
+   },
+   "gemstones": {
+    "ttfb": {
+     "n": 2,
+     "p50": 345,
+     "p90": 345,
+     "max": 345,
+     "min": 255
+    },
+    "bytes": {
+     "n": 2,
+     "p50": 82275,
+     "p90": 82275,
+     "max": 82275,
+     "min": 78315
+    }
+   },
+   "horoscope/hub": {
+    "ttfb": {
+     "n": 2,
+     "p50": 480,
+     "p90": 480,
+     "max": 480,
+     "min": 284
+    },
+    "bytes": {
+     "n": 2,
+     "p50": 87151,
+     "p90": 87151,
+     "max": 87151,
+     "min": 83030
+    }
+   },
+   "horoscope/daily": {
+    "ttfb": {
+     "n": 24,
+     "p50": 264,
+     "p90": 538,
+     "max": 5077,
+     "min": 224
+    },
+    "bytes": {
+     "n": 24,
+     "p50": 96672,
+     "p90": 97022,
+     "max": 97105,
+     "min": 92401
+    }
+   },
+   "horoscope/monthly": {
+    "ttfb": {
+     "n": 24,
+     "p50": 269,
+     "p90": 576,
+     "max": 1415,
+     "min": 210
+    },
+    "bytes": {
+     "n": 24,
+     "p50": 99717,
+     "p90": 100065,
+     "max": 100166,
+     "min": 94493
+    }
+   },
+   "horoscope/tomorrow": {
+    "ttfb": {
+     "n": 24,
+     "p50": 259,
+     "p90": 574,
+     "max": 845,
+     "min": 227
+    },
+    "bytes": {
+     "n": 24,
+     "p50": 96752,
+     "p90": 97158,
+     "max": 97211,
+     "min": 92463
+    }
+   },
+   "horoscope/weekly": {
+    "ttfb": {
+     "n": 24,
+     "p50": 258,
+     "p90": 805,
+     "max": 843,
+     "min": 215
+    },
+    "bytes": {
+     "n": 24,
+     "p50": 96408,
+     "p90": 96709,
+     "max": 96777,
+     "min": 92293
+    }
+   },
+   "horoscope/yearly": {
+    "ttfb": {
+     "n": 24,
+     "p50": 260,
+     "p90": 526,
+     "max": 5018,
+     "min": 209
+    },
+    "bytes": {
+     "n": 24,
+     "p50": 108337,
+     "p90": 109158,
+     "max": 109549,
+     "min": 103765
+    }
+   },
+   "horoscope/yesterday": {
+    "ttfb": {
+     "n": 24,
+     "p50": 259,
+     "p90": 581,
+     "max": 824,
+     "min": 215
+    },
+    "bytes": {
+     "n": 24,
+     "p50": 97015,
+     "p90": 97302,
+     "max": 97421,
+     "min": 92673
+    }
+   },
+   "kundli": {
+    "ttfb": {
+     "n": 2,
+     "p50": 129,
+     "p90": 129,
+     "max": 129,
+     "min": 94
+    },
+    "bytes": {
+     "n": 2,
+     "p50": 99801,
+     "p90": 99801,
+     "max": 99801,
+     "min": 95614
+    }
+   },
+   "matching": {
+    "ttfb": {
+     "n": 2,
+     "p50": 339,
+     "p90": 339,
+     "max": 339,
+     "min": 269
+    },
+    "bytes": {
+     "n": 2,
+     "p50": 118076,
+     "p90": 118076,
+     "max": 118076,
+     "min": 114335
+    }
+   },
+   "muhurat": {
+    "ttfb": {
+     "n": 2,
+     "p50": 409,
+     "p90": 409,
+     "max": 409,
+     "min": 393
+    },
+    "bytes": {
+     "n": 2,
+     "p50": 101076,
+     "p90": 101076,
+     "max": 101076,
+     "min": 97035
+    }
+   },
+   "panchang/hub": {
+    "ttfb": {
+     "n": 2,
+     "p50": 347,
+     "p90": 347,
+     "max": 347,
+     "min": 345
+    },
+    "bytes": {
+     "n": 2,
+     "p50": 113427,
+     "p90": 113427,
+     "max": 113427,
+     "min": 109648
+    }
+   },
+   "panchang/item": {
+    "ttfb": {
+     "n": 330,
+     "p50": 319,
+     "p90": 563,
+     "max": 5310,
+     "min": 220
+    },
+    "bytes": {
+     "n": 330,
+     "p50": 105048,
+     "p90": 105156,
+     "max": 105298,
+     "min": 101041
+    }
+   },
+   "poojan/hub": {
+    "ttfb": {
+     "n": 2,
+     "p50": 459,
+     "p90": 459,
+     "max": 459,
+     "min": 278
+    },
+    "bytes": {
+     "n": 2,
+     "p50": 107789,
+     "p90": 107789,
+     "max": 107789,
+     "min": 103832
+    }
+   },
+   "poojan/item": {
+    "ttfb": {
+     "n": 6,
+     "p50": 317,
+     "p90": 607,
+     "max": 607,
+     "min": 255
+    },
+    "bytes": {
+     "n": 6,
+     "p50": 105153,
+     "p90": 105437,
+     "max": 105437,
+     "min": 101203
+    }
+   },
+   "privacy": {
+    "ttfb": {
+     "n": 2,
+     "p50": 355,
+     "p90": 355,
+     "max": 355,
+     "min": 242
+    },
+    "bytes": {
+     "n": 2,
+     "p50": 102690,
+     "p90": 102690,
+     "max": 102690,
+     "min": 98832
+    }
+   },
+   "refund": {
+    "ttfb": {
+     "n": 2,
+     "p50": 586,
+     "p90": 586,
+     "max": 586,
+     "min": 353
+    },
+    "bytes": {
+     "n": 2,
+     "p50": 95899,
+     "p90": 95899,
+     "max": 95899,
+     "min": 91764
+    }
+   },
+   "terms": {
+    "ttfb": {
+     "n": 2,
+     "p50": 275,
+     "p90": 275,
+     "max": 275,
+     "min": 253
+    },
+    "bytes": {
+     "n": 2,
+     "p50": 103536,
+     "p90": 103536,
+     "max": 103536,
+     "min": 99457
+    }
+   }
+  },
+  "largest": [
+   {
+    "url": "https://vyotish.com/",
+    "bytes": 223069
+   },
+   {
+    "url": "https://vyotish.com/hi/",
+    "bytes": 215197
+   },
+   {
+    "url": "https://vyotish.com/matching/",
+    "bytes": 118076
+   },
+   {
+    "url": "https://vyotish.com/hi/matching/",
+    "bytes": 114335
+   },
+   {
+    "url": "https://vyotish.com/panchang/",
+    "bytes": 113427
+   },
+   {
+    "url": "https://vyotish.com/hi/panchang/",
+    "bytes": 109648
+   },
+   {
+    "url": "https://vyotish.com/horoscope/sagittarius/yearly/",
+    "bytes": 109549
+   },
+   {
+    "url": "https://vyotish.com/horoscope/aries/yearly/",
+    "bytes": 109278
+   },
+   {
+    "url": "https://vyotish.com/horoscope/aquarius/yearly/",
+    "bytes": 109158
+   },
+   {
+    "url": "https://vyotish.com/hi/blog/%E0%A4%96%E0%A4%B0%E0%A4%AE%E0%A4%BE%E0%A4%B8-%E0%A4%95%E0%A5%8D%E0%A4%AF%E0%A4%BE-%E0%A4%B9%E0%A5%88-%E0%A4%85%E0%A4%B0%E0%A5%8D%E0%A4%A5-%E0%A4%AE%E0%A4%B9%E0%A4%A4%E0%A5%8D%E0%A4%B5-%E0%A4%B8%E0%A4%AE%E0%A4%AF-%E0%A4%95%E0%A5%8D%E0%A4%AF%E0%A4%BE-%E0%A4%95%E0%A4%B0%E0%A5%87%E0%A4%82-%E0%A4%94%E0%A4%B0-%E0%A4%95%E0%A5%8D%E0%A4%AF%E0%A4%BE-%E0%A4%A8-%E0%A4%95%E0%A4%B0%E0%A5%87%E0%A4%82/",
+    "bytes": 108984
+   },
+   {
+    "url": "https://vyotish.com/horoscope/capricorn/yearly/",
+    "bytes": 108981
+   },
+   {
+    "url": "https://vyotish.com/horoscope/virgo/yearly/",
+    "bytes": 108844
+   }
+  ]
+ }
+}

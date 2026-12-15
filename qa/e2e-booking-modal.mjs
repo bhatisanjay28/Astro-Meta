@@ -104,7 +104,7 @@ await page.route("**/turnstile.js", (route) => route.fulfill({
   await ctxPage.goto(BASE + "/", { waitUntil: "load" });
   await ctxPage.click("[data-open-booking]");
   await ctxPage.fill("#bk-name", "QA Tab Check");
-  const privacy = ctxPage.locator('#consent-check ~ label a[href="/privacy"]');
+  const privacy = ctxPage.locator('#consent-check ~ label a[href="/privacy/"]');
   const target = await privacy.getAttribute("target");
   const rel = (await privacy.getAttribute("rel")) ?? "";
   assert(target === "_blank", "privacy link targets a new tab");

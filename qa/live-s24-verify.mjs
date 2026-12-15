@@ -68,7 +68,7 @@ console.log("5. browser pass — switcher click-through + hi persistence");
   await page.waitForLoadState("load");
   assert(page.url().includes("/hi/kundli"), `EN kundli → click switcher lands /hi/kundli (got ${page.url()})`);
   // navigate via header tab — must stay hi
-  await page.locator('header a[href^="/hi/panchang"]').first().click({ timeout: 10000 });
+  await page.locator('header a[href^="/hi/panchang/"]').first().click({ timeout: 10000 });
   await page.waitForLoadState("load");
   assert(page.url().includes("/hi/panchang"), `hi nav → /hi/panchang (got ${page.url()})`);
   const lang = await page.getAttribute("html", "lang");

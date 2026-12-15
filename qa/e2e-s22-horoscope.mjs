@@ -98,7 +98,7 @@ else fail(`${sweepFail} pages failed the static sweep`);
   assert(hi.includes("आज का राशिफल →"), "hi hub: Hindi CTA");
   assert(en.includes('href="/hi/horoscope/"') || hi.includes('href="/horoscope/"'), "hubs: switcher counterparts");
   assert(await fetchText("/hi/").then((h) => h.includes('id="horoscope"') && h.includes("दैनिक, साप्ताहिक और वार्षिक राशिफल")), "hi home: Hindi widget section present");
-  assert(await fetchText("/hi/").then((h) => h.includes('href="/hi/horoscope/aries/daily"')), "hi home: widget cards link /hi/horoscope");
+  assert(await fetchText("/hi/").then((h) => h.includes('href="/hi/horoscope/aries/daily/"')), "hi home: widget cards link /hi/horoscope");
   // S24 supersedes the S22 phased-rollout note: the whole site is Hindi now,
   // so the "राशिफल अब हिन्दी में उपलब्ध है" banner was removed. Assert its
   // absence plus the surviving honest-replacement signals.

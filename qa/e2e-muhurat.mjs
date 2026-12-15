@@ -56,7 +56,7 @@ try {
   await output.getByText(/Sat,? 21 Nov/).waitFor();
   assert.doesNotMatch(await output.innerText(), /Fri,? 20 Nov|P11|sample rule set/);
   const consult = output.getByRole("link", { name: "Consult", exact: true });
-  assert.equal(await consult.getAttribute("href"), "/consultations");
+  assert.equal(await consult.getAttribute("href"), "/consultations/");
   const invitation = await consult.locator("xpath=..").evaluate((p) => ({
     text: p.textContent,
     previous: p.previousElementSibling?.textContent,
@@ -105,7 +105,7 @@ try {
   assert.doesNotMatch(await output.innerText(), /P11|sample rule set/);
   assert.equal(await page.locator(".finder").evaluate((el) => el.scrollWidth <= el.clientWidth), true);
   const consultHi = output.getByRole("link", { name: "परामर्श लें", exact: true });
-  assert.equal(await consultHi.getAttribute("href"), "/hi/consultations");
+  assert.equal(await consultHi.getAttribute("href"), "/hi/consultations/");
   await Promise.all([page.waitForURL(/\/hi\/consultations\/?$/), consultHi.press("Enter")]);
   console.log("Muhurat Chrome checks passed in English and Hindi.");
 } finally {

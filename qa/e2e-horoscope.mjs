@@ -111,7 +111,11 @@ if (payloadPages > 0 && (await page.locator(".hzs .lucky").count()) > 0) {
   const num = await page.locator(".hzs .lucky .num").textContent();
   assert(!!num && Number(num) >= 1 && Number(num) <= 9, `lucky: number in 1–9 (got ${num})`);
   assert((await page.locator(".hzs .lucky .sw").count()) >= 1, "lucky: colour swatches");
-  assert((await page.locator('.hzs .lucky [lang="hi"]').count()) === 1, "lucky: mantra has lang=hi");
+  // The mantra is Sanskrit: its Devanagari line carries lang="sa-Deva" (horoscope audit).
+  assert(
+    (await page.locator('.hzs .lucky .mantra [lang="sa-Deva"]').count()) === 1,
+    "lucky: mantra has lang=sa-Deva",
+  );
   const why = await page.locator(".hzs .lucky .why").textContent();
   assert(!!why && why.length > 10, "lucky: why line filled");
   assert((await page.locator(".hzs .lucky dd").count()) >= 3, "lucky: direction/deity rows present");

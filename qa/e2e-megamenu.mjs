@@ -101,13 +101,13 @@ await trigger("Astrology").hover();
 await panel("Astrology").waitFor({ state: "visible" });
 await panel("Astrology").getByRole("link", { name: "Free Kundli" }).click();
 await page.waitForLoadState("load");
-t("M7", "sub-link navigates to /kundli", new URL(page.url()).pathname === "/kundli", page.url());
+t("M7", "sub-link navigates to /kundli", new URL(page.url()).pathname === "/kundli/", page.url());
 
 // M8 tab link itself still navigates to the hub
 await open("/");
 await trigger("Blog").click();
 await page.waitForLoadState("load");
-t("M8", "tab label navigates to its hub", new URL(page.url()).pathname === "/blog", page.url());
+t("M8", "tab label navigates to its hub", new URL(page.url()).pathname === "/blog/", page.url());
 
 // M9 keyboard: focus opens immediately; ArrowDown into panel; Escape closes + refocus
 await open("/");
@@ -136,7 +136,7 @@ for (let i = 0; i < 6; i += 1) {
 t("M10", "tabbing out of the item closes the panel", tabOutClosed);
 
 // M11 Gemstones: no dropdown, plain tab
-const gemControls = await page.locator('nav[aria-label="Main Navigation"] a.nav-tab[href="/gemstones"]').getAttribute("aria-controls");
+const gemControls = await page.locator('nav[aria-label="Main Navigation"] a.nav-tab[href="/gemstones/"]').getAttribute("aria-controls");
 t("M11", "Gemstones renders no dropdown", gemControls === null);
 
 // M12 overflow: EVERY panel fits fully inside the viewport — including short
@@ -289,20 +289,20 @@ for (const [width, height, tag] of [[360, 840, "mobile-360"], [768, 1024, "table
   await p.screenshot({ path: resolve(OUT, "shots", `${tag}-accordion-open.png`) });
 
   // tap the tab label → navigates to the hub (chevron is the discloser)
-  await p.locator('#acc-mm-horoscope a[href^="/horoscope/taurus"]').click();
+  await p.locator('#acc-mm-horoscope a[href^="/horoscope/taurus/"]').click();
   await p.waitForLoadState("load");
-  t(`T4-${tag}`, "accordion sub-link navigates", new URL(p.url()).pathname === "/horoscope/taurus/daily", p.url());
+  t(`T4-${tag}`, "accordion sub-link navigates", new URL(p.url()).pathname === "/horoscope/taurus/daily/", p.url());
 
   await p.goto(BASE + "/", { waitUntil: "load" });
   await p.locator("[data-drawer-toggle]").click();
   await p.waitForTimeout(150);
-  const gemRow = p.locator('#mobile-drawer a[href="/gemstones"]');
+  const gemRow = p.locator('#mobile-drawer a[href="/gemstones/"]');
   t(`T5-${tag}`, "Gemstones is a plain link in the drawer", (await gemRow.count()) === 1 && (await p.locator('[data-acc-toggle][aria-label="Gemstones submenu"]').count()) === 0);
 
   // hub navigation via the label itself
-  await p.locator('[data-acc] a[href="/blog"]:visible').first().click();
+  await p.locator('[data-acc] a[href="/blog/"]:visible').first().click();
   await p.waitForLoadState("load");
-  t(`T6-${tag}`, "tab label in drawer navigates to hub", new URL(p.url()).pathname === "/blog", p.url());
+  t(`T6-${tag}`, "tab label in drawer navigates to hub", new URL(p.url()).pathname === "/blog/", p.url());
   await ctx.close();
 }
 

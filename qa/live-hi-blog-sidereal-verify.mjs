@@ -93,7 +93,7 @@ console.log("5. browser pass — HI article visual + cross-switch click");
   assert(tocCount >= 10, `browser: TOC entries (${tocCount})`);
   await page.screenshot({ path: SHOTS + "shot-hi-article.png", fullPage: false });
   // click the language switch to the EN twin
-  const enLink = page.locator('a.lang-link[href^="/blog/sidereal"]').first();
+  const enLink = page.locator('a.lang-link[href^="/blog/sidereal/"]').first();
   await enLink.click({ timeout: 10000 });
   await page.waitForLoadState("load");
   assert(page.url().includes("/blog/sidereal-vs-tropical-zodiac-why-ayanamsha-matters"), `cross-switch lands EN (got ${page.url()})`);

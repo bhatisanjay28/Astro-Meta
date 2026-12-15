@@ -412,6 +412,44 @@ spec + Stitch screens, 4 stories, closeout SUMMARY.md).
 
 ---
 
+## Epic 15 — SEO overhaul (owner directive 2026-12-15) — ✅ SHIPPED & LIVE (10/10 stories)
+
+Owner: *"complete SEO overhaul of https://vyotish.com/ — research, Epic, stories, BMAD review,
+then apply everything and deploy in production."* Plan: [seo-overhaul.md](seo-overhaul.md) with
+stories [S33–S37](seo-overhaul-stories-a.md) and [S38–S42](seo-overhaul-stories-b.md). Research
+(five parallel agents, consolidated), baseline and after-release measurement live in
+`qa/seo-2026-12-15/` ([BASELINE.md](../../qa/seo-2026-12-15/BASELINE.md) →
+[AFTER.md](../../qa/seo-2026-12-15/AFTER.md)) and `_bmad-output/seo-overhaul/`.
+**Release:** frontend `dff733c` + follow-up `42c8002` on `main`, Cloudflare Pages production
+deployments `0e3db195` and `740bd975`, both `success` on vyotish.com. Independent code review
+before the commit: approve with fixes, all findings applied.
+
+- **15.1 ✅ S33–S35 links, index control, titles:** every internal route href ends with a slash
+  (`withLang()` normalises before its English early return; `navPath()` for hand-built hrefs); the
+  mega menu no longer links two `noindex` category archives; tag chips are `nofollow`; "Verified
+  scholars", the gemstone certification teaser and the "144 pairings" count are gone; `/coming-soon/`
+  and gemstones are `noindex` and out of the sitemap; `robots.txt` states the AI-crawler policy;
+  titles and descriptions are cut on word/sentence boundaries only, with the brand kept.
+- **15.2 ✅ S36–S37 share cards, icons, manifest, structured data:** ICO + touch icon + manifest
+  icons + 1200×630 cards per language generated from `favicon.svg`; every page emits
+  `og:image*`, `twitter:card`, `og:locale`, `max-image-preview:large`; stable `@id`s for
+  Organization / WebSite / WebPage / Article / Service / ProfilePage; `Service.offers` where a price
+  exists; visible breadcrumb trail on city pages.
+- **15.3 ✅ S38–S39 sitemap, feeds, linking depth:** one shared URL list (`src/lib/sitemap-entries.ts`)
+  drives the XML sitemap (honest `lastmod` only on date-keyed pages) and new HTML sitemaps
+  (`/sitemap/`, `/hi/sitemap/`, linked from the footer); Hindi RSS feed + per-language autodiscovery;
+  every blog post and all 78 compatibility pairs linked from their hubs.
+- **15.4 ✅ S40 content depth:** "About this calculator" blocks on all 46 calculator pages, an
+  "About this panchang" block on city pages, intros on four hubs — EN + HI, engine facts cited.
+- **15.5 ✅ S41–S42 cache headers, gate, runbook:** icons/share cards cached 7 days, loader and
+  manifest 1 day (generated `_headers`); `bun run check:seo` dist gate; owner register and monthly
+  checklist in [seo-runbook.md](../seo-runbook.md); owner-gated rows added to
+  [launch-blockers.md](launch-blockers.md).
+- **Remaining:** owner-gated only (Search Console, Bing/IndexNow, `sameAs`/Wikidata, AI-bot toggle,
+  HSTS preload, link earning, contact mailbox, Hindi DB content, Lighthouse on production).
+
+---
+
 ## Gap log (BMAD review v2 — found missing, now placed)
 
 | # | PRD requirement | Was | Now |
