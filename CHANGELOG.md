@@ -7,6 +7,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Hindi editorial review (recorded 15 December)
+
+- Rewrote the Hindi edition of the Makar Sankranti article and the seven Hindi Learn lessons. The content-only migration went live on 15 December 2026 at 00:55 IST and Cloudflare Pages rebuilt a minute later; the migration file (`bd6f62a`) and the [plan note](docs/plan/hindi-editorial-review.md) were committed the same evening as the record. The production migration tracker does not list it. Story: [hindi-editorial-review.md](docs/plan/hindi-editorial-review.md).
+
 ### SEO overhaul (Epic 15 — S33–S42)
 
 - Released on 15 December 2026: frontend `dff733c` + follow-up `42c8002` on `main`, Cloudflare Pages production deployments `0e3db195` and `740bd975` (both successful, serving vyotish.com). Independent code review before the commit: approve with fixes, all findings applied. Production measurements: [BASELINE.md](qa/seo-2026-12-15/BASELINE.md) → [AFTER.md](qa/seo-2026-12-15/AFTER.md).
