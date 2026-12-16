@@ -7,6 +7,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Backend deploy pipeline retries and verifies (16 December)
+
+- The "Deploy Backend" pipeline failed twice on 15 December (`bd6f62a`) with Cloudflare's catch-all error `10013` after the Worker version had already uploaded, and the deployment was completed by hand through the API. Backend `b2d3161` replaces the single `wrangler deploy` call with `scripts/deploy-worker.ts`: up to four attempts, and after each one the deploy counts as done only when the exact version this run uploaded serves 100 % of traffic — so a call that failed after creating the deployment stays green, and a failure before the upload can never pass as a success. The commit's own pipeline run succeeded. Story: [story-backend-deploy-retry.md](docs/plan/story-backend-deploy-retry.md).
+
 ### Hindi editorial review (recorded 15 December)
 
 - Rewrote the Hindi edition of the Makar Sankranti article and the seven Hindi Learn lessons. The content-only migration went live on 15 December 2026 at 00:55 IST and Cloudflare Pages rebuilt a minute later; the migration file (`bd6f62a`) and the [plan note](docs/plan/hindi-editorial-review.md) were committed the same evening as the record. The production migration tracker does not list it. Story: [hindi-editorial-review.md](docs/plan/hindi-editorial-review.md).
