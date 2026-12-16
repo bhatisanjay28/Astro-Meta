@@ -28,6 +28,12 @@ introduces a dependency.
 | libphonenumber-js | MIT |
 | flag-icons | MIT |
 
+### Copied assets (Astro-Frontend)
+
+| Item | Licence | Attribution / obligation | Used in |
+|------|---------|--------------------------|---------|
+| Tabler Icons — the twelve `zodiac-*` outline icons at tag `v3.59.0` ([github.com/tabler/tabler-icons](https://github.com/tabler/tabler-icons)) | MIT | Copyright (c) 2020-2026 Paweł Kuna. Full licence text kept in the repo at `src/lib/LICENSE-tabler-icons.txt`; the path data is copied into `src/lib/zodiac-icons.ts` | `ZodiacIcon` component — home sign cards, horoscope hub and reading pages, compatibility hub and pair pages (decision D19) |
+
 ## Backend (Astro-Backend)
 
 | Package | Licence |

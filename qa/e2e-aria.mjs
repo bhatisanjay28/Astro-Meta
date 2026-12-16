@@ -25,7 +25,8 @@ const page = await (await browser.newContext({ viewport: { width: 1440, height: 
 for (const path of PAGES) {
   await page.goto(BASE + path, { waitUntil: "load" });
   await page.waitForTimeout(400);
-  await page.addScriptTag({ content: axeSrc });
+  // evaluate (CDP), not addScriptTag — the site CSP blocks inline <script> injection
+  await page.evaluate(axeSrc);
   const violations = await page.evaluate(() =>
     window.axe
       .run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag21a"] } })
@@ -39,7 +40,8 @@ for (const path of PAGES) {
 {
   await page.goto(BASE + "/", { waitUntil: "load" });
   await page.waitForTimeout(300);
-  await page.addScriptTag({ content: axeSrc });
+  // evaluate (CDP), not addScriptTag — the site CSP blocks inline <script> injection
+  await page.evaluate(axeSrc);
   const mismatch = await page.evaluate(() =>
     window.axe
       .run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa"] } })

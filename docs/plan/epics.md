@@ -103,6 +103,14 @@ Status legend: ⬜ todo · 🔄 in progress · ✅ done · 🔶 done with refine
 - **2.6 ✅ Zodiac + planet icon set (PRD §9):** design mandates **Material Symbols**
   (variable font) — adopted per D11 as the icon system (nav, cards, FAQ, forms);
   custom SVG zodiac set not required while D11 governs. ONE swappable font link.
+- **2.6b zodiac icons follow-up (2026-12-16, owner directive — released the same
+  day, frontend `cf5d441`, live on vyotish.com):** the twelve Unicode zodiac glyphs are replaced
+  by the **Tabler Icons zodiac outline set (MIT)**, copied into the frontend and drawn
+  inline by one `ZodiacIcon` component from a single sign list (D19) — no icon library,
+  no extra request. The "custom SVG zodiac set not required" note above is superseded
+  for the twelve signs. Unit tests for the sign list follow in a separate commit,
+  after the owner has seen the result live. See the
+  [BMAD story and review](zodiac-icons.md).
 - **2.3b ✅ polish:** consent-banner stub in Base (honest "no analytics yet" notice,
   localStorage-acknowledged; swap point for the real CMP in 7.2).
 
@@ -465,7 +473,7 @@ before the commit: approve with fixes, all findings applied.
 | G9 | Learn articles (§5.5) | absent | **4.5** |
 | G10 | Tier 2 calculators (§5.7) | absent | **4.6** |
 | G11 | Home 12-sign picker + popular calculators (§6) | absent | **2.5** |
-| G12 | Zodiac/planet icon set (§9) | absent (emoji) | **2.6** |
+| G12 | Zodiac/planet icon set (§9) | absent (emoji) | **2.6** (+ **2.6b** SVG zodiac set, D19) |
 | G13 | Today/Tomorrow quick buttons + festivals-for-day (§5.3) | absent | **3.2b** |
 | G14 | Choghadiya in muhurat today (§5.4); WhatsApp chat (§16); newsletter endpoint; offers-config; consent stub; gemstones setting-wiring | scattered/absent | **3.4b / 7.4 / 5.5 / 5.2 / 2.3b / 5.4** |
 

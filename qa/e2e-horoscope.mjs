@@ -129,7 +129,8 @@ for (const colorScheme of ["light", "dark"]) {
   await page.emulateMedia({ colorScheme });
   for (const path of ["/horoscope/aries/daily/", "/horoscope/aries/yearly/", "/horoscope/libra/monthly/"]) {
     await open(path);
-    await page.addScriptTag({ content: axeSrc });
+    // evaluate (CDP), not addScriptTag — the site CSP blocks inline <script> injection
+    await page.evaluate(axeSrc);
     const violations = await page.evaluate(() =>
       window.axe.run(document, { resultTypes: ["violations"] }),
     );

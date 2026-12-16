@@ -39,7 +39,8 @@ for (const colorScheme of ["light", "dark"]) {
     const isDark = await page.evaluate(() =>
       document.documentElement.classList.contains("dark"),
     );
-    await page.addScriptTag({ content: axeSrc });
+    // evaluate (CDP), not addScriptTag — the site CSP blocks inline <script> injection
+    await page.evaluate(axeSrc);
     const violations = await page.evaluate(() =>
       window.axe
         .run(document, { runOnly: { type: "tag", values: ["wcag2aa"] } })
