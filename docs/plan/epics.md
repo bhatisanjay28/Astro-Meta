@@ -129,6 +129,7 @@ Status legend: ⬜ todo · 🔄 in progress · ✅ done · 🔶 done with refine
 - **3.1b ✅ polish (backend 15e571d, pushed):** write-through `panchang_cache` on
   city-mode reads (hit/miss meta, deterministic payloads) + daily 00:15 UTC Workers Cron
   warm (all cities, chunked) + 7-day prune. Cache-API edge caching of GET responses still ⬜ (optional).
+- **3.1c ✅ follow-up (17 December 2026):** the [Panchang cache-warming heartbeat story](story-panchang-warm-heartbeat.md) moves bulk warming/the seven-day prune to a 05:45 IST backend Bun workflow, leaving the 06:20 IST Worker watchdog. `/health` and watchdog share heartbeat validation. Released in backend `521eb60` and `2355124`, 1,001 tests pass, two production warm runs completed 1,000/1,000 cities, pruning succeeded, heartbeat `stale: false` and city cache-hit timestamps are fresh.
 - **3.2b ✅ polish (PRD §5.3):** GET **/api/v1/festivals?date=** (backend 6ccd7ce, live);
   city panchang pages get Today/Tomorrow **quick buttons**, **festivals/vrats block**
   for the selected day, and Hindu month (primary per 1.9) + Samvat cells. **Monthly

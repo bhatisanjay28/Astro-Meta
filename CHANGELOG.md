@@ -7,6 +7,11 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Panchang cache-warming heartbeat (17 December)
+
+- Restored the daily cache warmer after Worker external-request limits prevented its heartbeat from being written. The backend's Bun-based GitHub Actions workflow warms up to 1,000 population-ordered cities at 05:45 IST and prunes the cache, while the Worker keeps its 06:20 IST watchdog. `/health` and the watchdog share validation of the recorded run. Cache upserts refresh `computed_at` on repeated computations.
+- Owner-requested release `521eb60` and `2355124`: both production deployment and warm workflows succeeded. The final run warmed 1,000/1,000 cities in 69 seconds, pruning succeeded, and `/health` returned `stale: false`. Four sampled city cache hits carried timestamps from the final warm run. Backend 1,001 tests, lint and typecheck passed. [Story 3.1c review and release](docs/plan/story-panchang-warm-heartbeat.md).
+
 ### Local page suites, dist sweep and not-found script policy (17 December)
 
 - The four calculator, birth date/time and place-picker suites run through `bun qa/run-suites.mjs` on the local frontend and loopback-only backend. Set `QA_BASE=https://vyotish.com` to run against production. The runner reports refused API calls and stops its local servers when it finishes.
