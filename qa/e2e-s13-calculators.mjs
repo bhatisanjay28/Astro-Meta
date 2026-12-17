@@ -3,15 +3,15 @@
 // research-verified vectors render (S14-2 shared block renderer: verdict card
 // / chips / detail rows); plus strict WCAG AA contrast (axe) on all three
 // pages in BOTH light and dark mode.
-// Run: bun qa/e2e-s13-calculators.mjs   (preview server on :4321 required;
-// backend must be deployed — pages call the live worker API)
+// Run: bun qa/run-suites.mjs s13   (a local backend and the dev server are started first), or
+//      QA_BASE=https://vyotish.com bun qa/run-suites.mjs s13   (against the live site)
 import { chromium } from "playwright-core";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { gotoPage, watchRefusedApiCalls } from "./suite-page.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const BASE = "http://127.0.0.1:4321";
 const axeSrc = readFileSync(resolve(__dirname, "node_modules/axe-core/axe.min.js"), "utf8");
 
 let failures = 0;
@@ -20,6 +20,7 @@ const evidence = { ran_at: new Date().toISOString(), cases: [], contrast: {} };
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 const page = await context.newPage();
+watchRefusedApiCalls(page);
 
 // S16 made #bf-date/#bf-time hidden DateField inputs — drive the visible
 // segments. Time fields may be 12h (AM/PM buttons) or 24h per data-hour12.
@@ -46,7 +47,7 @@ async function fillTime(page, time) {
 }
 
 async function calc(path, fields) {
-  await page.goto(BASE + path, { waitUntil: "load" });
+  await gotoPage(page, path);
   if (fields.date) await fillDate(page, fields.date);
   if (fields.time) await fillTime(page, fields.time);
   await page.click("form button[type=submit]");
@@ -84,6 +85,9 @@ function check(caseName, result, expectations) {
 const includes = (needle) => (v) => typeof v === "string" && v.includes(needle);
 const has = (needle) => (v) =>
   Array.isArray(v) ? v.some((x) => String(x).includes(needle)) : String(v ?? "").includes(needle);
+// every expectation must hold: written as `has("A") && has("B")` only the last
+// one is ever evaluated
+const all = (...predicates) => (v) => predicates.every((predicate) => predicate(v));
 
 // 1. Moon phase — full-moon instant (published 2025-01-13 22:26 UTC; 22:30 is
 // just past full → waning, chips carry motion, rows carry neighbouring phases)
@@ -92,7 +96,7 @@ check("moon-phase FM 2025-01-13 22:30 UTC", fm, {
   verdict: includes("Full Moon"),
   chips: has("Waning"),
   // neighbouring phases render in display format ("31 Dec 2024, 03:57 am")
-  rows: has("Previous new moon=31 Dec 2024") && has("Next new moon=29 Jan 2025") && has("Next full moon=12 Feb 2025"),
+  rows: all(has("Previous new moon=31 Dec 2024"), has("Next new moon=29 Jan 2025"), has("Next full moon=12 Feb 2025")),
 });
 
 // 2. Moon phase — date-only default (noon UTC) lands in the NM bucket for 2025-06-25
@@ -123,22 +127,22 @@ check("sun-sign 2025-04-15 (post-ingress)", mesha, { verdict: includes("Aries"),
 const master = await calc("/calculators/destiny-number/", { date: "1970-06-19" });
 check("destiny master-33 1970-06-19", master, {
   verdict: includes("6"),
-  chips: has("Mulank 1") && has("Destiny lord Venus") && has("Mulank lord Sun") && has("Master number Yes"),
-  rows: has("Full sum before reduction=33") && has("Master number=Yes"),
+  chips: all(has("Mulank 1"), has("Destiny lord Venus"), has("Mulank lord Sun"), has("Master number Yes")),
+  rows: all(has("Full sum before reduction=33"), has("Master number=Yes")),
 });
 
 // 6. Destiny — plain vectors (Independence Day → 8/Saturn)
 const indep = await calc("/calculators/destiny-number/", { date: "1947-08-15" });
 check("destiny 1947-08-15", indep, {
   verdict: includes("8"),
-  chips: has("Destiny lord Saturn") && has("Mulank 6"),
+  chips: all(has("Destiny lord Saturn"), has("Mulank 6")),
   rows: has("Master number=No"),
 });
 
 // 7. Impossible date — the S16 DateField is the client-side guard: segments
 // can hold 30/02/2025, but the hidden value must not commit an invalid date
 // (server 400 path is covered by the API route tests + live curl).
-await page.goto(BASE + "/calculators/moon-phase/", { waitUntil: "load" });
+await gotoPage(page, "/calculators/moon-phase/");
 await page.fill("#bf-date-dd", "30");
 await page.fill("#bf-date-mm", "02");
 await page.fill("#bf-date-yy", "2025");
@@ -154,7 +158,7 @@ console.log(`${guarded ? "PASS" : "FAIL"}  date input rejects impossible date (v
 for (const colorScheme of ["light", "dark"]) {
   await page.emulateMedia({ colorScheme });
   for (const path of ["/calculators/moon-phase/", "/calculators/sun-sign/", "/calculators/destiny-number/"]) {
-    await page.goto(BASE + path, { waitUntil: "load" });
+    await gotoPage(page, path);
     await page.waitForTimeout(600);
     // evaluate (CDP), not addScriptTag — the site CSP blocks inline <script> injection
     await page.evaluate(axeSrc);

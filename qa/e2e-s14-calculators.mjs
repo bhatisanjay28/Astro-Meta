@@ -3,15 +3,15 @@
 // renderer (B1 verdict card / B2 chips / B4 details) renders correctly on
 // rebuilt + new pages; strict full WCAG AA (axe) on rashi / dasha / lo-shu /
 // transits in BOTH light and dark; responsive screenshots to shots-after/.
-// Run: bun qa/e2e-s14-calculators.mjs   (preview server on :4321 required;
-// backend must be deployed — pages call the live worker API)
+// Run: bun qa/run-suites.mjs s14   (a local backend and the dev server are started first), or
+//      QA_BASE=https://vyotish.com bun qa/run-suites.mjs s14   (against the live site)
 import { chromium } from "playwright-core";
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { gotoPage, watchRefusedApiCalls } from "./suite-page.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const BASE = "http://127.0.0.1:4321";
 const axeSrc = readFileSync(resolve(__dirname, "node_modules/axe-core/axe.min.js"), "utf8");
 const SHOTS = resolve(__dirname, "../_bmad-output/calculators/qa/shots-after");
 mkdirSync(SHOTS, { recursive: true });
@@ -22,9 +22,10 @@ const evidence = { ran_at: new Date().toISOString(), cases: [], contrast: {}, sh
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 const page = await context.newPage();
+watchRefusedApiCalls(page);
 
 async function open(slug) {
-  await page.goto(`${BASE}/calculators/${slug}/`, { waitUntil: "load" });
+  await gotoPage(page, `/calculators/${slug}/`);
   await page.waitForTimeout(400);
   // dismiss the consent banner so it never overlays evidence shots
   const gotit = page.getByRole("button", { name: /Got it/i });
@@ -163,10 +164,12 @@ check("transits table", await result(), {
 });
 
 // 5. mangal-dosha — dedicated route + verdict semantics (QB-05 raw flags;
-// rows carry the raw house numbers, chips carry the Yes/No flags)
+// rows carry the raw house numbers, chips carry the Yes/No flags).
+// The verdict reads "Dosha cancelled" when a cancellation applies and
+// "Manglik" only when the dosha stands (frontend d17863d, 2 December 2026).
 await submitBirth("mangal-dosha", "1992-03-02", "08:15");
 check("mangal-dosha MD2 (cancelled)", await result(), {
-  verdict: (v) => v.includes("Manglik"),
+  verdict: (v) => v === "Dosha cancelled",
   chips: has("Cancellation"),
   rows: has("House from Moon=1"),
 });

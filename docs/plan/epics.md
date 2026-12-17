@@ -346,6 +346,15 @@ blog_read — no-ops unless GA4 is actually loaded, so consent holds by construc
 ⬜ CF Web Analytics, error monitoring, email design (owner accounts)
 
 ## Epic 8 — QA, Performance & Owner Review Gate — 🔶 1/4
+
+- **8.1c ✅ (17 December 2026) — local page suites and script-policy QA:**
+  [BMAD story](story-qa-suites-local-sweep-not-found-policy.md). The four page suites
+  run locally through `bun qa/run-suites.mjs` and on production with `QA_BASE`.
+  The dist sweep validates every built HTML script policy, including the fixed
+  `404.html`, and accepts the project's quoted public blog image addresses.
+  Backend (987 tests), frontend gates (77 tests after the follow-up), both suite runs,
+  sweep and browser proof pass. Released as backend `c75ae4b` and frontend
+  `44d2bae`, followed by the permanent unit test in `9ca74e8`.
 8.1 Test suites green + edge cases ✅ (backend 241/241 → **250/250 across 27 files**
 after /places: engine, routes, admin auth/CRUD/modules, blog public reads, panchang
 cache, headers, rate limiter, places proxy; frontend astro check 0 errors + biome clean;

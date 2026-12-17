@@ -45,6 +45,32 @@ Verify those on production after each release:
 bun qa/seo-2026-12-15/sweep.mjs qa/seo-2026-12-15/evidence/sitemap-after.xml --out evidence/sweep-after.json
 ```
 
+**Page suites and the built-output sweep (added 17 December 2026).** The four page suites
+(`qa/e2e-s13-calculators.mjs`, `qa/e2e-s14-calculators.mjs`, `qa/e2e-s16-datetime.mjs`,
+`qa/e2e-place-picker.mjs`) run with one command, from the meta repository:
+
+```bash
+VYOTISH_BACKEND_DEV_VARS=<settings file> bun qa/run-suites.mjs   # local backend and dev server
+QA_BASE=https://vyotish.com bun qa/run-suites.mjs                # against the live site; starts nothing
+bun qa/run-suites.mjs s13 s16                                    # only the named suites
+```
+
+The local run needs the backend's settings (`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`) in the backend's
+`.env` or in a file outside both repositories named by `VYOTISH_BACKEND_DEV_VARS`; the runner passes that file
+to the backend process only and never reads it. A page on this machine may call the API only from a backend
+that allows loopback origins: the backend's own dev server (`bun run dev` in `backend/`, which allows them),
+not the deployed Worker, which answers the site's own origins only. A suite stops at once, naming the address
+and the cause, when a page does not answer 200 (a stopped server; an address without its trailing slash,
+which the dev server answers 404), and it reports every API call the browser refused, with the browser's
+message.
+
+`bun qa/dist-sweep.mjs`, run from the meta repository after `bun run build` (`DIST=<folder>` for another
+folder), must print `CLEAN` before a push that changes pages. It reports every banned token, and every
+appearance of the storage provider's name outside the blog's public picture addresses in HTML. It also
+checks the script policy of every HTML page in the build: one policy, with `script-src` listing `'self'`,
+`script-src-attr 'none'`, and a hash for each executable inline script — the not-found page included. It is
+not wired into CI, so it has to be run by hand.
+
 ## 2. Owner-gated items
 
 None of these can be done by code alone. Each row says exactly what is needed and what happens next.

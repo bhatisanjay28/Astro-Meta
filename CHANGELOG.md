@@ -7,6 +7,13 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Local page suites, dist sweep and not-found script policy (17 December)
+
+- The four calculator, birth date/time and place-picker suites run through `bun qa/run-suites.mjs` on the local frontend and loopback-only backend. Set `QA_BASE=https://vyotish.com` to run against production. The runner reports refused API calls and stops its local servers when it finishes.
+- `bun qa/dist-sweep.mjs` recognises quoted public blog image addresses from the project's storage bucket and checks script policy and executable inline-script hashes on every built HTML page. The 404 page now receives the same script policy as other static pages.
+- Verification and BMAD review are recorded in [the story](docs/plan/story-qa-suites-local-sweep-not-found-policy.md). All four suites passed locally and on production, the backend passed 987 tests, and the frontend build, unit, type, lint, icon and SEO gates passed. The sweep covered 686 HTML pages and detected all planted policy and storage regressions. A browser confirmed that the new 404 page retains its theme and consent behavior while blocking injected scripts and handlers.
+- Released with owner approval. Backend `c75ae4b` deployed as Worker version `276f5323`, and frontend `44d2bae` deployed to vyotish.com through Pages deployment `f737ce0c`. Both CI runs succeeded. The production 404 browser proof passed once the edge served the new page, and all four production E2E suites passed again. Four permanent policy tests followed in frontend `9ca74e8`, bringing the frontend test suite to 77 passing tests. Its Pages deployment `45dd1709` and CI succeeded, and the final live 404 browser proof passed again.
+
 ### One main landmark on the home page, five QA harness repairs, zodiac icon tests (17 December)
 
 - **Home page — one `main` landmark.** `/` and `/hi/` had two: the page body in `src/components/pages/HomePage.astro` was a second `<main>` inside the layout's, which axe flags under three best-practice rules (found by the icon check of 16 December). The inner element is now a plain `<div>`. The layout record of both pages — 12,191 values over two widths and both themes — is unchanged apart from the tag, the landmark count and one computed style with no visual effect. Story: [story-home-main-landmark-qa-axe.md](docs/plan/story-home-main-landmark-qa-axe.md).

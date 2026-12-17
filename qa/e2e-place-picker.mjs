@@ -4,15 +4,15 @@
 // prefill edit mode (rebind seam); keyboard (Esc×2, Tab-to-×, arrows, Enter);
 // matching field independence; muhurat default; panchang slug navigation;
 // axe wcag2aa light+dark; responsive field shots at 360/768/1024/1440.
-// Run: bun qa/e2e-place-picker.mjs   (preview server on :4321 required;
-// backend must be deployed — pages call the live worker API)
+// Run: bun qa/run-suites.mjs place-picker   (a local backend and the dev server are started first), or
+//      QA_BASE=https://vyotish.com bun qa/run-suites.mjs place-picker   (against the live site)
 import { chromium } from "playwright-core";
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { BASE, gotoPage, watchRefusedApiCalls } from "./suite-page.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const BASE = "http://127.0.0.1:4321";
 const axeSrc = readFileSync(resolve(__dirname, "node_modules/axe-core/axe.min.js"), "utf8");
 const OUT = resolve(__dirname, "../_bmad-output/place-picker/qa");
 mkdirSync(resolve(OUT, "shots"), { recursive: true });
@@ -28,9 +28,10 @@ const t = (id, name, ok, detail = "") => {
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 const page = await context.newPage();
+watchRefusedApiCalls(page);
 
 async function open(path) {
-  await page.goto(BASE + path, { waitUntil: "load" });
+  await gotoPage(page, path);
   await page.waitForTimeout(400);
   const gotit = page.getByRole("button", { name: /Got it/i });
   if (await gotit.isVisible().catch(() => false)) {
@@ -98,7 +99,7 @@ async function typeFree(id, text) {
 }
 
 // ── /kundli — the combined-variant reference surface ─────────────────────────
-await open("/kundli");
+await open("/kundli/");
 await pick("k-place", "New Del");
 let st = await placeState("k-place");
 t("P-01", "select fills roles + selected + × visible + ✓ status",
@@ -144,7 +145,9 @@ t("P-03", "× clears text+state, refocuses input, announces, shows placeholder p
 
 // AC-4: free-text validation on blur + submit block
 await typeFree("k-place", "xyzabc");
-await page.locator("h1").click(); // blur to an element OUTSIDE the field
+// blur to an element OUTSIDE the field. The page's own heading is used, because
+// a dev server adds the Astro toolbar, which brings its own <h1> elements.
+await page.locator("#kundli-title").click();
 await page.waitForTimeout(300);
 st = await placeState("k-place");
 t("P-04", "free text on blur → aria-invalid + 'Please select a city from the list.'",
@@ -159,19 +162,21 @@ await page.locator('form:has(#k-place) button[type="submit"]').click();
 await page.waitForTimeout(500);
 // S18: the shared gate owns submit blocking (capture + stopPropagation) —
 // the free-text place is caught by the GATE (status + summary), and the
-// page's fetch handler never runs, so [data-k-error] stays hidden
+// page's fetch handler never runs, so [data-k-error] stays empty. The element
+// is an empty live region that is always in the page since frontend 1f3832c
+// (3 December 2026); before that it carried `hidden` until the page used it.
 const kBlock = await page.evaluate(() => {
   const status = document.querySelector('form:has(#k-place) [data-place-status]')?.textContent ?? "";
   const summary = document.querySelector('form:has(#k-place) [data-form-errors]')?.textContent ?? "";
   const kErr = document.querySelector("[data-k-error]");
-  return { status, summary, kErrHidden: !kErr || kErr.hidden };
+  return { status, summary, kErrText: kErr?.textContent.trim() ?? "" };
 });
 t("P-05", "kundli submit blocked while field holds free text (gate owns the block)",
-  kBlock.status.includes("place of birth") && kBlock.summary.length > 0 && kBlock.kErrHidden,
+  kBlock.status.includes("place of birth") && kBlock.summary.length > 0 && kBlock.kErrText === "",
   JSON.stringify(kBlock));
 
 // AC-5: keyboard — arrows+Enter, Tab-to-×, Esc×2
-await open("/kundli");
+await open("/kundli/");
 const inp = page.locator("#k-place");
 await inp.click();
 await inp.pressSequentially("Jaipur", { delay: 40 });
@@ -227,7 +232,7 @@ st = await placeState("k-place");
 t("P-07c", "prefilled place replaceable end-to-end", st.selected && st.text.includes("Delh"));
 
 // ── /matching — two independent fields ───────────────────────────────────────
-await open("/matching");
+await open("/matching/");
 await pick("boy-place", "Mumbai");
 await pick("girl-place", "Pune");
 let boy = await placeState("boy-place");
@@ -307,7 +312,7 @@ await page.waitForSelector("[data-calc-result] .verdict-card", { timeout: 20000 
 t("P-11d", "optional calculator still works with no place (regression)", true);
 
 // ── AC-8: locked (readonly) field binds nothing ──────────────────────────────
-await open("/kundli");
+await open("/kundli/");
 await page.evaluate(() => {
   const wrap = document.createElement("div");
   wrap.id = "pp-locked-test";
@@ -330,7 +335,7 @@ await page.evaluate(() => document.getElementById("pp-locked-test").remove());
 let axeFails = 0;
 for (const colorScheme of ["light", "dark"]) {
   await page.emulateMedia({ colorScheme });
-  await open("/kundli");
+  await open("/kundli/");
   await typeFree("k-place", "xyzabc");
   await page.keyboard.press("Tab"); // error state visible
   await page.waitForTimeout(300);
@@ -349,8 +354,8 @@ t("P-13", "axe wcag2aa clean in light + dark (incl. error state)", axeFails === 
 
 // ── responsive field shots — every surface × 360/768/1024/1440 ───────────────
 const surfaces = [
-  ["kundli", "/kundli", "k-place", "pick"],
-  ["matching", "/matching", "boy-place", "pick"],
+  ["kundli", "/kundli/", "k-place", "pick"],
+  ["matching", "/matching/", "boy-place", "pick"],
   ["muhurat", "/muhurat/", "mt-place", "type"], // pick navigates nothing but keep the × state cheap
   ["panchang", "/panchang/", "pl-place", "type"], // a pick would navigate away
   ["home-kundli", "/", "hk-place", "pick"],
@@ -378,8 +383,8 @@ for (const [name, path, id, mode] of surfaces) {
 }
 // full-viewport 360 layout shots with the field selected
 for (const [name, path, id] of [
-  ["kundli", "/kundli", "k-place"],
-  ["matching", "/matching", "boy-place"],
+  ["kundli", "/kundli/", "k-place"],
+  ["matching", "/matching/", "boy-place"],
   ["muhurat", "/muhurat/", "mt-place"],
 ]) {
   await page.setViewportSize({ width: 360, height: 800 });
