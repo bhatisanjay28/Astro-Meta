@@ -498,7 +498,8 @@ if (consultationHasForm > 0) {
 async function axe(label, path, theme) {
   await open(path);
   if (theme === "dark") await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
-  await page.addScriptTag({ content: axeSrc });
+  // evaluate (CDP), not addScriptTag — the site CSP blocks inline <script> injection
+  await page.evaluate(axeSrc);
   const res = await page.evaluate(() => axe.run(document, { runOnly: { type: "tag", values: ["wcag2aa"] } }));
   const vios = res.violations.map((v) => `${v.id}(${v.nodes.length})`).join(", ");
   t(label, `axe wcag2aa ${path} ${theme}`, res.violations.length === 0, vios || "clean");

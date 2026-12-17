@@ -1,7 +1,8 @@
 // Visitor-facing copy sweep (S19 gate, reused per push — S24 additions).
 // Scans every public dist file (HTML + JS chunks; /admin and /access excluded
 // — authed surfaces, not visitor copy) for internal/dev tokens that must never
-// reach a visitor. Pattern set = the S19 QA-REPORT list + S24 build terms.
+// reach a visitor. Pattern set = the S19 QA-REPORT list + S24 build terms + the D19
+// zodiac glyph.
 // Story-id/i18n-symbol patterns apply to HTML only: minified _astro chunks
 // legally contain tokens like "S24" as mangled identifiers, not visitor copy.
 // Run: bun qa/dist-sweep.mjs   (dist must be built; pass DIST to override)
@@ -16,6 +17,9 @@ const REVIEW_PATTERNS = [
   [/research\s*§|अनुसंधान\s*§|शोध\s*§/gi, "internal research section"],
   [/ज्योतिषी की समीक्षा बाकी|ज्योतिषी-समीक्षित नहीं/gu, "Hindi editorial review"],
 ];
+// The signs are drawn by ZodiacIcon (D19): a Unicode zodiac glyph in the build means
+// one came back — in page copy or in a compiled string.
+const ZODIAC_PATTERNS = [[/[\u2648-\u2653]/gu, "zodiac glyph (U+2648-U+2653)"]];
 
 const HTML_PATTERNS = [
   [/\bEpic \d+/gi, "Epic N"],
@@ -32,6 +36,7 @@ const HTML_PATTERNS = [
   [/Twin proxy|hi-twin|re-export/gi, "twin build term"],
   [/\bi18n\b/g, "i18n token"],
   ...REVIEW_PATTERNS,
+  ...ZODIAC_PATTERNS,
 ];
 // Minified chunks: only tokens that would be a real leak even in compiled code.
 const JS_PATTERNS = [
@@ -40,6 +45,7 @@ const JS_PATTERNS = [
   [/SAMPLE DATA/g, "sample marker"],
   [/admin-authored|admin-managed|publication engine/gi, "admin-authored wording"],
   ...REVIEW_PATTERNS,
+  ...ZODIAC_PATTERNS,
 ];
 
 function* walk(dir) {

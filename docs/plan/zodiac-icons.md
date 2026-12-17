@@ -2,9 +2,11 @@
 
 **Epic:** follow-up to story 2.6 "Zodiac + planet icon set" (PRD §9, gap G12) · **Priority:** P2 · **Effort:** S
 **Status:** ✅ released 2026-12-16 — frontend `cf5d441` pushed to `main` with the owner's
-consent; live on vyotish.com (see "Release" below). The owner has not yet looked at the
-live result; the permanent tests follow in a separate commit after that. Story reviewed
-(APPROVE WITH CHANGES, changes folded in); code review below.
+consent; live on vyotish.com (see "Release" below). The owner confirmed the live result on
+17 December 2026 ("I have seen sign on live site"), which opened the permanent tests; they
+followed the same day in a separate commit, `0d4074f`, released with the home page fix (see
+"Tests (17 December 2026)" below). Story
+reviewed (APPROVE WITH CHANGES, changes folded in); code review below.
 
 ## Description
 
@@ -202,10 +204,12 @@ owner's choice on 16 December 2026, when asked how to handle the tests for this 
   `qa/e2e-s22-horoscope.mjs` and `qa/e2e-zc-compatibility.mjs` already do. The code review
   found the same line in `qa/e2e-horoscope.mjs`, which acceptance criterion 10 names: its
   accessibility step had never run on a server that sends the policy. It is repaired the
-  same way. Five other scripts still carry the line and are left for a separate QA
-  clean-up, because they have nothing to do with this story:
+  same way. Five other scripts carried the same line —
   `qa/e2e-s13-calculators.mjs`, `qa/e2e-s14-calculators.mjs`, `qa/e2e-s16-datetime.mjs`,
-  `qa/e2e-place-picker.mjs` and `qa/crawl.mjs`.
+  `qa/e2e-place-picker.mjs` and `qa/crawl.mjs`. They have nothing to do with this story
+  and were repaired the next day in their own story,
+  `story-home-main-landmark-qa-axe.md`, together with the second `<main>` on the home page
+  that the dev-server run of the icon check brought to light.
 
 ## Risks
 
@@ -338,13 +342,104 @@ its icons, until 23:32:18 (`EXPIRED`). The first sweep (23:32–23:35) met the s
 `/horoscope/` and failed that one page; that run's output was not kept, so the passing
 second run, a minute later, is the sweep on record (`release-live-sweep.log`, 306 pages).
 
+## Tests (17 December 2026)
+
+The owner confirmed the live result the next day ("I have seen sign on live site"), which
+opened the tests planned above. None of them is in `src/`: a visitor receives exactly the same
+pages, and the committed icon list and licence file are byte for byte what `cf5d441` holds.
+
+**What was added**
+
+| Piece | Where | What it does |
+|-------|-------|--------------|
+| Unit test | `frontend/scripts/zodiac-icons.test.ts`, run with `bun test scripts` in `frontend/` | Seven tests on the sign list and its resolver: every sign resolves by slug, Sanskrit and Western name; letter case and surrounding spaces do not matter; unknown, empty, `null`, `undefined` and non-string input give `undefined`; the list is the owner's list in wheel order; each entry names its upstream icon and carries clean path data; twelve distinct drawings; a SHA-256 digest per sign pins the path data to what was checked against Tabler Icons v3.59.0 (the one-liner that recomputes a digest is in the file) |
+| Build gate | `frontend/scripts/check-zodiac-icons.ts`, run with `bun run check:icons` after `bun run build` | Two halves. *Source:* no U+2648–U+2653 character in any tracked text file of the frontend repo (`git ls-files`; a file is text by its bytes — no NUL byte in its first 8 KB and valid UTF-8 — so a font or an image is skipped, see the test plan). *Build:* on every public HTML page in `dist` (`admin/` and `access/` left out), each SVG with the `zodiac-icon` class is as the component draws it — `aria-hidden="true"`, `fill="none"`, `stroke="currentColor"`, `stroke-width="2"`, round caps and joins, the `viewBox="0 0 24 24"`, equal numeric width and height at the size its page family draws (22 px on the pair pages and the compatibility hubs, 20 px on the horoscope hubs), whatever order the attributes come in — self-contained (no `href` or `url(` anywhere in it, and nothing inside it but its path elements) and it draws exactly one sign's path data; the four hubs (`/horoscope/`, `/hi/horoscope/`, `/compatibility/`, `/hi/compatibility/`) exist and draw all twelve signs once; a pair page draws its two signs in URL order, a same-sign pair page exactly one icon, and a pair page that draws nothing fails. Exit 1 on any failure. It stands beside `bun run check:seo` ([runbook](../seo-runbook.md), section 1) and, like it, is not part of `bun run build` |
+| Sweep pattern | `qa/dist-sweep.mjs` | A U+2648–U+2653 character in any public HTML file **or script** of the build is a finding. The pattern joins the S19 and S24 lists |
+| Generator | `frontend/scripts/prepare-zodiac-icons.ts` (moved from the evidence folder) | `bun scripts/prepare-zodiac-icons.ts <folder> <tag> <commit of that tag>` — the same checks of the downloaded upstream files (paths only, wrapper attributes, MIT licence text); writes the list and the licence file, with the tag and commit stamped into the licence notice; formats the list through the repo's formatter before the first byte is written (Biome, by standard input — refuses when the formatter is not installed), so a regenerated file differs from the committed one only where the icon data differ; a missing or malformed tag or commit is a usage error (exit 2, nothing read or written); a tag other than v3.59.0 prints a reminder that the unit test pins v3.59.0 |
+
+**Each piece fails on broken input** (scratch harnesses and logs in `qa/evidence/zodiac-icons/`,
+gitignored):
+
+- *Unit test* (`unit-mutation.log`): 8 of 8 broken lists caught — two signs' paths swapped, one
+  digit of a path altered, a path dropped, a Sanskrit or a Western name changed, two entries
+  swapped, an entry dropped, an upstream icon name changed. The list file is restored after each
+  case and the test passes again.
+- *Build gate* (`gate-mutation-17-12.log`; the first run of the nine original cases is in
+  `gate-mutation.log`): **28 of 28 broken cases caught, 2 controls stay green** — wrong order on a
+  pair page (English and Hindi); the first sign twice; one of two signs; a pair page that draws
+  nothing; two icons, and no icon, on the same-sign pair page; an icon that loses its class; the
+  English hub, the Hindi horoscope hub and the Hindi compatibility hub drawing the wrong set; a
+  hub with no icons ("not in dist/ or draws no sign"); `aria-hidden` false or removed; a fill, and
+  no fill; another viewBox; a fixed stroke colour; another stroke width; square caps; mitred
+  joins; not square; no width; altered path data (two failures); `<use>`, `<image>` and a
+  `url()` inside an icon; a glyph in a tracked source file. The controls — another SVG on the
+  page that carries an `href`, and an icon whose attributes come in another order — are not
+  flagged. The gate passes again on the untouched build. The second pass of the same day, after
+  the second review, is in `gate-mutation-17-12-d.log`: **44 of 44 broken cases caught, 5 controls
+  stay green** — these cases and the size, child-element, attribute-name and unlisted-extension
+  cases of that review ([story-home-main-landmark-qa-axe.md](story-home-main-landmark-qa-axe.md),
+  "Second review"). The third pass, after the third review, is in `gate-mutation-17-12-e.log`:
+  **45 of 45, 5 controls** — the same cases and a bad value behind an attribute name that begins
+  with a digit ("Third review" in the same story).
+- *Sweep* (`sweep-proof.log`): a glyph in a scratch `page/index.html` and in `_astro/chunk.js`
+  is reported; a clean page and `/admin` are not.
+- *Generator* (`generator-proof-17-12.log`; first run `generator-proof.log`; re-run after the
+  third review, `generator-proof-17-12-e.log`, same result): **10 of 10** — clean
+  upstream files reproduce both committed files byte for byte (`zodiac-icons.ts` sha256
+  `32a57c06…`, licence file `8c60a0f2…`); three dirty copies (a non-path element in an icon, a
+  missing icon file, a licence that is not the MIT text) are refused with nothing written; four
+  malformed command lines are refused with the usage line (exit 2); a missing formatter stops the
+  generator before anything is written (exit 1); another tag and commit give the same path data
+  and exactly one changed line in each file — the list's version line and the licence's
+  `Version:` line — with the reminder that the unit test pins v3.59.0.
+
+**Found while moving the generator.** Its raw output was not the committed file: the committed
+list had been shaped by the repo's formatter (Biome wraps a long `paths` array one path per
+line). The formatter step is now part of the generator, and the proof compares against the
+committed blobs. The code review then asked for two changes to it (below): the version comes
+from the command line, and the list is formatted before it is written rather than after.
+
+**Verification (17 December 2026)**
+
+| Check | Result |
+|-------|--------|
+| `bun test scripts` | 73 pass, 0 fail — 66 before, plus the seven new tests (168 assertions; the file run alone: `unit-single-file-17-12.log`) |
+| `bun run check:icons` on the build of that day | passed: 249 tracked text files, 0 glyphs (the three new scripts were not tracked yet); 686 public HTML pages, 160 with icons, 336 icons, 4 of 4 hubs |
+| `bun run check:icons` on the build of the release, after the second review | passed: 255 tracked text files, 0 glyphs — six more than the line above, the files the byte rule reads that the extension list did not; same 686 / 160 / 336 / 4 of 4 |
+| `bun run check:icons` as the last step before the push, on the staged tree | passed: **258 tracked text files, 0 glyphs** — the three new scripts count now that they are tracked; same 686 / 160 / 336 / 4 of 4 |
+| `qa/dist-sweep.mjs` on the same build | 733 files swept, 0 glyph findings; still the 36 `[Supabase]` findings of 16 December |
+| `bun run lint`, `bun run check`, `bun run build`, `bun run check:seo`, `bun scripts/check-links.ts --build` | lint 20 warnings + 4 infos and check 0 errors (both as on 16 December); build exit 0; SEO gate passed with the same 320 warnings; 776 sitemap URLs checked, exit 0 |
+| Icon check with axe on the dev server (`verify-icons.mjs`) | 352 ok, 0 fail. The four failures of 16 December were the home page's second `<main>`, fixed in [story-home-main-landmark-qa-axe.md](story-home-main-landmark-qa-axe.md) |
+
+**Released (17 December 2026).** Frontend `0d4074f` on `main`, pushed at 08:10 IST with `0d01d35`
+(the home page fix, [story-home-main-landmark-qa-axe.md](story-home-main-landmark-qa-axe.md));
+Cloudflare Pages production deployment `75868a4f`, successful; the frontend CI run for the commit
+succeeded. On the live site afterwards: the release sweep passes on **306 of 306 pages**
+(2,232 icons, 0 glyphs) and `verify-icons.mjs` on **352 checks, 0 fail** — eleven places, both
+themes, axe included. The evidence is listed in that story's "Release".
+
+**Limits, stated.** The build gate and the sweep read `dist`, so they do not see the
+worker-rendered pages (home, horoscope reading pages, admin). The source half of the gate
+covers their templates; their rendered HTML is checked by `verify-icons.mjs` and the release
+probes. The gate pins the sizes the render sites give today (20 and 22 px); when the design
+changes one, the value in the gate changes with it. The gate reads an attribute only when a space,
+tab or line break comes before its name; one written without is not read, and since every compared
+attribute must be present with its exact value, it fails as a missing one. Neither `bun run check`
+nor `bun run lint` covers `scripts/`, where the gate, the generator and the unit test live — Biome
+is run on those three by hand (`bun x biome check scripts/…`), and the three scripts were checked
+once with `bun x tsc --strict` (`strict-tsc-17-12.log`): 18 complaints remain, each about a name
+or module whose type package is not installed for `scripts/` (`Bun`, `process`, `Buffer`,
+`ImportMeta`, `node:fs`, `node:path`, `node:url`, `bun:test`) — none about the logic of the files.
+Neither the unit tests nor the gate run in CI.
+
 ## Definition of done
 
 - [x] All ten acceptance criteria met and recorded here (table above).
 - [x] Modern Web Guidance check recorded above; the icon check measured each point
       (`aria-hidden`, `flex: none`, `pointer-events: none`, 3:1 contrast in both themes).
 - [x] Code review before the commit, recorded in the Review section.
-- [ ] Owner confirms it works; unit test and sweep pattern added (follow-up commit).
+- [x] Owner confirms it works ("I have seen sign on live site", 17 December 2026); unit test and
+      sweep pattern added and released (`0d4074f`).
 - [x] Frontend committed with consent (`cf5d441`), Astro-Meta docs and pointer updated.
 
 ## Review
@@ -375,10 +470,10 @@ lines and compared the before/after logs. Findings and what was done:
 
 | # | Finding | What was done |
 |---|---------|---------------|
-| 1 MINOR | The CSP harness repair left the same `addScriptTag` line in `qa/e2e-horoscope.mjs` — which criterion 10 names, so its accessibility step had never run on a server that sends the policy — and in five unrelated scripts | `qa/e2e-horoscope.mjs` repaired the same way and re-run: live site (old build) ALL PASS, 72 pages, 0 axe violations; new build on the dev server: 0 axe violations. The five unrelated scripts are listed for a separate QA clean-up (Test plan) |
+| 1 MINOR | The CSP harness repair left the same `addScriptTag` line in `qa/e2e-horoscope.mjs` — which criterion 10 names, so its accessibility step had never run on a server that sends the policy — and in five unrelated scripts | `qa/e2e-horoscope.mjs` repaired the same way and re-run: live site (old build) ALL PASS, 72 pages, 0 axe violations; new build on the dev server: 0 axe violations. The five unrelated scripts are listed for a separate QA clean-up (Test plan) — repaired on 17 December 2026 in `story-home-main-landmark-qa-axe.md` |
 | 2 MINOR | The HTML cost differed between story ("about 3 KB") and changelog ("about 5 KB"); the reviewer's own arithmetic gave about 3.7 KB | The story figure was an estimate and is replaced by the measured one. The measured 5,084 bytes stand: the reviewer's sum leaves out the 1,596 bytes of markup around the thirty-eight `d` attributes (breakdown under "What was built"). The gzip figure was measured, not estimated |
 | 3 NIT | A remark that the dev server sends no CSP | That sentence is in none of the documents (searched). The dev server does send the policy, and nothing relies on it not doing so |
-| 4 NIT | The generator and pre-copy check exist only in the gitignored evidence folder, so the list cannot be regenerated from the repo | By design under "tests after the owner's confirmation": the Test plan now says the script moves to `frontend/scripts/prepare-zodiac-icons.ts` with the test batch |
+| 4 NIT | The generator and pre-copy check exist only in the gitignored evidence folder, so the list cannot be regenerated from the repo | By design under "tests after the owner's confirmation": the Test plan now says the script moves to `frontend/scripts/prepare-zodiac-icons.ts` with the test batch (done 17 December 2026) |
 | advice | Tests to promise: icon attributes asserted in rendered HTML; each sign's own page carries its path data; the same-sign pair page draws one icon | Added to the Test plan |
 | advice | Unknown sign: acceptable as written (renders nothing, warns in development; a slug-union prop type would fight the three-format matching) | No change |
 
@@ -409,3 +504,46 @@ inline code, which breaks that table row for strict parsers — untouched here, 
 separately. The one item the reviewer could not check offline was checked afterwards: on
 GitHub, tag `v3.59.0` of `tabler/tabler-icons` resolves to commit `c703485…`, as the
 licence file says.
+
+### Code review of the tests — 17 December 2026 (independent review agent, before any commit)
+
+**Verdict: APPROVE WITH CHANGES** — the review covered the gate and the generator together with
+the home page fix and the five script repairs of
+[story-home-main-landmark-qa-axe.md](story-home-main-landmark-qa-axe.md), where the findings are
+written out in full. What concerned the tests, and what was done:
+
+| # | Finding | What was done |
+|---|---------|---------------|
+| 1 | The gate compared three of the seven attributes the component writes; a pair page that drew nothing passed; an icon that had lost its class was not counted | All seven attributes compared from a map, in any order; a pair page that draws nothing fails; the pair-page comparison sees an icon that lost its class |
+| 2 | An icon could point at another file or element without the gate seeing it | Every icon is checked for `href`, `url(`, `<use>`, `<image>`, `<script>` and `<foreignObject>` in its opening tag and its children |
+| 3 | The generator carried the Tabler version as constants and did not check its arguments | Tag and commit come from the command line; usage error on anything else (exit 2); reminder when they differ from the version the unit test pins |
+| 4 | The generator formatted the list after writing it, and would have let `bun x` fetch a formatter | Formatted by standard input before the first byte is written; stops when the formatter is not installed (exit 1, nothing written) |
+| 5 | The gate's page address stripped `index.html` loosely | `index.html` is removed only where it is a folder's index. The expression the reviewer proposed for this swallows the slash before the name; applied, the gate failed on the untouched build (`hubs 0/4`) — the look-behind now in the file is the corrected form (`route-regex-debug.log`) |
+
+Each fix was then proven on broken input again: the gate on 28 cases with 2 controls, the
+generator on 10 (numbers and case lists under "Each piece fails on broken input"). Two of the new
+scripts failed Biome's formatter on that pass — `bun run lint` covers `src/` only — and were
+formatted before the proofs were re-run.
+
+**Second review — the six fixes above (17 December 2026, same agent): APPROVE WITH CHANGES.** All
+six confirmed correct; three findings. *Size:* the gate took any square size — it is pinned per
+page family now (pair pages and compatibility hubs 22 px, horoscope hubs 20 px; a page outside
+these families may draw any square size). *Children:* an icon could hold a `<title>`, text or a
+shape — anything left in an icon after its path elements is reported now. *Generator, no action:*
+its two writes are not one step; a crash between them would leave the new list beside the old
+licence, and the next run repairs it. Two gaps found while the fixes were being proven were closed
+at the same time: the source half had skipped six tracked text files whose extensions were not on
+its list (it reads a file's bytes now), and the attribute reader could take the tail of a name
+with a digit for a shorter attribute, hiding a bad value (a name may hold digits now). Each has a
+before/after proof. Written out in the story named above, "Second review". Re-proof: gate 44
+cases with 5 controls, generator 10 of 10.
+
+**Third review — the last three lines (17 December 2026, same agent): APPROVE.** Three lines
+changed after the second review and went back before anything was committed: an attribute name in
+the gate must begin after whitespace (the reviewer's optional remark — a name starting with a
+digit could pass its tail off as a shorter attribute; before/after proof in the story), and two
+strict-type corrections with no behaviour change (`pair?.groups` in the gate; `JSON.stringify` no
+longer handed straight to `map` in the generator). Each line was verified in place and the proofs
+were run again by the reviewer: gate 45 cases with 5 controls, generator 10 of 10. The reviewer
+also named a limit that is not a finding — an attribute written with no space before it is not
+read, and fails as a missing one (under "Limits, stated"). Details in the story, "Third review".

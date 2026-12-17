@@ -163,7 +163,8 @@ for (const path of paths) {
     const isHtml = (await page.content()).includes("<html");
     if (isHtml) {
       try {
-        await page.addScriptTag({ content: axeSrc });
+        // evaluate (CDP), not addScriptTag — the site CSP blocks inline <script> injection
+        await page.evaluate(axeSrc);
         const axe = await page.evaluate(() => {
           const r = window.axe?.run(document, {
             runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
@@ -177,6 +178,9 @@ for (const path of paths) {
             nodes: v.nodes.length,
             sample: (v.nodes[0]?.html ?? "").slice(0, 120),
           }));
+        } else {
+          // fail closed: no result is not a clean result (report.json holds it as an axe-error)
+          rec.axeViolations = [{ id: "axe-error", sample: "axe did not run: window.axe is missing after the injection" }];
         }
       } catch (e) {
         rec.axeViolations = [{ id: "axe-error", sample: String(e).slice(0, 120) }];

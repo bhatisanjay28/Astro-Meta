@@ -14,6 +14,7 @@ bun run lint && bun run check && bun test scripts   # biome, astro check, unit t
 bun run build                                       # blog images + astro build + finalize
 bun scripts/check-links.ts --build                  # every sitemap URL exists in the build
 bun run check:seo                                   # SEO gate on dist/ — must print "SEO gate: passed"
+bun run check:icons                                 # zodiac icon gate — must print "Zodiac icon gate: passed"
 ```
 
 `check:seo` (`scripts/check-seo-dist.ts`) fails the command on: a page without exactly one
@@ -23,6 +24,19 @@ tags / the four icon links / a self-referencing hreflang / the footer sitemap li
 href, JSON-LD that does not parse (or carries `email`, `review`, `aggregateRating`), a `noindex` URL in
 the sitemap, a `lastmod` that is not a date, and a missing or malformed RSS feed. It is deliberately
 not wired into `build`, so a bug in the gate can never block a deploy.
+
+`check:icons` (`scripts/check-zodiac-icons.ts`, [D19](plan/zodiac-icons.md), added 17 December 2026)
+fails the command on a zodiac Unicode glyph (U+2648 to U+2653) in any tracked text file — a file is
+text by its bytes: no NUL byte in its first 8 KB and valid UTF-8 — and on a built page with an icon
+that is not as the sign list has it: path data that belongs to no sign; a missing or altered
+`aria-hidden="true"`, `fill="none"`, `stroke="currentColor"`, `stroke-width="2"`, round caps and
+joins or the 24 × 24 viewBox; an icon that is not square, or not at the size its page family draws
+(22 px on the pair pages and the compatibility hubs, 20 px on the horoscope hubs); a reference to
+another file or element inside an icon (`href`, `url(`), or anything in it besides its paths; a
+pair page that does not draw the signs of its address in that order, or draws nothing; a hub that
+does not draw all twelve once. Like the SEO gate it is not wired into `build`. The home page and
+the horoscope reading pages are worker-rendered, so their icons are not in `dist/`; the probes
+named in [zodiac-icons.md](plan/zodiac-icons.md) cover them on production.
 
 Worker-rendered routes (home, horoscope period pages, panchang place picker) are never in `dist/`.
 Verify those on production after each release:
@@ -102,7 +116,8 @@ views per template, referrers) and the RSS/feed fetch counts in the Pages logs.
 
 ## 5. Monthly checklist
 
-1. Fresh checkout, run the section 1 commands — `check:seo` prints "SEO gate: passed".
+1. Fresh checkout, run the section 1 commands — `check:seo` prints "SEO gate: passed" and
+   `check:icons` prints "Zodiac icon gate: passed".
 2. Search Console: sitemap discovered-URL count equals the live `sitemap.xml` URL count; no new
    "Not indexed" reasons; all Enhancement reports at zero errors.
 3. **Rich Results Test after each release** on the five templates listed above — every item valid.

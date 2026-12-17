@@ -108,9 +108,14 @@ Status legend: ⬜ todo · 🔄 in progress · ✅ done · 🔶 done with refine
   by the **Tabler Icons zodiac outline set (MIT)**, copied into the frontend and drawn
   inline by one `ZodiacIcon` component from a single sign list (D19) — no icon library,
   no extra request. The "custom SVG zodiac set not required" note above is superseded
-  for the twelve signs. Unit tests for the sign list follow in a separate commit,
-  after the owner has seen the result live. See the
-  [BMAD story and review](zodiac-icons.md).
+  for the twelve signs. The owner confirmed the live result on 17 December 2026; the
+  permanent tests (unit test, build gate, sweep pattern, generator in the repo) and two
+  findings left open the day before — a second `<main>` landmark on the home page, and
+  five QA scripts that injected axe against the site's Content Security Policy — were
+  closed the same day (frontend `0d01d35` and `0d4074f`, live on vyotish.com from
+  08:14 IST). See the
+  [BMAD story and review](zodiac-icons.md) and
+  [story-home-main-landmark-qa-axe.md](story-home-main-landmark-qa-axe.md).
 - **2.3b ✅ polish:** consent-banner stub in Base (honest "no analytics yet" notice,
   localStorage-acknowledged; swap point for the real CMP in 7.2).
 

@@ -156,7 +156,8 @@ for (const colorScheme of ["light", "dark"]) {
   for (const path of ["/calculators/moon-phase/", "/calculators/sun-sign/", "/calculators/destiny-number/"]) {
     await page.goto(BASE + path, { waitUntil: "load" });
     await page.waitForTimeout(600);
-    await page.addScriptTag({ content: axeSrc });
+    // evaluate (CDP), not addScriptTag — the site CSP blocks inline <script> injection
+    await page.evaluate(axeSrc);
     const violations = await page.evaluate(() =>
       window.axe
         .run(document, { runOnly: { type: "tag", values: ["wcag2aa"] } })
