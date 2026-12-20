@@ -23,3 +23,7 @@ Astro-Frontend main 974622dc6ccf4eeff6e96f29c35ed3a54c950e14 triggers the existi
 Production code and all three database migrations are now live. Rules, localized pages and report templates remain unpublished pending independent evidence and editorial review; the public navigation gate remains disabled. Plan-upload intake stays disabled until private-file scanning and retention operations are verified. The deployment does not represent approval of any classical rule or real expert credentials.
 
 Production commits were created with GitHub MCP and verified to match the local tested source. The local meta repository pins the actual production backend and frontend commits. GitHub's file-only MCP cannot write remote submodule links; the production report and backup manifest are published separately to the Vastu release branch.
+
+## Public activation
+
+The owner requested public activation. All 14 bilingual information pages are published, Vastu's English/Hindi mega menu is enabled and live, and an illustrated apartment floor plan is displayed on both landing and Residential pages. The scanner/retention workflow passed production tests; plan intake is enabled subject to current scanner heartbeat, explicit consent and a genuine eligible assigned expert. No active rule release or eligible expert exists. See [public launch and source verification](public-launch.md) for the remaining independent attestation and verified upload controls.
