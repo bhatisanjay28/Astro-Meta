@@ -122,7 +122,6 @@ Admin UI fix (frontend 6b7ec97): hidden sections correspond to capabilities, res
 
 Remaining hosted QA and release prerequisites: a separately configured hosted environment, actual Supabase Auth/Storage behavior including trusted malware scanner and retention scheduling, and independent expert/source attestation. No paid resources or production migration are authorized in this follow-up.
 
+## Production rollout — 20 December 2026
 
-### GitHub publication
-
-GitHub MCP published the backend and frontend follow-ups on codex/vastu-service as 67e2ddea1d4cc66f5e1e6c52bcf019a98b16454a and 9873d58c5148328c785c55b755ac4359b5382ba1 respectively. The changed source files and this QA evidence are published. The meta repository's submodule pointers are still on the earlier release because the file-only MCP cannot write Git submodule links. Production migrations remain pending.
+The owner explicitly authorized applying the production migrations and deploying Vastu code. All three migrations and backend/Cloudflare Pages deployments succeeded. The public publication and private upload gates remain off. See the [production rollout evidence](production-rollout.md) and [fresh backup verification](production-backup-verification-manifest.json). This supersedes the earlier pending-migrations status.
