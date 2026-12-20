@@ -557,3 +557,7 @@ deploy approval**.
 Frontend/backend/database workstream split · API & data contracts v1 · commit in the
 owning repo · BMAD-style review before every commit · QA-mindset tests · fix where
 the fix belongs · backend deploys first (additive before breaking) · Bun only.
+
+## E-VASTU — bilingual Vastu service
+
+Local V1–V5 implementation and fixture-backed review complete (backend b651b7f, frontend 01c21b0; 1,012 Bun tests, 47 browser checks, successful Cloudflare build and SEO gate). The [research](../../_bmad-output/vastu/research/recommendation.md), [architecture](../../_bmad-output/vastu/architecture/migration-rollout.md), [UX specification](../../_bmad-output/vastu/design/specification.md), and [implementation story](../../_bmad-output/vastu/implementation/story-v1-v2.md) record the approved phased scope. V6 remains a later milestone for plan geometry, PDF and payment operations. Source review, staging migrations and secure upload operations are prerequisites for publishing the relevant features.
