@@ -73,3 +73,19 @@ Frontend (codex/vastu-service, a781d03 and 01c21b0):
 - src/pages/vastu/upload.astro
 
 Meta: BMAD research, architecture, content, design, implementation story, QA report and screenshots under _bmad-output/vastu; the QA fixture and browser runner under qa; epic roadmap under docs/plan/epics.md.
+
+## Release follow-up — live preflight and local expert QA
+
+The owner authorized production rollout, then explicitly selected skipping paid staging and keeping production migrations pending. No paid branch was created. Supabase project vyotish-dev (live project reference owgszyhxvyomxyxhoeed) is reachable and ACTIVE_HEALTHY. The read-only migration ledger and catalog inspection confirmed:
+
+- Existing consultation schema contains assignee_id, updated_at, is_test, status and other required fields. One non-internal trigger exists. No Vastu tables, vastu_details column, or vastu-plans bucket exist yet.
+- No Supabase development branches are present. The branch cost quoted by Supabase was USD 0.01344/hour; the owner declined this.
+- The backup dashboard redirected to sign-in, so scheduled backup availability and restoration capability remain unverified. No production DDL, DML, or storage changes were performed.
+
+Additional local verification:
+- 1,013 backend tests passed across 62 files, full lint passed (177 files), and backend typecheck passed.
+- Authenticated Hono contract: editor denied eligibility approval, self-credential approval blocked, assignment without property-type eligibility blocked, eligible assignment succeeds, unrelated booking manager cannot read or review the case, reviewer cannot self-approve even when holding the administrator capability, draft report issuance blocked, independent approval succeeds, stale revision rejected, no active release returns unavailable, issued report pins its release, duplicate issuance returns the existing report, authorized report read succeeds and unrelated report read is denied. Audit events verified in the synthetic REST fixture.
+- PostgreSQL WASM role checks: both synthetic anonymous and authenticated roles were granted ordinary table privileges in the isolated fixture. RLS denied direct reads of all 18 Vastu tables and direct insert into the catalog. All three migrations still run successfully with 54 draft rules, no active release, private storage bucket.
+- Backend follow-up commit: 3cbad81. No frontend source changes in this follow-up.
+
+Production release remains pending until a verified backup/restore path and an isolated staging environment are available. Actual Supabase Auth/Storage expert integration and independent classical-source review remain outstanding. Upload and public navigation remain feature-gated. This follow-up does not publish synthetic approvals, enable uploads, or activate a production rule release.

@@ -18,6 +18,23 @@ const tables=await rows("select relname,relrowsecurity from pg_class where relna
 const active=await rows("select release_id from vastu_active_release");
 if(rules.length!==54||tables.some((r:any)=>!r.relrowsecurity)||active[0].release_id!==null)throw new Error("Migration verification failed");
 console.log(`SQL QA: ${rules.length} draft rules; ${tables.length} tables with RLS; no active release.`);
+// Model Supabase's normally granted table privileges to confirm RLS itself
+// denies direct access. Test identities are isolated within this in-memory DB.
+await db.exec("create role qa_anon; create role qa_authenticated; grant usage on schema public to qa_anon, qa_authenticated; grant select, insert, update, delete on all tables in schema public to qa_anon, qa_authenticated;");
+for (const role of ["qa_anon", "qa_authenticated"]) {
+  await db.exec("set role " + role);
+  try {
+    for (const table of tables) {
+      const result=await rows("select count(*)::int as count from public."+table.relname);
+      if(result[0].count!==0)throw new Error(role+" unexpectedly read "+table.relname);
+    }
+    let denied=false;
+    try { await db.exec("insert into public.vastu_property_types(slug,label_en,label_hi) values ('qa-denied','QA','QA')"); }
+    catch(error) { denied=(error as {code?:string}).code==="42501"; }
+    if(!denied)throw new Error(role+" unexpectedly inserted Vastu data");
+  } finally { await db.exec("reset role"); }
+}
+console.log("SQL QA: both unprivileged roles denied direct reads on every Vastu table and insert privilege.");
 const sources=await rows("select * from vastu_sources");
 const properties=await rows("select slug,parent_slug,label_en,label_hi from vastu_property_types where enabled order by sort_order");
 const spaces=await rows("select slug,label_en,label_hi,safety_sensitive from vastu_space_types where enabled order by slug");
