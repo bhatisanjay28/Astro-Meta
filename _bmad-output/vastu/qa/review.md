@@ -89,3 +89,40 @@ Additional local verification:
 - Backend follow-up commit: 3cbad81. No frontend source changes in this follow-up.
 
 Production release remains pending until a verified backup/restore path and an isolated staging environment are available. Actual Supabase Auth/Storage expert integration and independent classical-source review remain outstanding. Upload and public navigation remain feature-gated. This follow-up does not publish synthetic approvals, enable uploads, or activate a production rule release.
+
+## Free backup verification and remaining local QA — 20 December 2026
+
+The connected Supabase account reports the Free plan. The [official backup documentation](https://supabase.com/docs/guides/platform/backups) describes scheduled daily backup access for paid plans and recommends logical exports for Free projects. No paid plan, branch, production restore, or migration was initiated.
+
+A read-only encrypted logical snapshot was captured from public.consultation_requests at 2026-12-20 06:30:47 UTC. It contains all six rows and the table's 25 columns, constraints, indexes, trigger/function definitions, RLS/policy metadata and Vastu storage metadata. No Vastu bucket or objects existed. PostgreSQL encrypted the snapshot using the locally generated RSA OpenPGP public key with AES-256; the private key is protected using Windows current-user DPAPI. The plaintext data never entered Git or tool output.
+
+The private backup and reproducible restore verifier are stored under the current Windows user's LocalAppData/Vyotish/VastuBackup directory. The [sanitized verification manifest](backup-verification-manifest.json) records the digest, exact migration checksums and result. The local PGlite restore reproduced all six rows value-for-value and reapplying all three hardened Vastu migrations preserved every row and left the new nullable field empty. The verified result also contains 54 draft rules, 18 RLS-enabled tables and a private bucket. The snapshot is a scoped affected-table backup, not a full project or off-site backup. Production Foreign-key relations, Auth/Storage services, triggers and recovery downtime were outside the isolated restore. A fresh verified backup is necessary immediately before a future production migration.
+
+Live read-only security and health review:
+- Supabase default table grants include direct privileges for anon, authenticated and service_role. Hardened the two pending schema migrations to explicitly revoke all direct public/anon/authenticated and excessive service-role permissions, then grant service-role CRUD only on the 18 new Vastu tables. Local role checks covered SELECT/INSERT/UPDATE/DELETE/TRUNCATE/REFERENCES/TRIGGER and the independent RLS policy boundary.
+- No storage.objects or storage.buckets policies existed in the live catalog, and the Vastu bucket has not been created. Actual signed URL, scanner and storage deletion operations remain unverified in hosted staging.
+- Health advisor returned no findings. Security advisor reported existing mutable search paths, public pg_trgm, externally executable rls_auto_enable, leaked-password protection disabled, and RLS-without-policies information. Performance advisor reported existing foreign-key/index and policy findings. These concern the pre-existing schema and were not changed. References: [function search path](https://supabase.com/docs/guides/database/database-linter?lint=0011_function_search_path_mutable), [security-definer exposure](https://supabase.com/docs/guides/database/database-linter?lint=0028_anon_security_definer_function_executable), [password protection](https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection).
+- Final production catalog recheck: zero Vastu tables, zero vastu_details column, zero Vastu storage buckets, six consultations. No production schema or data mutation was performed.
+
+| Local verification | Result |
+|---|---|
+| Encrypted snapshot recovery and digest | Passed |
+| All three migrations against restored consultation rows | Passed, every prior value preserved |
+| Supabase-style direct table grants and independent RLS | Passed all 18 tables |
+| Full backend suite | 1,015 passed, zero failed, 62 files |
+| Backend lint/typecheck | Passed |
+| Rule publication contract | Unverified sources, role and stale activation rejected; valid synthetic release and pointer activation passed |
+| Private plan contract | Quarantine, missing clean scan, expiry, unauthorized access denied; scoped signed URL, deletion failure, retry and idempotence passed |
+| Public browser checks | 47/47 passed |
+| Admin browser checks | 16/16 passed with synthetic admin, booking manager and editor roles |
+| Astro typecheck | 220 files, zero errors or warnings, seven existing hints |
+| Cloudflare build / SEO gate | Passed, 263 HTML pages, 404 sitemap URLs, zero SEO failures, 137 short-description warnings |
+
+Admin UI fix (frontend 6b7ec97): hidden sections correspond to capabilities, restricted catalogue calls skipped for booking staff, case changes clear previous details, pending drafts, reports and links, stale asynchronous results guarded. Review used Modern Web Guidance forms and accessible-error-announcement. Browser reproduction: run the isolated fixture and Astro as described above, then bun qa/e2e-vastu-admin.mjs. Backend hardening and tests are committed in 31c35f5.
+
+Remaining hosted QA and release prerequisites: a separately configured hosted environment, actual Supabase Auth/Storage behavior including trusted malware scanner and retention scheduling, and independent expert/source attestation. No paid resources or production migration are authorized in this follow-up.
+
+
+### GitHub publication
+
+GitHub MCP published the backend and frontend follow-ups on codex/vastu-service as 67e2ddea1d4cc66f5e1e6c52bcf019a98b16454a and 9873d58c5148328c785c55b755ac4359b5382ba1 respectively. The changed source files and this QA evidence are published. The meta repository's submodule pointers are still on the earlier release because the file-only MCP cannot write Git submodule links. Production migrations remain pending.

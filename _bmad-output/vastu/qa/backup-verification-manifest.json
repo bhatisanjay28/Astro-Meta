@@ -1,0 +1,37 @@
+{
+  "captured_at": "2026-12-20T06:30:47.690092+00:00",
+  "verified_at": "2026-12-20T06:35:40.596Z",
+  "project": "owgszyhxvyomxyxhoeed",
+  "table": "public.consultation_requests",
+  "sha256": "4aeee022dc5af572fe54e4ca614512e2b999ce48f6cbf37f2d665324fe9a2687",
+  "encrypted_bytes": 3241,
+  "row_count": 6,
+  "columns": 25,
+  "constraints": 7,
+  "storage_buckets": 0,
+  "storage_objects": 0,
+  "preexisting_vastu_tables": 0,
+  "local_restore": "all row values equal",
+  "post_migration": "all pre-existing row values equal; new field null",
+  "drafts": 54,
+  "private_bucket": true,
+  "rls": {
+    "tables": 18,
+    "with_rls": 18
+  },
+  "migrations": [
+    {
+      "name": "20261219190000_vastu_foundation.sql",
+      "sha256": "a147b1248e6e26e0d5421d840cf27919c872eb565c147cb06789a53b695bb487"
+    },
+    {
+      "name": "20261219190100_vastu_service_schema.sql",
+      "sha256": "13cc7403c350211f53a8b7a3cfa42c9f5b65dada8e1c08f1e1b732b585604487"
+    },
+    {
+      "name": "20261219190200_vastu_private_bucket.sql",
+      "sha256": "64ecdf0a056b1643d9c42a3a04e5feb0cdd64a49d7aef46799b9e14ebf7c64c8"
+    }
+  ],
+  "limitations": "Snapshot covers the affected consultation table and Vastu storage metadata only. Local replay includes primary/unique/check constraints; foreign relations, auth, storage service and production trigger execution are outside this isolated restore. Key uses current Windows-user DPAPI."
+}

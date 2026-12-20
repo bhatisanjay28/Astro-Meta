@@ -8,6 +8,8 @@ const modulePath=process.env.VASTU_PGLITE_MODULE;
 if(!modulePath)throw new Error("Set VASTU_PGLITE_MODULE to the locally installed package entry.");
 const {PGlite}=await import(modulePath);
 const db=new PGlite();
+// Match the live Supabase project's default table grants before migrations.
+await db.exec("create role anon; create role authenticated; create role service_role bypassrls; grant usage on schema public to anon, authenticated, service_role; alter default privileges in schema public grant all on tables to anon, authenticated, service_role;");
 await db.exec("create table public.admin_users(user_id uuid primary key); create table public.consultation_requests(id uuid primary key default gen_random_uuid()); create schema storage; create table storage.buckets(id text primary key,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);");
 for(const filename of ["20261219190000_vastu_foundation.sql","20261219190100_vastu_service_schema.sql","20261219190200_vastu_private_bucket.sql"]){
   await db.exec(await Bun.file(new URL(`../backend/supabase/migrations/${filename}`,import.meta.url)).text());
@@ -18,6 +20,12 @@ const tables=await rows("select relname,relrowsecurity from pg_class where relna
 const active=await rows("select release_id from vastu_active_release");
 if(rules.length!==54||tables.some((r:any)=>!r.relrowsecurity)||active[0].release_id!==null)throw new Error("Migration verification failed");
 console.log(`SQL QA: ${rules.length} draft rules; ${tables.length} tables with RLS; no active release.`);
+const grants=await rows("select c.relname, role.name, privilege.name as privilege, has_table_privilege(role.name, c.oid, privilege.name) as granted from pg_class c cross join (values ('anon'),('authenticated'),('service_role')) role(name) cross join (values ('SELECT'),('INSERT'),('UPDATE'),('DELETE'),('TRUNCATE'),('REFERENCES'),('TRIGGER')) privilege(name) where c.relnamespace='public'::regnamespace and c.relkind='r' and c.relname like 'vastu_%'");
+for(const grant of grants){
+  const expected=grant.name==="service_role"&&["SELECT","INSERT","UPDATE","DELETE"].includes(grant.privilege);
+  if(grant.granted!==expected)throw new Error("Unexpected table privilege: "+JSON.stringify(grant));
+}
+console.log("SQL QA: Supabase defaults overridden; backend CRUD only on all 18 tables.");
 // Model Supabase's normally granted table privileges to confirm RLS itself
 // denies direct access. Test identities are isolated within this in-memory DB.
 await db.exec("create role qa_anon; create role qa_authenticated; grant usage on schema public to qa_anon, qa_authenticated; grant select, insert, update, delete on all tables in schema public to qa_anon, qa_authenticated;");
