@@ -55,6 +55,8 @@ const rows = [
     preferred_time: "18:00",
     birth_details: "1995-04-12, Jaipur, 14:32",
     birth_details_consent: true,
+    vastu_details: {property_type:"industrial",property_subtype:"warehouse",lang:"hi",city:"Delhi",purpose:"existing",consultation_mode:"phone"},
+    vastu_plan_uploads: [{id:"fixture-plan",state:"quarantine",mime:"image/png"}],
   },
   {
     kind: "puja",
@@ -436,6 +438,9 @@ console.log("3. drawer: open, read flip, details fields, transitions");
   check("drawer title names the kind + short id", ((await page.locator("#d-title").textContent()) ?? "").includes("Consultation #c1aaaaaa"));
   check("close button gets focus", await page.evaluate(() => document.activeElement?.id === "d-close"));
   await page.waitForSelector("#pane-details .fields", { timeout: 5000 });
+  const vastuDetail=(await page.locator("#pane-details").textContent())??"";
+  check("Vastu subtype and preferred language appear in detail",vastuDetail.includes("warehouse")&&vastuDetail.includes("Preferred language")&&vastuDetail.includes("hi"));
+  check("private plan quarantine state and protected Vastu case link appear",vastuDetail.includes("quarantine (image/png)")&&(await page.locator('#pane-details a[href*="/admin/vastu/?request="]').count())===1);
   check("topic field untruncated", ((await page.locator("#pane-details").textContent()) ?? "").includes("Career & marriage reading"));
   check("birth details present", ((await page.locator("#pane-details").textContent()) ?? "").includes("1995-04-12, Jaipur, 14:32"));
   check("phone chip has a copy affordance", (await page.locator("#pane-details [data-copy]").count()) >= 1);
