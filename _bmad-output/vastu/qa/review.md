@@ -121,3 +121,7 @@ Live read-only security and health review:
 Admin UI fix (frontend 6b7ec97): hidden sections correspond to capabilities, restricted catalogue calls skipped for booking staff, case changes clear previous details, pending drafts, reports and links, stale asynchronous results guarded. Review used Modern Web Guidance forms and accessible-error-announcement. Browser reproduction: run the isolated fixture and Astro as described above, then bun qa/e2e-vastu-admin.mjs. Backend hardening and tests are committed in 31c35f5.
 
 Remaining hosted QA and release prerequisites: a separately configured hosted environment, actual Supabase Auth/Storage behavior including trusted malware scanner and retention scheduling, and independent expert/source attestation. No paid resources or production migration are authorized in this follow-up.
+
+## Production rollout — 20 December 2026
+
+The owner explicitly authorized applying the production migrations and deploying Vastu code. All three migrations and backend/Cloudflare Pages deployments succeeded. The public publication and private upload gates remain off. See the [production rollout evidence](production-rollout.md) and [fresh backup verification](production-backup-verification-manifest.json). This supersedes the earlier pending-migrations status.
