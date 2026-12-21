@@ -80,6 +80,8 @@ async function runAxe(page) {
     poojanLink: [...document.querySelectorAll("#poojan a")].find((a) => a.getAttribute("href")?.endsWith("/poojan/"))?.getAttribute("href"),
     profileLinks: [...document.querySelectorAll("#consultations .section-search-card-link")].map((a) => a.getAttribute("href")),
     bookingButtons: document.querySelectorAll("#consultations [data-open-booking]").length,
+    poojaDetailLinks: [...document.querySelectorAll("#poojan .section-search-card-link")].map((a) => a.getAttribute("href")),
+    poojaBookButtons: document.querySelectorAll("#poojan [data-open-booking]").length,
   }));
   check(home.panels.length === 3 && home.panels.includes("home-calculators") && home.panels.includes("home-consultations") && home.panels.includes("home-poojan"), "home has three section search panels", home.panels.join(", "));
   check(home.calcInputLabel === "Search featured calculators", "home calculator search is labelled as featured", home.calcInputLabel ?? "");
@@ -110,6 +112,29 @@ async function runAxe(page) {
   check(home.poojanLink === "/poojan/", "home poojan catalogue link preserved", home.poojanLink ?? "");
   check(home.profileLinks.length === 3 && home.profileLinks.every((h) => h?.startsWith("/consultations/")), "home astrologer cards expose profile links", home.profileLinks.join(", "));
   check(home.bookingButtons === 3, "home astrologer Request Consultation buttons preserved", String(home.bookingButtons));
+  check(
+    home.poojaDetailLinks.length === 3 &&
+      home.poojaDetailLinks.every((h) => h?.startsWith("/poojan/") && h !== "/poojan/"),
+    "home pooja cards expose pooja detail links",
+    home.poojaDetailLinks.join(", "),
+  );
+  check(home.poojaBookButtons === 3, "home pooja Book Pooja buttons preserved", String(home.poojaBookButtons));
+  await page.locator("#poojan .section-search-card-link").first().hover();
+  const poojaCardHover = await page.evaluate(() => {
+    const a = document.querySelector("#poojan .section-search-card-link");
+    const card = a?.closest("[data-section-item]");
+    const cs = a ? getComputedStyle(a) : null;
+    return {
+      decoration: cs?.textDecorationLine,
+      color: cs?.color,
+      cardCursor: card ? getComputedStyle(card).cursor : null,
+    };
+  });
+  check(
+    poojaCardHover.decoration?.includes("underline") === true,
+    "home pooja card title shows hover state",
+    JSON.stringify(poojaCardHover),
+  );
 
   // Calculators section search
   check((await items(page, "home-calculators").count()) === 8, "home calculators has 8 featured cards");
@@ -177,6 +202,38 @@ async function runAxe(page) {
   await page.locator("#consultations [data-open-booking]").first().click();
   const modalOpen = await page.locator("#booking-modal[open]").count();
   check(modalOpen === 1, "home Request Consultation opens booking modal");
+  await page.keyboard.press("Escape");
+
+  // Pooja card click opens its detail page; Book Pooja still opens the modal.
+  await page.goto(BASE + "/", { waitUntil: "domcontentloaded" });
+  await ready(page);
+  const poojaCard = page.locator("#poojan [data-section-item]").first();
+  const poojaHref = await poojaCard.locator(".section-search-card-link").getAttribute("href");
+  await poojaCard.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(120);
+  const poojaHit = await poojaCard.evaluate((card) => {
+    const p = card.querySelector("p");
+    const r = p.getBoundingClientRect();
+    const el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    return { tag: el?.tagName, href: el?.closest("a")?.getAttribute("href") ?? null, cursor: el ? getComputedStyle(el).cursor : null };
+  });
+  check(
+    poojaHit.tag === "A" && poojaHit.href === poojaHref && poojaHit.cursor === "pointer",
+    "home whole pooja card is hoverable and points at its detail page",
+    JSON.stringify(poojaHit),
+  );
+  const poojaDesc = poojaCard.locator("p").first();
+  const poojaBox = await poojaDesc.boundingBox();
+  if (poojaBox) {
+    await page.mouse.click(poojaBox.x + poojaBox.width / 2, poojaBox.y + poojaBox.height / 2);
+  }
+  await page.waitForURL(`**${poojaHref}`, { timeout: 10000 });
+  check(new URL(page.url()).pathname === poojaHref, "home pooja card click opens pooja detail", page.url());
+  await page.goto(BASE + "/", { waitUntil: "domcontentloaded" });
+  await ready(page);
+  await page.locator("#poojan [data-open-booking]").first().click();
+  const poojaModalOpen = await page.locator("#booking-modal[open]").count();
+  check(poojaModalOpen === 1, "home Book Pooja opens booking modal");
   await page.keyboard.press("Escape");
 
   // Sticky brand appears after scroll and returns to home top (same page with hash).
@@ -488,6 +545,7 @@ for (const width of [1440, 1920]) {
     poojaHeadingHref: document.querySelector("#poojan h2 a")?.getAttribute("href"),
     astroLink: [...document.querySelectorAll("#consultations a")].find((a) => a.textContent.includes("सभी ज्योतिषी देखें"))?.getAttribute("href"),
     profile: document.querySelector("#consultations .section-search-card-link")?.getAttribute("href"),
+    poojaDetail: document.querySelector("#poojan .section-search-card-link")?.getAttribute("href"),
     liveChat: document.body.innerText.includes("लाइव चैट"),
     placeholder: document.querySelector("#section-search-home-calculators")?.getAttribute("placeholder"),
   }));
@@ -495,6 +553,7 @@ for (const width of [1440, 1920]) {
   check(hiHome.poojaHeadingHref === "/hi/poojan/", "HI home pooja catalogue heading link localized", hiHome.poojaHeadingHref ?? "");
   check(hiHome.astroLink === "/hi/consultations/", "HI home View all astrologers link localized", hiHome.astroLink ?? "");
   check(hiHome.profile?.startsWith("/hi/consultations/"), "HI home astrologer card link localized", hiHome.profile ?? "");
+  check(hiHome.poojaDetail?.startsWith("/hi/poojan/"), "HI home pooja card detail link localized", hiHome.poojaDetail ?? "");
   check(!hiHome.liveChat, "HI home live chat sentence removed");
   check(hiHome.placeholder?.includes("कैलकुलेटर"), "HI home search placeholder translated", hiHome.placeholder ?? "");
 

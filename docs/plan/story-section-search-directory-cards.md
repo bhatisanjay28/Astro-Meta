@@ -13,6 +13,7 @@
 9. Add working section search in home Consultations, Poojan, Free Calculators, and on `/consultations/`, `/poojan/`, `/calculators/`.
 10. Integrate the owner’s Stitch **“Vyotish Universal Section Search”** across those four page references, keeping existing content/data/actions and not touching Vastu core work.
 11. Follow-up from owner during this change: remove `(/api/v1)` from “Every tool is computed by the Vyotish backend engine (/api/v1)” on `/calculators/` (EN + HI).
+12. Follow-ups from owner after go-live: link the home “Sacred Vedic Pooja Catalogue” heading to `/poojan/`, and make each sample pooja card on home hover/click through to its own pooja detail page, matching the astrologer card behaviour.
 
 ## Design source
 
@@ -52,6 +53,8 @@ Retrieved with `modern-web-guidance@1.0.3`:
   - Search panels added to Free Calculators, Consult Jyotish Scholars and Sacred Vedic Pooja Catalogue.
   - Calculator header search replaced by “All calculators →” to `/calculators/`; specialization `<select>` replaced by “View all astrologers →” to `/consultations/`.
   - Astrologer cards gained a visible “View profile →” action and stretched-link card click; the existing Request Consultation button stays above the overlay and opens the real booking modal.
+  - The “Sacred Vedic Pooja Catalogue” heading links to `/poojan/` with hover underline/colour (localized `/hi/poojan/`).
+  - Each sample pooja card uses the same stretched-link pattern: its title links to `/poojan/{slug}/` with hover underline/colour, the whole card shows a hover border and pointer cursor, and the Book Pooja button sits above the overlay and still opens the booking modal. Labels `poojaDetails` added to the HOME dictionary (EN + HI).
   - Removed the live-chat/audio-calling sentence from the section note (EN + HI).
 - **Consultations directory** (`src/pages/consultations/index.astro`, hubs copy):
   - Rebuilt to the Stitch card/header layout on D11 tokens; count “Showing X of Y scholars”; search + specialization chips; profile CTA stretches the card; existing OfferStrip and live booking POST form preserved.
@@ -77,8 +80,8 @@ Retrieved with `modern-web-guidance@1.0.3`:
 - `bun run check:icons` — passed.
 - `bun scripts/check-links.ts --build` — passed (802 sitemap URLs).
 - `qa/dist-sweep.mjs` — clean (767 files, 714 HTML pages).
-- `qa/e2e-section-search.mjs` local — **158/158 checks pass** (after adding pooja-heading link/hover assertions); **158/158 on https://vyotish.com after final go-live** (`6835c91`):
-  - Home EN/HI: 3 section search panels, named search landmarks, featured-calculator label/placeholder, “Sacred Vedic Pooja Catalogue” heading links to `/poojan/` with hover underline/color (localized `/hi/poojan/` on HI), all filter/clear/reset/empty-state/chip/count behaviors, All calculators/View all astrologers links, removed select/live-chat copy, card click opens profile, Request Consultation opens modal, sticky brand hidden at top, appears on scroll, scrolls home top/clears hash, clears mega nav at 1280/1440/1920, mobile brand clear of menu, HI brand stays on `/hi/`.
+- `qa/e2e-section-search.mjs` local — **165/165 checks pass**; **165/165 on https://vyotish.com after final go-live** (`22015c5`):
+  - Home EN/HI: 3 section search panels, named search landmarks, featured-calculator label/placeholder, “Sacred Vedic Pooja Catalogue” heading links to `/poojan/` with hover underline/color (localized `/hi/poojan/` on HI), all filter/clear/reset/empty-state/chip/count behaviors, All calculators/View all astrologers links, removed select/live-chat copy, card click opens profile, Request Consultation opens modal, pooja cards expose localized `/poojan/{slug}/` links, whole pooja card hover hits the detail anchor with pointer cursor, title hover underlines, card click opens pooja detail, Book Pooja still opens the booking modal, sticky brand hidden at top, appears on scroll, scrolls home top/clears hash, clears mega nav at 1280/1440/1920, mobile brand clear of menu, HI brand stays on `/hi/`.
   - Consultations EN/HI: preview note absent, localized counts/search/chips/empty/reset, Vedic Kundli chip excludes non-Kundli Vastu specialist, booking form and profile links, HI search.
   - Poojan EN/HI: localized counts/chips/search/empty/reset, details links, booking form.
   - Calculators EN/HI: 23 unique cards (canonical catalogue), exact chip counts, search EN/HI, group hiding, empty/reset, localized links/counts, lede omits `(/api/v1)` in EN + HI.
@@ -107,19 +110,13 @@ Independent review completed after implementation (no Vastu files in scope). Fin
 
 ## Release
 
-- Frontend commits `9c9ce1f` (main change), `cbc1dff` (preserve legacy directory `.card`/`.profile` hooks for existing QA), `6fc3bb6` (trim card-name whitespace for the existing puja-picker QA) and `6835c91` (link the home “Sacred Vedic Pooja Catalogue” heading to `/poojan/` with hover underline/colour) pushed to `main`.
-- Cloudflare Pages production deployments: `d78e9561` from `6fc3bb6` succeeded at 2026-12-21T05:12:44Z; final `3828512e` from `6835c91` built at 2026-12-21T05:56:06Z and deployed at 2026-12-21T05:56:20Z (serving `https://vyotish.com`).
-- Production verification after final go-live:
-  - `QA_BASE=https://vyotish.com bun qa/e2e-section-search.mjs` — **158/158 checks pass** on `6835c91` (including `#poojan h2 a[href="/poojan/"]`, pointer cursor, hover underline and HI `/hi/poojan/`; earlier `6fc3bb6` run was 155/155).
-  - `BOOKING_PREVIEW_URL=https://vyotish.com bun qa/e2e-puja-picker.mjs` — passed hub and detail booking in EN desktop and HI mobile (`6fc3bb6`).
-  - `QA_BASE=https://vyotish.com bun qa/e2e-search-profile.mjs` — **161/161 passed** (`6fc3bb6`).
-  - Live HTML spot checks: `/` 200 with 3 section search panels, Pooja heading anchor `/poojan/`, no “Live chat”; `/consultations/` 200 with no launch-preview note; `/calculators/` and `/hi/calculators/` 200 with no `(/api/v1)`; `/search-index-en.json` and `/search-index-hi.json` 200.
-  - GitHub Actions Frontend CI: run `50738726638` for `6835c91` **success**; prior `9c9ce1f`, `cbc1dff`, `6fc3bb6` runs also succeeded.
-- No Vastu files were staged or committed; the other agent’s local Vastu changes remain untouched.
-- Production verification after go-live:
-  - `QA_BASE=https://vyotish.com bun qa/e2e-section-search.mjs` — **155/155 checks pass** (EN/HI, home 3 sections, sticky brand, cards/modal, directory/poojan/calculators search/chips/counts/empty/reset, gemstones day mode + CTA token contrast, coarse chips 44px, 360–1920 responsive, axe WCAG A/AA EN/HI + dark home/all hubs, calculator lede without `(/api/v1)`).
+- Frontend commits `9c9ce1f` (main change), `cbc1dff` (preserve legacy directory `.card`/`.profile` hooks for existing QA), `6fc3bb6` (trim card-name whitespace for the existing puja-picker QA), `6835c91` (link the home “Sacred Vedic Pooja Catalogue” heading to `/poojan/` with hover underline/colour) and `22015c5` (link home sample pooja cards to their pooja detail pages with whole-card hover/click) pushed to `main`.
+- Cloudflare Pages production deployments: `d78e9561` from `6fc3bb6` succeeded at 2026-12-21T05:12:44Z; `3828512e` from `6835c91` succeeded at 2026-12-21T05:56:20Z; final `e69c4b66` from `22015c5` built at 2026-12-21T06:13:31Z and deployed at 2026-12-21T06:13:49Z (serving `https://vyotish.com`).
+- Production verification after final go-live (`22015c5`):
+  - `QA_BASE=https://vyotish.com bun qa/e2e-section-search.mjs` — **165/165 checks pass**, including the three home pooja detail links (`/poojan/navagraha-shanti/`, `/poojan/maha-rudrabhishek/`, `/poojan/griha-pravesh-vastu/`), whole-card hover hit test (`A` + pointer cursor), title hover underline, card click navigates to `/poojan/navagraha-shanti/`, Book Pooja opens the booking modal and HI detail link is `/hi/poojan/navagraha-shanti/`.
   - `BOOKING_PREVIEW_URL=https://vyotish.com bun qa/e2e-puja-picker.mjs` — passed hub and detail booking in EN desktop and HI mobile.
-  - `QA_BASE=https://vyotish.com bun qa/e2e-search-profile.mjs` — **161/161 passed** (no regression to top-nav search / profile work).
-  - Live HTML spot checks: `/` 200 with 3 section search panels, no “Live chat”; `/consultations/` 200 with no launch-preview note; `/calculators/` and `/hi/calculators/` 200 with no `(/api/v1)`; `/search-index-en.json` and `/search-index-hi.json` 200.
-  - GitHub Actions Frontend CI run `50733160191` for `6fc3bb6`: **success** (prior `9c9ce1f` and `cbc1dff` runs also succeeded).
+  - `QA_BASE=https://vyotish.com bun qa/e2e-search-profile.mjs` — **161/161 passed**.
+  - Live HTML spot check: `/` 200 and the pooja cards render the `section-search-card-link` anchors.
+  - GitHub Actions Frontend CI: run `50740946867` for `22015c5` **success**; runs `50738726638` (`6835c91`) and `50733160191` (`6fc3bb6`) also succeeded.
+- Local verification before release (`22015c5` in clean worktree): `bun test scripts` 99 pass; `astro check` 0 errors / 0 warnings; Biome clean on changed files; build with `PUBLIC_VASTU_ENABLED=true`, `check:seo`, `check:icons`, 802-URL build link check and dist sweep passed; `qa/e2e-puja-picker.mjs` passed EN desktop + HI mobile against local dev.
 - No Vastu files were staged or committed; the other agent’s local Vastu changes remain untouched.
