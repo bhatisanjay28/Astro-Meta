@@ -23,11 +23,11 @@ BMAD story: [docs/plan/story-section-search-directory-cards.md](../../docs/plan/
 ## Evidence (local clean worktree at ad6b5a4 + this change)
 
 - 99 unit tests pass (15 new section-search tests).
-- 154/154 browser checks in `qa/e2e-section-search.mjs` locally; **155/155 on production** after release (`6fc3bb6`), plus `e2e-puja-picker` (EN + HI) and `e2e-search-profile` 161/161 passing on production.
+- 158/158 browser checks in `qa/e2e-section-search.mjs` locally and **on production** after final release (`6835c91`), plus `e2e-puja-picker` (EN + HI) and `e2e-search-profile` 161/161 passing on production.
 - `astro check` 0 errors; Biome clean on changed/new files.
 - Build, SEO, icons, 802-URL build link check and dist sweep pass.
 - Independent BMAD review completed; High/Medium findings and actionable Lows applied.
-- Released: frontend commits `9c9ce1f`, `cbc1dff`, `6fc3bb6`; Cloudflare Pages deployment `d78e9561` succeeded; Frontend CI run `50733160191` succeeded.
+- Released: frontend commits `9c9ce1f`, `cbc1dff`, `6fc3bb6`, `6835c91` (home Pooja catalogue heading link); Cloudflare Pages deployment `3828512e` succeeded; Frontend CI run `50738726638` succeeded.
 - Screenshots: `_bmad-output/home-nav/qa-section-search/` (local QA artifacts, not committed).
 
 Vastu files were not changed by this work.

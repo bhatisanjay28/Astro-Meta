@@ -72,6 +72,9 @@ async function runAxe(page) {
     calcInputLabel: document.querySelector('label[for="section-search-home-calculators"]')?.textContent?.trim(),
     calcInputPlaceholder: document.querySelector("#section-search-home-calculators")?.getAttribute("placeholder"),
     calcFormLabel: document.querySelector('[data-section-search="home-calculators"] form[role="search"]')?.getAttribute("aria-label"),
+    poojaHeadingHref: document.querySelector("#poojan h2 a")?.getAttribute("href"),
+    poojaHeadingText: document.querySelector("#poojan h2 a")?.textContent?.trim(),
+    poojaHeadingCursor: document.querySelector("#poojan h2 a") ? getComputedStyle(document.querySelector("#poojan h2 a")).cursor : null,
     calcLink: [...document.querySelectorAll("#calculators a")].find((a) => a.textContent.includes("All calculators"))?.getAttribute("href"),
     astroLink: [...document.querySelectorAll("#consultations a")].find((a) => a.textContent.includes("View all astrologers"))?.getAttribute("href"),
     poojanLink: [...document.querySelectorAll("#poojan a")].find((a) => a.getAttribute("href")?.endsWith("/poojan/"))?.getAttribute("href"),
@@ -82,6 +85,24 @@ async function runAxe(page) {
   check(home.calcInputLabel === "Search featured calculators", "home calculator search is labelled as featured", home.calcInputLabel ?? "");
   check(home.calcInputPlaceholder?.startsWith("Search featured calculators"), "home calculator placeholder stays accurate", home.calcInputPlaceholder ?? "");
   check(home.calcFormLabel === "Search calculators", "home calculator search landmark is named", home.calcFormLabel ?? "");
+  check(
+    home.poojaHeadingHref === "/poojan/" &&
+      home.poojaHeadingText === "Sacred Vedic Pooja Catalogue" &&
+      home.poojaHeadingCursor === "pointer",
+    "home pooja catalogue heading links to /poojan/",
+    `${home.poojaHeadingHref} | ${home.poojaHeadingText} | ${home.poojaHeadingCursor}`,
+  );
+  await page.locator("#poojan h2 a").hover();
+  const poojaHover = await page.evaluate(() => {
+    const a = document.querySelector("#poojan h2 a");
+    const cs = a ? getComputedStyle(a) : null;
+    return { decoration: cs?.textDecorationLine, color: cs?.color };
+  });
+  check(
+    poojaHover.decoration?.includes("underline") === true,
+    "home pooja catalogue heading shows hover state",
+    JSON.stringify(poojaHover),
+  );
   check(!home.liveChat, "home no longer says live chat/audio calling are coming soon");
   check(home.selectsInConsultations === 0, "home consultations specialization dropdown removed", String(home.selectsInConsultations));
   check(home.calcLink === "/calculators/", "home calculators All calculators link", home.calcLink ?? "");
@@ -464,12 +485,14 @@ for (const width of [1440, 1920]) {
   await ready(page);
   const hiHome = await page.evaluate(() => ({
     calcLink: [...document.querySelectorAll("#calculators a")].find((a) => a.textContent.includes("सभी कैलकुलेटर"))?.getAttribute("href"),
+    poojaHeadingHref: document.querySelector("#poojan h2 a")?.getAttribute("href"),
     astroLink: [...document.querySelectorAll("#consultations a")].find((a) => a.textContent.includes("सभी ज्योतिषी देखें"))?.getAttribute("href"),
     profile: document.querySelector("#consultations .section-search-card-link")?.getAttribute("href"),
     liveChat: document.body.innerText.includes("लाइव चैट"),
     placeholder: document.querySelector("#section-search-home-calculators")?.getAttribute("placeholder"),
   }));
   check(hiHome.calcLink === "/hi/calculators/", "HI home All calculators link localized", hiHome.calcLink ?? "");
+  check(hiHome.poojaHeadingHref === "/hi/poojan/", "HI home pooja catalogue heading link localized", hiHome.poojaHeadingHref ?? "");
   check(hiHome.astroLink === "/hi/consultations/", "HI home View all astrologers link localized", hiHome.astroLink ?? "");
   check(hiHome.profile?.startsWith("/hi/consultations/"), "HI home astrologer card link localized", hiHome.profile ?? "");
   check(!hiHome.liveChat, "HI home live chat sentence removed");
