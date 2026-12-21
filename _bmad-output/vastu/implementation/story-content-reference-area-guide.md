@@ -1,0 +1,60 @@
+# Step 4 — Vastu area guide and reference cleanup
+
+Owner approved the complete [Paige content package](../content/content-reference-2026/step-2-review.md) and [Sally design package](../design/content-reference-2026/step-3-review.md). The implementation is ready for the Step 5 review checkpoint. The live service has not been changed.
+
+## Implemented scope
+
+- The property guide renders distinct Residential, Industrial, and Office & Shop selectors and a localized search/quick-jump directory. Each area has the approved quick answer, why, practical observation, fixed-layout suggestion, common mistake and FAQ. Accessible property links and area anchors support direct URLs and the browser history. Search supports Hindi IME composition.
+- Each property type has a localized worked floor-plan example and separate plan-reading/direction content. Learn has all eight geometry and classical concept diagrams, and the three existing classic article URLs preserve internal navigation with completely rewritten explanations. Diagrams are original inline SVGs with descriptive labels.
+- The API uses the existing Supabase/catalog and Hono architecture. It emits allowlisted public fields, removes raw provenance, bibliographic details and source-status labels, and gates direction preferences against the current immutable verified rule. The public report shows the recorded sectors, an appropriate visual chart, detailed guidance (including the FAQ), practical options, and direct links to the matching area. The guide opens the checklist with the requested property/area selected. The plan image remains client-side until separately consented to enquiry attachment.
+- The private area editor exposes both language variants, five additional fields per locale, direction arrays, private status, context and source references. New verified directional advice must match an existing independently verified rule in the active release. Alternatives and exclusions need separately approved predicates, so they remain empty under the approved research. Public directional prose is suppressed if approval is withdrawn, and unsafe references/status labels are rejected by the editor. Existing unverified area entries remain useful practical guidance.
+- Replaced reference/brand content in the public page bodies, metadata, API responses, report, plan upload page and printable report. Public route slugs are retained. The consultation flow is maintained.
+
+## Migration and backup
+
+Migration: backend/supabase/migrations/20261221024517_vastu_area_guide_content_reference.sql. Generated from the approved bilingual Markdown files by backend/scripts/generate-vastu-content-reference.ts (run from Astro-Meta with Bun). The migration adds two structured detail JSONB columns, alternative/avoid arrays, and evidence/disjointness/compass constraints to the existing area table. It adds production, utilities and expansion space types and industrial associations; updates the 43 existing associations; rewrites all 22 localized editorial rows; and creates active snapshot version area-guide-4 with 40 space slugs and the two preserved verified rules. Existing releases and private provenance remain in place. Table RLS and privilege boundaries are unchanged.
+
+Read-only production backup before any migration: %LOCALAPPDATA%\Vyotish\VastuBackup\area-guide-content-before.json. 149,205 bytes, SHA-256 0B9FE154ACF53BE8D7CA35B0F6A5D4BFD155532F78615396AB09C23844E832BA. Verified JSON parsing and row counts: 22 pages, 43 areas, 37 spaces, 4 property rows, 3 releases, 1 active pointer, 1 report template. No consultation records or private plan images were included. No paid staging branch created and no production SQL was applied.
+
+All nine migrations executed in isolated PGlite. Result: 46 associations (16/18/12), 92 distinct localized observations, exactly two verified domestic primary preferences, new snapshot retaining both rules. Invalid unsourced alternatives, missing structured fields, overlapping directions and invalid compass values rejected. Public API comparisons across every area and locale passed; no raw source/provenance fields. Existing source references were retained in the private area records.
+
+## Files changed
+
+Frontend:
+- src/components/pages/VastuAreaGuide.astro (new)
+- src/components/pages/VastuPage.astro
+- src/components/pages/VastuDiagram.astro
+- src/components/pages/VastuUpload.astro
+- src/lib/vastu.ts
+- src/scripts/vastu-report.ts
+- src/scripts/vastu-tools.ts
+- src/styles/vastu-report.css (formatting only)
+- src/pages/admin/vastu.astro
+
+Backend:
+- src/engine/vastu-area.ts
+- src/routes/v1/vastu.ts
+- src/routes/v1/admin/vastu.ts
+- test/vastu-area.test.ts
+- scripts/generate-vastu-content-reference.ts (new)
+- supabase/migrations/20261221024517_vastu_area_guide_content_reference.sql (new)
+
+Orchestrator: qa/vastu-area-guide-fixture.ts, qa/e2e-vastu-area-guide.mjs, qa/e2e-vastu-area-guide-admin.mjs, qa/e2e-vastu-correction.mjs, this record, epics.md, submodule pins, and the approved research/content/design artifacts.
+
+## Local verification
+
+- 1,022 Bun backend tests passed including bilingual admin validation and fail-closed direction downgrade. Backend typecheck passed. Astro check passed with 0 errors and 0 warnings (7 existing hints).
+- Public API: all 46 areas per language, 22 localized page records, and 92 localized area evaluation results. All area details and both direction preferences preserved. No private data keys.
+- Browser: EN/HI at 360, 768, 1024 and 1440 tested three properties, search, clear, no-result state, FAQ disclosure, deep links, guide-to-checklist preselection, report-to-guide link. All public main routes checked at 360 and 1440 for page overflow and forbidden reference wording. Existing correction regression at 360 in both locales verified direction modes, persistence, actual plan annotations, guide, form and navigation. The private upload page copy was additionally scanned.
+- Admin browser mock: 46 selectable records, both-language observation edits, serialized private source array, required-field validation, save response. Real Hono route tests reject missing bilingual detail, commercial URL/name, mismatched verified direction, unsupported alternatives, and unapproved industrial preference. Live authenticated admin mutation was deliberately not performed.
+- Changed-scope Biome lint passes with existing Vastu warnings; repository-wide lint still flags formatting in unrelated src/layouts/Admin.astro. Preserve unrelated source. No production data has been modified.
+- Final local Astro build succeeded and SEO gate passed (0 failures, 142 nonblocking warnings on the fixture build). Full production deployment must rebuild against the updated production API after the owner approves release.
+
+## Modern Web Guidance
+
+Frontend instructions: frontend/AGENTS.md and frontend/.agents/skills/modern-web-guidance/SKILL.md. Selected guidance from the approved design: tabs, card, accessibility, search-hidden-content, css-layout, forms, icons, form-factor-adaptation. Native navigation links replace faux tabs, explicit form labels and a polite search status, responsive CSS grid and scrolling tab row, numeric/manual marking fallbacks, SVG accessible labels, and semantic report data table. Browser checks validate the responsive requirements; full keyboard/screen-reader, browser-find fallback and production regression are next-stage Quinn QA.
+
+## Local commit references
+
+Backend c33eafb (migration and copy), 46f92e3 (public API and admin validation). Frontend a8c608a (public guide and reports), b6611e1 (admin). All commits local, not pushed. Step 5 and any production release require the current brief's approval.
+
