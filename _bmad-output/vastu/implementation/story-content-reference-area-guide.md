@@ -78,3 +78,5 @@ Both synthetic plans were deleted using the production admin action and both enq
 
 Operational observation: the scheduled scanner runs were delayed several hours relative to the configured 30-minute interval. The Worker correctly rejected new intake after a two-hour heartbeat age. Manual workflow dispatch restored intake and verified actual upload/scanning. Scheduled-run punctuality remains a production availability risk while the existing fail-closed gate is enforced.
 
+Final production maintenance run 50802417331 completed successfully. A subsequent Supabase check found a fresh heartbeat at 12:39:26 UTC and `intake_ready=true`. The area count remains 46, the original observation is restored, and the expert register and synthetic review count remain zero.
+
