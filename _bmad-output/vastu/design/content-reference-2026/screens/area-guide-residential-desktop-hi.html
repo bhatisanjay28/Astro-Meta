@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+
+<html lang="hi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vyotish — वास्तु क्षेत्र मार्गदर्शिका</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-container": "#ffa98c",
+            "background": "#faf9f6",
+            "primary-fixed": "#ffdbcf",
+            "tertiary-fixed": "#ffddb2",
+            "surface-tint": "#a23e17",
+            "on-secondary-fixed-variant": "#2d486d",
+            "surface-container-high": "#e9e8e5",
+            "inverse-on-surface": "#f1f1ee",
+            "inverse-surface": "#2f312f",
+            "on-tertiary-container": "#f6b24a",
+            "surface-bright": "#faf9f6",
+            "surface-container-lowest": "#ffffff",
+            "secondary": "#455f87",
+            "on-tertiary-fixed-variant": "#624000",
+            "on-secondary-container": "#3e5980",
+            "on-background": "#1a1c1a",
+            "outline-variant": "#dec0b7",
+            "surface-container-highest": "#e3e2e0",
+            "on-surface-variant": "#57423b",
+            "on-primary-fixed-variant": "#822800",
+            "tertiary-container": "#6b4600",
+            "on-primary-fixed": "#380c00",
+            "on-tertiary-fixed": "#291800",
+            "inverse-primary": "#ffb59c",
+            "outline": "#8a726a",
+            "secondary-fixed": "#d5e3ff",
+            "surface-dim": "#dbdad7",
+            "primary-container": "#8b2e05",
+            "error-container": "#ffdad6",
+            "surface-container": "#efeeeb",
+            "on-error": "#ffffff",
+            "surface": "#faf9f6",
+            "secondary-fixed-dim": "#adc8f5",
+            "error": "#ba1a1a",
+            "primary": "#661e00",
+            "surface-container-low": "#f4f3f1",
+            "tertiary": "#4d3100",
+            "on-error-container": "#93000a",
+            "on-secondary-fixed": "#001c3b",
+            "on-secondary": "#ffffff",
+            "surface-variant": "#e3e2e0",
+            "on-primary": "#ffffff",
+            "on-surface": "#1a1c1a",
+            "secondary-container": "#b5d0fd",
+            "tertiary-fixed-dim": "#feba51",
+            "primary-fixed-dim": "#ffb59c",
+            "on-tertiary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "1.5rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2.5rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Cinzel"],
+            "title-lg": ["Poppins"],
+            "body-sm": ["Poppins"],
+            "body-md": ["Poppins"],
+            "label-md": ["Poppins"],
+            "display-lg": ["Cinzel"],
+            "headline-lg-mobile": ["Cinzel"],
+            "body-lg": ["Poppins"],
+            "headline-lg": ["Cinzel"],
+            "title-md": ["Poppins"],
+            "display-lg-mobile": ["Cinzel"],
+            "label-lg": ["Poppins"],
+            "headline-md": ["Cinzel"]
+          },
+          "fontSize": {
+            "headline-sm": ["22px", { "lineHeight": "30px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-sm": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-md": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "0.015em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "0.015em", "fontWeight": "600" }],
+            "title-md": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "0.01em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+    }
+    .font-wordmark {
+      font-family: 'Cinzel', serif;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface sticky top-0 z-30 w-full">
+<div class="max-w-7xl mx-auto px-4 md:px-8 flex justify-between items-center w-full h-20">
+<a class="font-wordmark text-headline-sm font-headline-sm text-primary font-bold tracking-tight flex items-center gap-2.5 min-h-[44px]" href="#">
+<svg aria-hidden="true" class="w-6 h-6 text-primary-container" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="9"></circle>
+<polygon points="12 6 14.5 11.5 12 18 9.5 11.5 12 6"></polygon>
+</svg>
+<span>Vyotish</span>
+</a>
+<nav aria-label="मुख्य नेविगेशन" class="hidden md:flex items-center gap-8">
+<a class="text-label-lg font-label-lg border-b-2 border-primary text-primary pb-1 min-h-[44px] flex items-center transition-all duration-200" href="#">क्षेत्र मार्गदर्शिका</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant hover:text-primary min-h-[44px] flex items-center transition-all duration-200" href="#">सिद्धांत</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant hover:text-primary min-h-[44px] flex items-center transition-all duration-200" href="#">उपाय</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant hover:text-primary min-h-[44px] flex items-center transition-all duration-200" href="#">संपर्क</a>
+</nav>
+<div class="flex items-center gap-3">
+<button class="text-label-lg font-label-lg text-on-surface-variant hover:bg-primary-fixed hover:text-primary px-3.5 rounded-xl border border-outline-variant min-h-[44px] flex items-center transition-all duration-200 active:scale-95" type="button">
+          हिन्दी / EN
+        </button>
+<button aria-label="मेनू" class="md:hidden text-on-surface-variant hover:bg-primary-fixed hover:text-primary p-2.5 rounded-xl min-h-[44px] min-w-[44px] flex items-center justify-center" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full bg-surface-container-low/50">
+<div class="max-w-7xl mx-auto px-4 md:px-8 py-10">
+<!-- Page Header & Property Tabs -->
+<section class="mb-8">
+<h1 class="text-headline-lg font-headline-lg text-on-background mb-6">वास्तु क्षेत्र मार्गदर्शिका</h1>
+<div aria-label="संपत्ति प्रकार" class="flex flex-wrap items-center gap-3" role="tablist">
+<button aria-selected="true" class="min-h-[44px] px-5 rounded-xl bg-primary-container text-on-primary text-label-lg font-label-lg flex items-center transition-all duration-200" role="tab" type="button">
+            आवासीय (16)
+          </button>
+<button aria-selected="false" class="min-h-[44px] px-5 rounded-xl bg-surface text-on-surface-variant border border-outline-variant hover:bg-primary-fixed hover:text-primary text-label-lg font-label-lg flex items-center transition-all duration-200" role="tab" type="button">
+            औद्योगिक (18)
+          </button>
+<button aria-selected="false" class="min-h-[44px] px-5 rounded-xl bg-surface text-on-surface-variant border border-outline-variant hover:bg-primary-fixed hover:text-primary text-label-lg font-label-lg flex items-center transition-all duration-200" role="tab" type="button">
+            कार्यालय एवं दुकान (12)
+          </button>
+</div>
+</section>
+<!-- 12-Column Editorial Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Sidebar: Search & 16 Residential Areas -->
+<aside class="lg:col-span-4 xl:col-span-3 bg-surface border border-outline-variant rounded-full p-5">
+<div class="mb-5">
+<label class="block text-label-md font-label-md text-on-surface-variant mb-2" for="area-search">
+              क्षेत्र का नाम खोजें
+            </label>
+<div class="relative">
+<input class="w-full min-h-[44px] pl-10 pr-4 py-2.5 bg-surface-container-lowest border border-outline-variant rounded-xl text-body-sm font-body-sm text-on-background placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="area-search" placeholder="जैसे: पूजा स्थल, रसोई..." type="text"/>
+<svg aria-hidden="true" class="w-5 h-5 text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<circle cx="11" cy="11" r="8"></circle>
+<line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+</svg>
+</div>
+</div>
+<nav aria-label="आवासीय क्षेत्र सूची">
+<ul class="space-y-1" id="area-list">
+<li><a class="area-item min-h-[44px] px-3.5 rounded-xl flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-background transition-colors" href="#"><span>1. मुख्य प्रवेश</span></a></li>
+<li><a class="area-item min-h-[44px] px-3.5 rounded-xl flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-background transition-colors" href="#"><span>2. बैठक</span></a></li>
+<li><a class="area-item min-h-[44px] px-3.5 rounded-xl flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-background transition-colors" href="#"><span>3. रसोई</span></a></li>
+<li><a class="area-item min-h-[44px] px-3.5 rounded-xl flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-background transition-colors" href="#"><span>4. भोजन कक्ष</span></a></li>
+<li><a class="area-item min-h-[44px] px-3.5 rounded-xl flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-background transition-colors" href="#"><span>5. मुख्य शयनकक्ष</span></a></li>
+<li><a class="area-item min-h-[44px] px-3.5 rounded-xl flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-background transition-colors" href="#"><span>6. बच्चों का शयनकक्ष</span></a></li>
+<li><a class="area-item min-h-[44px] px-3.5 rounded-xl flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-background transition-colors" href="#"><span>7. अतिथि कक्ष</span></a></li>
+<li>
+<a aria-current="page" class="area-item min-h-[44px] px-3.5 rounded-xl flex items-center justify-between text-body-sm font-body-sm font-semibold bg-primary-fixed text-on-primary-fixed-variant border border-outline-variant" href="#">
+<span>8. पूजा स्थल</span>
+<svg aria-hidden="true" class="w-4 h-4 text-primary-container" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+</a>
+</li>
+<li><a class="area-item min-h-[44px] px-3.5 rounded-xl flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-background transition-colors" href="#"><span>9. अध्ययन</span></a></li>
+<li><a class="area-item min-h-[44px] px-3.5 rounded-xl flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-background transition-colors" href="#"><span>10. भंडार</span></a></li>
+<li><a class="area-item min-h-[44px] px-3.5 rounded-xl flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-background transition-colors" href="#"><span>11. शौचालय</span></a></li>
+<li><a class="area-item min-h-[44px] px-3.5 rounded-xl flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-background transition-colors" href="#"><span>12. सीढ़ियाँ</span></a></li>
+<li><a class="area-item min-h-[44px] px-3.5 rounded-xl flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-background transition-colors" href="#"><span>13. बालकनी</span></a></li>
+<li><a class="area-item min-h-[44px] px-3.5 rounded-xl flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-background transition-colors" href="#"><span>14. जल स्रोत</span></a></li>
+<li><a class="area-item min-h-[44px] px-3.5 rounded-xl flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-background transition-colors" href="#"><span>15. पार्किंग</span></a></li>
+<li><a class="area-item min-h-[44px] px-3.5 rounded-xl flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-background transition-colors" href="#"><span>16. ब्रह्मस्थान</span></a></li>
+</ul>
+</nav>
+</aside>
+<!-- Main Detail Content Area: पूजा स्थल -->
+<article class="lg:col-span-8 xl:col-span-9 space-y-6">
+<!-- Title & Quick Answer Card -->
+<section class="bg-surface border border-outline-variant rounded-full p-6 md:p-8">
+<div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+<div>
+<span class="inline-block text-label-md font-label-md text-on-tertiary-fixed-variant bg-tertiary-fixed px-3 py-1 rounded-lg mb-2">
+                  आवासीय क्षेत्र • 08
+                </span>
+<h2 class="text-headline-md font-headline-md text-on-background">पूजा स्थल</h2>
+</div>
+<button class="min-h-[44px] px-5 rounded-xl bg-primary-container text-on-primary text-label-lg font-label-lg hover:bg-primary transition-colors flex items-center gap-2 active:scale-95" id="open-checklist-btn" type="button">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M9 11l3 3L22 4"></path>
+<path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+</svg>
+<span>क्षेत्र जाँच सूची खोलें</span>
+</button>
+</div>
+<!-- Quick Answer Callout -->
+<div class="bg-primary-fixed/60 border border-outline-variant rounded-full p-5 mb-6">
+<div class="flex items-start gap-3">
+<svg aria-hidden="true" class="w-6 h-6 text-primary-container shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<line x1="12" x2="12" y1="16" y2="12"></line>
+<line x1="12" x2="12.01" y1="8" y2="8"></line>
+</svg>
+<div>
+<h3 class="text-title-md font-title-md text-on-primary-fixed-variant mb-1">त्वरित उत्तर</h3>
+<p class="text-body-md font-body-md text-on-background">
+                    उत्तर-पूर्व पारंपरिक प्राथमिकता है। अपनी मौजूदा पूजा व्यवस्था भी बनाए रख सकते हैं।
+                  </p>
+</div>
+</div>
+</div>
+<!-- Three Distinct States: दिशा, मुख, व्यावहारिक अवलोकन -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-surface-container-low border border-outline-variant rounded-full p-4">
+<div class="flex items-center gap-2 text-on-tertiary-fixed-variant mb-1.5">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="9"></circle>
+<polygon points="12 6 14.5 11.5 12 18 9.5 11.5 12 6"></polygon>
+</svg>
+<span class="text-label-lg font-label-lg">दिशा</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-background font-medium">उत्तर-पूर्व (ईशान कोण)</p>
+<p class="text-label-md font-label-md text-on-surface-variant mt-1">कमरे या स्थान की पारंपरिक स्थिति</p>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-full p-4">
+<div class="flex items-center gap-2 text-secondary mb-1.5">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M5 12h14"></path>
+<path d="M12 5l7 7-7 7"></path>
+</svg>
+<span class="text-label-lg font-label-lg">मुख</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-background font-medium">प्रार्थना करते समय पूर्व या उत्तर</p>
+<p class="text-label-md font-label-md text-on-surface-variant mt-1">व्यक्ति के बैठने या खड़े होने की दिशा</p>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-full p-4">
+<div class="flex items-center gap-2 text-primary-container mb-1.5">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+<circle cx="12" cy="12" r="3"></circle>
+</svg>
+<span class="text-label-lg font-label-lg">व्यावहारिक अवलोकन</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-background font-medium">शांत, स्वच्छ एवं प्रकाशयुक्त कोना</p>
+<p class="text-label-md font-label-md text-on-surface-variant mt-1">दैनिक उपयोग और आवाजाही से अलग</p>
+</div>
+</div>
+</section>
+<!-- Architectural Diagram: उदाहरणात्मक गृह योजना -->
+<section class="bg-surface border border-outline-variant rounded-full p-6 md:p-8">
+<div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+<h3 class="text-title-lg font-title-lg text-on-background">उदाहरणात्मक गृह योजना</h3>
+<div class="flex flex-wrap items-center gap-4 text-label-md font-label-md">
+<span class="inline-flex items-center gap-2 text-on-surface-variant">
+<span class="w-3 h-3 rounded-sm bg-primary-fixed border border-primary-container inline-block"></span>
+                  पारंपरिक प्राथमिकता: उत्तर-पूर्व
+                </span>
+<span class="inline-flex items-center gap-2 text-on-surface-variant">
+<span class="w-3 h-3 rounded-sm bg-secondary-fixed border border-secondary inline-block"></span>
+                  उदाहरणात्मक वर्तमान स्थान
+                </span>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-full p-4 md:p-6">
+<svg aria-label="उदाहरणात्मक गृह योजना जिसमें पारंपरिक उत्तर-पूर्व प्राथमिकता और उदाहरणात्मक वर्तमान स्थान को अलग-अलग दिखाया गया है" class="w-full h-auto max-h-[380px]" role="img" viewbox="0 0 760 400">
+<!-- Outer House Boundary -->
+<rect fill="#faf9f6" height="320" stroke="#8a726a" stroke-width="2" width="640" x="60" y="40"></rect>
+<!-- Neutral Room Partitions (No directional claims for other rooms) -->
+<line stroke="#dec0b7" stroke-dasharray="6 4" stroke-width="1.5" x1="273" x2="273" y1="40" y2="360"></line>
+<line stroke="#dec0b7" stroke-dasharray="6 4" stroke-width="1.5" x1="486" x2="486" y1="40" y2="360"></line>
+<line stroke="#dec0b7" stroke-dasharray="6 4" stroke-width="1.5" x1="60" x2="700" y1="146" y2="146"></line>
+<line stroke="#dec0b7" stroke-dasharray="6 4" stroke-width="1.5" x1="60" x2="700" y1="253" y2="253"></line>
+<!-- Compass / North Indicator -->
+<g transform="translate(380, 22)">
+<text fill="#57423b" font-size="13" font-weight="600" text-anchor="middle" x="0" y="0">उत्तर (North)</text>
+</g>
+<g transform="translate(730, 200)">
+<text fill="#57423b" font-size="13" font-weight="600" text-anchor="middle" transform="rotate(90)" x="0" y="0">पूर्व (East)</text>
+</g>
+<!-- Traditional Preference: North-East (Top-Right) -->
+<rect fill="#ffdbcf" height="94" rx="6" stroke="#8b2e05" stroke-width="1.8" width="202" x="492" y="46"></rect>
+<text fill="#661e00" font-size="13" font-weight="600" text-anchor="middle" x="593" y="84">पारंपरिक प्राथमिकता:</text>
+<text fill="#661e00" font-size="14" font-weight="700" text-anchor="middle" x="593" y="106">उत्तर-पूर्व</text>
+<!-- Illustrative Current Location (Example: Living/Central-West area) -->
+<rect fill="#d5e3ff" height="80" rx="6" stroke="#455f87" stroke-width="1.8" width="185" x="74" y="160"></rect>
+<text fill="#001c3b" font-size="13" font-weight="600" text-anchor="middle" x="166" y="196">उदाहरणात्मक वर्तमान स्थान</text>
+<text fill="#2d486d" font-size="12" text-anchor="middle" x="166" y="216">(मौजूदा पूजा शेल्फ)</text>
+<!-- Neutral Room Labels -->
+<text fill="#8a726a" font-size="12" text-anchor="middle" x="166" y="96">कक्ष</text>
+<text fill="#8a726a" font-size="12" text-anchor="middle" x="380" y="96">कक्ष</text>
+<text fill="#8a726a" font-size="12" text-anchor="middle" x="380" y="202">केंद्र क्षेत्र</text>
+<text fill="#8a726a" font-size="12" text-anchor="middle" x="593" y="202">कक्ष</text>
+<text fill="#8a726a" font-size="12" text-anchor="middle" x="166" y="310">कक्ष</text>
+<text fill="#8a726a" font-size="12" text-anchor="middle" x="380" y="310">कक्ष</text>
+<text fill="#8a726a" font-size="12" text-anchor="middle" x="593" y="310">कक्ष</text>
+</svg>
+</div>
+</section>
+<!-- Observe & Practical Arrangement (Bento 2-Column) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<section class="bg-surface border border-outline-variant rounded-full p-6">
+<div class="flex items-center gap-2.5 mb-3">
+<svg aria-hidden="true" class="w-6 h-6 text-primary-container" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<circle cx="11" cy="11" r="8"></circle>
+<line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+</svg>
+<h3 class="text-title-md font-title-md text-on-background">योजना में क्या देखें</h3>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant">
+                पूजा शेल्फ, आसपास की गतिविधियाँ, प्रवेश और जगह।
+              </p>
+</section>
+<section class="bg-surface border border-outline-variant rounded-full p-6">
+<div class="flex items-center gap-2.5 mb-3">
+<svg aria-hidden="true" class="w-6 h-6 text-secondary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<rect height="18" rx="2" ry="2" width="18" x="3" y="3"></rect>
+<line x1="3" x2="21" y1="9" y2="9"></line>
+<line x1="9" x2="9" y1="21" y2="9"></line>
+</svg>
+<h3 class="text-title-md font-title-md text-on-background">व्यावहारिक व्यवस्था (यदि लेआउट न बदल सके)</h3>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant">
+                यदि जगह हो तो चल पूजा शेल्फ उत्तर-पूर्व में रखें।
+              </p>
+</section>
+</div>
+<!-- Why & Common Mistake -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<section class="bg-surface border border-outline-variant rounded-full p-6">
+<h3 class="text-title-md font-title-md text-on-background mb-3">क्यों</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">
+                घर में पूजा के लिए सुबह का शांत प्रकाश और एकाग्रता वाला कोना पारंपरिक रूप से उपयोगी माना जाता है। उत्तर-पूर्व दिशा में दिन की शुरुआती रोशनी सहज रूप से आती है और यह हिस्सा सामान्य आवाजाही से अलग शांत रहता है, जिससे ध्यान और दैनिक प्रार्थना में सुविधा होती है।
+              </p>
+</section>
+<section class="bg-surface border border-outline-variant rounded-full p-6">
+<h3 class="text-title-md font-title-md text-on-background mb-3">आम भूल</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">
+                अक्सर लोग कमरे की दिशा और प्रार्थना करते समय अपने मुख की दिशा को एक ही मान लेते हैं। इसके अलावा, पूजा शेल्फ को अत्यधिक शोरगुल वाले रास्ते या अव्यवस्थित भंडारण के ठीक पास रख देना भी सामान्य भूल है, जिससे एकाग्रता प्रभावित होती है।
+              </p>
+</section>
+</div>
+<!-- FAQ Section -->
+<section class="bg-surface border border-outline-variant rounded-full p-6 md:p-8">
+<h3 class="text-title-lg font-title-lg text-on-background mb-5">अक्सर पूछे जाने वाले प्रश्न</h3>
+<div class="space-y-4">
+<div class="bg-surface-container-low border border-outline-variant rounded-full p-5">
+<h4 class="text-title-md font-title-md text-on-background mb-2">
+                  यदि घर का लेआउट बदलना संभव न हो, तो क्या मौजूदा पूजा व्यवस्था रखी जा सकती है?
+                </h4>
+<p class="text-body-md font-body-md text-on-surface-variant">
+                  हाँ, आप अपनी मौजूदा पूजा व्यवस्था बनाए रख सकते हैं। यदि उत्तर-पूर्व कोने में अलग स्थान उपलब्ध न हो, तो जहाँ पूजा स्थल है उसे स्वच्छ, शांत और सुव्यवस्थित रखें। संभव होने पर एक छोटा चल पूजा शेल्फ उत्तर-पूर्व दिशा में रखा जा सकता है।
+                </p>
+</div>
+</div>
+</section>
+</article>
+</div>
+</div>
+</main>
+<!-- Checklist Modal (Triggered by "क्षेत्र जाँच सूची खोलें") -->
+<div aria-labelledby="checklist-title" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-on-background/40 p-4" id="checklist-modal" role="dialog">
+<div class="bg-surface border border-outline-variant rounded-full max-w-lg w-full p-6 md:p-8">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-title-lg font-title-lg text-on-background" id="checklist-title">पूजा स्थल — क्षेत्र जाँच सूची</h3>
+<button aria-label="बंद करें" class="min-h-[44px] min-w-[44px] rounded-xl text-on-surface-variant hover:bg-surface-container-low flex items-center justify-center" id="close-checklist-btn" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<line x1="18" x2="6" y1="6" y2="18"></line>
+<line x1="6" x2="18" y1="6" y2="18"></line>
+</svg>
+</button>
+</div>
+<ul class="space-y-3 mb-6">
+<li class="flex items-center gap-3 min-h-[44px]">
+<input class="w-5 h-5 rounded border-outline-variant text-primary-container focus:ring-primary-container" id="chk-1" type="checkbox"/>
+<label class="text-body-sm font-body-sm text-on-background" for="chk-1">पूजा शेल्फ के आसपास पर्याप्त शांत जगह और स्वच्छता है।</label>
+</li>
+<li class="flex items-center gap-3 min-h-[44px]">
+<input class="w-5 h-5 rounded border-outline-variant text-primary-container focus:ring-primary-container" id="chk-2" type="checkbox"/>
+<label class="text-body-sm font-body-sm text-on-background" for="chk-2">प्रवेश और दैनिक आवाजाही से पूजा स्थान अलग है।</label>
+</li>
+<li class="flex items-center gap-3 min-h-[44px]">
+<input class="w-5 h-5 rounded border-outline-variant text-primary-container focus:ring-primary-container" id="chk-3" type="checkbox"/>
+<label class="text-body-sm font-body-sm text-on-background" for="chk-3">यदि संभव हो, तो चल पूजा शेल्फ उत्तर-पूर्व में रखा गया है।</label>
+</li>
+</ul>
+<div class="flex justify-end">
+<button class="min-h-[44px] px-5 rounded-xl bg-primary-container text-on-primary text-label-lg font-label-lg hover:bg-primary transition-colors" id="done-checklist-btn" type="button">
+          पूर्ण
+        </button>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-container-low border-t border-outline-variant w-full mt-auto">
+<div class="max-w-7xl mx-auto px-4 md:px-8 py-8 flex flex-col md:flex-row justify-between items-center w-full gap-4">
+<div class="flex items-center gap-4">
+<span class="font-wordmark text-headline-sm font-headline-sm text-primary font-bold">Vyotish</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">© 2025 Vyotish. सर्वाधिकार सुरक्षित।</span>
+</div>
+<nav aria-label="फुटर नेविगेशन" class="flex flex-wrap items-center gap-6">
+<a class="text-label-md font-label-md text-primary min-h-[44px] flex items-center" href="#">क्षेत्र मार्गदर्शिका</a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-primary min-h-[44px] flex items-center" href="#">सिद्धांत</a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-primary min-h-[44px] flex items-center" href="#">उपाय</a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-primary min-h-[44px] flex items-center" href="#">संपर्क</a>
+</nav>
+</div>
+</footer>
+<script>
+    const searchInput = document.getElementById('area-search');
+    const areaItems = document.querySelectorAll('#area-list li');
+
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.trim().toLowerCase();
+      areaItems.forEach((item) => {
+        const text = item.textContent.trim().toLowerCase();
+        item.style.display = text.includes(query) ? '' : 'none';
+      });
+    });
+
+    const modal = document.getElementById('checklist-modal');
+    const openBtn = document.getElementById('open-checklist-btn');
+    const closeBtn = document.getElementById('close-checklist-btn');
+    const doneBtn = document.getElementById('done-checklist-btn');
+
+    const toggleModal = (show) => {
+      if (show) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    };
+
+    openBtn.addEventListener('click', () => toggleModal(true));
+    closeBtn.addEventListener('click', () => toggleModal(false));
+    doneBtn.addEventListener('click', () => toggleModal(false));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) toggleModal(false);
+    });
+  </script>
+</body></html>

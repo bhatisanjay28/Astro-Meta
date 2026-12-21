@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vyotish — Learn Vastu through your own floor plan</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary": "#455f87",
+            "on-secondary-fixed": "#001c3b",
+            "surface-dim": "#dbdad7",
+            "on-error": "#ffffff",
+            "on-tertiary-fixed": "#291800",
+            "inverse-surface": "#2f312f",
+            "surface-container-lowest": "#ffffff",
+            "primary-fixed-dim": "#ffb59c",
+            "tertiary-fixed-dim": "#feba51",
+            "primary": "#661e00",
+            "on-secondary": "#ffffff",
+            "error-container": "#ffdad6",
+            "surface-container-highest": "#e3e2e0",
+            "on-tertiary-fixed-variant": "#624000",
+            "surface-container": "#efeeeb",
+            "on-secondary-container": "#3e5980",
+            "inverse-on-surface": "#f1f1ee",
+            "tertiary-container": "#6b4600",
+            "background": "#faf9f6",
+            "secondary-fixed-dim": "#adc8f5",
+            "on-primary-fixed": "#380c00",
+            "on-primary-container": "#ffa98c",
+            "surface-variant": "#e3e2e0",
+            "on-tertiary": "#ffffff",
+            "surface-container-high": "#e9e8e5",
+            "outline-variant": "#dec0b7",
+            "on-error-container": "#93000a",
+            "tertiary": "#4d3100",
+            "on-secondary-fixed-variant": "#2d486d",
+            "inverse-primary": "#ffb59c",
+            "error": "#ba1a1a",
+            "on-tertiary-container": "#f6b24a",
+            "on-primary": "#ffffff",
+            "tertiary-fixed": "#ffddb2",
+            "surface": "#faf9f6",
+            "on-surface": "#1a1c1a",
+            "primary-fixed": "#ffdbcf",
+            "surface-container-low": "#f4f3f1",
+            "surface-tint": "#a23e17",
+            "primary-container": "#8b2e05",
+            "outline": "#8a726a",
+            "on-primary-fixed-variant": "#822800",
+            "on-background": "#1a1c1a",
+            "surface-bright": "#faf9f6",
+            "on-surface-variant": "#57423b",
+            "secondary-fixed": "#d5e3ff",
+            "secondary-container": "#b5d0fd"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "gutter": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2.5rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "display-lg": ["Cinzel", "Noto Sans Devanagari", "serif"],
+            "headline-md": ["Cinzel", "Noto Sans Devanagari", "serif"],
+            "headline-lg-mobile": ["Cinzel", "Noto Sans Devanagari", "serif"],
+            "headline-sm": ["Cinzel", "Noto Sans Devanagari", "serif"],
+            "headline-lg": ["Cinzel", "Noto Sans Devanagari", "serif"],
+            "title-md": ["Poppins", "Noto Sans Devanagari", "sans-serif"],
+            "label-lg": ["Poppins", "Noto Sans Devanagari", "sans-serif"],
+            "label-md": ["Poppins", "Noto Sans Devanagari", "sans-serif"],
+            "body-sm": ["Poppins", "Noto Sans Devanagari", "sans-serif"],
+            "body-md": ["Poppins", "Noto Sans Devanagari", "sans-serif"],
+            "title-lg": ["Poppins", "Noto Sans Devanagari", "sans-serif"],
+            "body-lg": ["Poppins", "Noto Sans Devanagari", "sans-serif"],
+            "display-lg-mobile": ["Cinzel", "Noto Sans Devanagari", "serif"]
+          },
+          "fontSize": {
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "0.015em", "fontWeight": "600" }],
+            "headline-sm": ["22px", { "lineHeight": "30px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "0.015em", "fontWeight": "600" }],
+            "title-md": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "body-sm": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-md": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "0.02em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-inverse-surface docked full-width top-0 sticky z-40">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-4 md:px-8 py-4">
+<!-- Brand Wordmark -->
+<a class="font-headline-md text-headline-md text-on-surface dark:text-inverse-on-surface tracking-wide font-bold min-h-[44px] flex items-center" href="#top">
+        Vyotish
+      </a>
+<!-- Desktop Navigation Links -->
+<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8">
+<a class="border-b-2 border-primary dark:border-inverse-primary text-primary dark:text-inverse-primary pb-1 font-label-lg text-label-lg min-h-[44px] flex items-center" href="#floor-plan">Floor Plan</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 min-h-[44px] flex items-center" href="#directions">Directions</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 min-h-[44px] flex items-center" href="#elements">Elements</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 min-h-[44px] flex items-center" href="#articles">Articles</a>
+</nav>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-2">
+<button aria-label="Toggle language EN / HI" class="inline-flex items-center gap-2 px-3 min-h-[44px] min-w-[44px] rounded-xl border border-outline-variant text-on-surface-variant hover:text-primary transition-colors duration-200 font-label-lg text-label-lg active:opacity-80" id="lang-toggle" type="button">
+<span class="material-symbols-outlined text-[20px]">translate</span>
+<span>EN / HI</span>
+</button>
+<!-- Mobile Menu Button -->
+<button aria-expanded="false" aria-label="Open navigation menu" class="md:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-xl border border-outline-variant text-on-surface hover:text-primary transition-colors duration-200" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined text-[24px]">menu</span>
+</button>
+</div>
+</div>
+<!-- Mobile Navigation Drawer -->
+<div class="hidden md:hidden bg-surface-container-low border-t border-outline-variant px-4 py-3" id="mobile-menu">
+<nav aria-label="Mobile Navigation" class="flex flex-col gap-1">
+<a class="min-h-[44px] flex items-center px-3 rounded-xl bg-primary-fixed text-primary font-label-lg text-label-lg" href="#floor-plan">Floor Plan</a>
+<a class="min-h-[44px] flex items-center px-3 rounded-xl text-on-surface-variant hover:text-primary font-label-lg text-label-lg" href="#directions">Directions</a>
+<a class="min-h-[44px] flex items-center px-3 rounded-xl text-on-surface-variant hover:text-primary font-label-lg text-label-lg" href="#elements">Elements</a>
+<a class="min-h-[44px] flex items-center px-3 rounded-xl text-on-surface-variant hover:text-primary font-label-lg text-label-lg" href="#articles">Articles</a>
+</nav>
+</div>
+</header>
+<main class="max-w-[1200px] mx-auto px-4 md:px-6 lg:px-8 py-10 md:py-16" id="top">
+<!-- Hero / Page Header -->
+<section class="max-w-3xl mb-12 md:mb-16" id="floor-plan">
+<p class="font-label-md text-label-md text-primary-container uppercase tracking-widest mb-3">Practical Vastu Shastra</p>
+<h1 class="font-headline-lg-mobile md:font-display-lg text-headline-lg-mobile md:text-display-lg text-on-surface mb-5">
+        Learn Vastu through your own floor plan
+      </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+        Read any residential or architectural plan using clear geometric grids, compass sectors, and practical observation—without invented prescriptions.
+      </p>
+</section>
+<!-- Main Content: Calm Two-Column Gallery of 8 Original Technical Diagram Cards -->
+<section aria-label="Technical Diagrams Gallery" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
+<!-- Card 1: 8×8 & 9×9 Mandala Grids -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-full p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-4 mb-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">8×8 &amp; 9×9 Mandala Grids</h2>
+<span class="font-label-md text-label-md text-on-surface-variant bg-surface-container-low border border-outline-variant px-2.5 py-1 rounded-lg">Grid</span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-5 mb-5 flex items-center justify-center">
+<svg aria-label="Side-by-side 8x8 and 9x9 mandala grids showing 2x2 and 3x3 central Brahmasthana regions" class="w-full h-auto max-h-52" role="img" viewbox="0 0 420 200">
+<!-- Left: 8x8 Grid (64-pad) -->
+<g transform="translate(20, 16)">
+<text fill="#1a1c1a" font-family="Poppins, sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="72" y="-4">8×8 (64-Pad)</text>
+<rect fill="#faf9f6" height="144" stroke="#8a726a" stroke-width="1.5" width="144" x="0" y="4"></rect>
+<!-- 2x2 Central Brahmasthana (cols 3,4; rows 3,4 -> x=54..90, y=58..94) -->
+<rect fill="#ffdbcf" height="36" stroke="#8b2e05" stroke-width="1.5" width="36" x="54" y="58"></rect>
+<!-- Grid Lines 8x8 (step 18) -->
+<g stroke="#dec0b7" stroke-width="1">
+<line x1="18" x2="18" y1="4" y2="148"></line><line x1="36" x2="36" y1="4" y2="148"></line><line x1="54" x2="54" y1="4" y2="148"></line>
+<line x1="72" x2="72" y1="4" y2="148"></line><line x1="90" x2="90" y1="4" y2="148"></line><line x1="108" x2="108" y1="4" y2="148"></line>
+<line x1="126" x2="126" y1="4" y2="148"></line>
+<line x1="0" x2="144" y1="22" y2="22"></line><line x1="0" x2="144" y1="40" y2="40"></line><line x1="0" x2="144" y1="58" y2="58"></line>
+<line x1="0" x2="144" y1="76" y2="76"></line><line x1="0" x2="144" y1="94" y2="94"></line><line x1="0" x2="144" y1="112" y2="112"></line>
+<line x1="0" x2="144" y1="130" y2="130"></line>
+</g>
+<text fill="#8b2e05" font-family="Poppins, sans-serif" font-size="10" font-weight="500" text-anchor="middle" x="72" y="168">2×2 Centre (4 pads)</text>
+</g>
+<!-- Right: 9x9 Grid (81-pad) -->
+<g transform="translate(246, 16)">
+<text fill="#1a1c1a" font-family="Poppins, sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="72" y="-4">9×9 (81-Pad)</text>
+<rect fill="#faf9f6" height="144" stroke="#8a726a" stroke-width="1.5" width="144" x="0" y="4"></rect>
+<!-- 3x3 Central Brahmasthana (cols 3..5; rows 3..5 -> step 16, x=48..96, y=52..100) -->
+<rect fill="#ffdbcf" height="48" stroke="#8b2e05" stroke-width="1.5" width="48" x="48" y="52"></rect>
+<!-- Grid Lines 9x9 (step 16) -->
+<g stroke="#dec0b7" stroke-width="1">
+<line x1="16" x2="16" y1="4" y2="148"></line><line x1="32" x2="32" y1="4" y2="148"></line><line x1="48" x2="48" y1="4" y2="148"></line>
+<line x1="64" x2="64" y1="4" y2="148"></line><line x1="80" x2="80" y1="4" y2="148"></line><line x1="96" x2="96" y1="4" y2="148"></line>
+<line x1="112" x2="112" y1="4" y2="148"></line><line x1="128" x2="128" y1="4" y2="148"></line>
+<line x1="0" x2="144" y1="20" y2="20"></line><line x1="0" x2="144" y1="36" y2="36"></line><line x1="0" x2="144" y1="52" y2="52"></line>
+<line x1="0" x2="144" y1="68" y2="68"></line><line x1="0" x2="144" y1="84" y2="84"></line><line x1="0" x2="144" y1="100" y2="100"></line>
+<line x1="0" x2="144" y1="116" y2="116"></line><line x1="0" x2="144" y1="132" y2="132"></line>
+</g>
+<text fill="#8b2e05" font-family="Poppins, sans-serif" font-size="10" font-weight="500" text-anchor="middle" x="72" y="168">3×3 Centre (9 pads)</text>
+</g>
+</svg>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          The central Brahmasthana region scales proportionally with the chosen grid: a 2×2 core within the 64-pad mandala and a 3×3 core within the 81-pad mandala.
+        </p>
+</article>
+<!-- Card 2: 8-Sector Compass Rose (45°) -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-full p-6 flex flex-col justify-between" id="directions">
+<div>
+<div class="flex items-center justify-between gap-4 mb-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">8-Sector Compass Rose (45°)</h2>
+<span class="font-label-md text-label-md text-on-surface-variant bg-surface-container-low border border-outline-variant px-2.5 py-1 rounded-lg">Directions</span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-5 mb-5 flex items-center justify-center">
+<svg aria-label="8-sector compass rose divided into equal 45-degree sectors with cardinal and ordinal labels" class="w-full h-auto max-h-52" role="img" viewbox="0 0 260 200">
+<g transform="translate(130, 100)">
+<circle cx="0" cy="0" fill="#faf9f6" r="76" stroke="#8a726a" stroke-width="1.5"></circle>
+<circle cx="0" cy="0" fill="none" r="56" stroke="#dec0b7" stroke-dasharray="3 3" stroke-width="1"></circle>
+<!-- 8 Sector Boundaries (offset by 22.5 deg) -->
+<g stroke="#8a726a" stroke-width="1">
+<line x1="-29.1" x2="29.1" y1="-70.2" y2="70.2"></line>
+<line x1="29.1" x2="-29.1" y1="-70.2" y2="70.2"></line>
+<line x1="-70.2" x2="70.2" y1="-29.1" y2="29.1"></line>
+<line x1="70.2" x2="-70.2" y1="-29.1" y2="29.1"></line>
+</g>
+<!-- Cardinal Axes -->
+<line stroke="#8b2e05" stroke-opacity="0.45" stroke-width="1.2" x1="0" x2="0" y1="-76" y2="76"></line>
+<line stroke="#8b2e05" stroke-opacity="0.45" stroke-width="1.2" x1="-76" x2="76" y1="0" y2="0"></line>
+<circle cx="0" cy="0" fill="#8b2e05" r="3"></circle>
+<!-- Labels -->
+<text fill="#8b2e05" font-family="Poppins, sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="0" y="-84">N (0°)</text>
+<text fill="#1a1c1a" font-family="Poppins, sans-serif" font-size="10" font-weight="500" text-anchor="start" x="64" y="-60">NE (45°)</text>
+<text fill="#1a1c1a" font-family="Poppins, sans-serif" font-size="11" font-weight="600" text-anchor="start" x="84" y="4">E (90°)</text>
+<text fill="#1a1c1a" font-family="Poppins, sans-serif" font-size="10" font-weight="500" text-anchor="start" x="64" y="66">SE (135°)</text>
+<text fill="#1a1c1a" font-family="Poppins, sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="0" y="92">S (180°)</text>
+<text fill="#1a1c1a" font-family="Poppins, sans-serif" font-size="10" font-weight="500" text-anchor="end" x="-64" y="66">SW (225°)</text>
+<text fill="#1a1c1a" font-family="Poppins, sans-serif" font-size="11" font-weight="600" text-anchor="end" x="-84" y="4">W (270°)</text>
+<text fill="#1a1c1a" font-family="Poppins, sans-serif" font-size="10" font-weight="500" text-anchor="end" x="-64" y="-60">NW (315°)</text>
+</g>
+</svg>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Divides the 360° horizon into eight equal 45° sectors—four cardinal directions (N, E, S, W) and four ordinal directions (NE, SE, SW, NW).
+        </p>
+</article>
+<!-- Card 3: 16-Sector Compass Rose (22.5°) -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-full p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-4 mb-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">16-Sector Compass Rose (22.5°)</h2>
+<span class="font-label-md text-label-md text-on-surface-variant bg-surface-container-low border border-outline-variant px-2.5 py-1 rounded-lg">Directions</span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-5 mb-5 flex items-center justify-center">
+<svg aria-label="16-sector compass rose divided into 22.5-degree intervals with fine radial lines" class="w-full h-auto max-h-52" role="img" viewbox="0 0 260 200">
+<g transform="translate(130, 100)">
+<circle cx="0" cy="0" fill="#faf9f6" r="76" stroke="#8a726a" stroke-width="1.5"></circle>
+<circle cx="0" cy="0" fill="none" r="46" stroke="#dec0b7" stroke-width="1"></circle>
+<!-- 16 radial lines every 22.5 deg -->
+<g stroke="#8a726a" stroke-width="0.9">
+<line x1="0" x2="0" y1="-76" y2="76"></line>
+<line x1="-76" x2="76" y1="0" y2="0"></line>
+<line x1="-53.7" x2="53.7" y1="-53.7" y2="53.7"></line>
+<line x1="53.7" x2="-53.7" y1="-53.7" y2="53.7"></line>
+<line x1="-29.1" x2="29.1" y1="-70.2" y2="70.2"></line>
+<line x1="29.1" x2="-29.1" y1="-70.2" y2="70.2"></line>
+<line x1="-70.2" x2="70.2" y1="-29.1" y2="29.1"></line>
+<line x1="70.2" x2="-70.2" y1="-29.1" y2="29.1"></line>
+</g>
+<circle cx="0" cy="0" fill="#8b2e05" r="3"></circle>
+<!-- Key Labels -->
+<text fill="#8b2e05" font-family="Poppins, sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="0" y="-83">N</text>
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="9" text-anchor="start" x="34" y="-76">NNE</text>
+<text fill="#1a1c1a" font-family="Poppins, sans-serif" font-size="9" text-anchor="start" x="61" y="-58">NE</text>
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="9" text-anchor="start" x="77" y="-30">ENE</text>
+<text fill="#1a1c1a" font-family="Poppins, sans-serif" font-size="10" font-weight="600" text-anchor="start" x="83" y="3">E</text>
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="9" text-anchor="start" x="77" y="36">ESE</text>
+<text fill="#1a1c1a" font-family="Poppins, sans-serif" font-size="9" text-anchor="start" x="61" y="64">SE</text>
+<text fill="#1a1c1a" font-family="Poppins, sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="0" y="90">S</text>
+<text fill="#1a1c1a" font-family="Poppins, sans-serif" font-size="10" font-weight="600" text-anchor="end" x="-83" y="3">W</text>
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="9" text-anchor="end" x="-34" y="-76">NNW</text>
+</g>
+</svg>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Refines the 8-sector rose into sixteen 22.5° zones, allowing finer observation of wall segments, corners, and transitional boundaries.
+        </p>
+</article>
+<!-- Card 4: Five Elements (Pancha Mahabhuta) -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-full p-6 flex flex-col justify-between" id="elements">
+<div>
+<div class="flex items-center justify-between gap-4 mb-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Five Elements (Pancha Mahabhuta)</h2>
+<span class="font-label-md text-label-md text-on-surface-variant bg-surface-container-low border border-outline-variant px-2.5 py-1 rounded-lg">Elements</span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-6 mb-5 flex items-center justify-between gap-2 overflow-x-auto">
+<!-- Earth -->
+<div class="flex flex-col items-center gap-2 min-w-[56px]">
+<svg aria-hidden="true" class="w-8 h-8 stroke-on-surface" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<rect height="16" rx="2" width="16" x="4" y="4"></rect>
+<line x1="4" x2="20" y1="12" y2="12"></line>
+<line x1="12" x2="12" y1="4" y2="20"></line>
+</svg>
+<span class="font-label-md text-label-md text-on-surface">Earth</span>
+</div>
+<!-- Water -->
+<div class="flex flex-col items-center gap-2 min-w-[56px]">
+<svg aria-hidden="true" class="w-8 h-8 stroke-secondary" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M12 3s6 6.5 6 11a6 6 0 1 1-12 0c0-4.5 6-11 6-11z"></path>
+</svg>
+<span class="font-label-md text-label-md text-on-surface">Water</span>
+</div>
+<!-- Fire -->
+<div class="flex flex-col items-center gap-2 min-w-[56px]">
+<svg aria-hidden="true" class="w-8 h-8 stroke-primary-container" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M12 3c2 3.5 5 5.5 5 9.5a5 5 0 1 1-10 0c0-2.2 1.2-4.2 2.5-5.5 0 2 1.5 3 2.5 3 0-2.5 0-5 0-7z"></path>
+</svg>
+<span class="font-label-md text-label-md text-on-surface">Fire</span>
+</div>
+<!-- Air -->
+<div class="flex flex-col items-center gap-2 min-w-[56px]">
+<svg aria-hidden="true" class="w-8 h-8 stroke-on-surface-variant" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M3 8h11a2.5 2.5 0 1 0-2.5-2.5"></path>
+<path d="M3 12h15a2.5 2.5 0 1 1-2.5 2.5"></path>
+<path d="M3 16h9a2 2 0 1 1-2 2"></path>
+</svg>
+<span class="font-label-md text-label-md text-on-surface">Air</span>
+</div>
+<!-- Space -->
+<div class="flex flex-col items-center gap-2 min-w-[56px]">
+<svg aria-hidden="true" class="w-8 h-8 stroke-tertiary" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="8"></circle>
+<circle cx="12" cy="12" r="2.5"></circle>
+</svg>
+<span class="font-label-md text-label-md text-on-surface">Space</span>
+</div>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          The five foundational elements—Earth, Water, Fire, Air, and Space—represented as distinct physical qualities rather than fixed floor plan overlays.
+        </p>
+</article>
+<!-- Card 5: Two Openings in the North Wall -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-full p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-4 mb-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Two Openings in the North Wall</h2>
+<span class="font-label-md text-label-md text-primary-container bg-primary-fixed border border-outline-variant px-2.5 py-1 rounded-lg">Illustrative</span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-5 mb-5 flex items-center justify-center">
+<svg aria-label="Architectural plan view of a north wall with two separate openings labelled Illustrative" class="w-full h-auto max-h-48" role="img" viewbox="0 0 360 180">
+<!-- Room Outline -->
+<rect fill="#faf9f6" height="110" stroke="#8a726a" stroke-width="1.5" width="280" x="40" y="44"></rect>
+<!-- North Wall Thickened -->
+<line stroke="#1a1c1a" stroke-width="5" x1="40" x2="90" y1="44" y2="44"></line>
+<line stroke="#1a1c1a" stroke-width="5" x1="140" x2="220" y1="44" y2="44"></line>
+<line stroke="#1a1c1a" stroke-width="5" x1="270" x2="320" y1="44" y2="44"></line>
+<!-- Opening A -->
+<rect fill="#ffdbcf" height="8" stroke="#8b2e05" stroke-width="1.2" width="50" x="90" y="40"></rect>
+<text fill="#8b2e05" font-family="Poppins, sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="115" y="28">Opening A</text>
+<!-- Opening B -->
+<rect fill="#ffdbcf" height="8" stroke="#8b2e05" stroke-width="1.2" width="50" x="220" y="40"></rect>
+<text fill="#8b2e05" font-family="Poppins, sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="245" y="28">Opening B</text>
+<!-- North Indicator -->
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="180" y="18">NORTH WALL</text>
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="11" text-anchor="middle" x="180" y="102">Same facing (North),</text>
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="11" text-anchor="middle" x="180" y="118">different wall positions</text>
+</svg>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Two openings on the same wall share a common facing (North) while occupying distinct positions along the perimeter—keeping facing and location separate.
+        </p>
+</article>
+<!-- Card 6: Rectangle vs. L-Shaped Boundary -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-full p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-4 mb-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Rectangle vs. L-Shaped Boundary</h2>
+<span class="font-label-md text-label-md text-on-surface-variant bg-surface-container-low border border-outline-variant px-2.5 py-1 rounded-lg">Boundary</span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-5 mb-5 flex items-center justify-center">
+<svg aria-label="Comparison of a rectangular boundary and an L-shaped boundary showing geometric centres" class="w-full h-auto max-h-48" role="img" viewbox="0 0 380 180">
+<!-- Left: Rectangle -->
+<g transform="translate(25, 22)">
+<text fill="#1a1c1a" font-family="Poppins, sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="65" y="-6">Rectangular Plan</text>
+<rect fill="#faf9f6" height="110" stroke="#1a1c1a" stroke-width="1.8" width="130" x="0" y="6"></rect>
+<line stroke="#dec0b7" stroke-dasharray="3 3" stroke-width="1" x1="0" x2="130" y1="6" y2="116"></line>
+<line stroke="#dec0b7" stroke-dasharray="3 3" stroke-width="1" x1="130" x2="0" y1="6" y2="116"></line>
+<circle cx="65" cy="61" fill="#8b2e05" r="4"></circle>
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="10" text-anchor="middle" x="65" y="134">Centre inside perimeter</text>
+</g>
+<!-- Right: L-Shape -->
+<g transform="translate(215, 22)">
+<text fill="#1a1c1a" font-family="Poppins, sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="65" y="-6">L-Shaped Plan</text>
+<path d="M0 6 H65 V61 H130 V116 H0 Z" fill="#faf9f6" stroke="#1a1c1a" stroke-width="1.8"></path>
+<rect fill="none" height="55" stroke="#8a726a" stroke-dasharray="3 3" stroke-width="1" width="65" x="65" y="6"></rect>
+<circle cx="52" cy="74" fill="#8b2e05" r="4"></circle>
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="10" text-anchor="middle" x="65" y="134">Shifted geometric centre</text>
+</g>
+</svg>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Irregular perimeters such as L-shaped boundaries shift the geometric centre relative to a simple rectangle, requiring careful boundary definition first.
+        </p>
+</article>
+<!-- Card 7: True North vs. Magnetic North -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-full p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-4 mb-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">True North vs. Magnetic North</h2>
+<span class="font-label-md text-label-md text-on-surface-variant bg-surface-container-low border border-outline-variant px-2.5 py-1 rounded-lg">Orientation</span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-5 mb-5 flex items-center justify-center">
+<svg aria-label="Diagram showing True North geographic axis versus Magnetic North compass needle with declination angle" class="w-full h-auto max-h-48" role="img" viewbox="0 0 320 180">
+<g transform="translate(160, 148)">
+<!-- True North Axis -->
+<line stroke="#1a1c1a" stroke-width="2" x1="0" x2="0" y1="0" y2="-115"></line>
+<polygon fill="#1a1c1a" points="0,-122 -5,-110 5,-110"></polygon>
+<text fill="#1a1c1a" font-family="Poppins, sans-serif" font-size="11" font-weight="600" text-anchor="end" x="-10" y="-114">True North</text>
+<!-- Magnetic North Axis (rotated ~14 deg) -->
+<line stroke="#8b2e05" stroke-dasharray="4 3" stroke-width="2" x1="0" x2="28" y1="0" y2="-111"></line>
+<polygon fill="#8b2e05" points="30,-118 22,-107 32,-105"></polygon>
+<text fill="#8b2e05" font-family="Poppins, sans-serif" font-size="11" font-weight="600" text-anchor="start" x="38" y="-108">Magnetic North</text>
+<!-- Declination Arc -->
+<path d="M 0 -58 A 58 58 0 0 1 14 -56" fill="none" stroke="#455f87" stroke-width="1.5"></path>
+<text fill="#455f87" font-family="Poppins, sans-serif" font-size="10" font-weight="500" text-anchor="start" x="20" y="-52">Declination</text>
+<circle cx="0" cy="0" fill="#1a1c1a" r="4"></circle>
+</g>
+</svg>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          A handheld compass points to Magnetic North, which differs from geographic True North by local magnetic declination. Always verify True North before mapping.
+        </p>
+</article>
+<!-- Card 8: Plan Reading Steps -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-full p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-4 mb-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Plan Reading Steps</h2>
+<span class="font-label-md text-label-md text-on-surface-variant bg-surface-container-low border border-outline-variant px-2.5 py-1 rounded-lg">Method</span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-5 mb-5 flex items-center justify-center">
+<svg aria-label="4-step visual sequence: 1 Establish Boundary, 2 Verify True North, 3 Overlay Grid and Sectors, 4 Record Practical Observations" class="w-full h-auto max-h-48" role="img" viewbox="0 0 400 180">
+<!-- Connector Line -->
+<line stroke="#dec0b7" stroke-width="2" x1="50" x2="350" y1="68" y2="68"></line>
+<!-- Step 1 -->
+<g transform="translate(50, 68)">
+<circle cx="0" cy="0" fill="#ffdbcf" r="18" stroke="#8b2e05" stroke-width="1.5"></circle>
+<text fill="#8b2e05" font-family="Poppins, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="0" y="4">1</text>
+<text fill="#1a1c1a" font-family="Poppins, sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="0" y="36">Establish</text>
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="10" text-anchor="middle" x="0" y="49">Boundary</text>
+</g>
+<!-- Step 2 -->
+<g transform="translate(150, 68)">
+<circle cx="0" cy="0" fill="#faf9f6" r="18" stroke="#8a726a" stroke-width="1.5"></circle>
+<text fill="#1a1c1a" font-family="Poppins, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="0" y="4">2</text>
+<text fill="#1a1c1a" font-family="Poppins, sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="0" y="36">Verify</text>
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="10" text-anchor="middle" x="0" y="49">True North</text>
+</g>
+<!-- Step 3 -->
+<g transform="translate(250, 68)">
+<circle cx="0" cy="0" fill="#faf9f6" r="18" stroke="#8a726a" stroke-width="1.5"></circle>
+<text fill="#1a1c1a" font-family="Poppins, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="0" y="4">3</text>
+<text fill="#1a1c1a" font-family="Poppins, sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="0" y="36">Overlay</text>
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="10" text-anchor="middle" x="0" y="49">Grid &amp; Sectors</text>
+</g>
+<!-- Step 4 -->
+<g transform="translate(350, 68)">
+<circle cx="0" cy="0" fill="#faf9f6" r="18" stroke="#8a726a" stroke-width="1.5"></circle>
+<text fill="#1a1c1a" font-family="Poppins, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="0" y="4">4</text>
+<text fill="#1a1c1a" font-family="Poppins, sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="0" y="36">Record</text>
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="10" text-anchor="middle" x="0" y="49">Observations</text>
+</g>
+</svg>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          A repeatable four-step sequence for reading any floor plan: define the boundary, verify True North, overlay the grid and sectors, and record observations.
+        </p>
+</article>
+</section>
+<!-- Secondary Navigation: Internal Articles -->
+<section aria-labelledby="articles-heading" class="bg-surface-container-low border border-outline-variant rounded-full p-6 md:p-8" id="articles">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-4" id="articles-heading">Further Reading</h2>
+<nav aria-label="Internal Articles">
+<ul class="divide-y divide-outline-variant">
+<li>
+<a class="min-h-[48px] py-3 flex items-center justify-between gap-4 text-on-surface hover:text-primary transition-colors duration-200" href="#article-brihat-samhita">
+<span class="font-body-md text-body-md">Brihat Samhita — traditional building plans</span>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">arrow_forward</span>
+</a>
+</li>
+<li>
+<a class="min-h-[48px] py-3 flex items-center justify-between gap-4 text-on-surface hover:text-primary transition-colors duration-200" href="#article-manasara">
+<span class="font-body-md text-body-md">Manasara — orientation grids and centre</span>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">arrow_forward</span>
+</a>
+</li>
+<li>
+<a class="min-h-[48px] py-3 flex items-center justify-between gap-4 text-on-surface hover:text-primary transition-colors duration-200" href="#article-agni-purana">
+<span class="font-body-md text-body-md">Agni Purana — settlement and living spaces</span>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">arrow_forward</span>
+</a>
+</li>
+</ul>
+</nav>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-inverse-surface docked full-width bottom border-t border-outline-variant dark:border-outline">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto px-4 md:px-8 py-8 gap-4">
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">
+        © 2025 Vyotish. Practical Vastu Shastra.
+      </p>
+<nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-6">
+<a class="text-primary dark:text-inverse-primary font-label-md text-label-md min-h-[44px] flex items-center" href="#floor-plan">Floor Plan</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 min-h-[44px] flex items-center" href="#directions">Directions</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 min-h-[44px] flex items-center" href="#elements">Elements</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 min-h-[44px] flex items-center" href="#articles">Articles</a>
+</nav>
+</div>
+</footer>
+<script>
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+    }
+
+    const langToggle = document.getElementById('lang-toggle');
+    if (langToggle) {
+      langToggle.addEventListener('click', () => {
+        const current = langToggle.getAttribute('data-lang') || 'en';
+        const next = current === 'en' ? 'hi' : 'en';
+        langToggle.setAttribute('data-lang', next);
+        langToggle.classList.toggle('bg-primary-fixed', next === 'hi');
+        langToggle.classList.toggle('text-primary', next === 'hi');
+      });
+    }
+  </script>
+</body></html>

@@ -1,0 +1,26 @@
+[
+  {
+    "file": "area-guide-industrial-mobile-hi.html",
+    "lang": "hi",
+    "title": "Vyotish — वास्तु क्षेत्र मार्गदर्शिका | मशीनरी",
+    "viewport": 360,
+    "contentWidth": 360,
+    "h1": "वास्तु क्षेत्र मार्गदर्शिका",
+    "svg": 2,
+    "externalAnchors": [],
+    "mentions": false,
+    "overflow": false
+  },
+  {
+    "file": "learn-mobile-en-refined.html",
+    "lang": "en",
+    "title": "Vyotish — Learn Vastu through your own floor plan",
+    "viewport": 360,
+    "contentWidth": 360,
+    "h1": "Learn Vastu through your own floor plan",
+    "svg": 16,
+    "externalAnchors": [],
+    "mentions": false,
+    "overflow": false
+  }
+]

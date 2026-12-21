@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+
+<html lang="hi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>वास्तु क्षेत्र मार्गदर्शिका — Vyotish</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-highest": "#e3e2e0",
+            "surface-dim": "#dbdad7",
+            "tertiary-fixed": "#ffddb2",
+            "secondary": "#455f87",
+            "primary-container": "#8b2e05",
+            "surface-container-lowest": "#ffffff",
+            "on-primary": "#ffffff",
+            "on-primary-fixed": "#380c00",
+            "on-surface-variant": "#57423b",
+            "background": "#faf9f6",
+            "tertiary": "#4d3100",
+            "surface-container-low": "#f4f3f1",
+            "on-error": "#ffffff",
+            "on-secondary-container": "#3e5980",
+            "primary": "#661e00",
+            "on-tertiary": "#ffffff",
+            "error": "#ba1a1a",
+            "inverse-primary": "#ffb59c",
+            "on-tertiary-container": "#f6b24a",
+            "surface-container": "#efeeeb",
+            "on-primary-fixed-variant": "#822800",
+            "secondary-container": "#b5d0fd",
+            "outline-variant": "#dec0b7",
+            "tertiary-container": "#6b4600",
+            "on-error-container": "#93000a",
+            "primary-fixed": "#ffdbcf",
+            "on-primary-container": "#ffa98c",
+            "surface-bright": "#faf9f6",
+            "secondary-fixed": "#d5e3ff",
+            "inverse-on-surface": "#f1f1ee",
+            "inverse-surface": "#2f312f",
+            "error-container": "#ffdad6",
+            "on-secondary": "#ffffff",
+            "on-background": "#1a1c1a",
+            "on-secondary-fixed-variant": "#2d486d",
+            "primary-fixed-dim": "#ffb59c",
+            "on-tertiary-fixed": "#291800",
+            "on-surface": "#1a1c1a",
+            "outline": "#8a726a",
+            "surface-container-high": "#e9e8e5",
+            "secondary-fixed-dim": "#adc8f5",
+            "surface-variant": "#e3e2e0",
+            "on-secondary-fixed": "#001c3b",
+            "on-tertiary-fixed-variant": "#624000",
+            "surface-tint": "#a23e17",
+            "surface": "#faf9f6",
+            "tertiary-fixed-dim": "#feba51"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem",
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "body-md": ["Poppins", "Noto Sans Devanagari", "sans-serif"],
+            "headline-md": ["Cinzel", "Noto Sans Devanagari", "serif"],
+            "headline-lg-mobile": ["Cinzel", "Noto Sans Devanagari", "serif"],
+            "label-lg": ["Poppins", "Noto Sans Devanagari", "sans-serif"],
+            "body-lg": ["Poppins", "Noto Sans Devanagari", "sans-serif"],
+            "label-md": ["Poppins", "Noto Sans Devanagari", "sans-serif"],
+            "body-sm": ["Poppins", "Noto Sans Devanagari", "sans-serif"],
+            "headline-sm": ["Cinzel", "Noto Sans Devanagari", "serif"],
+            "display-lg": ["Cinzel", "Noto Sans Devanagari", "serif"],
+            "display-lg-mobile": ["Cinzel", "Noto Sans Devanagari", "serif"],
+            "headline-lg": ["Cinzel", "Noto Sans Devanagari", "serif"],
+            "title-lg": ["Poppins", "Noto Sans Devanagari", "sans-serif"],
+            "title-md": ["Poppins", "Noto Sans Devanagari", "sans-serif"]
+          },
+          "fontSize": {
+            "body-md": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "0.015em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "body-sm": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "headline-sm": ["22px", { "lineHeight": "30px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "0.015em", "fontWeight": "600" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "title-md": ["18px", { "lineHeight": "26px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md antialiased min-h-screen flex flex-col max-w-[420px] mx-auto border-x border-outline-variant">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-20 w-full bg-surface border-b border-outline-variant">
+<div class="flex justify-between items-center w-full px-space-md min-h-[52px]">
+<button aria-label="मेनू" class="min-w-[44px] min-h-[44px] -ml-space-sm flex items-center justify-center rounded-xl text-on-surface hover:bg-surface-container-low active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-on-surface" data-icon="menu">menu</span>
+</button>
+<a class="text-headline-sm font-headline-sm text-primary font-bold tracking-tight" href="#top">Vyotish</a>
+<button class="min-h-[44px] px-space-sm flex items-center justify-center rounded-xl text-label-md font-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface active:scale-95 transition-all duration-200" id="langToggle" type="button">
+        हिं / EN
+      </button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-space-md py-space-lg flex flex-col gap-space-lg" id="top">
+<!-- Page Title & Intro -->
+<section class="flex flex-col gap-space-xs">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">वास्तु क्षेत्र मार्गदर्शिका</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">संपत्ति का प्रकार चुनें और क्षेत्र खोजें।</p>
+</section>
+<!-- Property Type Tabs -->
+<section aria-label="संपत्ति का प्रकार">
+<div class="flex items-center gap-space-sm overflow-x-auto no-scrollbar pb-space-xs" role="tablist">
+<button aria-selected="true" class="property-tab shrink-0 min-h-[44px] px-space-md rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg border border-primary-container transition-colors" data-tab="office" role="tab" type="button">
+          कार्यालय एवं दुकान (12)
+        </button>
+<button aria-selected="false" class="property-tab shrink-0 min-h-[44px] px-space-md rounded-xl bg-surface-container-low text-on-surface-variant font-label-lg text-label-lg border border-outline-variant hover:text-on-surface transition-colors" data-tab="residential" role="tab" type="button">
+          आवासीय (16)
+        </button>
+<button aria-selected="false" class="property-tab shrink-0 min-h-[44px] px-space-md rounded-xl bg-surface-container-low text-on-surface-variant font-label-lg text-label-lg border border-outline-variant hover:text-on-surface transition-colors" data-tab="industrial" role="tab" type="button">
+          औद्योगिक (18)
+        </button>
+</div>
+</section>
+<!-- Search Input -->
+<section>
+<div class="relative flex items-center">
+<span class="absolute left-space-md text-on-surface-variant pointer-events-none flex items-center justify-center">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<circle cx="11" cy="11" r="8"></circle>
+<line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+</svg>
+</span>
+<input aria-label="क्षेत्र का नाम खोजें" class="w-full min-h-[44px] pl-11 pr-space-md py-2.5 bg-surface border border-outline-variant rounded-xl font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="areaSearch" placeholder="क्षेत्र का नाम खोजें" type="search"/>
+</div>
+</section>
+<!-- Quick-jump Chips -->
+<section aria-label="त्वरित क्षेत्र चयन">
+<div class="flex flex-wrap gap-space-sm">
+<button class="area-chip min-h-[44px] px-space-md rounded-xl bg-primary-fixed text-primary-container border border-primary-container font-label-md text-label-md transition-colors" data-chip="स्वागत" type="button">
+          स्वागत
+        </button>
+<button class="area-chip min-h-[44px] px-space-md rounded-xl bg-surface-container-low text-on-surface-variant border border-outline-variant font-label-md text-label-md hover:text-on-surface transition-colors" data-chip="प्रवेश" type="button">
+          प्रवेश
+        </button>
+<button class="area-chip min-h-[44px] px-space-md rounded-xl bg-surface-container-low text-on-surface-variant border border-outline-variant font-label-md text-label-md hover:text-on-surface transition-colors" data-chip="स्वामी कक्ष" type="button">
+          स्वामी कक्ष
+        </button>
+<button class="area-chip min-h-[44px] px-space-md rounded-xl bg-surface-container-low text-on-surface-variant border border-outline-variant font-label-md text-label-md hover:text-on-surface transition-colors" data-chip="कार्य डेस्क" type="button">
+          कार्य डेस्क
+        </button>
+<button class="area-chip min-h-[44px] px-space-md rounded-xl bg-surface-container-low text-on-surface-variant border border-outline-variant font-label-md text-label-md hover:text-on-surface transition-colors" data-chip="सभी" type="button">
+          सभी 12 क्षेत्र देखें
+        </button>
+</div>
+</section>
+<!-- Selected Area Card ('स्वागत कक्ष') -->
+<article class="bg-surface border border-outline-variant rounded-full p-space-lg flex flex-col gap-space-lg">
+<!-- Card Header -->
+<div class="flex items-center justify-between gap-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">स्वागत कक्ष</h2>
+<span class="px-space-sm py-1 rounded-lg bg-surface-container-low border border-outline-variant font-label-md text-label-md text-on-surface-variant">
+          उदाहरणात्मक
+        </span>
+</div>
+<!-- Reception Floor Plan Diagram -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">उदाहरणात्मक विन्यास (Illustrative)</span>
+</div>
+<div class="w-full flex justify-center">
+<svg aria-label="स्वागत कक्ष उदाहरणात्मक विन्यास" class="w-full h-auto" role="img" viewbox="0 0 280 185">
+<!-- Outer Room Walls -->
+<rect fill="#faf9f6" height="142" rx="2" stroke="#8a726a" stroke-width="1.8" width="248" x="16" y="28"></rect>
+<!-- North Indicator -->
+<g transform="translate(242, 16)">
+<line stroke="#8b2e05" stroke-linecap="round" stroke-width="1.8" x1="0" x2="0" y1="8" y2="-4"></line>
+<polyline fill="none" points="-4,0 0,-5 4,0" stroke="#8b2e05" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></polyline>
+<text fill="#8b2e05" font-family="Noto Sans Devanagari, sans-serif" font-size="11" font-weight="600" text-anchor="end" x="-10" y="6">उत्तर</text>
+</g>
+<!-- Entrance Gap on Left Wall -->
+<line stroke="#faf9f6" stroke-width="3" x1="16" x2="16" y1="110" y2="146"></line>
+<path d="M 16 110 A 32 32 0 0 1 48 142" fill="none" stroke="#8a726a" stroke-dasharray="3,3" stroke-width="1.2"></path>
+<line stroke="#8a726a" stroke-width="1.5" x1="16" x2="48" y1="110" y2="110"></line>
+<text fill="#1a1c1a" font-family="Noto Sans Devanagari, sans-serif" font-size="11" font-weight="500" x="26" y="160">प्रवेश</text>
+<!-- Reception Counter (स्वागत) -->
+<rect fill="#ffdbcf" height="28" rx="3" stroke="#8b2e05" stroke-width="1.6" width="96" x="92" y="54"></rect>
+<text fill="#661e00" font-family="Noto Sans Devanagari, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="140" y="72">स्वागत</text>
+<!-- Staff Seat behind counter -->
+<rect fill="#e9e8e5" height="10" rx="2" stroke="#8a726a" stroke-width="1.2" width="24" x="128" y="38"></rect>
+<!-- Facing Arrow (मुख) -->
+<line stroke="#8b2e05" stroke-linecap="round" stroke-width="1.6" x1="140" x2="140" y1="84" y2="108"></line>
+<polyline fill="none" points="135,103 140,109 145,103" stroke="#8b2e05" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></polyline>
+<text fill="#8b2e05" font-family="Noto Sans Devanagari, sans-serif" font-size="11" font-weight="600" x="150" y="102">मुख</text>
+<!-- Waiting Area (प्रतीक्षा) -->
+<rect fill="#f4f3f1" height="36" rx="3" stroke="#8a726a" stroke-dasharray="4,2" stroke-width="1.4" width="70" x="176" y="120"></rect>
+<text fill="#57423b" font-family="Noto Sans Devanagari, sans-serif" font-size="11" font-weight="500" text-anchor="middle" x="211" y="142">प्रतीक्षा</text>
+<!-- Visitor Path -->
+<path d="M 38 134 Q 76 134 108 112" fill="none" stroke="#8a726a" stroke-dasharray="3,3" stroke-width="1.2"></path>
+</svg>
+</div>
+</div>
+<!-- Structured Sections -->
+<div class="flex flex-col divide-y divide-outline-variant">
+<div class="pb-space-md flex flex-col gap-space-xs">
+<h3 class="font-title-md text-title-md text-on-surface">एक नज़र में</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">स्वागत काउंटर और आगंतुकों की प्रतीक्षा का क्षेत्र चिह्नित करें।</p>
+</div>
+<div class="py-space-md flex flex-col gap-space-xs">
+<h3 class="font-title-md text-title-md text-on-surface">क्यों</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">स्वागत क्षेत्र प्रवेश, जानकारी और अगले गंतव्य को जोड़ता है।</p>
+</div>
+<div class="py-space-md flex flex-col gap-space-xs">
+<h3 class="font-title-md text-title-md text-on-surface">योजना में दर्ज करें</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">काउंटर, कर्मचारी सीट, प्रतीक्षा की कुर्सियाँ, आगंतुक मार्ग और मुख।</p>
+</div>
+<div class="py-space-md flex flex-col gap-space-xs">
+<h3 class="font-title-md text-title-md text-on-surface">यदि विन्यास बदलना संभव न हो</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">चलायमान कुर्सियाँ व्यवस्थित करें।</p>
+</div>
+<div class="py-space-md flex flex-col gap-space-xs">
+<h3 class="font-title-md text-title-md text-on-surface">आम भूल</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">केवल डेस्क के मुख को दर्ज करना।</p>
+</div>
+<!-- FAQ Block -->
+<div class="pt-space-md flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md text-primary-container">प्रश्न</span>
+<p class="font-title-md text-title-md text-on-surface">खुले कार्यालय में स्वागत कैसे दिखाएँ?</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">आगंतुकों के उपयोग वाले हिस्से की सीमा बनाएँ।</p>
+</div>
+</div>
+</article>
+<!-- Primary CTA Button -->
+<section>
+<button class="w-full min-h-[48px] px-space-lg rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-space-sm hover:opacity-95 active:scale-[0.99] transition-all" id="checklistBtn" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M9 11l3 3L22 4"></path>
+<path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+</svg>
+<span>क्षेत्र जाँच सूची खोलें</span>
+</button>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-low border-t border-outline-variant px-space-md py-space-lg flex flex-col gap-space-md">
+<div class="text-headline-sm font-headline-sm text-primary font-bold">Vyotish</div>
+<nav aria-label="फ़ुटर नेविगेशन" class="flex flex-wrap gap-x-space-lg gap-y-space-sm">
+<a class="min-h-[44px] flex items-center font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#vastu-kshetra">वास्तु क्षेत्र</a>
+<a class="min-h-[44px] flex items-center font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#disha-gyan">दिशा ज्ञान</a>
+<a class="min-h-[44px] flex items-center font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#sampark">संपर्क</a>
+<a class="min-h-[44px] flex items-center font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#gopniyata">गोपनीयता</a>
+</nav>
+<p class="font-body-sm text-body-sm text-on-surface-variant">© 2025 Vyotish</p>
+</footer>
+<script>
+    const tabs = document.querySelectorAll('.property-tab');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => {
+          t.setAttribute('aria-selected', 'false');
+          t.classList.remove('bg-primary-container', 'text-on-primary', 'border-primary-container');
+          t.classList.add('bg-surface-container-low', 'text-on-surface-variant', 'border-outline-variant');
+        });
+        tab.setAttribute('aria-selected', 'true');
+        tab.classList.remove('bg-surface-container-low', 'text-on-surface-variant', 'border-outline-variant');
+        tab.classList.add('bg-primary-container', 'text-on-primary', 'border-primary-container');
+      });
+    });
+
+    const chips = document.querySelectorAll('.area-chip');
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => {
+          c.classList.remove('bg-primary-fixed', 'text-primary-container', 'border-primary-container');
+          c.classList.add('bg-surface-container-low', 'text-on-surface-variant', 'border-outline-variant');
+        });
+        chip.classList.remove('bg-surface-container-low', 'text-on-surface-variant', 'border-outline-variant');
+        chip.classList.add('bg-primary-fixed', 'text-primary-container', 'border-primary-container');
+      });
+    });
+  </script>
+</body></html>

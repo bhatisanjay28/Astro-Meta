@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reading a floor plan — Vyotish</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-tint": "#a23e17",
+            "secondary-fixed-dim": "#adc8f5",
+            "on-tertiary-container": "#f6b24a",
+            "on-surface": "#1a1c1a",
+            "tertiary": "#4d3100",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed": "#291800",
+            "tertiary-container": "#6b4600",
+            "inverse-primary": "#ffb59c",
+            "on-primary-fixed-variant": "#822800",
+            "on-secondary-container": "#3e5980",
+            "error": "#ba1a1a",
+            "on-secondary-fixed": "#001c3b",
+            "tertiary-fixed-dim": "#feba51",
+            "inverse-on-surface": "#f1f1ee",
+            "primary-container": "#8b2e05",
+            "tertiary-fixed": "#ffddb2",
+            "surface-variant": "#e3e2e0",
+            "background": "#faf9f6",
+            "primary": "#661e00",
+            "secondary-fixed": "#d5e3ff",
+            "surface-bright": "#faf9f6",
+            "on-secondary": "#ffffff",
+            "secondary-container": "#b5d0fd",
+            "surface-container-low": "#f4f3f1",
+            "surface-container-highest": "#e3e2e0",
+            "surface-container": "#efeeeb",
+            "on-surface-variant": "#57423b",
+            "surface-container-high": "#e9e8e5",
+            "on-tertiary-fixed-variant": "#624000",
+            "on-background": "#1a1c1a",
+            "on-error": "#ffffff",
+            "secondary": "#455f87",
+            "outline": "#8a726a",
+            "on-primary-fixed": "#380c00",
+            "surface": "#faf9f6",
+            "primary-fixed-dim": "#ffb59c",
+            "outline-variant": "#dec0b7",
+            "error-container": "#ffdad6",
+            "inverse-surface": "#2f312f",
+            "on-secondary-fixed-variant": "#2d486d",
+            "surface-dim": "#dbdad7",
+            "on-primary-container": "#ffa98c",
+            "primary-fixed": "#ffdbcf",
+            "on-primary": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface-container-lowest": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-xl": "2.5rem",
+            "gutter": "1.5rem",
+            "margin": "2rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Poppins"],
+            "headline-lg-mobile": ["Cinzel"],
+            "display-lg": ["Cinzel"],
+            "title-md": ["Poppins"],
+            "headline-lg": ["Cinzel"],
+            "body-lg": ["Poppins"],
+            "display-lg-mobile": ["Cinzel"],
+            "headline-md": ["Cinzel"],
+            "label-lg": ["Poppins"],
+            "title-lg": ["Poppins"],
+            "headline-sm": ["Cinzel"],
+            "body-md": ["Poppins"]
+          },
+          "fontSize": {
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "0em", "fontWeight": "600" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "0em", "fontWeight": "600" }],
+            "label-lg": ["13px", { "lineHeight": "18px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<header class="bg-surface dark:bg-inverse-surface sticky top-0 z-40">
+<div class="flex justify-between items-center w-full max-w-[1200px] mx-auto px-4 md:px-8 py-3">
+<a class="font-headline-md text-headline-md font-semibold text-primary dark:text-inverse-primary min-h-[44px] flex items-center tracking-tight" href="#top">
+        Vyotish
+      </a>
+<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8">
+<a class="font-label-lg text-label-lg text-primary dark:text-inverse-primary border-b-2 border-primary dark:border-inverse-primary pb-1 font-semibold min-h-[44px] flex items-center transition-colors duration-150" href="#reading-plan">
+          Reading a floor plan
+        </a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant pb-1 min-h-[44px] flex items-center hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" href="#space-checklist">
+          Space checklist
+        </a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant pb-1 min-h-[44px] flex items-center hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" href="#directions-facing">
+          Directions &amp; facing
+        </a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant pb-1 min-h-[44px] flex items-center hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" href="#worked-examples">
+          Worked examples
+        </a>
+</nav>
+<div class="flex items-center gap-3">
+<button class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary border border-outline-variant bg-surface-container-lowest rounded-lg px-3 min-h-[44px] flex items-center transition-colors duration-150" id="lang-toggle" type="button">
+          EN / हिं
+        </button>
+</div>
+</div>
+</header>
+<main class="w-full max-w-[1200px] mx-auto px-4 md:px-8 pt-10 pb-20" id="top">
+<!-- Hero & Property Selector -->
+<section class="mb-12" id="reading-plan">
+<div class="max-w-3xl">
+<p class="font-label-sm text-label-sm uppercase text-primary-container mb-3">
+          Spatial Mapping Guide
+        </p>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-4">
+          Reading a floor plan
+        </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8">
+          Before making any Vastu observation, establish a clean, scaled drawing of your site. Mapping the outer perimeter, true north, and existing functional zones prevents misreading a room's actual position.
+        </p>
+</div>
+<!-- Property Selector Tabs -->
+<div aria-label="Property type" class="inline-flex flex-wrap gap-3 p-1.5 bg-surface-container-low border border-outline-variant rounded-xl" role="tablist">
+<button aria-selected="true" class="tab-btn min-h-[44px] px-5 rounded-xl font-label-lg text-label-lg bg-primary-container text-on-primary transition-colors duration-150 flex items-center" data-tab="industrial" role="tab" type="button">
+          Industrial
+        </button>
+<button aria-selected="false" class="tab-btn min-h-[44px] px-5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-150 flex items-center" data-tab="residential" role="tab" type="button">
+          Residential
+        </button>
+<button aria-selected="false" class="tab-btn min-h-[44px] px-5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-150 flex items-center" data-tab="office" role="tab" type="button">
+          Office &amp; Shop
+        </button>
+</div>
+</section>
+<!-- Two-Column Editorial Layout (Selected: Industrial) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16 items-start" id="panel-industrial">
+<!-- Left Column: Practical Sequence -->
+<div class="lg:col-span-5 space-y-6">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">
+            Practical mapping sequence
+          </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+            Follow these six steps in order when documenting an industrial plot or manufacturing shed.
+          </p>
+<ol class="divide-y divide-outline-variant">
+<li class="py-4 first:pt-0 flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0 mt-0.5">
+<svg aria-hidden="true" class="w-6 h-6 text-primary-container" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<rect height="18" rx="1" width="18" x="3" y="3"></rect>
+<path d="M3 9h18M9 21V9" stroke-dasharray="2 2"></path>
+</svg>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">1. Site boundary</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+                  Define the outer plot perimeter and overall dimensions first.
+                </p>
+</div>
+</li>
+<li class="py-4 flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0 mt-0.5">
+<svg aria-hidden="true" class="w-6 h-6 text-primary-container" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="9"></circle>
+<polygon points="12 6 14.5 12 12 18 9.5 12 12 6"></polygon>
+</svg>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">2. Confirm north</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+                  Establish true north orientation before assigning any sector.
+                </p>
+</div>
+</li>
+<li class="py-4 flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0 mt-0.5">
+<svg aria-hidden="true" class="w-6 h-6 text-primary-container" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M4 20V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14"></path>
+<path d="M9 20v-6h6v6"></path>
+</svg>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">3. Mark gates</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+                  Record existing entry, exit, and vehicle access points.
+                </p>
+</div>
+</li>
+<li class="py-4 flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0 mt-0.5">
+<svg aria-hidden="true" class="w-6 h-6 text-primary-container" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M2 20V8l6 4V8l6 4V8l8 4v8H2z"></path>
+</svg>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">4. Production/storage</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+                  Note main hall spans, raw stock, and dispatch zones.
+                </p>
+</div>
+</li>
+<li class="py-4 flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0 mt-0.5">
+<svg aria-hidden="true" class="w-6 h-6 text-primary-container" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+</svg>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">5. Services</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+                  Locate utilities, generators, and administrative blocks.
+                </p>
+</div>
+</li>
+<li class="py-4 last:pb-0 flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0 mt-0.5">
+<svg aria-hidden="true" class="w-6 h-6 text-primary-container" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<rect height="18" rx="1" width="18" x="3" y="3"></rect>
+<path d="M3 12h18M12 3v18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"></path>
+</svg>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">6. Eight or sixteen sectors</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+                  Divide the bounded footprint into equal directional sectors for observation.
+                </p>
+</div>
+</li>
+</ol>
+</div>
+<!-- Separate States Distinction -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-5">
+<p class="font-label-sm text-label-sm uppercase text-on-surface-variant mb-3">
+            Keep Three States Distinct
+          </p>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3">
+<span class="font-label-lg text-label-lg text-primary-container block">Direction</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Compass bearing of a sector from the center.</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3">
+<span class="font-label-lg text-label-lg text-primary-container block">Facing</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Orientation you look toward when exiting.</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3">
+<span class="font-label-lg text-label-lg text-primary-container block">Practical observation</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Actual use, flow, and physical constraints.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Detailed Industrial SVG Floor Plan -->
+<div class="lg:col-span-7">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+<div>
+<span class="font-label-sm text-label-sm uppercase text-primary-container block">Industrial Plan Diagram</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">48m × 32m Manufacturing Plot</h3>
+</div>
+<span class="font-label-sm text-label-sm uppercase bg-surface-container-low border border-outline-variant text-on-surface-variant px-2.5 py-1 rounded">
+              Scale: 1:400
+            </span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-4 overflow-x-auto">
+<svg aria-label="Illustrative 48 by 32 industrial floor plan showing North arrow, NE gate, NW administration block, SE generator, central production hall, raw stock, dispatch, and future expansion" class="w-full h-auto min-w-[520px]" role="img" viewbox="0 0 680 480">
+<defs>
+<marker id="flow-arrow" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#8b2e05"></path>
+</marker>
+</defs>
+<!-- Outer Plot Boundary 48x32 -->
+<rect fill="#faf9f6" height="360" stroke="#1a1c1a" stroke-width="2" width="560" x="60" y="60"></rect>
+<!-- Subtle Sector Grid Lines -->
+<line stroke="#dec0b7" stroke-dasharray="4 4" stroke-width="1" x1="246" x2="246" y1="60" y2="420"></line>
+<line stroke="#dec0b7" stroke-dasharray="4 4" stroke-width="1" x1="434" x2="434" y1="60" y2="420"></line>
+<line stroke="#dec0b7" stroke-dasharray="4 4" stroke-width="1" x1="60" x2="620" y1="180" y2="180"></line>
+<line stroke="#dec0b7" stroke-dasharray="4 4" stroke-width="1" x1="60" x2="620" y1="300" y2="300"></line>
+<!-- North Arrow -->
+<g transform="translate(340, 28)">
+<circle cx="0" cy="0" fill="#faf9f6" r="18" stroke="#8a726a" stroke-width="1.2"></circle>
+<path d="M 0 -12 L 5 4 L 0 0 L -5 4 Z" fill="#8b2e05"></path>
+<text fill="#1a1c1a" font-family="Poppins, sans-serif" font-size="13" font-weight="600" x="26" y="5">N</text>
+</g>
+<!-- Dimension Labels -->
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="12" font-weight="500" text-anchor="middle" x="340" y="446">48m Plot Width</text>
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="12" font-weight="500" text-anchor="middle" transform="rotate(-90 32 240)" x="32" y="240">32m Plot Depth</text>
+<!-- NW Administration Block -->
+<rect fill="#efeeeb" height="88" rx="4" stroke="#8a726a" stroke-width="1.5" width="150" x="76" y="76"></rect>
+<text fill="#1a1c1a" font-family="Poppins, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="151" y="116">Administration Block</text>
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="11" text-anchor="middle" x="151" y="134">NW Sector</text>
+<!-- NE Gate -->
+<rect fill="#8b2e05" height="12" rx="2" width="84" x="500" y="54"></rect>
+<text fill="#8b2e05" font-family="Poppins, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="542" y="45">NE Gate</text>
+<!-- Raw Stock Zone (SW / West) -->
+<rect fill="#f4f3f1" height="180" rx="4" stroke="#8a726a" stroke-width="1.5" width="130" x="76" y="210"></rect>
+<text fill="#1a1c1a" font-family="Poppins, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="141" y="295">Raw Stock</text>
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="11" text-anchor="middle" x="141" y="313">Receiving &amp; Storage</text>
+<!-- Production Hall (Central Span) -->
+<rect fill="#ffffff" height="190" rx="4" stroke="#1a1c1a" stroke-width="1.8" width="210" x="230" y="190"></rect>
+<text fill="#1a1c1a" font-family="Poppins, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="335" y="278">Production Hall</text>
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="11" text-anchor="middle" x="335" y="296">Main Assembly Span</text>
+<!-- Dispatch Zone (East) -->
+<rect fill="#f4f3f1" height="120" rx="4" stroke="#8a726a" stroke-width="1.5" width="136" x="464" y="190"></rect>
+<text fill="#1a1c1a" font-family="Poppins, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="532" y="246">Dispatch</text>
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="11" text-anchor="middle" x="532" y="264">Loading Bay</text>
+<!-- SE Generator -->
+<rect fill="#ffdbcf" height="68" rx="4" stroke="#8b2e05" stroke-width="1.5" width="110" x="490" y="334"></rect>
+<text fill="#661e00" font-family="Poppins, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="545" y="365">Generator</text>
+<text fill="#661e00" font-family="Poppins, sans-serif" font-size="11" text-anchor="middle" x="545" y="383">SE Utility</text>
+<!-- Future Expansion (Dashed) -->
+<rect fill="none" height="88" rx="4" stroke="#8a726a" stroke-dasharray="6 4" stroke-width="1.5" width="180" x="260" y="76"></rect>
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="12" font-weight="500" text-anchor="middle" x="350" y="118">Future Expansion</text>
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="11" text-anchor="middle" x="350" y="135">(Unbuilt Reserve)</text>
+<!-- Material Flow Arrows -->
+<line marker-end="url(#flow-arrow)" stroke="#8b2e05" stroke-width="2" x1="206" x2="226" y1="300" y2="300"></line>
+<line marker-end="url(#flow-arrow)" stroke="#8b2e05" stroke-width="2" x1="440" x2="460" y1="250" y2="250"></line>
+</svg>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-4 flex items-center gap-2">
+<span aria-hidden="true" class="material-symbols-outlined text-primary-container text-[18px]">info</span>
+<span>Illustrative positions only — no direction recommendations.</span>
+</p>
+</div>
+</div>
+</section>
+<!-- Two Additional Smaller Example Panels (Side-by-Side 12px Cards) -->
+<section class="mb-16">
+<div class="mb-6">
+<p class="font-label-sm text-label-sm uppercase text-primary-container mb-2">
+          Additional Reference Layouts
+        </p>
+<h2 class="font-headline-md text-headline-md text-on-surface">
+          Residential &amp; Commercial Footprints
+        </h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Residential (Illustrative) -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-2 mb-4">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Residential (Illustrative)</h3>
+<span class="font-label-sm text-label-sm uppercase bg-surface-container-low border border-outline-variant text-on-surface-variant px-2.5 py-1 rounded">
+                12m × 8m Flat
+              </span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-4 mb-4">
+<svg aria-label="Illustrative 12 by 8 residential flat floor plan showing entry in NW facing north, worship in NE, and kitchen in SE" class="w-full h-auto" role="img" viewbox="0 0 420 280">
+<rect fill="#faf9f6" height="200" stroke="#1a1c1a" stroke-width="1.8" width="340" x="40" y="40"></rect>
+<!-- North Arrow -->
+<g transform="translate(210, 18)">
+<path d="M 0 -8 L 4 4 L 0 1 L -4 4 Z" fill="#8b2e05"></path>
+<text fill="#1a1c1a" font-family="Poppins, sans-serif" font-size="11" font-weight="600" x="10" y="4">N</text>
+</g>
+<!-- NW Entry -->
+<rect fill="#8b2e05" height="8" rx="1" width="52" x="64" y="36"></rect>
+<text fill="#8b2e05" font-family="Poppins, sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="90" y="64">NW Entry</text>
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="10" text-anchor="middle" x="90" y="78">(Facing North)</text>
+<!-- NE Worship -->
+<rect fill="#efeeeb" height="64" rx="3" stroke="#8a726a" stroke-width="1.2" width="88" x="280" y="52"></rect>
+<text fill="#1a1c1a" font-family="Poppins, sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="324" y="82">Worship</text>
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="10" text-anchor="middle" x="324" y="96">NE Sector</text>
+<!-- SE Kitchen -->
+<rect fill="#ffdbcf" height="72" rx="3" stroke="#8b2e05" stroke-width="1.2" width="108" x="260" y="156"></rect>
+<text fill="#661e00" font-family="Poppins, sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="314" y="190">Kitchen</text>
+<text fill="#661e00" font-family="Poppins, sans-serif" font-size="10" text-anchor="middle" x="314" y="204">SE Sector</text>
+<!-- Living / Bedrooms -->
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="11" text-anchor="middle" x="150" y="145">Living &amp; Sleeping Areas</text>
+</svg>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Illustrative layout. Only domestic cooking (southeast) and home worship (northeast) are noted as traditional preferences; no direction claims are made for other areas.
+          </p>
+</article>
+<!-- Office & Shop (Illustrative) -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-2 mb-4">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Office &amp; Shop (Illustrative)</h3>
+<span class="font-label-sm text-label-sm uppercase bg-surface-container-low border border-outline-variant text-on-surface-variant px-2.5 py-1 rounded">
+                14m × 10m Unit
+              </span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-4 mb-4">
+<svg aria-label="Illustrative 14 by 10 office and shop floor plan showing NE reception, SW stockroom, and SE cash desk facing north" class="w-full h-auto" role="img" viewbox="0 0 420 280">
+<rect fill="#faf9f6" height="200" stroke="#1a1c1a" stroke-width="1.8" width="340" x="40" y="40"></rect>
+<!-- North Arrow -->
+<g transform="translate(210, 18)">
+<path d="M 0 -8 L 4 4 L 0 1 L -4 4 Z" fill="#8b2e05"></path>
+<text fill="#1a1c1a" font-family="Poppins, sans-serif" font-size="11" font-weight="600" x="10" y="4">N</text>
+</g>
+<!-- NE Reception -->
+<rect fill="#efeeeb" height="68" rx="3" stroke="#8a726a" stroke-width="1.2" width="112" x="256" y="52"></rect>
+<text fill="#1a1c1a" font-family="Poppins, sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="312" y="84">Reception</text>
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="10" text-anchor="middle" x="312" y="98">NE Sector</text>
+<!-- SW Stockroom -->
+<rect fill="#f4f3f1" height="76" rx="3" stroke="#8a726a" stroke-width="1.2" width="120" x="52" y="152"></rect>
+<text fill="#1a1c1a" font-family="Poppins, sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="112" y="188">Stockroom</text>
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="10" text-anchor="middle" x="112" y="202">SW Sector</text>
+<!-- SE Cash Desk -->
+<rect fill="#ffdbcf" height="68" rx="3" stroke="#8b2e05" stroke-width="1.2" width="96" x="272" y="160"></rect>
+<text fill="#661e00" font-family="Poppins, sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="320" y="190">Cash Desk</text>
+<text fill="#661e00" font-family="Poppins, sans-serif" font-size="10" text-anchor="middle" x="320" y="204">SE (Facing N)</text>
+<!-- Display / Work Area -->
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="11" text-anchor="middle" x="145" y="102">Display &amp; Seating</text>
+</svg>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Illustrative positions only — no direction recommendations.
+          </p>
+</article>
+</div>
+</section>
+<!-- Unit vs Boundary -->
+<section class="mb-16" id="directions-facing">
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-8">
+<div class="max-w-3xl">
+<p class="font-label-sm text-label-sm uppercase text-primary-container mb-2">
+            Scope &amp; Reference Frame
+          </p>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">
+            Unit vs boundary
+          </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-4">
+            When reading a floor plan, always separate the <strong>individual unit footprint</strong> (such as an apartment, leased shop, or single industrial shed) from the <strong>full plot boundary</strong>.
+          </p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            A standalone house or factory is mapped from its outer compound wall. In contrast, a multi-storey apartment or commercial unit is mapped strictly within its own enclosed walls, using the unit's geometric center to establish its eight or sixteen sectors.
+          </p>
+</div>
+</div>
+</section>
+<!-- Worked Examples -->
+<section class="mb-16" id="worked-examples">
+<div class="mb-6">
+<p class="font-label-sm text-label-sm uppercase text-primary-container mb-2">
+          Field Notes
+        </p>
+<h2 class="font-headline-md text-headline-md text-on-surface">
+          Worked examples
+        </h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<span class="font-label-sm text-label-sm uppercase text-primary-container block mb-2">Industrial</span>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-2">48m × 32m Shed</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Mapped from the outer compound wall. Material flow moves linearly from Raw Stock to Production Hall and Dispatch, keeping heavy utilities isolated in the SE corner.
+          </p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<span class="font-label-sm text-label-sm uppercase text-primary-container block mb-2">Residential</span>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-2">12m × 8m Apartment</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Mapped within the flat's own perimeter. The NW entry faces north, while domestic cooking (SE) and home worship (NE) are recorded relative to the unit's center.
+          </p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<span class="font-label-sm text-label-sm uppercase text-primary-container block mb-2">Office &amp; Shop</span>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-2">14m × 10m Retail Unit</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Mapped inside the leased shell. Customer-facing reception sits in the NE, bulk inventory in the SW stockroom, and the cash desk in the SE facing north.
+          </p>
+</div>
+</div>
+</section>
+<!-- Fixed-Layout Note and FAQs -->
+<section class="mb-12" id="space-checklist">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<div class="lg:col-span-5 bg-surface-container-low border border-outline-variant rounded-xl p-6">
+<p class="font-label-sm text-label-sm uppercase text-primary-container mb-2">
+            Practical Note
+          </p>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-3">
+            Working with fixed-layout spaces
+          </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+            In leased industrial sheds or finished apartments, structural walls and plumbing lines cannot be moved. Accurate mapping helps you understand existing zones and organize movable furniture, storage, and workflows without unnecessary structural assumptions.
+          </p>
+<a class="inline-flex items-center justify-center min-h-[44px] px-6 bg-primary-container text-on-primary rounded-xl font-label-lg text-label-lg hover:bg-primary transition-colors duration-150" href="#space-checklist">
+            Open the space checklist
+          </a>
+</div>
+<div class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-4">
+            Frequently asked questions
+          </h2>
+<div class="divide-y divide-outline-variant">
+<details class="group py-4 first:pt-0" open="">
+<summary class="flex items-center justify-between cursor-pointer list-none min-h-[44px] font-title-md text-title-md text-on-surface">
+<span>Do I need a surveyor's drawing to start?</span>
+<span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant group-open:rotate-180 transition-transform duration-150">expand_more</span>
+</summary>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+                A builder's floor plan or a hand-measured sketch drawn to a consistent scale is sufficient, provided true north is accurately marked.
+              </p>
+</details>
+<details class="group py-4">
+<summary class="flex items-center justify-between cursor-pointer list-none min-h-[44px] font-title-md text-title-md text-on-surface">
+<span>How do I confirm true north on site?</span>
+<span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant group-open:rotate-180 transition-transform duration-150">expand_more</span>
+</summary>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+                Stand outside away from heavy metal structures or electrical panels, take multiple compass readings, and cross-check against satellite map orientation.
+              </p>
+</details>
+<details class="group py-4 last:pb-0">
+<summary class="flex items-center justify-between cursor-pointer list-none min-h-[44px] font-title-md text-title-md text-on-surface">
+<span>What if my plot or unit is not aligned to cardinal north?</span>
+<span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant group-open:rotate-180 transition-transform duration-150">expand_more</span>
+</summary>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+                Rotate your sector overlay to match true north rather than assuming the front wall faces a cardinal direction.
+              </p>
+</details>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-surface-container-low dark:bg-inverse-surface border-t border-outline-variant dark:border-outline">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center w-full max-w-[1200px] mx-auto px-4 md:px-8 py-8 gap-6">
+<div class="space-y-2 max-w-xl">
+<span class="font-headline-sm text-headline-sm font-semibold text-primary dark:text-inverse-primary block">
+          Vyotish
+        </span>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          © 2025 Vyotish. Practical Vastu Shastra for modern spaces. Architectural guidance only, not a substitute for structural engineering.
+        </p>
+</div>
+<nav aria-label="Footer Navigation" class="flex flex-wrap gap-x-6 gap-y-2">
+<a class="font-label-sm text-label-sm text-primary dark:text-inverse-primary font-semibold min-h-[44px] flex items-center transition-colors duration-150" href="#reading-plan">
+          Reading a floor plan
+        </a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant min-h-[44px] flex items-center hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" href="#space-checklist">
+          Space checklist
+        </a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant min-h-[44px] flex items-center hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" href="#directions-facing">
+          Directions &amp; facing
+        </a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant min-h-[44px] flex items-center hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" href="#worked-examples">
+          Worked examples
+        </a>
+</nav>
+</div>
+</footer>
+<script>
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach((b) => {
+          b.setAttribute('aria-selected', 'false');
+          b.classList.remove('bg-primary-container', 'text-on-primary');
+          b.classList.add('text-on-surface-variant', 'hover:text-on-surface');
+        });
+        btn.setAttribute('aria-selected', 'true');
+        btn.classList.add('bg-primary-container', 'text-on-primary');
+        btn.classList.remove('text-on-surface-variant', 'hover:text-on-surface');
+      });
+    });
+  </script>
+</body></html>

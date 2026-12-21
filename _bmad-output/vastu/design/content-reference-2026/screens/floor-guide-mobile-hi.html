@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+
+<html class="light" lang="hi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>तल योजना पढ़ना — Vyotish</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-on-surface": "#f4f0ee",
+            "surface": "#fdf8f6",
+            "secondary-fixed-dim": "#adc8f5",
+            "on-primary-fixed-variant": "#822800",
+            "inverse-primary": "#ffb59c",
+            "on-background": "#1c1b1a",
+            "on-tertiary": "#ffffff",
+            "primary-container": "#8b2e05",
+            "on-error": "#ffffff",
+            "on-surface-variant": "#57423b",
+            "on-tertiary-container": "#f6b24a",
+            "on-secondary": "#ffffff",
+            "outline": "#8a726a",
+            "on-primary-fixed": "#380c00",
+            "error": "#ba1a1a",
+            "secondary": "#455f87",
+            "on-tertiary-fixed": "#291800",
+            "on-secondary-container": "#3e5980",
+            "surface-variant": "#e6e2df",
+            "on-primary": "#ffffff",
+            "on-secondary-fixed-variant": "#2d486d",
+            "surface-tint": "#a23e17",
+            "primary-fixed": "#ffdbcf",
+            "on-secondary-fixed": "#001c3b",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed-variant": "#624000",
+            "inverse-surface": "#31302f",
+            "surface-dim": "#ddd9d7",
+            "tertiary-fixed-dim": "#feba51",
+            "primary": "#661e00",
+            "surface-container-low": "#f7f3f0",
+            "primary-fixed-dim": "#ffb59c",
+            "surface-container": "#f2edeb",
+            "error-container": "#ffdad6",
+            "on-primary-container": "#ffa98c",
+            "surface-bright": "#fdf8f6",
+            "surface-container-high": "#ece7e5",
+            "on-error-container": "#93000a",
+            "outline-variant": "#dec0b7",
+            "secondary-container": "#b5d0fd",
+            "tertiary-fixed": "#ffddb2",
+            "surface-container-highest": "#e6e2df",
+            "on-surface": "#1c1b1a",
+            "tertiary": "#4d3100",
+            "secondary-fixed": "#d5e3ff",
+            "background": "#fdf8f6",
+            "tertiary-container": "#6b4600"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2.5rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "body-lg": [
+              "\"Poppins, Noto Sans Devanagari\""
+            ],
+            "label-sm": [
+              "\"Poppins, Noto Sans Devanagari\""
+            ],
+            "body-md": [
+              "\"Poppins, Noto Sans Devanagari\""
+            ],
+            "headline-sm": [
+              "Cinzel"
+            ],
+            "label-md": [
+              "\"Poppins, Noto Sans Devanagari\""
+            ],
+            "display-lg": [
+              "Cinzel"
+            ],
+            "display-lg-mobile": [
+              "Cinzel"
+            ],
+            "headline-lg": [
+              "Cinzel"
+            ],
+            "body-sm": [
+              "\"Poppins, Noto Sans Devanagari\""
+            ],
+            "label-lg": [
+              "\"Poppins, Noto Sans Devanagari\""
+            ],
+            "headline-lg-mobile": [
+              "Cinzel"
+            ],
+            "headline-md": [
+              "Cinzel"
+            ]
+          },
+          "fontSize": {
+            "body-lg": [
+              "18px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.04em",
+                "fontWeight": "500"
+              }
+            ],
+            "body-md": [
+              "16px",
+              {
+                "lineHeight": "26px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-sm": [
+              "20px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "500"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.03em",
+                "fontWeight": "500"
+              }
+            ],
+            "display-lg": [
+              "48px",
+              {
+                "lineHeight": "56px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "display-lg-mobile": [
+              "32px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg": [
+              "36px",
+              {
+                "lineHeight": "44px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-sm": [
+              "14px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg-mobile": [
+              "28px",
+              {
+                "lineHeight": "36px",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-md": [
+              "24px",
+              {
+                "lineHeight": "32px",
+                "fontWeight": "600"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+    }
+    .font-cinzel {
+      font-family: 'Cinzel', serif;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-30 bg-surface border-b border-outline-variant w-full">
+<div class="flex justify-between items-center w-full px-4 h-14 max-w-md mx-auto">
+<div class="flex items-center gap-2">
+<button aria-label="मेनू खोलें" class="min-w-[44px] min-h-[44px] -ml-2 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-opacity" id="menu-toggle-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<a class="font-cinzel font-headline-sm text-headline-sm font-semibold text-primary tracking-tight" href="#">Vyotish</a>
+</div>
+<button aria-label="भाषा बदलें" class="min-h-[44px] px-3 flex items-center justify-center rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low transition-opacity" type="button">
+<span>EN</span>
+<span class="mx-1 text-outline">/</span>
+<span class="text-primary font-semibold underline underline-offset-4">हिं</span>
+</button>
+</div>
+</header>
+<!-- NavigationDrawer (Hidden by default on mobile, toggled via menu button) -->
+<div class="fixed inset-0 bg-on-surface/30 z-40 hidden transition-opacity" id="drawer-backdrop"></div>
+<aside class="fixed left-0 top-0 h-full w-72 bg-surface border-r border-outline-variant z-50 -translate-x-full transition-transform duration-200 flex flex-col p-4 gap-2" id="navigation-drawer">
+<div class="flex items-center justify-between pb-3 mb-2 border-b border-outline-variant">
+<span class="font-cinzel font-headline-sm text-headline-sm font-semibold text-primary">Vyotish</span>
+<button aria-label="मेनू बंद करें" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-low" id="drawer-close-btn" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<nav aria-label="मुख्य नेविगेशन" class="flex flex-col gap-1">
+<a class="min-h-[44px] px-3 flex items-center gap-3 rounded-lg bg-primary-fixed text-primary font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span>Directions</span>
+</a>
+<a class="min-h-[44px] px-3 flex items-center gap-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined">home</span>
+<span>Rooms</span>
+</a>
+<a class="min-h-[44px] px-3 flex items-center gap-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined">spa</span>
+<span>Remedies</span>
+</a>
+<a class="min-h-[44px] px-3 flex items-center gap-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined">compass_calibration</span>
+<span>Compass</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-md mx-auto px-4 py-6 space-y-6">
+<!-- 1. Page Title & Practical Subtitle -->
+<section class="space-y-2">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">तल योजना पढ़ना</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        किसी भी नक्शे को समझने के लिए <strong class="font-semibold text-on-surface">दिशा</strong>, <strong class="font-semibold text-on-surface">मुख</strong> और <strong class="font-semibold text-on-surface">व्यावहारिक अवलोकन</strong> को अलग-अलग रखकर पढ़ें।
+      </p>
+</section>
+<!-- 2. Three Property Tabs (44px height) -->
+<section aria-label="संपत्ति का प्रकार">
+<div class="grid grid-cols-3 gap-2" role="tablist">
+<button aria-selected="false" class="min-h-[44px] px-2 py-2 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface-variant font-label-md text-label-md text-center leading-tight hover:bg-surface-container transition-colors" role="tab" type="button">
+          आवासीय
+        </button>
+<button aria-selected="false" class="min-h-[44px] px-2 py-2 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface-variant font-label-md text-label-md text-center leading-tight hover:bg-surface-container transition-colors" role="tab" type="button">
+          औद्योगिक
+        </button>
+<button aria-selected="true" class="min-h-[44px] px-2 py-2 rounded-lg border border-primary-container bg-primary-fixed text-primary font-label-md text-label-md font-semibold text-center leading-tight" role="tab" type="button">
+          कार्यालय एवं दुकान
+        </button>
+</div>
+</section>
+<!-- 3. Numbered Practical Steps -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 space-y-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">पढ़ने के व्यावहारिक चरण</h2>
+<ol class="divide-y divide-outline-variant">
+<li class="py-3 first:pt-0 flex items-center gap-3">
+<span class="w-7 h-7 rounded-full bg-surface-container-low border border-outline-variant text-primary font-label-lg text-label-lg flex items-center justify-center shrink-0">1</span>
+<span class="font-body-md text-body-md text-on-surface">सीमा चुनें</span>
+</li>
+<li class="py-3 flex items-center gap-3">
+<span class="w-7 h-7 rounded-full bg-surface-container-low border border-outline-variant text-primary font-label-lg text-label-lg flex items-center justify-center shrink-0">2</span>
+<span class="font-body-md text-body-md text-on-surface">उत्तर पहचानें</span>
+</li>
+<li class="py-3 flex items-center gap-3">
+<span class="w-7 h-7 rounded-full bg-surface-container-low border border-outline-variant text-primary font-label-lg text-label-lg flex items-center justify-center shrink-0">3</span>
+<span class="font-body-md text-body-md text-on-surface">मध्य चिह्नित करें</span>
+</li>
+<li class="py-3 flex items-center gap-3">
+<span class="w-7 h-7 rounded-full bg-surface-container-low border border-outline-variant text-primary font-label-lg text-label-lg flex items-center justify-center shrink-0">4</span>
+<span class="font-body-md text-body-md text-on-surface">दिशा क्षेत्र लगाएँ</span>
+</li>
+<li class="py-3 last:pb-0 flex items-center gap-3">
+<span class="w-7 h-7 rounded-full bg-surface-container-low border border-outline-variant text-primary font-label-lg text-label-lg flex items-center justify-center shrink-0">5</span>
+<span class="font-body-md text-body-md text-on-surface">गतिविधियाँ चिह्नित करें</span>
+</li>
+</ol>
+</section>
+<!-- 4. Worked Example Section -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 space-y-4">
+<div class="flex items-center justify-between gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">कार्यस्थल का उदाहरण</h2>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant font-label-sm text-label-sm text-on-surface-variant shrink-0">उदाहरणात्मक</span>
+</div>
+<!-- Clean SVG Floorplan Diagram (14 मीटर × 10 मीटर) -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-3 space-y-3">
+<div class="flex items-center justify-between text-on-surface-variant font-label-md text-label-md">
+<span>आकार: 14 मीटर × 10 मीटर</span>
+<span class="flex items-center gap-1 text-primary font-semibold">
+<span class="material-symbols-outlined text-[18px]">north</span>
+            उत्तर (ऊपर)
+          </span>
+</div>
+<svg aria-label="14 मीटर गुणा 10 मीटर कार्यस्थल का उदाहरणात्मक नक्शा" class="w-full h-auto" role="img" viewbox="0 0 320 230">
+<!-- Outer Floorplan Boundary -->
+<rect fill="#fdf8f6" height="176" rx="4" stroke="#8a726a" stroke-width="1.5" width="280" x="20" y="28"></rect>
+<!-- Subtle 3x3 Zone Grid -->
+<line stroke="#dec0b7" stroke-dasharray="4 3" stroke-width="1" x1="113.3" x2="113.3" y1="28" y2="204"></line>
+<line stroke="#dec0b7" stroke-dasharray="4 3" stroke-width="1" x1="206.6" x2="206.6" y1="28" y2="204"></line>
+<line stroke="#dec0b7" stroke-dasharray="4 3" stroke-width="1" x1="20" x2="300" y1="86.6" y2="86.6"></line>
+<line stroke="#dec0b7" stroke-dasharray="4 3" stroke-width="1" x1="20" x2="300" y1="145.3" y2="145.3"></line>
+<!-- North Label at Top -->
+<text fill="#661e00" font-family="Noto Sans Devanagari, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="160" y="18">उत्तर</text>
+<!-- Zone 1: स्वागत (उत्तर-पूर्व / Top-Right) -->
+<rect fill="#ffdbcf" height="55" rx="3" stroke="#8b2e05" stroke-width="1.2" width="90" x="208" y="30"></rect>
+<text fill="#661e00" font-family="Noto Sans Devanagari, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="253" y="54">स्वागत</text>
+<text fill="#57423b" font-family="Noto Sans Devanagari, sans-serif" font-size="10" text-anchor="middle" x="253" y="71">उत्तर-पूर्व</text>
+<!-- Zone 2: भंडार (दक्षिण-पश्चिम / Bottom-Left) -->
+<rect fill="#e6e2df" height="55" rx="3" stroke="#455f87" stroke-width="1.2" width="90" x="22" y="147"></rect>
+<text fill="#1c1b1a" font-family="Noto Sans Devanagari, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="67" y="171">भंडार</text>
+<text fill="#57423b" font-family="Noto Sans Devanagari, sans-serif" font-size="10" text-anchor="middle" x="67" y="188">दक्षिण-पश्चिम</text>
+<!-- Zone 3: नकद डेस्क (दक्षिण-पूर्व / Bottom-Right) -->
+<rect fill="#ffddb2" height="55" rx="3" stroke="#6b4600" stroke-width="1.2" width="90" x="208" y="147"></rect>
+<text fill="#4d3100" font-family="Noto Sans Devanagari, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="253" y="171">नकद डेस्क</text>
+<text fill="#57423b" font-family="Noto Sans Devanagari, sans-serif" font-size="10" text-anchor="middle" x="253" y="188">दक्षिण-पूर्व</text>
+<!-- Facing Arrow: मुख: उत्तर -->
+<line stroke="#8b2e05" stroke-width="2" x1="160" x2="160" y1="128" y2="96"></line>
+<polygon fill="#8b2e05" points="160,89 155,98 165,98"></polygon>
+<rect fill="#fdf8f6" height="22" rx="4" stroke="#8b2e05" stroke-width="1" width="84" x="118" y="131"></rect>
+<text fill="#661e00" font-family="Noto Sans Devanagari, sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="160" y="146">मुख: उत्तर</text>
+<!-- Dimensions -->
+<text fill="#57423b" font-family="Poppins, Noto Sans Devanagari, sans-serif" font-size="11" text-anchor="middle" x="160" y="222">14 मीटर</text>
+<text fill="#57423b" font-family="Poppins, Noto Sans Devanagari, sans-serif" font-size="11" text-anchor="middle" transform="rotate(-90 11 116)" x="11" y="116">10 मीटर</text>
+</svg>
+<!-- Readable Legend -->
+<div class="grid grid-cols-1 gap-2 pt-1 border-t border-outline-variant">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="flex items-center gap-2 text-on-surface font-medium">
+<span class="w-3 h-3 rounded-sm bg-primary-fixed border border-primary-container inline-block"></span>
+              स्वागत
+            </span>
+<span class="text-on-surface-variant">उत्तर-पूर्व</span>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="flex items-center gap-2 text-on-surface font-medium">
+<span class="w-3 h-3 rounded-sm bg-surface-container-highest border border-secondary inline-block"></span>
+              भंडार
+            </span>
+<span class="text-on-surface-variant">दक्षिण-पश्चिम</span>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="flex items-center gap-2 text-on-surface font-medium">
+<span class="w-3 h-3 rounded-sm bg-tertiary-fixed border border-tertiary-container inline-block"></span>
+              नकद डेस्क
+            </span>
+<span class="text-on-surface-variant">दक्षिण-पूर्व</span>
+</div>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-center">
+        उदाहरण में स्थान और मुख की दिशा
+      </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant bg-surface-container-low rounded-lg p-3 border border-outline-variant">
+        ये स्थान केवल <strong class="font-medium text-on-surface">उदाहरणात्मक</strong> हैं। कार्यालय के लिए किसी विशेष दिशा की प्राथमिकता का दावा नहीं किया गया है।
+      </p>
+</section>
+<!-- 5. Smaller Links to Other Worked Examples -->
+<section aria-label="अन्य उदाहरण" class="flex flex-col gap-2">
+<a class="min-h-[44px] px-4 py-2.5 rounded-xl border border-outline-variant bg-surface-container-lowest flex items-center justify-between text-secondary font-label-lg text-label-lg hover:bg-surface-container-low transition-colors" href="#">
+<span>आवासीय उदाहरण देखें</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</a>
+<a class="min-h-[44px] px-4 py-2.5 rounded-xl border border-outline-variant bg-surface-container-lowest flex items-center justify-between text-secondary font-label-lg text-label-lg hover:bg-surface-container-low transition-colors" href="#">
+<span>औद्योगिक उदाहरण देखें</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</a>
+</section>
+<!-- 6. Fixed Layout Note (Inset #f3efe9 -> bg-surface-container-low, 12px radius) -->
+<section class="bg-surface-container-low border border-outline-variant rounded-xl p-5 space-y-2">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-[20px]">info</span>
+<h2 class="font-label-lg text-label-lg">स्थायी बनावट के लिए व्यावहारिक नोट</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        जब तल योजना या कमरों की बनावट बदली न जा सके, तब <strong class="font-medium text-on-surface">दिशा</strong>, <strong class="font-medium text-on-surface">मुख</strong> और <strong class="font-medium text-on-surface">व्यावहारिक अवलोकन</strong> को अलग-अलग दर्ज करें।
+      </p>
+</section>
+<!-- 7. FAQ Section (12px card) -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 space-y-2">
+<h2 class="font-label-lg text-label-lg text-on-surface">क्या डेस्क का मुख कमरे की दिशा तय करता है?</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">मुख और स्थान अलग दर्ज करें।</p>
+</section>
+<!-- 8. Primary Action Button (44px+ height, burnt terracotta #8b2e05 -> bg-primary-container) -->
+<div class="pt-1 pb-2">
+<button class="w-full min-h-[48px] px-5 py-3 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 hover:opacity-95 transition-opacity" type="button">
+<span>क्षेत्र जाँच सूची खोलें</span>
+<span class="material-symbols-outlined text-[20px]">checklist</span>
+</button>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low border-t border-outline-variant w-full mt-auto">
+<div class="flex flex-col items-center justify-center w-full px-4 py-6 text-center max-w-md mx-auto">
+<p class="font-body-sm text-body-sm text-on-surface-variant">© 2025 Vyotish</p>
+</div>
+</footer>
+<script>
+    const menuBtn = document.getElementById('menu-toggle-btn');
+    const closeBtn = document.getElementById('drawer-close-btn');
+    const drawer = document.getElementById('navigation-drawer');
+    const backdrop = document.getElementById('drawer-backdrop');
+
+    function openDrawer() {
+      drawer.classList.remove('-translate-x-full');
+      backdrop.classList.remove('hidden');
+    }
+
+    function closeDrawer() {
+      drawer.classList.add('-translate-x-full');
+      backdrop.classList.add('hidden');
+    }
+
+    menuBtn.addEventListener('click', openDrawer);
+    closeBtn.addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+  </script>
+</body></html>

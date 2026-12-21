@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+
+<html class="light" lang="hi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>वास्तु क्षेत्र मार्गदर्शिका — Vyotish</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-container": "#8b2e05",
+            "on-tertiary-container": "#f6b24a",
+            "outline-variant": "#dec0b7",
+            "tertiary-fixed": "#ffddb2",
+            "tertiary-container": "#6b4600",
+            "tertiary-fixed-dim": "#feba51",
+            "on-secondary-fixed-variant": "#2d486d",
+            "surface-bright": "#faf9f6",
+            "surface-container-low": "#f4f3f1",
+            "surface-container": "#efeeeb",
+            "inverse-surface": "#2f312f",
+            "surface-container-high": "#e9e8e5",
+            "on-error-container": "#93000a",
+            "on-surface-variant": "#57423b",
+            "on-primary-fixed-variant": "#822800",
+            "secondary-fixed": "#d5e3ff",
+            "background": "#faf9f6",
+            "error": "#ba1a1a",
+            "on-primary": "#ffffff",
+            "surface-tint": "#a23e17",
+            "on-primary-fixed": "#380c00",
+            "on-secondary": "#ffffff",
+            "on-secondary-fixed": "#001c3b",
+            "surface-variant": "#e3e2e0",
+            "on-background": "#1a1c1a",
+            "surface-dim": "#dbdad7",
+            "on-surface": "#1a1c1a",
+            "inverse-primary": "#ffb59c",
+            "on-tertiary-fixed": "#291800",
+            "secondary-container": "#b5d0fd",
+            "surface-container-lowest": "#ffffff",
+            "on-error": "#ffffff",
+            "surface-container-highest": "#e3e2e0",
+            "surface": "#faf9f6",
+            "on-primary-container": "#ffa98c",
+            "on-tertiary": "#ffffff",
+            "error-container": "#ffdad6",
+            "tertiary": "#4d3100",
+            "primary": "#661e00",
+            "primary-fixed": "#ffdbcf",
+            "inverse-on-surface": "#f1f1ee",
+            "secondary": "#455f87",
+            "on-tertiary-fixed-variant": "#624000",
+            "outline": "#8a726a",
+            "primary-fixed-dim": "#ffb59c",
+            "secondary-fixed-dim": "#adc8f5",
+            "on-secondary-container": "#3e5980"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "2rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Poppins", "Noto Sans Devanagari", "sans-serif"],
+            "label-md": ["Poppins", "Noto Sans Devanagari", "sans-serif"],
+            "title-lg": ["Poppins", "Noto Sans Devanagari", "sans-serif"],
+            "headline-sm": ["Cinzel", "Noto Sans Devanagari", "serif"],
+            "headline-md-mobile": ["Cinzel", "Noto Sans Devanagari", "serif"],
+            "title-md": ["Poppins", "Noto Sans Devanagari", "sans-serif"],
+            "body-sm": ["Poppins", "Noto Sans Devanagari", "sans-serif"],
+            "headline-md": ["Cinzel", "Noto Sans Devanagari", "serif"],
+            "body-md": ["Poppins", "Noto Sans Devanagari", "sans-serif"],
+            "body-lg": ["Poppins", "Noto Sans Devanagari", "sans-serif"],
+            "headline-lg-mobile": ["Cinzel", "Noto Sans Devanagari", "serif"],
+            "label-lg": ["Poppins", "Noto Sans Devanagari", "sans-serif"],
+            "headline-lg": ["Cinzel", "Noto Sans Devanagari", "serif"]
+          },
+          "fontSize": {
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-sm": ["24px", { "lineHeight": "32px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-md-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "0.015em", "fontWeight": "600" }],
+            "title-md": ["18px", { "lineHeight": "26px", "fontWeight": "500" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-md": ["36px", { "lineHeight": "44px", "letterSpacing": "0.015em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "0.02em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+    }
+    .font-brand {
+      font-family: 'Cinzel', serif;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col antialiased">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-inverse-surface sticky top-0 z-40 w-full">
+<div class="max-w-7xl mx-auto px-4 md:px-8 flex justify-between items-center w-full h-16">
+<div class="flex items-center gap-10">
+<a class="font-brand text-headline-sm font-headline-sm text-primary dark:text-inverse-primary tracking-tight font-bold" href="#">Vyotish</a>
+<nav aria-label="मुख्य नेविगेशन" class="hidden md:flex items-center gap-8">
+<a class="text-label-lg font-label-lg border-b-2 border-primary dark:border-inverse-primary text-primary dark:text-inverse-primary pb-1 transition-all duration-200" href="#">क्षेत्र मार्गदर्शिका</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary pb-1 transition-all duration-200" href="#">सिद्धांत</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary pb-1 transition-all duration-200" href="#">उपाय</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary pb-1 transition-all duration-200" href="#">संपर्क</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<button class="min-h-[44px] px-4 rounded-lg border border-outline-variant bg-surface-container-lowest text-label-lg font-label-lg text-on-surface hover:bg-primary-fixed hover:text-primary transition-all duration-200 active:scale-95" type="button">
+          हिन्दी / EN
+        </button>
+<button aria-label="मेनू" class="md:hidden min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-on-surface hover:bg-primary-fixed hover:text-primary transition-all duration-200" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 max-w-7xl mx-auto w-full px-4 md:px-8 py-8">
+<!-- Page Title -->
+<div class="mb-6">
+<h1 class="text-headline-md font-headline-md text-on-surface">वास्तु क्षेत्र मार्गदर्शिका</h1>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">औद्योगिक, आवासीय और व्यावसायिक परिसरों में विभिन्न क्षेत्रों के व्यावहारिक अवलोकन और मानचित्रण की मार्गदर्शिका।</p>
+</div>
+<!-- Filter Bar -->
+<section class="bg-surface-container-low border border-outline-variant rounded-xl p-4 mb-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+<!-- Category Tabs -->
+<div aria-label="परिसर श्रेणी" class="flex flex-wrap items-center gap-2" role="tablist">
+<button aria-selected="false" class="category-tab min-h-[44px] px-4 rounded-lg border border-outline-variant bg-surface-container-lowest text-label-lg font-label-lg text-on-surface-variant hover:bg-primary-fixed hover:text-primary transition-all duration-200" role="tab" type="button">
+          आवासीय (16)
+        </button>
+<button aria-selected="true" class="category-tab min-h-[44px] px-4 rounded-lg bg-primary-container text-on-primary text-label-lg font-label-lg transition-all duration-200" role="tab" type="button">
+          औद्योगिक (18)
+        </button>
+<button aria-selected="false" class="category-tab min-h-[44px] px-4 rounded-lg border border-outline-variant bg-surface-container-lowest text-label-lg font-label-lg text-on-surface-variant hover:bg-primary-fixed hover:text-primary transition-all duration-200" role="tab" type="button">
+          कार्यालय एवं दुकान (12)
+        </button>
+</div>
+<!-- Search Input -->
+<div class="relative w-full lg:w-80">
+<span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-on-surface-variant">
+<svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<circle cx="11" cy="11" r="7"></circle>
+<path d="m20 20-3.5-3.5"></path>
+</svg>
+</span>
+<input class="w-full min-h-[44px] pl-11 pr-4 rounded-lg border border-outline-variant bg-surface-container-lowest text-body-sm font-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container" id="zone-search" placeholder="क्षेत्र का नाम खोजें" type="search"/>
+</div>
+</section>
+<!-- Two-Column Split Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left Sidebar List -->
+<aside class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-4">
+<div class="flex items-center justify-between px-2 pb-3 mb-3 border-b border-outline-variant">
+<h2 class="text-title-md font-title-md text-on-surface">औद्योगिक क्षेत्र सूची</h2>
+<span class="text-label-md font-label-md text-on-surface-variant">18 क्षेत्र</span>
+</div>
+<ul class="space-y-1.5" id="zone-list"><li><button class="zone-item w-full min-h-[44px] px-3.5 py-2.5 rounded-lg text-left text-body-sm font-body-sm text-on-surface hover:bg-surface-container-low transition-colors flex items-center justify-between" type="button"><span>मुख्य द्वार</span></button></li><li><button class="zone-item w-full min-h-[44px] px-3.5 py-2.5 rounded-lg text-left text-body-sm font-body-sm text-on-surface hover:bg-surface-container-low transition-colors flex items-center justify-between" type="button"><span>प्रशासनिक कार्यालय</span></button></li><li><button class="zone-item w-full min-h-[44px] px-3.5 py-2.5 rounded-lg text-left text-body-sm font-body-sm text-on-surface hover:bg-surface-container-low transition-colors flex items-center justify-between" type="button"><span>बॉयलर</span></button></li><li><button class="zone-item w-full min-h-[44px] px-3.5 py-2.5 rounded-lg text-left text-body-sm font-body-sm text-on-surface hover:bg-surface-container-low transition-colors flex items-center justify-between" type="button"><span>जनरेटर</span></button></li><li><button class="zone-item w-full min-h-[44px] px-3.5 py-2.5 rounded-lg text-left text-label-lg font-label-lg bg-primary-fixed border border-primary-container text-primary flex items-center justify-between" type="button"><span>मशीनरी</span><svg aria-hidden="true" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg></button></li><li><button class="zone-item w-full min-h-[44px] px-3.5 py-2.5 rounded-lg text-left text-body-sm font-body-sm text-on-surface hover:bg-surface-container-low transition-colors flex items-center justify-between" type="button"><span>कच्चे माल का भंडारण</span></button></li><li><button class="zone-item w-full min-h-[44px] px-3.5 py-2.5 rounded-lg text-left text-body-sm font-body-sm text-on-surface hover:bg-surface-container-low transition-colors flex items-center justify-between" type="button"><span>तैयार माल का भंडारण</span></button></li><li><button class="zone-item w-full min-h-[44px] px-3.5 py-2.5 rounded-lg text-left text-body-sm font-body-sm text-on-surface hover:bg-surface-container-low transition-colors flex items-center justify-between" type="button"><span>प्रेषण</span></button></li><li><button class="zone-item w-full min-h-[44px] px-3.5 py-2.5 rounded-lg text-left text-body-sm font-body-sm text-on-surface hover:bg-surface-container-low transition-colors flex items-center justify-between" type="button"><span>जल एवं अपशिष्ट जल</span></button></li><li><button class="zone-item w-full min-h-[44px] px-3.5 py-2.5 rounded-lg text-left text-body-sm font-body-sm text-on-surface hover:bg-surface-container-low transition-colors flex items-center justify-between" type="button"><span>विद्युत कक्ष</span></button></li><li><button class="zone-item w-full min-h-[44px] px-3.5 py-2.5 rounded-lg text-left text-body-sm font-body-sm text-on-surface hover:bg-surface-container-low transition-colors flex items-center justify-between" type="button"><span>लोडिंग क्षेत्र</span></button></li><li><button class="zone-item w-full min-h-[44px] px-3.5 py-2.5 rounded-lg text-left text-body-sm font-body-sm text-on-surface hover:bg-surface-container-low transition-colors flex items-center justify-between" type="button"><span>सुरक्षा चौकी</span></button></li><li><button class="zone-item w-full min-h-[44px] px-3.5 py-2.5 rounded-lg text-left text-body-sm font-body-sm text-on-surface hover:bg-surface-container-low transition-colors flex items-center justify-between" type="button"><span>पार्किंग</span></button></li><li><button class="zone-item w-full min-h-[44px] px-3.5 py-2.5 rounded-lg text-left text-body-sm font-body-sm text-on-surface hover:bg-surface-container-low transition-colors flex items-center justify-between" type="button"><span>कर्मचारी शौचालय</span></button></li><li><button class="zone-item w-full min-h-[44px] px-3.5 py-2.5 rounded-lg text-left text-body-sm font-body-sm text-on-surface hover:bg-surface-container-low transition-colors flex items-center justify-between" type="button"><span>कैंटीन</span></button></li><li><button class="zone-item w-full min-h-[44px] px-3.5 py-2.5 rounded-lg text-left text-body-sm font-body-sm text-on-surface hover:bg-surface-container-low transition-colors flex items-center justify-between" type="button"><span>उत्पादन क्षेत्र</span></button></li><li><button class="zone-item w-full min-h-[44px] px-3.5 py-2.5 rounded-lg text-left text-body-sm font-body-sm text-on-surface hover:bg-surface-container-low transition-colors flex items-center justify-between" type="button"><span>अन्य उपयोगिताएँ</span></button></li><li><button class="zone-item w-full min-h-[44px] px-3.5 py-2.5 rounded-lg text-left text-body-sm font-body-sm text-on-surface hover:bg-surface-container-low transition-colors flex items-center justify-between" type="button"><span>विस्तार क्षेत्र</span></button></li></ul>
+</aside>
+<!-- Right Main Detail Panel -->
+<div class="lg:col-span-8 space-y-6">
+<!-- Header & Primary CTA Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+<div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">मशीनरी</h2>
+<div class="flex flex-wrap items-center gap-2.5 mt-3"><span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-outline-variant bg-surface-container-low text-label-md font-label-md text-on-surface"><svg aria-hidden="true" class="w-4 h-4 text-secondary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>दिशा</span><span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-outline-variant bg-surface-container-low text-label-md font-label-md text-on-surface"><svg aria-hidden="true" class="w-4 h-4 text-secondary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>मुख</span><span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-outline-variant bg-primary-fixed text-label-md font-label-md text-primary"><svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>व्यावहारिक अवलोकन</span></div>
+</div>
+<button class="min-h-[44px] px-5 py-2.5 rounded-lg bg-primary-container text-on-primary text-label-lg font-label-lg hover:bg-primary transition-all duration-200 active:scale-95 inline-flex items-center justify-center gap-2 shrink-0" id="open-checklist-btn" type="button">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M9 11l3 3L22 4"></path>
+<path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+</svg>
+              क्षेत्र जाँच सूची खोलें
+            </button>
+</div>
+</section>
+<!-- Illustrative Industrial Floor Plan Diagram -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6"><h3 class="text-title-md font-title-md text-primary mb-2">एक नज़र में</h3><p class="text-body-md font-body-md text-on-surface">मशीन समूहों को उनके वास्तविक स्थान और काम के अनुसार दर्ज करें।</p></section><section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+<h3 class="text-title-md font-title-md text-on-surface">औद्योगिक हॉल विन्यास मानचित्र</h3>
+<span class="px-3 py-1 rounded-full border border-outline-variant bg-surface-container-low text-label-md font-label-md text-on-surface-variant">उदाहरणात्मक</span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-4 overflow-x-auto">
+<svg aria-label="उदाहरणार्थ औद्योगिक हॉल विन्यास मानचित्र" class="w-full h-auto min-w-[600px]" role="img" viewbox="0 0 760 360">
+<defs>
+<marker id="arrow-flow" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a5f"></path>
+</marker>
+</defs>
+<!-- Outer Hall Boundary -->
+<rect fill="#fcfbf8" height="320" rx="10" stroke="#8a726a" stroke-width="2" width="720" x="20" y="20"></rect>
+<!-- North Indicator -->
+<g transform="translate(685, 55)">
+<circle cx="0" cy="0" fill="#f3efe9" r="22" stroke="#1e3a5f" stroke-width="1.5"></circle>
+<path d="M0 12 L0 -12 M-6 -5 L0 -12 L6 -5" fill="none" stroke="#1e3a5f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<text fill="#1c1b1a" font-size="12" font-weight="600" text-anchor="middle" x="0" y="34">उत्तर</text>
+</g>
+<!-- Zone 1: कच्चा माल -->
+<rect fill="#f3efe9" height="110" rx="8" stroke="#d4ccc3" stroke-width="1.5" width="130" x="44" y="60"></rect>
+<text fill="#1c1b1a" font-size="14" font-weight="600" text-anchor="middle" x="109" y="112">कच्चा माल</text>
+<text fill="#4e4842" font-size="11" text-anchor="middle" x="109" y="132">भंडारण क्षेत्र</text>
+<!-- Zone 2: मशीनरी समूह A -->
+<rect fill="#ffede6" height="110" rx="8" stroke="#8b2e05" stroke-width="2" width="150" x="220" y="60"></rect>
+<text fill="#661e00" font-size="14" font-weight="700" text-anchor="middle" x="295" y="110">मशीनरी समूह A</text>
+<text fill="#8b2e05" font-size="11" text-anchor="middle" x="295" y="130">प्राथमिक प्रसंस्करण</text>
+<!-- Zone 3: मशीनरी समूह B -->
+<rect fill="#ffede6" height="105" rx="8" stroke="#8b2e05" stroke-width="2" width="150" x="220" y="205"></rect>
+<text fill="#661e00" font-size="14" font-weight="700" text-anchor="middle" x="295" y="253">मशीनरी समूह B</text>
+<text fill="#8b2e05" font-size="11" text-anchor="middle" x="295" y="273">द्वितीयक संयोजन</text>
+<!-- Zone 4: उत्पादन क्षेत्र -->
+<rect fill="#f3efe9" height="170" rx="8" stroke="#d4ccc3" stroke-width="1.5" width="140" x="420" y="95"></rect>
+<text fill="#1c1b1a" font-size="14" font-weight="600" text-anchor="middle" x="490" y="175">उत्पादन क्षेत्र</text>
+<text fill="#4e4842" font-size="11" text-anchor="middle" x="490" y="195">गुणवत्ता एवं पैकेजिंग</text>
+<!-- Zone 5: तैयार माल -->
+<rect fill="#f3efe9" height="90" rx="8" stroke="#d4ccc3" stroke-width="1.5" width="110" x="605" y="110"></rect>
+<text fill="#1c1b1a" font-size="14" font-weight="600" text-anchor="middle" x="660" y="158">तैयार माल</text>
+<!-- Zone 6: प्रेषण -->
+<rect fill="#f3efe9" height="85" rx="8" stroke="#1e3a5f" stroke-width="1.5" width="110" x="605" y="225"></rect>
+<text fill="#1e3a5f" font-size="14" font-weight="600" text-anchor="middle" x="660" y="271">प्रेषण</text>
+<!-- Production Route Arrows (प्रक्रिया मार्ग) -->
+<path d="M 174 115 L 214 115" fill="none" marker-end="url(#arrow-flow)" stroke="#1e3a5f" stroke-width="2"></path>
+<path d="M 295 170 L 295 199" fill="none" marker-end="url(#arrow-flow)" stroke="#1e3a5f" stroke-width="2"></path>
+<path d="M 370 115 L 414 135" fill="none" marker-end="url(#arrow-flow)" stroke="#1e3a5f" stroke-width="2"></path>
+<path d="M 370 255 L 414 230" fill="none" marker-end="url(#arrow-flow)" stroke="#1e3a5f" stroke-width="2"></path>
+<path d="M 560 155 L 599 155" fill="none" marker-end="url(#arrow-flow)" stroke="#1e3a5f" stroke-width="2"></path>
+<path d="M 660 200 L 660 219" fill="none" marker-end="url(#arrow-flow)" stroke="#1e3a5f" stroke-width="2"></path>
+<!-- Route Label -->
+<rect fill="#d5e3ff" height="24" rx="12" width="110" x="378" y="34"></rect>
+<text fill="#001c3b" font-size="11" font-weight="600" text-anchor="middle" x="433" y="50">प्रक्रिया मार्ग →</text>
+</svg>
+</div>
+</section>
+<!-- Structured Sections -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- एक नज़र में -->
+<!-- क्यों -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<h3 class="text-title-md font-title-md text-primary mb-2">क्यों</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">
+              प्रत्येक मशीन समूह की वास्तविक स्थिति और कार्यप्रवाह का स्पष्ट मानचित्रण करने से कार्यस्थल की व्यवस्था समझना सरल होता है। इससे कच्चे माल से तैयार माल तक की गतिविधि और स्थानिक अवलोकन में स्पष्टता बनी रहती है।
+            </p>
+</section>
+<!-- योजना में क्या दर्ज करें -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<h3 class="text-title-md font-title-md text-primary mb-3">योजना में क्या दर्ज करें</h3>
+<ul class="space-y-2.5 text-body-md font-body-md text-on-surface">
+<li class="flex items-start gap-2.5">
+<svg aria-hidden="true" class="w-5 h-5 text-primary-container shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M20 6 9 17l-5-5"></path>
+</svg>
+<span>मशीनों की सीमाएँ और प्रक्रिया मार्ग दिखाएँ।</span>
+</li>
+<li class="flex items-start gap-2.5">
+<svg aria-hidden="true" class="w-5 h-5 text-primary-container shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M20 6 9 17l-5-5"></path>
+</svg>
+<span>मशीनों की पहचान अद्यतन रखें।</span>
+</li>
+</ul>
+</section>
+<!-- यदि विन्यास बदलना संभव न हो -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<h3 class="text-title-md font-title-md text-primary mb-2">यदि विन्यास बदलना संभव न हो</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">
+              यदि भारी मशीनों का स्थान बदलना व्यावहारिक न हो, तो बिना किसी संरचनात्मक बदलाव के उनके चारों ओर के मार्ग को सुगम रखें, सामग्री की आवाजाही के लिए स्पष्ट चिह्न बनाएँ और प्रत्येक मशीन समूह के लिए अलग अवलोकन रिकॉर्ड संधारित करें।
+            </p>
+</section>
+<!-- आम भूल -->
+<section class="bg-primary-fixed border border-outline-variant rounded-xl p-6 md:col-span-2">
+<div class="flex items-start gap-3">
+<svg aria-hidden="true" class="w-6 h-6 text-primary shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+<path d="M12 9v4"></path>
+<path d="M12 17h.01"></path>
+</svg>
+<div>
+<h3 class="text-title-md font-title-md text-primary mb-1">आम भूल</h3>
+<p class="text-body-md font-body-md text-on-primary-fixed">
+                  बड़े हॉल की सभी मशीनों को एक ही दिशा न दें।
+                </p>
+</div>
+</div>
+</section>
+<!-- अक्सर पूछा जाने वाला प्रश्न -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 md:col-span-2">
+<h3 class="text-title-md font-title-md text-primary mb-3">अक्सर पूछा जाने वाला प्रश्न</h3>
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-4">
+<p class="text-label-lg font-label-lg text-on-surface mb-1.5">
+                प्रश्न: बड़े औद्योगिक हॉल में अनेक मशीनें होने पर उनका विवरण कैसे दर्ज किया जाए?
+              </p>
+<p class="text-body-md font-body-md text-on-surface-variant">
+                उत्तर: पूरे हॉल को एक इकाई मानने के बजाय, कार्य और प्रक्रिया के आधार पर मशीनों को छोटे समूहों (जैसे समूह A, समूह B) में विभाजित करें। प्रत्येक समूह की वास्तविक स्थिति, ऑपरेटर के खड़े होने के मुख और सामग्री प्रवाह मार्ग को योजना में अलग-अलग अंकित करें।
+              </p>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+<!-- Checklist Modal -->
+<div aria-labelledby="checklist-title" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/40 p-4" id="checklist-modal" role="dialog">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl max-w-lg w-full p-6">
+<div class="flex items-center justify-between pb-3 mb-4 border-b border-outline-variant">
+<h3 class="text-title-lg font-title-lg text-on-surface" id="checklist-title">मशीनरी क्षेत्र जाँच सूची</h3>
+<button aria-label="बंद करें" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-low" id="close-checklist-btn" type="button">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M18 6 6 18"></path>
+<path d="m6 6 12 12"></path>
+</svg>
+</button>
+</div>
+<div class="space-y-3 mb-6">
+<label class="flex items-center gap-3 min-h-[44px] cursor-pointer">
+<input class="w-5 h-5 rounded border-outline text-primary-container focus:ring-primary-container" type="checkbox"/>
+<span class="text-body-sm font-body-sm text-on-surface">मशीन समूहों की वास्तविक सीमाएँ मानचित्र में चिह्नित हैं।</span>
+</label>
+<label class="flex items-center gap-3 min-h-[44px] cursor-pointer">
+<input class="w-5 h-5 rounded border-outline text-primary-container focus:ring-primary-container" type="checkbox"/>
+<span class="text-body-sm font-body-sm text-on-surface">प्रक्रिया मार्ग (कच्चा माल से प्रेषण तक) स्पष्ट रूप से अंकित है।</span>
+</label>
+<label class="flex items-center gap-3 min-h-[44px] cursor-pointer">
+<input class="w-5 h-5 rounded border-outline text-primary-container focus:ring-primary-container" type="checkbox"/>
+<span class="text-body-sm font-body-sm text-on-surface">प्रत्येक मशीन समूह की पहचान अद्यतन है।</span>
+</label>
+</div>
+<div class="flex justify-end">
+<button class="min-h-[44px] px-5 rounded-lg bg-primary-container text-on-primary text-label-lg font-label-lg hover:bg-primary transition-colors" id="done-checklist-btn" type="button">
+          पूर्ण
+        </button>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-inverse-surface border-t border-outline-variant dark:border-outline w-full mt-12">
+<div class="max-w-7xl mx-auto px-4 md:px-8 py-8 flex flex-col md:flex-row justify-between items-center w-full gap-4">
+<div class="flex items-center gap-4">
+<span class="font-brand text-headline-sm font-headline-sm text-primary dark:text-inverse-primary">Vyotish</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant dark:text-surface-variant">© 2025 Vyotish. सर्वाधिकार सुरक्षित।</span>
+</div>
+<nav aria-label="पाद नेविगेशन" class="flex flex-wrap items-center gap-6">
+<a class="text-label-md font-label-md text-primary dark:text-inverse-primary hover:underline" href="#">क्षेत्र मार्गदर्शिका</a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary" href="#">सिद्धांत</a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary" href="#">उपाय</a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary" href="#">संपर्क</a>
+</nav>
+</div>
+</footer>
+<script>
+    (function () {
+      const searchInput = document.getElementById('zone-search');
+      const zoneItems = document.querySelectorAll('#zone-list li');
+      if (searchInput) {
+        searchInput.addEventListener('input', function (e) {
+          const query = e.target.value.trim().toLowerCase();
+          zoneItems.forEach(function (item) {
+            const text = item.textContent.trim().toLowerCase();
+            item.style.display = text.includes(query) ? '' : 'none';
+          });
+        });
+      }
+
+      const modal = document.getElementById('checklist-modal');
+      const openBtn = document.getElementById('open-checklist-btn');
+      const closeBtn = document.getElementById('close-checklist-btn');
+      const doneBtn = document.getElementById('done-checklist-btn');
+
+      function toggleModal(show) {
+        if (!modal) return;
+        if (show) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        } else {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      }
+
+      if (openBtn) openBtn.addEventListener('click', function () { toggleModal(true); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { toggleModal(false); });
+      if (doneBtn) doneBtn.addEventListener('click', function () { toggleModal(false); });
+    })();
+  </script>
+</body></html>

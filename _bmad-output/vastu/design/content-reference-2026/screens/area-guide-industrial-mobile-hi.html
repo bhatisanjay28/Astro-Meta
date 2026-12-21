@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+
+<html lang="hi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vyotish — वास्तु क्षेत्र मार्गदर्शिका | मशीनरी</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline": "#8a726a",
+            "secondary-container": "#b5d0fd",
+            "on-tertiary-fixed": "#291800",
+            "surface": "#faf9f6",
+            "error-container": "#ffdad6",
+            "surface-container": "#efeeeb",
+            "outline-variant": "#dec0b7",
+            "on-secondary-fixed": "#001c3b",
+            "on-primary-fixed": "#380c00",
+            "secondary-fixed": "#d5e3ff",
+            "on-tertiary-container": "#f6b24a",
+            "inverse-primary": "#ffb59c",
+            "surface-container-high": "#e9e8e5",
+            "secondary-fixed-dim": "#adc8f5",
+            "on-error-container": "#93000a",
+            "tertiary": "#4d3100",
+            "error": "#ba1a1a",
+            "inverse-surface": "#2f312f",
+            "surface-dim": "#dbdad7",
+            "on-secondary": "#ffffff",
+            "surface-container-highest": "#e3e2e0",
+            "on-surface-variant": "#57423b",
+            "primary-fixed-dim": "#ffb59c",
+            "surface-tint": "#a23e17",
+            "background": "#faf9f6",
+            "tertiary-container": "#6b4600",
+            "on-background": "#1a1c1a",
+            "on-primary-fixed-variant": "#822800",
+            "primary": "#661e00",
+            "on-primary-container": "#ffa98c",
+            "on-tertiary": "#ffffff",
+            "on-surface": "#1a1c1a",
+            "surface-container-low": "#f4f3f1",
+            "surface-variant": "#e3e2e0",
+            "on-secondary-container": "#3e5980",
+            "on-error": "#ffffff",
+            "primary-fixed": "#ffdbcf",
+            "surface-bright": "#faf9f6",
+            "on-secondary-fixed-variant": "#2d486d",
+            "inverse-on-surface": "#f1f1ee",
+            "on-primary": "#ffffff",
+            "tertiary-fixed-dim": "#feba51",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-fixed": "#ffddb2",
+            "primary-container": "#8b2e05",
+            "secondary": "#455f87",
+            "on-tertiary-fixed-variant": "#624000"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem"
+          },
+          "fontFamily": {
+            "body-sm": [
+              "Poppins"
+            ],
+            "headline-sm": [
+              "Cinzel"
+            ],
+            "display-lg": [
+              "Cinzel"
+            ],
+            "body-lg": [
+              "Poppins"
+            ],
+            "headline-lg-mobile": [
+              "Cinzel"
+            ],
+            "label-lg": [
+              "Poppins"
+            ],
+            "title-lg": [
+              "Poppins"
+            ],
+            "display-lg-mobile": [
+              "Cinzel"
+            ],
+            "label-md": [
+              "Poppins"
+            ],
+            "title-md": [
+              "Poppins"
+            ],
+            "headline-lg": [
+              "Cinzel"
+            ],
+            "headline-md": [
+              "Cinzel"
+            ],
+            "body-md": [
+              "Poppins"
+            ]
+          },
+          "fontSize": {
+            "body-sm": [
+              "14px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-sm": [
+              "22px",
+              {
+                "lineHeight": "30px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "500"
+              }
+            ],
+            "display-lg": [
+              "48px",
+              {
+                "lineHeight": "56px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-lg": [
+              "18px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-lg-mobile": [
+              "28px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "title-lg": [
+              "20px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "600"
+              }
+            ],
+            "display-lg-mobile": [
+              "32px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.03em",
+                "fontWeight": "500"
+              }
+            ],
+            "title-md": [
+              "18px",
+              {
+                "lineHeight": "26px",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg": [
+              "36px",
+              {
+                "lineHeight": "44px",
+                "letterSpacing": "0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-md": [
+              "28px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "500"
+              }
+            ],
+            "body-md": [
+              "16px",
+              {
+                "lineHeight": "26px",
+                "fontWeight": "400"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+    }
+    .font-wordmark {
+      font-family: 'Cinzel', serif;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-30 bg-surface-container-low w-full">
+<div class="flex justify-between items-center w-full px-space-md max-w-7xl mx-auto min-h-[56px]">
+<div class="flex items-center gap-space-sm">
+<button aria-label="मेनू खोलें" class="flex items-center justify-center min-h-[44px] min-w-[44px] rounded-xl text-on-surface hover:bg-surface-container active:scale-95 transition-all duration-150" id="menu-toggle" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<a class="font-wordmark font-bold text-headline-sm text-primary tracking-tight" href="#">Vyotish</a>
+</div>
+<button class="flex items-center justify-center px-space-md min-h-[44px] min-w-[44px] rounded-xl border border-outline-variant bg-surface text-label-lg font-label-lg text-on-surface hover:bg-surface-container active:scale-95 transition-all duration-150" type="button">
+        हिं / EN
+      </button>
+</div>
+</header>
+<!-- Slide-over NavigationDrawer -->
+<div class="fixed inset-0 z-40 bg-on-surface/30 hidden transition-opacity duration-200" id="drawer-backdrop"></div>
+<aside class="fixed top-0 left-0 z-50 h-full w-72 bg-surface border-r border-outline-variant transform -translate-x-full transition-transform duration-200 flex flex-col p-space-md gap-space-sm" id="nav-drawer">
+<div class="flex items-center justify-between min-h-[56px] pb-space-sm">
+<span class="font-wordmark font-bold text-headline-sm text-primary">Vyotish</span>
+<button aria-label="मेनू बंद करें" class="flex items-center justify-center min-h-[44px] min-w-[44px] rounded-xl text-on-surface-variant hover:bg-surface-container active:scale-95 transition-all duration-150" id="drawer-close" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<nav class="flex flex-col gap-space-xs">
+<a class="flex items-center gap-space-md px-space-md min-h-[44px] rounded-lg text-label-lg font-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface active:scale-95 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">home</span>
+<span>मुख्य पृष्ठ</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md min-h-[44px] rounded-lg text-label-lg font-label-lg bg-primary-fixed text-primary font-bold active:scale-95 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span>वास्तु क्षेत्र</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md min-h-[44px] rounded-lg text-label-lg font-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface active:scale-95 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">compass_calibration</span>
+<span>दिशा ज्ञान</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md min-h-[44px] rounded-lg text-label-lg font-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface active:scale-95 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">info</span>
+<span>संपर्क</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-[480px] mx-auto px-space-md py-space-lg flex flex-col gap-space-lg">
+<!-- 1. Page Header -->
+<section class="flex flex-col gap-space-xs">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface leading-tight">
+        वास्तु क्षेत्र मार्गदर्शिका
+      </h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        औद्योगिक परिसर के लिए व्यावहारिक स्थान एवं प्रक्रिया मार्गदर्शिका
+      </p>
+</section>
+<!-- 2. Property Type Tabs -->
+<section aria-label="संपत्ति प्रकार">
+<div class="flex items-center gap-space-sm overflow-x-auto no-scrollbar pb-space-xs">
+<button class="shrink-0 px-space-md min-h-[44px] rounded-xl border border-outline-variant bg-surface text-label-lg font-label-lg text-on-surface-variant hover:bg-surface-container active:scale-95 transition-all duration-150" type="button">
+          आवासीय (16)
+        </button>
+<button aria-pressed="true" class="shrink-0 px-space-md min-h-[44px] rounded-xl bg-primary-container text-on-primary text-label-lg font-label-lg font-semibold active:scale-95 transition-all duration-150" type="button">
+          औद्योगिक (18)
+        </button>
+<button class="shrink-0 px-space-md min-h-[44px] rounded-xl border border-outline-variant bg-surface text-label-lg font-label-lg text-on-surface-variant hover:bg-surface-container active:scale-95 transition-all duration-150" type="button">
+          कार्यालय एवं दुकान (12)
+        </button>
+</div>
+</section>
+<!-- 3. Search Input -->
+<section>
+<label class="sr-only" for="area-search">क्षेत्र का नाम खोजें</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-space-md text-on-surface-variant pointer-events-none">search</span>
+<input class="w-full min-h-[44px] pl-12 pr-space-md py-space-sm rounded-xl border border-outline-variant bg-surface text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="area-search" placeholder="क्षेत्र का नाम खोजें" type="search"/>
+</div>
+</section>
+<!-- 4. Area Count & Quick Links -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface-variant">18 क्षेत्र</span>
+<a class="inline-flex items-center gap-space-xs min-h-[44px] px-space-sm font-label-lg text-label-lg text-primary hover:underline" href="#">
+<span>सभी 18 क्षेत्र देखें</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<div class="flex flex-wrap gap-space-sm">
+<button class="px-space-md min-h-[44px] rounded-xl border border-outline-variant bg-surface-container-low text-label-md font-label-md text-on-surface-variant hover:bg-surface-container active:scale-95 transition-all duration-150" type="button">
+          मुख्य द्वार
+        </button>
+<button class="px-space-md min-h-[44px] rounded-xl border border-outline-variant bg-surface-container-low text-label-md font-label-md text-on-surface-variant hover:bg-surface-container active:scale-95 transition-all duration-150" type="button">
+          प्रशासनिक कार्यालय
+        </button>
+<button aria-pressed="true" class="px-space-md min-h-[44px] rounded-xl border border-primary-container bg-primary-fixed text-label-md font-label-md text-primary font-semibold active:scale-95 transition-all duration-150" type="button">
+          मशीनरी
+        </button>
+<button class="px-space-md min-h-[44px] rounded-xl border border-outline-variant bg-surface-container-low text-label-md font-label-md text-on-surface-variant hover:bg-surface-container active:scale-95 transition-all duration-150" type="button">
+          भंडारण
+        </button>
+</div>
+</section>
+<!-- 5. Selected Area Detail Card — 'मशीनरी' -->
+<article class="bg-surface border border-outline-variant rounded-full p-space-lg flex flex-col gap-space-lg">
+<!-- Card Header -->
+<div class="flex items-start justify-between gap-space-md border-b border-outline-variant pb-space-md">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md text-on-tertiary-fixed-variant">औद्योगिक क्षेत्र</span>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">मशीनरी</h2>
+</div>
+<div class="flex items-center justify-center w-11 h-11 rounded-xl bg-surface-container-low border border-outline-variant text-primary shrink-0">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 18h14M7 18v-4l4-2 3-5 4 3-3 5-4 3"/><circle cx="14" cy="7" r="2"/><path d="M18 10l3-3"/></svg>
+</div>
+</div>
+<!-- Separate States: दिशा, मुख, व्यावहारिक अवलोकन -->
+<div class="grid grid-cols-1 gap-space-sm">
+<div class="flex items-center justify-between p-space-md rounded-xl bg-surface-container-low border border-outline-variant">
+<span class="font-label-lg text-label-lg text-on-surface-variant">दिशा</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">स्थान के अनुसार दर्ज</span>
+</div>
+<div class="flex items-center justify-between p-space-md rounded-xl bg-surface-container-low border border-outline-variant">
+<span class="font-label-lg text-label-lg text-on-surface-variant">मुख</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">प्रक्रिया प्रवाह के अनुरूप</span>
+</div>
+<div class="flex items-center justify-between p-space-md rounded-xl bg-surface-container-low border border-outline-variant">
+<span class="font-label-lg text-label-lg text-on-surface-variant">व्यावहारिक अवलोकन</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">सक्रिय कार्य क्षेत्र</span>
+</div>
+</div>
+<!-- Original Industrial Flow Diagram (SVG) -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface">प्रक्रिया प्रवाह आरेख</span>
+<span class="px-space-sm py-space-xs rounded-lg bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-md text-label-md">उदाहरणात्मक</span>
+</div>
+<div class="w-full rounded-xl bg-surface-container-low border border-outline-variant p-space-md">
+<svg aria-label="औद्योगिक मशीनरी प्रक्रिया प्रवाह आरेख" class="w-full h-auto" role="img" viewbox="0 0 320 156">
+<!-- North Arrow -->
+<g transform="translate(278, 14)">
+<circle cx="14" cy="14" fill="#faf9f6" r="13" stroke="#dec0b7" stroke-width="1"></circle>
+<path d="M14 6 L18 16 L14 13.5 L10 16 Z" fill="#8b2e05"></path>
+<text fill="#57423b" font-size="10" font-weight="600" text-anchor="middle" x="14" y="38">उत्तर</text>
+</g>
+<!-- Row 1: कच्चा माल -> मशीन समूह -->
+<rect fill="#faf9f6" height="44" rx="8" stroke="#dec0b7" stroke-width="1.2" width="96" x="12" y="20"></rect>
+<text fill="#1a1c1a" font-size="12" font-weight="600" text-anchor="middle" x="60" y="46">कच्चा माल</text>
+<line stroke="#8b2e05" stroke-width="1.7" x1="108" x2="132" y1="42" y2="42"></line>
+<polygon fill="#8b2e05" points="132,38 140,42 132,46"></polygon>
+<rect fill="#ffdbcf" height="44" rx="8" stroke="#8b2e05" stroke-width="1.5" width="104" x="142" y="20"></rect>
+<text fill="#661e00" font-size="12" font-weight="700" text-anchor="middle" x="194" y="46">मशीन समूह</text>
+<!-- Connector down to Row 2 -->
+<path d="M194 64 L194 82 L60 82 L60 94" fill="none" stroke="#8b2e05" stroke-width="1.7"></path>
+<polygon fill="#8b2e05" points="56,94 60,102 64,94"></polygon>
+<!-- Row 2: उत्पादन -> प्रेषण -->
+<rect fill="#faf9f6" height="44" rx="8" stroke="#dec0b7" stroke-width="1.2" width="96" x="12" y="102"></rect>
+<text fill="#1a1c1a" font-size="12" font-weight="600" text-anchor="middle" x="60" y="128">उत्पादन</text>
+<line stroke="#8b2e05" stroke-width="1.7" x1="108" x2="132" y1="124" y2="124"></line>
+<polygon fill="#8b2e05" points="132,120 140,124 132,128"></polygon>
+<rect fill="#faf9f6" height="44" rx="8" stroke="#dec0b7" stroke-width="1.2" width="104" x="142" y="102"></rect>
+<text fill="#1a1c1a" font-size="12" font-weight="600" text-anchor="middle" x="194" y="128">प्रेषण</text>
+</svg>
+</div>
+</div>
+<!-- Structured Editorial Sections -->
+<div class="flex flex-col divide-y divide-outline-variant">
+<div class="py-space-md first:pt-0 flex flex-col gap-space-xs">
+<h3 class="font-label-lg text-label-lg text-primary">एक नज़र में</h3>
+<p class="font-body-md text-body-md text-on-surface">मशीन समूहों को उनके वास्तविक स्थान और काम के अनुसार दर्ज करें।</p>
+</div>
+<div class="py-space-md flex flex-col gap-space-xs">
+<h3 class="font-label-lg text-label-lg text-primary">क्यों</h3>
+<p class="font-body-md text-body-md text-on-surface">मशीनों की व्यवस्था से उत्पादन के काम और उनका क्रम समझ आता है।</p>
+</div>
+<div class="py-space-md flex flex-col gap-space-xs">
+<h3 class="font-label-lg text-label-lg text-primary">योजना में क्या दर्ज करें</h3>
+<p class="font-body-md text-body-md text-on-surface">प्रमुख मशीनों की सीमाएँ और प्रक्रिया मार्ग दिखाएँ।</p>
+</div>
+<div class="py-space-md flex flex-col gap-space-xs">
+<h3 class="font-label-lg text-label-lg text-primary">यदि विन्यास बदलना संभव न हो</h3>
+<p class="font-body-md text-body-md text-on-surface">मशीनों की पहचान अद्यतन रखें।</p>
+</div>
+<div class="py-space-md flex flex-col gap-space-xs">
+<h3 class="font-label-lg text-label-lg text-primary">आम भूल</h3>
+<p class="font-body-md text-body-md text-on-surface">सभी मशीनों को एक ही दिशा देना।</p>
+</div>
+<div class="pt-space-md flex flex-col gap-space-xs">
+<h3 class="font-label-lg text-label-lg text-primary">प्रश्न</h3>
+<p class="font-body-md text-body-md text-on-surface font-semibold">लंबी उत्पादन लाइन कैसे दर्ज करें?</p>
+<p class="font-body-md text-body-md text-on-surface-variant">उसकी पूरी सीमा और अलग समूह चिह्नित करें।</p>
+</div>
+</div>
+</article>
+<!-- 6. Primary CTA Button -->
+<section>
+<button class="w-full min-h-[48px] px-space-lg rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg font-semibold flex items-center justify-center gap-space-sm hover:opacity-95 active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[20px]">checklist</span>
+<span>क्षेत्र जाँच सूची खोलें</span>
+</button>
+</section>
+</main>
+<!-- 7. Compact Editorial Footer -->
+<footer class="w-full border-t border-outline-variant bg-surface-container-low mt-auto">
+<div class="flex flex-col items-start w-full px-space-md py-space-lg gap-space-md max-w-7xl mx-auto">
+<a class="font-wordmark font-bold text-headline-sm text-primary" href="#">Vyotish</a>
+<nav aria-label="पाद लेख नेविगेशन" class="flex flex-wrap gap-x-space-lg gap-y-space-xs">
+<a class="min-h-[44px] inline-flex items-center font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">वास्तु नियम</a>
+<a class="min-h-[44px] inline-flex items-center font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">अक्सर पूछे जाने वाले प्रश्न</a>
+<a class="min-h-[44px] inline-flex items-center font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">गोपनीयता नीति</a>
+</nav>
+<p class="font-body-sm text-body-sm text-on-surface-variant">© 2025 Vyotish. सर्वाधिकार सुरक्षित।</p>
+</div>
+</footer>
+<script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const drawerClose = document.getElementById('drawer-close');
+    const navDrawer = document.getElementById('nav-drawer');
+    const drawerBackdrop = document.getElementById('drawer-backdrop');
+
+    function openDrawer() {
+      navDrawer.classList.remove('-translate-x-full');
+      drawerBackdrop.classList.remove('hidden');
+    }
+
+    function closeDrawer() {
+      navDrawer.classList.add('-translate-x-full');
+      drawerBackdrop.classList.add('hidden');
+    }
+
+    menuToggle.addEventListener('click', openDrawer);
+    drawerClose.addEventListener('click', closeDrawer);
+    drawerBackdrop.addEventListener('click', closeDrawer);
+  </script>
+</body></html>

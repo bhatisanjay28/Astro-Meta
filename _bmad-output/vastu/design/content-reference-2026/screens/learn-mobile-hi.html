@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+
+<html class="light" lang="hi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vyotish — अपनी तल योजना के माध्यम से वास्तु सीखें</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-fixed-variant": "#624000",
+            "tertiary": "#4d3100",
+            "on-tertiary-container": "#f6b24a",
+            "surface-container-lowest": "#ffffff",
+            "primary-container": "#8b2e05",
+            "error-container": "#ffdad6",
+            "surface-container": "#efeeeb",
+            "error": "#ba1a1a",
+            "on-error-container": "#93000a",
+            "on-tertiary-fixed": "#291800",
+            "on-secondary-fixed": "#001c3b",
+            "on-error": "#ffffff",
+            "primary-fixed": "#ffdbcf",
+            "primary": "#661e00",
+            "background": "#faf9f6",
+            "on-primary-fixed-variant": "#822800",
+            "surface-dim": "#dbdad7",
+            "on-secondary-fixed-variant": "#2d486d",
+            "on-tertiary": "#ffffff",
+            "surface-bright": "#faf9f6",
+            "surface-tint": "#a23e17",
+            "surface-variant": "#e3e2e0",
+            "inverse-surface": "#2f312f",
+            "outline": "#8a726a",
+            "secondary": "#455f87",
+            "on-primary-fixed": "#380c00",
+            "secondary-fixed-dim": "#adc8f5",
+            "surface-container-highest": "#e3e2e0",
+            "secondary-container": "#b5d0fd",
+            "on-primary-container": "#ffa98c",
+            "primary-fixed-dim": "#ffb59c",
+            "surface": "#faf9f6",
+            "inverse-primary": "#ffb59c",
+            "tertiary-fixed": "#ffddb2",
+            "outline-variant": "#dec0b7",
+            "tertiary-container": "#6b4600",
+            "on-surface": "#1a1c1a",
+            "surface-container-low": "#f4f3f1",
+            "on-surface-variant": "#57423b",
+            "on-background": "#1a1c1a",
+            "on-secondary-container": "#3e5980",
+            "inverse-on-surface": "#f1f1ee",
+            "on-secondary": "#ffffff",
+            "tertiary-fixed-dim": "#feba51",
+            "on-primary": "#ffffff",
+            "secondary-fixed": "#d5e3ff",
+            "surface-container-high": "#e9e8e5"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2.5rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "body-sm": [
+              "Poppins"
+            ],
+            "headline-lg-mobile": [
+              "Cinzel"
+            ],
+            "body-md": [
+              "Poppins"
+            ],
+            "body-lg": [
+              "Poppins"
+            ],
+            "title-md": [
+              "Poppins"
+            ],
+            "display-lg": [
+              "Cinzel"
+            ],
+            "title-lg": [
+              "Poppins"
+            ],
+            "headline-lg": [
+              "Cinzel"
+            ],
+            "headline-sm": [
+              "Cinzel"
+            ],
+            "headline-md": [
+              "Cinzel"
+            ],
+            "label-md": [
+              "Poppins"
+            ],
+            "label-lg": [
+              "Poppins"
+            ],
+            "display-lg-mobile": [
+              "Cinzel"
+            ]
+          },
+          "fontSize": {
+            "body-sm": [
+              "14px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-lg-mobile": [
+              "28px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-md": [
+              "16px",
+              {
+                "lineHeight": "26px",
+                "fontWeight": "400"
+              }
+            ],
+            "body-lg": [
+              "18px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "400"
+              }
+            ],
+            "title-md": [
+              "18px",
+              {
+                "lineHeight": "26px",
+                "fontWeight": "600"
+              }
+            ],
+            "display-lg": [
+              "48px",
+              {
+                "lineHeight": "56px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "title-lg": [
+              "20px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg": [
+              "36px",
+              {
+                "lineHeight": "44px",
+                "letterSpacing": "0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-sm": [
+              "22px",
+              {
+                "lineHeight": "30px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-md": [
+              "28px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "500"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.03em",
+                "fontWeight": "500"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "display-lg-mobile": [
+              "32px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "600"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+    }
+    .font-hindi {
+      font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased overflow-x-hidden">
+<div class="max-w-[360px] mx-auto min-h-screen flex flex-col bg-surface">
+<!-- TopAppBar (Shared Component) -->
+<header class="sticky top-0 z-40 bg-surface-container-low/95 backdrop-blur-none">
+<div class="flex justify-between items-center w-full px-space-md py-space-sm">
+<button aria-label="मेनू खोलें" class="flex items-center justify-center min-h-[44px] min-w-[44px] rounded-xl text-on-surface hover:bg-surface-container active:scale-95 transition-transform duration-150" id="menu-toggle" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<a class="font-headline-lg-mobile text-headline-lg-mobile font-bold tracking-tight text-primary" href="#">Vyotish</a>
+<button aria-label="भाषा बदलें" class="flex items-center gap-space-xs px-space-sm min-h-[44px] min-w-[44px] rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface active:scale-95 transition-transform duration-150 font-label-md text-label-md" id="lang-toggle" type="button">
+<span class="material-symbols-outlined text-[20px]">translate</span>
+<span class="font-hindi" id="lang-label">हिन्दी</span>
+</button>
+</div>
+<!-- Compact Mobile Navigation Drawer -->
+<nav class="hidden bg-surface-container-low px-space-md pb-space-md" id="mobile-nav">
+<ul class="flex flex-col gap-space-xs">
+<li>
+<a class="flex items-center min-h-[44px] px-space-sm rounded-xl font-label-lg text-label-lg text-primary bg-primary-fixed/50 font-hindi" href="#mandala">1. वास्तु पुरुष मंडल</a>
+</li>
+<li>
+<a class="flex items-center min-h-[44px] px-space-sm rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container font-hindi" href="#brahmasthan">2. ब्रह्मस्थान</a>
+</li>
+<li>
+<a class="flex items-center min-h-[44px] px-space-sm rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container font-hindi" href="#directions">3. आठ दिशाएँ और सोलह क्षेत्र</a>
+</li>
+<li>
+<a class="flex items-center min-h-[44px] px-space-sm rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container font-hindi" href="#panchatatva">4. पंचतत्त्व</a>
+</li>
+<li>
+<a class="flex items-center min-h-[44px] px-space-sm rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container font-hindi" href="#entrance">5. प्रवेश और मुख की दिशा</a>
+</li>
+<li>
+<a class="flex items-center min-h-[44px] px-space-sm rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container font-hindi" href="#plot-shapes">6. भूखंड के आकार</a>
+</li>
+<li>
+<a class="flex items-center min-h-[44px] px-space-sm rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container font-hindi" href="#north-identification">7. उत्तर कैसे पहचानें</a>
+</li>
+<li>
+<a class="flex items-center min-h-[44px] px-space-sm rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container font-hindi" href="#floor-plan">8. तल योजना समझें</a>
+</li>
+</ul>
+</nav>
+</header>
+<!-- Main Editorial Content -->
+<main class="flex-1 px-space-md py-space-lg flex flex-col gap-space-lg">
+<!-- Editorial Hero -->
+<section class="flex flex-col gap-space-sm">
+<span class="inline-flex items-center self-start px-space-sm py-space-xs rounded-xl bg-primary-fixed text-primary font-label-md text-label-md font-hindi">
+          व्यावहारिक वास्तु मार्गदर्शिका
+        </span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-hindi text-on-surface">
+          अपनी तल योजना के माध्यम से वास्तु सीखें
+        </h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant font-hindi">
+          भवन की दिशा, मुख और स्थानिक संतुलन को सरल रेखाचित्रों और व्यावहारिक अवलोकन के साथ समझें।
+        </p>
+<!-- Separate States Pill Bar: दिशा | मुख | व्यावहारिक अवलोकन -->
+<div aria-label="अवलोकन के स्तर" class="grid grid-cols-3 gap-space-xs pt-space-xs" role="tablist">
+<button class="state-tab min-h-[44px] px-space-xs rounded-xl border border-primary-container bg-primary-fixed text-primary font-label-md text-label-md font-hindi text-center" data-state-tab="disha" type="button">
+            दिशा
+          </button>
+<button class="state-tab min-h-[44px] px-space-xs rounded-xl border border-outline-variant bg-surface-container-low text-on-surface-variant font-label-md text-label-md font-hindi text-center" data-state-tab="mukh" type="button">
+            मुख
+          </button>
+<button class="state-tab min-h-[44px] px-space-xs rounded-xl border border-outline-variant bg-surface-container-low text-on-surface-variant font-label-md text-label-md font-hindi text-center" data-state-tab="avlokan" type="button">
+            व्यावहारिक अवलोकन
+          </button>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-low border border-outline-variant font-body-sm text-body-sm text-on-surface-variant font-hindi" id="state-note">
+<strong class="text-primary font-medium">दिशा:</strong> मानचित्र या भूखंड पर भौगोलिक उत्तर के सापेक्ष आठ और सोलह दिशाओं का निर्धारण।
+        </div>
+</section>
+<!-- Card 1: वास्तु पुरुष मंडल (64/81) -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-full p-space-md flex flex-col gap-space-md" id="mandala">
+<div class="flex items-center justify-between gap-space-sm">
+<h2 class="font-title-md text-title-md font-hindi text-on-surface">1. वास्तु पुरुष मंडल (64/81)</h2>
+<span class="px-space-sm py-space-xs rounded-lg bg-surface-container-low border border-outline-variant font-label-md text-label-md text-on-surface-variant">8×8 / 9×9</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-sm border border-outline-variant">
+<svg aria-label="8x8 और 9x9 वास्तु पुरुष मंडल ग्रिड" class="w-full h-auto" role="img" viewbox="0 0 280 140">
+<!-- 8x8 Grid (64) -->
+<g transform="translate(12, 14)">
+<rect fill="#faf9f6" height="96" stroke="#8b2e05" stroke-width="1.5" width="96" x="0" y="0"></rect>
+<g stroke="#d4ccc3" stroke-width="0.8">
+<line x1="12" x2="12" y1="0" y2="96"></line><line x1="24" x2="24" y1="0" y2="96"></line>
+<line x1="36" x2="36" y1="0" y2="96"></line><line x1="48" x2="48" y1="0" y2="96"></line>
+<line x1="60" x2="60" y1="0" y2="96"></line><line x1="72" x2="72" y1="0" y2="96"></line>
+<line x1="84" x2="84" y1="0" y2="96"></line>
+<line x1="0" x2="96" y1="12" y2="12"></line><line x1="0" x2="96" y1="24" y2="24"></line>
+<line x1="0" x2="96" y1="36" y2="36"></line><line x1="0" x2="96" y1="48" y2="48"></line>
+<line x1="0" x2="96" y1="60" y2="60"></line><line x1="0" x2="96" y1="72" y2="72"></line>
+<line x1="0" x2="96" y1="84" y2="84"></line>
+</g>
+<text fill="#1a1c1a" font-family="Noto Sans Devanagari, sans-serif" font-size="11" text-anchor="middle" x="48" y="114">8×8 = 64 खाने</text>
+</g>
+<!-- 9x9 Grid (81) -->
+<g transform="translate(156, 14)">
+<rect fill="#faf9f6" height="99" stroke="#1e3a5f" stroke-width="1.5" width="99" x="0" y="0"></rect>
+<g stroke="#d4ccc3" stroke-width="0.8">
+<line x1="11" x2="11" y1="0" y2="99"></line><line x1="22" x2="22" y1="0" y2="99"></line>
+<line x1="33" x2="33" y1="0" y2="99"></line><line x1="44" x2="44" y1="0" y2="99"></line>
+<line x1="55" x2="55" y1="0" y2="99"></line><line x1="66" x2="66" y1="0" y2="99"></line>
+<line x1="77" x2="77" y1="0" y2="99"></line><line x1="88" x2="88" y1="0" y2="99"></line>
+<line x1="0" x2="99" y1="11" y2="11"></line><line x1="0" x2="99" y1="22" y2="22"></line>
+<line x1="0" x2="99" y1="33" y2="33"></line><line x1="0" x2="99" y1="44" y2="44"></line>
+<line x1="0" x2="99" y1="55" y2="55"></line><line x1="0" x2="99" y1="66" y2="66"></line>
+<line x1="0" x2="99" y1="77" y2="77"></line><line x1="0" x2="99" y1="88" y2="88"></line>
+</g>
+<text fill="#1a1c1a" font-family="Noto Sans Devanagari, sans-serif" font-size="11" text-anchor="middle" x="49.5" y="114">9×9 = 81 खाने</text>
+</g>
+</svg>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant font-hindi">
+          तल योजना को समान वर्गों में बाँटने की यह ज्यामितीय प्रणाली है। सम संख्या वाले भूखंड में 64 (8×8) और आवासीय योजनाओं में प्रायः 81 (9×9) खानों का मंडल उपयोग किया जाता है।
+        </p>
+</article>
+<!-- Card 2: ब्रह्मस्थान (4/9 मध्य खाने) -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-full p-space-md flex flex-col gap-space-md" id="brahmasthan">
+<div class="flex items-center justify-between gap-space-sm">
+<h2 class="font-title-md text-title-md font-hindi text-on-surface">2. ब्रह्मस्थान (4/9 मध्य खाने)</h2>
+<span class="px-space-sm py-space-xs rounded-lg bg-primary-fixed font-label-md text-label-md text-primary font-hindi">केंद्र</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-sm border border-outline-variant">
+<svg aria-label="ब्रह्मस्थान 4 और 9 मध्य खाने" class="w-full h-auto" role="img" viewbox="0 0 280 140">
+<!-- 64 grid with 4 center -->
+<g transform="translate(12, 14)">
+<rect fill="#faf9f6" height="96" stroke="#8a726a" stroke-width="1" width="96" x="0" y="0"></rect>
+<rect fill="#ffdbcf" height="24" stroke="#8b2e05" stroke-width="1.8" width="24" x="36" y="36"></rect>
+<line stroke="#8b2e05" stroke-width="1" x1="48" x2="48" y1="36" y2="60"></line>
+<line stroke="#8b2e05" stroke-width="1" x1="36" x2="60" y1="48" y2="48"></line>
+<text fill="#1a1c1a" font-family="Noto Sans Devanagari, sans-serif" font-size="11" text-anchor="middle" x="48" y="114">64 में 4 मध्य खाने</text>
+</g>
+<!-- 81 grid with 9 center -->
+<g transform="translate(156, 14)">
+<rect fill="#faf9f6" height="99" stroke="#8a726a" stroke-width="1" width="99" x="0" y="0"></rect>
+<rect fill="#ffdbcf" height="33" stroke="#8b2e05" stroke-width="1.8" width="33" x="33" y="33"></rect>
+<line stroke="#8b2e05" stroke-width="1" x1="44" x2="44" y1="33" y2="66"></line>
+<line stroke="#8b2e05" stroke-width="1" x1="55" x2="55" y1="33" y2="66"></line>
+<line stroke="#8b2e05" stroke-width="1" x1="33" x2="66" y1="44" y2="44"></line>
+<line stroke="#8b2e05" stroke-width="1" x1="33" x2="66" y1="55" y2="55"></line>
+<text fill="#1a1c1a" font-family="Noto Sans Devanagari, sans-serif" font-size="11" text-anchor="middle" x="49.5" y="114">81 में 9 मध्य खाने</text>
+</g>
+</svg>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant font-hindi">
+          मंडल के ठीक बीच के 4 (8×8 में) या 9 (9×9 में) खानों को ब्रह्मस्थान कहते हैं। व्यावहारिक रूप से इसे खुला, हवादार और अवरोध-मुक्त रखना संतुलन के लिए उपयोगी माना जाता है।
+        </p>
+</article>
+<!-- Card 3: आठ दिशाएँ और सोलह दिशा क्षेत्र (45° और 22.5°) -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-full p-space-md flex flex-col gap-space-md" id="directions">
+<div class="flex items-center justify-between gap-space-sm">
+<h2 class="font-title-md text-title-md font-hindi text-on-surface">3. आठ दिशाएँ और सोलह दिशा क्षेत्र</h2>
+<span class="px-space-sm py-space-xs rounded-lg bg-surface-container-low border border-outline-variant font-label-md text-label-md text-on-surface-variant">45° / 22.5°</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-sm border border-outline-variant">
+<svg aria-label="8 दिशाएँ और 16 दिशा क्षेत्र" class="w-full h-auto" role="img" viewbox="0 0 280 190">
+<g transform="translate(140, 95)">
+<circle cx="0" cy="0" fill="#faf9f6" r="72" stroke="#8a726a" stroke-width="1.2"></circle>
+<circle cx="0" cy="0" fill="none" r="46" stroke="#d4ccc3" stroke-dasharray="3 2" stroke-width="1"></circle>
+<!-- 16 radial lines (22.5 deg) -->
+<g stroke="#d4ccc3" stroke-width="0.9">
+<line x1="0" x2="0" y1="-72" y2="72"></line>
+<line x1="-72" x2="72" y1="0" y2="0"></line>
+<line x1="-50.9" x2="50.9" y1="-50.9" y2="50.9"></line>
+<line x1="50.9" x2="-50.9" y1="-50.9" y2="50.9"></line>
+<line x1="-27.5" x2="27.5" y1="-66.5" y2="66.5"></line>
+<line x1="27.5" x2="-27.5" y1="-66.5" y2="66.5"></line>
+<line x1="-66.5" x2="66.5" y1="-27.5" y2="27.5"></line>
+<line x1="66.5" x2="-66.5" y1="-27.5" y2="27.5"></line>
+</g>
+<!-- Cardinal highlights -->
+<line stroke="#8b2e05" stroke-width="2" x1="0" x2="0" y1="-72" y2="0"></line>
+<circle cx="0" cy="0" fill="#8b2e05" r="4"></circle>
+<!-- Labels -->
+<text fill="#8b2e05" font-family="Noto Sans Devanagari, sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="0" y="-78">उत्तर (N)</text>
+<text fill="#1a1c1a" font-family="Noto Sans Devanagari, sans-serif" font-size="11" text-anchor="middle" x="0" y="87">दक्षिण (S)</text>
+<text fill="#1a1c1a" font-family="Noto Sans Devanagari, sans-serif" font-size="11" text-anchor="start" x="80" y="4">पूर्व (E)</text>
+<text fill="#1a1c1a" font-family="Noto Sans Devanagari, sans-serif" font-size="11" text-anchor="end" x="-80" y="4">पश्चिम (W)</text>
+<text fill="#57423b" font-family="Noto Sans Devanagari, sans-serif" font-size="10" text-anchor="start" x="55" y="-56">उ-पू</text>
+<text fill="#57423b" font-family="Noto Sans Devanagari, sans-serif" font-size="10" text-anchor="start" x="55" y="62">द-पू</text>
+<text fill="#57423b" font-family="Noto Sans Devanagari, sans-serif" font-size="10" text-anchor="end" x="-55" y="62">द-प</text>
+<text fill="#57423b" font-family="Noto Sans Devanagari, sans-serif" font-size="10" text-anchor="end" x="-55" y="-56">उ-प</text>
+</g>
+</svg>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant font-hindi">
+          360° के वृत्त को 8 मुख्य दिशाओं में बाँटने पर प्रत्येक दिशा 45° की होती है। सूक्ष्म विश्लेषण के लिए इसे 16 क्षेत्रों (प्रत्येक 22.5°) में विभाजित किया जाता है।
+        </p>
+</article>
+<!-- Card 4: पंचतत्त्व (पृथ्वी, जल, अग्नि, वायु, आकाश) -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-full p-space-md flex flex-col gap-space-md" id="panchatatva">
+<div class="flex items-center justify-between gap-space-sm">
+<h2 class="font-title-md text-title-md font-hindi text-on-surface">4. पंचतत्त्व</h2>
+<span class="px-space-sm py-space-xs rounded-lg bg-surface-container-low border border-outline-variant font-label-md text-label-md text-on-surface-variant font-hindi">5 आधार तत्त्व</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-sm border border-outline-variant">
+<svg aria-label="पंचतत्त्व: पृथ्वी, जल, अग्नि, वायु, आकाश" class="w-full h-auto" role="img" viewbox="0 0 280 120">
+<g transform="translate(8, 18)">
+<rect fill="#faf9f6" height="48" rx="8" stroke="#8a726a" stroke-width="1.4" width="48" x="0" y="0"></rect>
+<text fill="#1a1c1a" font-family="Noto Sans Devanagari, sans-serif" font-size="11" text-anchor="middle" x="24" y="29">पृथ्वी</text>
+<text fill="#57423b" font-family="Noto Sans Devanagari, sans-serif" font-size="9" text-anchor="middle" x="24" y="66">स्थिरता</text>
+</g>
+<g transform="translate(62, 18)">
+<rect fill="#faf9f6" height="48" rx="8" stroke="#455f87" stroke-width="1.4" width="48" x="0" y="0"></rect>
+<text fill="#1a1c1a" font-family="Noto Sans Devanagari, sans-serif" font-size="11" text-anchor="middle" x="24" y="29">जल</text>
+<text fill="#57423b" font-family="Noto Sans Devanagari, sans-serif" font-size="9" text-anchor="middle" x="24" y="66">प्रवाह</text>
+</g>
+<g transform="translate(116, 18)">
+<rect fill="#ffdbcf" height="48" rx="8" stroke="#8b2e05" stroke-width="1.4" width="48" x="0" y="0"></rect>
+<text fill="#661e00" font-family="Noto Sans Devanagari, sans-serif" font-size="11" text-anchor="middle" x="24" y="29">अग्नि</text>
+<text fill="#57423b" font-family="Noto Sans Devanagari, sans-serif" font-size="9" text-anchor="middle" x="24" y="66">ऊर्जा</text>
+</g>
+<g transform="translate(170, 18)">
+<rect fill="#faf9f6" height="48" rx="8" stroke="#8a726a" stroke-width="1.4" width="48" x="0" y="0"></rect>
+<text fill="#1a1c1a" font-family="Noto Sans Devanagari, sans-serif" font-size="11" text-anchor="middle" x="24" y="29">वायु</text>
+<text fill="#57423b" font-family="Noto Sans Devanagari, sans-serif" font-size="9" text-anchor="middle" x="24" y="66">संचार</text>
+</g>
+<g transform="translate(224, 18)">
+<rect fill="#faf9f6" height="48" rx="8" stroke="#8a726a" stroke-width="1.4" width="48" x="0" y="0"></rect>
+<text fill="#1a1c1a" font-family="Noto Sans Devanagari, sans-serif" font-size="11" text-anchor="middle" x="24" y="29">आकाश</text>
+<text fill="#57423b" font-family="Noto Sans Devanagari, sans-serif" font-size="9" text-anchor="middle" x="24" y="66">विस्तार</text>
+</g>
+</svg>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant font-hindi">
+          पृथ्वी, जल, अग्नि, वायु और आकाश—ये पाँच तत्त्व किसी भी निर्मित स्थान में प्रकाश, वेंटिलेशन, भार और खुलेपन के प्राकृतिक संतुलन को दर्शाते हैं।
+        </p>
+</article>
+<!-- Card 5: प्रवेश और मुख की दिशा (समान उत्तरी दीवार) -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-full p-space-md flex flex-col gap-space-md" id="entrance">
+<div class="flex items-center justify-between gap-space-sm">
+<h2 class="font-title-md text-title-md font-hindi text-on-surface">5. प्रवेश और मुख की दिशा</h2>
+<span class="px-space-sm py-space-xs rounded-lg bg-surface-container-low border border-outline-variant font-label-md text-label-md text-on-surface-variant font-hindi">उत्तरी दीवार</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-sm border border-outline-variant">
+<svg aria-label="समान उत्तरी दीवार पर प्रवेश और मुख की दिशा" class="w-full h-auto" role="img" viewbox="0 0 280 140">
+<rect fill="#faf9f6" height="86" stroke="#1a1c1a" stroke-width="1.8" width="160" x="60" y="34"></rect>
+<!-- Northern wall opening -->
+<line stroke="#faf9f6" stroke-width="3" x1="120" x2="160" y1="34" y2="34"></line>
+<line stroke="#8b2e05" stroke-dasharray="4 2" stroke-width="2" x1="120" x2="160" y1="34" y2="34"></line>
+<!-- Facing arrow -->
+<line stroke="#8b2e05" stroke-width="2" x1="140" x2="140" y1="68" y2="14"></line>
+<polygon fill="#8b2e05" points="140,8 135,18 145,18"></polygon>
+<text fill="#57423b" font-family="Noto Sans Devanagari, sans-serif" font-size="10" text-anchor="middle" x="140" y="133">उदाहरण: समान उत्तरी दीवार पर प्रवेश व मुख</text>
+<text fill="#8b2e05" font-family="Noto Sans Devanagari, sans-serif" font-size="10" font-weight="600" text-anchor="start" x="180" y="20">मुख: उत्तर</text>
+</svg>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant font-hindi">
+          भवन से बाहर निकलते समय आपका मुख जिस दिशा में होता है, वही मुख की दिशा मानी जाती है। यहाँ प्रवेश और मुख दोनों एक ही उत्तरी दीवार पर दर्शाए गए हैं।
+        </p>
+</article>
+<!-- Card 6: भूखंड के आकार (आयत, एल आकार) -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-full p-space-md flex flex-col gap-space-md" id="plot-shapes">
+<div class="flex items-center justify-between gap-space-sm">
+<h2 class="font-title-md text-title-md font-hindi text-on-surface">6. भूखंड के आकार</h2>
+<span class="px-space-sm py-space-xs rounded-lg bg-surface-container-low border border-outline-variant font-label-md text-label-md text-on-surface-variant font-hindi">आयत / एल आकार</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-sm border border-outline-variant">
+<svg aria-label="आयत और एल आकार भूखंड की तुलना" class="w-full h-auto" role="img" viewbox="0 0 280 130">
+<!-- Rectangle -->
+<g transform="translate(20, 18)">
+<rect fill="#faf9f6" height="72" stroke="#1e3a5f" stroke-width="1.8" width="96" x="0" y="0"></rect>
+<text fill="#1a1c1a" font-family="Noto Sans Devanagari, sans-serif" font-size="11" text-anchor="middle" x="48" y="92">आयत (नियमित)</text>
+</g>
+<!-- L-Shape -->
+<g transform="translate(160, 18)">
+<polygon fill="#faf9f6" points="0,0 50,0 50,36 96,36 96,72 0,72" stroke="#8b2e05" stroke-width="1.8"></polygon>
+<rect fill="#ffdbcf" fill-opacity="0.5" height="36" stroke="#8b2e05" stroke-dasharray="3 2" stroke-width="1" width="46" x="50" y="0"></rect>
+<text fill="#1a1c1a" font-family="Noto Sans Devanagari, sans-serif" font-size="11" text-anchor="middle" x="48" y="92">एल आकार (कटा भाग)</text>
+</g>
+</svg>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant font-hindi">
+          आयताकार या वर्गाकार भूखंड में 8×8 या 9×9 मंडल का विभाजन सरल होता है। एल-आकार के भूखंड में कटे हुए हिस्से को ध्यान में रखकर योजना बनाई जाती है।
+        </p>
+</article>
+<!-- Card 7: उत्तर कैसे पहचानें (भौगोलिक और चुंबकीय उत्तर) -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-full p-space-md flex flex-col gap-space-md" id="north-identification">
+<div class="flex items-center justify-between gap-space-sm">
+<h2 class="font-title-md text-title-md font-hindi text-on-surface">7. उत्तर कैसे पहचानें</h2>
+<span class="px-space-sm py-space-xs rounded-lg bg-surface-container-low border border-outline-variant font-label-md text-label-md text-on-surface-variant font-hindi">दिशा निर्धारण</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-sm border border-outline-variant">
+<svg aria-label="भौगोलिक उत्तर और चुंबकीय उत्तर में अंतर" class="w-full h-auto" role="img" viewbox="0 0 280 140">
+<g transform="translate(140, 105)">
+<!-- Geographic North -->
+<line stroke="#1e3a5f" stroke-width="2" x1="0" x2="0" y1="0" y2="-75"></line>
+<polygon fill="#1e3a5f" points="0,-82 -4,-72 4,-72"></polygon>
+<text fill="#1e3a5f" font-family="Noto Sans Devanagari, sans-serif" font-size="10" font-weight="600" text-anchor="end" x="-8" y="-74">भौगोलिक उत्तर</text>
+<!-- Magnetic North -->
+<line stroke="#8b2e05" stroke-dasharray="4 2" stroke-width="2" x1="0" x2="22" y1="0" y2="-72"></line>
+<polygon fill="#8b2e05" points="24,-78 17,-70 25,-68"></polygon>
+<text fill="#8b2e05" font-family="Noto Sans Devanagari, sans-serif" font-size="10" font-weight="600" text-anchor="start" x="30" y="-66">चुंबकीय उत्तर</text>
+<circle cx="0" cy="0" fill="#1a1c1a" r="4"></circle>
+<text fill="#57423b" font-family="Noto Sans Devanagari, sans-serif" font-size="10" text-anchor="middle" x="0" y="20">दिशा सूचक से सटीक कोणीय अंतर जाँचें</text>
+</g>
+</svg>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant font-hindi">
+          कंपास चुंबकीय उत्तर दिखाता है, जबकि मानचित्र भौगोलिक उत्तर पर आधारित होते हैं। सटीक तल योजना के लिए दोनों के बीच के स्थानीय अंतर को समझना आवश्यक है।
+        </p>
+</article>
+<!-- Card 8: तल योजना समझें -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-full p-space-md flex flex-col gap-space-md" id="floor-plan">
+<div class="flex items-center justify-between gap-space-sm">
+<h2 class="font-title-md text-title-md font-hindi text-on-surface">8. तल योजना समझें</h2>
+<span class="px-space-sm py-space-xs rounded-lg bg-primary-fixed font-label-md text-label-md text-primary font-hindi">उदाहरण के लिए</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-sm border border-outline-variant">
+<svg aria-label="उदाहरण तल योजना: उत्तर-पूर्व में पूजा और दक्षिण-पूर्व में रसोई" class="w-full h-auto" role="img" viewbox="0 0 280 170">
+<rect fill="#faf9f6" height="126" stroke="#1a1c1a" stroke-width="1.8" width="200" x="40" y="22"></rect>
+<!-- Grid dividers -->
+<line stroke="#d4ccc3" stroke-width="1" x1="106" x2="106" y1="22" y2="148"></line>
+<line stroke="#d4ccc3" stroke-width="1" x1="174" x2="174" y1="22" y2="148"></line>
+<line stroke="#d4ccc3" stroke-width="1" x1="40" x2="240" y1="64" y2="64"></line>
+<line stroke="#d4ccc3" stroke-width="1" x1="40" x2="240" y1="106" y2="106"></line>
+<!-- Northeast Worship -->
+<rect fill="#d5e3ff" height="42" stroke="#1e3a5f" stroke-width="1.4" width="66" x="174" y="22"></rect>
+<text fill="#001c3b" font-family="Noto Sans Devanagari, sans-serif" font-size="9.5" font-weight="600" text-anchor="middle" x="207" y="40">पूजा स्थान</text>
+<text fill="#2d486d" font-family="Noto Sans Devanagari, sans-serif" font-size="8.5" text-anchor="middle" x="207" y="53">(उत्तर-पूर्व)</text>
+<!-- Southeast Cooking -->
+<rect fill="#ffdbcf" height="42" stroke="#8b2e05" stroke-width="1.4" width="66" x="174" y="106"></rect>
+<text fill="#380c00" font-family="Noto Sans Devanagari, sans-serif" font-size="9.5" font-weight="600" text-anchor="middle" x="207" y="124">रसोई</text>
+<text fill="#822800" font-family="Noto Sans Devanagari, sans-serif" font-size="8.5" text-anchor="middle" x="207" y="137">(दक्षिण-पूर्व)</text>
+<!-- Brahmasthan -->
+<rect fill="#f4f3f1" height="42" stroke="#8a726a" stroke-dasharray="3 2" stroke-width="1" width="68" x="106" y="64"></rect>
+<text fill="#57423b" font-family="Noto Sans Devanagari, sans-serif" font-size="9" text-anchor="middle" x="140" y="88">मध्य क्षेत्र</text>
+<text fill="#1a1c1a" font-family="Noto Sans Devanagari, sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="140" y="14">उत्तर (N)</text>
+<text fill="#57423b" font-family="Noto Sans Devanagari, sans-serif" font-size="9.5" text-anchor="middle" x="140" y="163">उदाहरण के लिए: पारंपरिक प्राथमिकताएँ</text>
+</svg>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant font-hindi">
+          इस उदाहरण में पारंपरिक प्राथमिकताओं के अनुसार घर के पूजा स्थान को उत्तर-पूर्व तथा घरेलू रसोई को दक्षिण-पूर्व में दर्शाया गया है।
+        </p>
+</article>
+<!-- Related Concept Links Section -->
+<section class="bg-surface-container-low border border-outline-variant rounded-full p-space-md flex flex-col gap-space-sm">
+<h2 class="font-title-md text-title-md font-hindi text-on-surface">संबंधित अवधारणाएँ</h2>
+<ul class="flex flex-col divide-y divide-outline-variant">
+<li>
+<a class="flex items-center justify-between min-h-[44px] py-space-sm font-body-sm text-body-sm text-on-surface hover:text-primary font-hindi" href="#mandala">
+<span>बृहत्संहिता — भवन योजना</span>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">arrow_forward</span>
+</a>
+</li>
+<li>
+<a class="flex items-center justify-between min-h-[44px] py-space-sm font-body-sm text-body-sm text-on-surface hover:text-primary font-hindi" href="#directions">
+<span>मानसार — दिशा और मंडल</span>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">arrow_forward</span>
+</a>
+</li>
+<li>
+<a class="flex items-center justify-between min-h-[44px] py-space-sm font-body-sm text-body-sm text-on-surface hover:text-primary font-hindi" href="#floor-plan">
+<span>अग्निपुराण — बसावट</span>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">arrow_forward</span>
+</a>
+</li>
+</ul>
+</section>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="bg-surface-container-low border-t border-outline-variant w-full">
+<div class="flex flex-col gap-space-md w-full px-space-md py-space-lg">
+<span class="font-headline-sm text-headline-sm text-primary">Vyotish</span>
+<nav aria-label="पाद लेख नेविगेशन">
+<ul class="grid grid-cols-2 gap-space-xs">
+<li>
+<a class="min-h-[44px] flex items-center font-label-md text-label-md text-on-surface-variant hover:text-primary font-hindi" href="#mandala">वास्तु सिद्धांत</a>
+</li>
+<li>
+<a class="min-h-[44px] flex items-center font-label-md text-label-md text-on-surface-variant hover:text-primary font-hindi" href="#directions">दिशा ज्ञान</a>
+</li>
+<li>
+<a class="min-h-[44px] flex items-center font-label-md text-label-md text-on-surface-variant hover:text-primary font-hindi" href="#floor-plan">तल योजना</a>
+</li>
+<li>
+<a class="min-h-[44px] flex items-center font-label-md text-label-md text-on-surface-variant hover:text-primary font-hindi" href="#brahmasthan">कक्ष विन्यास</a>
+</li>
+</ul>
+</nav>
+<p class="font-body-sm text-body-sm text-on-surface-variant font-hindi">
+          © 2025 Vyotish. सर्वाधिकार सुरक्षित।
+        </p>
+</div>
+</footer>
+</div>
+<script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    menuToggle.addEventListener('click', () => {
+      mobileNav.classList.toggle('hidden');
+    });
+
+    const langToggle = document.getElementById('lang-toggle');
+    const langLabel = document.getElementById('lang-label');
+    let isHindi = true;
+    langToggle.addEventListener('click', () => {
+      isHindi = !isHindi;
+      langLabel.textContent = isHindi ? 'हिन्दी' : 'EN';
+    });
+
+    const stateNotes = {
+      disha: '<strong class="text-primary font-medium">दिशा:</strong> मानचित्र या भूखंड पर भौगोलिक उत्तर के सापेक्ष आठ और सोलह दिशाओं का निर्धारण।',
+      mukh: '<strong class="text-primary font-medium">मुख:</strong> भवन से बाहर निकलते समय व्यक्ति के सामने की दिशा, जो प्रवेश दीवार से जुड़ी होती है।',
+      avlokan: '<strong class="text-primary font-medium">व्यावहारिक अवलोकन:</strong> भूखंड के आकार, खुले केंद्र और प्राकृतिक प्रकाश-वायु के प्रवाह का वास्तविक आकलन।'
+    };
+
+    const stateTabs = document.querySelectorAll('.state-tab');
+    const stateNote = document.getElementById('state-note');
+
+    stateTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        stateTabs.forEach(t => {
+          t.classList.remove('border-primary-container', 'bg-primary-fixed', 'text-primary');
+          t.classList.add('border-outline-variant', 'bg-surface-container-low', 'text-on-surface-variant');
+        });
+        tab.classList.remove('border-outline-variant', 'bg-surface-container-low', 'text-on-surface-variant');
+        tab.classList.add('border-primary-container', 'bg-primary-fixed', 'text-primary');
+        const key = tab.getAttribute('data-state-tab');
+        stateNote.innerHTML = stateNotes[key];
+      });
+    });
+  </script>
+</body></html>

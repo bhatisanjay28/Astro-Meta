@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vyotish — Vastu area guide</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background": "#faf9f6",
+            "tertiary-container": "#6b4600",
+            "on-secondary-fixed": "#001c3b",
+            "error-container": "#ffdad6",
+            "surface-variant": "#e3e2e0",
+            "on-secondary-container": "#3e5980",
+            "inverse-on-surface": "#f1f1ee",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed-variant": "#624000",
+            "primary-fixed-dim": "#ffb59c",
+            "secondary-fixed-dim": "#adc8f5",
+            "on-surface-variant": "#57423b",
+            "on-tertiary-container": "#f6b24a",
+            "primary-container": "#8b2e05",
+            "primary-fixed": "#ffdbcf",
+            "surface-container-high": "#e9e8e5",
+            "on-background": "#1a1c1a",
+            "tertiary-fixed": "#ffddb2",
+            "primary": "#661e00",
+            "surface-container": "#efeeeb",
+            "on-secondary": "#ffffff",
+            "on-primary-fixed": "#380c00",
+            "surface-container-highest": "#e3e2e0",
+            "inverse-surface": "#2f312f",
+            "on-primary-container": "#ffa98c",
+            "tertiary": "#4d3100",
+            "secondary": "#455f87",
+            "on-primary-fixed-variant": "#822800",
+            "tertiary-fixed-dim": "#feba51",
+            "surface-container-low": "#f4f3f1",
+            "error": "#ba1a1a",
+            "on-error": "#ffffff",
+            "outline": "#8a726a",
+            "on-tertiary-fixed": "#291800",
+            "outline-variant": "#dec0b7",
+            "surface-dim": "#dbdad7",
+            "on-secondary-fixed-variant": "#2d486d",
+            "surface-tint": "#a23e17",
+            "inverse-primary": "#ffb59c",
+            "surface": "#faf9f6",
+            "secondary-container": "#b5d0fd",
+            "on-error-container": "#93000a",
+            "on-primary": "#ffffff",
+            "on-surface": "#1a1c1a",
+            "surface-bright": "#faf9f6",
+            "secondary-fixed": "#d5e3ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "space-xl": "2.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem"
+          },
+          "fontFamily": {
+            "display-lg-mobile": ["Cinzel"],
+            "title-lg": ["Poppins"],
+            "label-md": ["Poppins"],
+            "headline-lg-mobile": ["Cinzel"],
+            "body-lg": ["Poppins"],
+            "label-lg": ["Poppins"],
+            "headline-lg": ["Cinzel"],
+            "title-md": ["Poppins"],
+            "headline-md": ["Cinzel"],
+            "display-lg": ["Cinzel"],
+            "headline-sm": ["Cinzel"],
+            "body-sm": ["Poppins"],
+            "body-md": ["Poppins"]
+          },
+          "fontSize": {
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "0.015em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "0.015em", "fontWeight": "600" }],
+            "title-md": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-sm": ["22px", { "lineHeight": "30px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "body-sm": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-md": ["16px", { "lineHeight": "26px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline w-full">
+<div class="max-w-[1200px] mx-auto px-8 h-16 flex items-center justify-between w-full">
+<a class="font-headline-md text-headline-md text-primary dark:text-inverse-primary tracking-wide min-h-[44px] flex items-center" href="#">Vyotish</a>
+<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 min-h-[44px] flex items-center" href="#">Home</a>
+<a aria-current="page" class="text-primary dark:text-inverse-primary border-b-2 border-primary dark:border-inverse-primary pb-1 font-label-lg text-label-lg hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 min-h-[44px] flex items-center" href="#">Area Guide</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 min-h-[44px] flex items-center" href="#space-checklist">Space Checklist</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 min-h-[44px] flex items-center" href="#">Compass &amp; Basics</a>
+</nav>
+<div class="flex items-center">
+<button class="min-h-[44px] px-4 rounded-xl border border-outline-variant text-on-surface font-label-lg text-label-lg hover:text-primary hover:border-primary-container transition-colors duration-200 flex items-center justify-center" id="lang-toggle" type="button">
+          EN / हिं
+        </button>
+</div>
+</div>
+</header>
+<main class="flex-1 w-full">
+<!-- Page Header -->
+<section class="max-w-[1200px] mx-auto px-8 pt-10 pb-8 border-b border-outline-variant">
+<div class="max-w-3xl">
+<h1 class="font-headline-lg text-headline-lg text-on-background mb-3">Vastu area guide</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+          Practical room-by-room guidance for everyday layouts, natural light, ventilation, and functional flow—built for real homes and existing floor plans.
+        </p>
+</div>
+<!-- Property Tabs -->
+<div aria-label="Property categories" class="mt-8 flex flex-wrap items-center gap-3" role="tablist">
+<button aria-selected="true" class="property-tab min-h-[44px] px-5 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg transition-colors duration-200" role="tab" type="button">
+          Residential (16)
+        </button>
+<button aria-selected="false" class="property-tab min-h-[44px] px-5 rounded-xl border border-outline-variant bg-surface text-on-surface font-label-lg text-label-lg hover:border-primary-container hover:text-primary transition-colors duration-200" role="tab" type="button">
+          Industrial (18)
+        </button>
+<button aria-selected="false" class="property-tab min-h-[44px] px-5 rounded-xl border border-outline-variant bg-surface text-on-surface font-label-lg text-label-lg hover:border-primary-container hover:text-primary transition-colors duration-200" role="tab" type="button">
+          Office &amp; Shop (12)
+        </button>
+</div>
+<!-- Search & Quick-jump Filter Pills -->
+<div class="mt-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="relative w-full md:w-80">
+<span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none flex items-center">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<circle cx="11" cy="11" r="8"></circle>
+<line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+</svg>
+</span>
+<input aria-label="Search residential areas" class="w-full min-h-[44px] pl-11 pr-4 py-2.5 bg-surface border border-outline-variant rounded-xl font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="area-search" placeholder="Search residential areas..." type="search"/>
+</div>
+<div aria-label="Quick-jump filters" class="flex flex-wrap items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface-variant mr-1">Quick jump:</span>
+<button class="quick-jump min-h-[44px] px-3.5 rounded-xl bg-primary-fixed text-primary font-label-md text-label-md border border-outline-variant transition-colors duration-200" data-jump="Kitchen" type="button">
+            Kitchen
+          </button>
+<button class="quick-jump min-h-[44px] px-3.5 rounded-xl bg-surface-container-low text-on-surface-variant font-label-md text-label-md border border-outline-variant hover:text-primary transition-colors duration-200" data-jump="Living room" type="button">
+            Living room
+          </button>
+<button class="quick-jump min-h-[44px] px-3.5 rounded-xl bg-surface-container-low text-on-surface-variant font-label-md text-label-md border border-outline-variant hover:text-primary transition-colors duration-200" data-jump="Worship space" type="button">
+            Worship space
+          </button>
+<button class="quick-jump min-h-[44px] px-3.5 rounded-xl bg-surface-container-low text-on-surface-variant font-label-md text-label-md border border-outline-variant hover:text-primary transition-colors duration-200" data-jump="Master bedroom" type="button">
+            Master bedroom
+          </button>
+</div>
+</div>
+</section>
+<!-- Three-Column Desktop Layout -->
+<section class="max-w-[1200px] mx-auto px-8 py-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Sidebar: 16 Residential Areas -->
+<aside aria-label="Residential areas list" class="lg:col-span-3 bg-surface-container-low border border-outline-variant rounded-full p-4">
+<div class="px-2 pb-3 mb-2 border-b border-outline-variant flex items-center justify-between">
+<h2 class="font-title-md text-title-md text-on-background">Residential areas</h2>
+<span class="font-label-md text-label-md text-on-surface-variant">16</span>
+</div>
+<ul class="space-y-1" id="area-list">
+<li>
+<button aria-current="true" class="area-item w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-primary-fixed text-primary font-label-lg text-label-lg flex items-center justify-between text-left transition-colors duration-200" data-area="Kitchen" type="button">
+<span>Kitchen</span>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+</button>
+</li>
+<li><button class="area-item w-full min-h-[44px] px-3.5 py-2 rounded-xl text-on-surface-variant hover:bg-surface hover:text-primary font-body-sm text-body-sm flex items-center justify-between text-left transition-colors duration-200" data-area="Living room" type="button"><span>Living room</span></button></li>
+<li><button class="area-item w-full min-h-[44px] px-3.5 py-2 rounded-xl text-on-surface-variant hover:bg-surface hover:text-primary font-body-sm text-body-sm flex items-center justify-between text-left transition-colors duration-200" data-area="Dining" type="button"><span>Dining</span></button></li>
+<li><button class="area-item w-full min-h-[44px] px-3.5 py-2 rounded-xl text-on-surface-variant hover:bg-surface hover:text-primary font-body-sm text-body-sm flex items-center justify-between text-left transition-colors duration-200" data-area="Worship space" type="button"><span>Worship space</span></button></li>
+<li><button class="area-item w-full min-h-[44px] px-3.5 py-2 rounded-xl text-on-surface-variant hover:bg-surface hover:text-primary font-body-sm text-body-sm flex items-center justify-between text-left transition-colors duration-200" data-area="Main entrance" type="button"><span>Main entrance</span></button></li>
+<li><button class="area-item w-full min-h-[44px] px-3.5 py-2 rounded-xl text-on-surface-variant hover:bg-surface hover:text-primary font-body-sm text-body-sm flex items-center justify-between text-left transition-colors duration-200" data-area="Master bedroom" type="button"><span>Master bedroom</span></button></li>
+<li><button class="area-item w-full min-h-[44px] px-3.5 py-2 rounded-xl text-on-surface-variant hover:bg-surface hover:text-primary font-body-sm text-body-sm flex items-center justify-between text-left transition-colors duration-200" data-area="Children's room" type="button"><span>Children's room</span></button></li>
+<li><button class="area-item w-full min-h-[44px] px-3.5 py-2 rounded-xl text-on-surface-variant hover:bg-surface hover:text-primary font-body-sm text-body-sm flex items-center justify-between text-left transition-colors duration-200" data-area="Guest room" type="button"><span>Guest room</span></button></li>
+<li><button class="area-item w-full min-h-[44px] px-3.5 py-2 rounded-xl text-on-surface-variant hover:bg-surface hover:text-primary font-body-sm text-body-sm flex items-center justify-between text-left transition-colors duration-200" data-area="Bathroom" type="button"><span>Bathroom</span></button></li>
+<li><button class="area-item w-full min-h-[44px] px-3.5 py-2 rounded-xl text-on-surface-variant hover:bg-surface hover:text-primary font-body-sm text-body-sm flex items-center justify-between text-left transition-colors duration-200" data-area="Utility &amp; laundry" type="button"><span>Utility &amp; laundry</span></button></li>
+<li><button class="area-item w-full min-h-[44px] px-3.5 py-2 rounded-xl text-on-surface-variant hover:bg-surface hover:text-primary font-body-sm text-body-sm flex items-center justify-between text-left transition-colors duration-200" data-area="Balcony" type="button"><span>Balcony</span></button></li>
+<li><button class="area-item w-full min-h-[44px] px-3.5 py-2 rounded-xl text-on-surface-variant hover:bg-surface hover:text-primary font-body-sm text-body-sm flex items-center justify-between text-left transition-colors duration-200" data-area="Study" type="button"><span>Study</span></button></li>
+<li><button class="area-item w-full min-h-[44px] px-3.5 py-2 rounded-xl text-on-surface-variant hover:bg-surface hover:text-primary font-body-sm text-body-sm flex items-center justify-between text-left transition-colors duration-200" data-area="Store room" type="button"><span>Store room</span></button></li>
+<li><button class="area-item w-full min-h-[44px] px-3.5 py-2 rounded-xl text-on-surface-variant hover:bg-surface hover:text-primary font-body-sm text-body-sm flex items-center justify-between text-left transition-colors duration-200" data-area="Staircase" type="button"><span>Staircase</span></button></li>
+<li><button class="area-item w-full min-h-[44px] px-3.5 py-2 rounded-xl text-on-surface-variant hover:bg-surface hover:text-primary font-body-sm text-body-sm flex items-center justify-between text-left transition-colors duration-200" data-area="Courtyard" type="button"><span>Courtyard</span></button></li>
+<li><button class="area-item w-full min-h-[44px] px-3.5 py-2 rounded-xl text-on-surface-variant hover:bg-surface hover:text-primary font-body-sm text-body-sm flex items-center justify-between text-left transition-colors duration-200" data-area="Garage" type="button"><span>Garage</span></button></li>
+</ul>
+</aside>
+<!-- Central Reading Panel: Kitchen -->
+<article class="lg:col-span-6 space-y-6">
+<!-- Title & Compass Diagram Card -->
+<div class="bg-surface border border-outline-variant rounded-full p-6">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-outline-variant">
+<div>
+<span class="font-label-md text-label-md text-tertiary uppercase tracking-wider">Residential Area</span>
+<h2 class="font-headline-md text-headline-md text-on-background mt-1">Kitchen</h2>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-surface-container-low border border-outline-variant font-label-md text-label-md text-on-surface-variant self-start sm:self-center">
+<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16">
+<circle cx="12" cy="12" r="10"></circle>
+<polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+</svg>
+                Illustrative
+              </span>
+</div>
+<!-- Crisp SVG Compass Diagram -->
+<div class="py-6 flex flex-col sm:flex-row items-center gap-6">
+<div class="w-44 h-44 flex-shrink-0 flex items-center justify-center bg-surface-container-low border border-outline-variant rounded-full p-3">
+<svg aria-label="Illustrative compass diagram highlighting Southeast as the traditional cooking preference" class="w-full h-full" role="img" viewbox="0 0 200 200">
+<circle cx="100" cy="100" fill="none" r="82" stroke="#dec0b7" stroke-width="1.5"></circle>
+<circle cx="100" cy="100" fill="none" r="56" stroke="#dec0b7" stroke-dasharray="3 3" stroke-width="1"></circle>
+<!-- Crosshairs -->
+<line stroke="#dec0b7" stroke-width="1" x1="100" x2="100" y1="14" y2="186"></line>
+<line stroke="#dec0b7" stroke-width="1" x1="14" x2="186" y1="100" y2="100"></line>
+<!-- Southeast Wedge Highlight -->
+<path d="M100,100 L158,100 A58,58 0 0,1 100,158 Z" fill="#ffdbcf" stroke="#8b2e05" stroke-width="1.8"></path>
+<!-- Cardinal Labels -->
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="100" y="12">N</text>
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="191" y="104">E</text>
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="100" y="197">S</text>
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="9" y="104">W</text>
+<!-- SE Label -->
+<text fill="#661e00" font-family="Poppins, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="135" y="138">SE</text>
+<!-- Center Dot -->
+<circle cx="100" cy="100" fill="#661e00" r="4"></circle>
+</svg>
+</div>
+<div class="space-y-2">
+<p class="font-label-md text-label-md text-tertiary">Traditional cooking preference</p>
+<p class="font-title-md text-title-md text-on-background">Southeast</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  The Southeast corner receives steady morning and mid-day daylight, supporting natural ventilation and dry prep surfaces.
+                </p>
+</div>
+</div>
+<!-- Three Clearly Labelled States -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-outline-variant">
+<div class="p-3.5 rounded-xl bg-primary-fixed border border-outline-variant">
+<p class="font-label-md text-label-md text-primary">Direction</p>
+<p class="font-body-sm text-body-sm text-on-background font-medium mt-1">Southeast — traditional cooking preference</p>
+</div>
+<div class="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant">
+<p class="font-label-md text-label-md text-on-surface-variant">Facing</p>
+<p class="font-body-sm text-body-sm text-on-background font-medium mt-1">Practical orientation while cooking</p>
+</div>
+<div class="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant">
+<p class="font-label-md text-label-md text-on-surface-variant">Practical observation</p>
+<p class="font-body-sm text-body-sm text-on-background font-medium mt-1">Clear light, exhaust, and dry workflow</p>
+</div>
+</div>
+</div>
+<!-- Quick Answer -->
+<section class="bg-surface border border-outline-variant rounded-full p-6">
+<div class="flex items-center gap-2.5 mb-3">
+<svg aria-hidden="true" class="text-primary flex-shrink-0" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24">
+<circle cx="12" cy="12" r="10"></circle>
+<line x1="12" x2="12" y1="16" y2="12"></line>
+<line x1="12" x2="12.01" y1="8" y2="8"></line>
+</svg>
+<h3 class="font-headline-sm text-headline-sm text-on-background">Quick answer</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Southeast is the traditional cooking preference. In everyday practice, a well-lit, well-ventilated kitchen with a clear separation between heat, water, and prep surfaces works reliably regardless of building age.
+            </p>
+</section>
+<!-- Why -->
+<section class="bg-surface border border-outline-variant rounded-full p-6">
+<h3 class="font-headline-sm text-headline-sm text-on-background mb-3">Why</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Cooking generates heat, steam, and airborne oils. Morning sunlight from the East and Southeast helps keep damp counters dry, while cross-ventilation clears smoke and odors quickly. Positioning the stove, sink, and prep counter in a smooth triangle reduces unnecessary steps during daily meal preparation.
+            </p>
+</section>
+<!-- Specific Practical Observations -->
+<section class="bg-surface border border-outline-variant rounded-full p-6">
+<h3 class="font-headline-sm text-headline-sm text-on-background mb-4">Specific practical observations</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
+<p class="font-title-md text-title-md text-on-background mb-1">Stove</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Place on a steady, heat-resistant counter with direct overhead exhaust and clear elbow room on both sides.</p>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
+<p class="font-title-md text-title-md text-on-background mb-1">Sink</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Keep the sink separated from the burner by a dedicated prep zone so water splashes do not reach open flame.</p>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
+<p class="font-title-md text-title-md text-on-background mb-1">Windows</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Ensure operable windows or an exhaust duct are unobstructed by tall cabinets to maintain steady airflow.</p>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
+<p class="font-title-md text-title-md text-on-background mb-1">Prep surface</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Reserve a bright, clutter-free stretch of counter between the sink and stove for chopping and plating.</p>
+</div>
+</div>
+</section>
+<!-- Fixed-layout Option -->
+<section class="bg-primary-fixed border border-outline-variant rounded-full p-6">
+<div class="flex items-start gap-3">
+<svg aria-hidden="true" class="text-primary flex-shrink-0 mt-0.5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24">
+<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+<polyline points="14 2 14 8 20 8"></polyline>
+<line x1="16" x2="8" y1="13" y2="13"></line>
+<line x1="16" x2="8" y1="17" y2="17"></line>
+</svg>
+<div>
+<p class="font-label-md text-label-md text-primary">Fixed-layout option</p>
+<h3 class="font-headline-sm text-headline-sm text-on-background mt-1 mb-2">Organize movable utensils</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                  When plumbing and gas lines are fixed, focus on what you can adjust: group daily cookware near the stove, store dry grains in sealed containers away from steam, and keep counters clear of unused appliances.
+                </p>
+</div>
+</div>
+</section>
+<!-- Common Mistake -->
+<section class="bg-surface border border-outline-variant rounded-full p-6">
+<h3 class="font-headline-sm text-headline-sm text-on-background mb-2">Common mistake</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Blocking natural light with heavy upper cabinets over the only window, or placing the refrigerator immediately beside the stove where heat buildup forces the compressor to work harder.
+            </p>
+</section>
+<!-- FAQ -->
+<section class="bg-surface border border-outline-variant rounded-full p-6">
+<h3 class="font-headline-sm text-headline-sm text-on-background mb-4">FAQ</h3>
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
+<p class="font-title-md text-title-md text-on-background mb-1.5">Does my kitchen have to move?</p>
+<p class="font-body-md text-body-md text-on-surface-variant">You can continue using it where it is.</p>
+</div>
+</section>
+<!-- Space Checklist CTA -->
+<div class="bg-surface-container-low border border-outline-variant rounded-full p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4" id="space-checklist">
+<div>
+<h3 class="font-title-lg text-title-lg text-on-background">Ready to review your layout?</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Use the room-by-room checklist to note light, ventilation, and storage.</p>
+</div>
+<a class="min-h-[44px] px-5 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg inline-flex items-center justify-center gap-2 hover:bg-primary transition-colors duration-200 flex-shrink-0" href="#">
+<span>Space checklist</span>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<line x1="5" x2="19" y1="12" y2="12"></line>
+<polyline points="12 5 19 12 12 19"></polyline>
+</svg>
+</a>
+</div>
+</article>
+<!-- Right Sidebar: Mini Floor Plan & Compact Area Cards -->
+<aside class="lg:col-span-3 space-y-6">
+<!-- Mini Floor Plan Diagram -->
+<div class="bg-surface border border-outline-variant rounded-full p-5">
+<div class="flex items-center justify-between mb-3">
+<h2 class="font-title-md text-title-md text-on-background">Floor plan</h2>
+<span class="px-2.5 py-0.5 rounded-xl bg-surface-container-low border border-outline-variant font-label-md text-label-md text-on-surface-variant">Illustrative</span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-3">
+<svg aria-label="Illustrative mini floor plan showing the Kitchen marked in the Southeast corner" class="w-full h-auto" role="img" viewbox="0 0 220 180">
+<!-- Outer Wall -->
+<rect fill="#faf9f6" height="160" stroke="#8a726a" stroke-width="2" width="200" x="10" y="10"></rect>
+<!-- Living Room -->
+<rect fill="#f4f3f1" height="90" stroke="#dec0b7" stroke-width="1.2" width="110" x="10" y="10"></rect>
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="10" text-anchor="middle" x="65" y="58">Living room</text>
+<!-- Worship Space (NE) -->
+<rect fill="#f4f3f1" height="55" stroke="#dec0b7" stroke-width="1.2" width="90" x="120" y="10"></rect>
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="10" text-anchor="middle" x="165" y="41">Worship</text>
+<!-- Dining -->
+<rect fill="#f4f3f1" height="70" stroke="#dec0b7" stroke-width="1.2" width="110" x="10" y="100"></rect>
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="10" text-anchor="middle" x="65" y="138">Dining</text>
+<!-- Kitchen (SE - Highlighted) -->
+<rect fill="#ffdbcf" height="105" stroke="#8b2e05" stroke-width="2" width="90" x="120" y="65"></rect>
+<text fill="#661e00" font-family="Poppins, sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="165" y="121">Kitchen</text>
+</svg>
+</div>
+<!-- Accessible Legend -->
+<div class="mt-3 flex flex-wrap items-center gap-4 text-on-surface-variant font-label-md text-label-md">
+<div class="flex items-center gap-2">
+<span class="w-3.5 h-3.5 rounded-lg bg-primary-fixed border border-primary-container inline-block"></span>
+<span>Selected: Kitchen</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3.5 h-3.5 rounded-lg bg-surface-container-low border border-outline-variant inline-block"></span>
+<span>Adjacent rooms</span>
+</div>
+</div>
+</div>
+<!-- Compact Area Cards -->
+<div class="space-y-4">
+<!-- Living room (NO direction claims) -->
+<div class="bg-surface border border-outline-variant rounded-full p-5">
+<h3 class="font-title-md text-title-md text-on-background mb-1.5">Living room</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Arrange seating to keep walkways clear and allow natural daylight to reach the center of the room.
+              </p>
+</div>
+<!-- Dining (NO direction claims) -->
+<div class="bg-surface border border-outline-variant rounded-full p-5">
+<h3 class="font-title-md text-title-md text-on-background mb-1.5">Dining</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Position the table close to the kitchen serving path with comfortable chair clearance on all sides.
+              </p>
+</div>
+<!-- Worship space (Northeast — traditional home worship preference) -->
+<div class="bg-surface border border-outline-variant rounded-full p-5">
+<div class="flex items-center justify-between gap-2 mb-1.5">
+<h3 class="font-title-md text-title-md text-on-background">Worship space</h3>
+<span class="px-2.5 py-0.5 rounded-xl bg-primary-fixed text-primary font-label-md text-label-md">Northeast</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Northeast is the traditional home worship preference, offering quiet morning light and a calm corner away from heavy traffic.
+              </p>
+</div>
+</div>
+</aside>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-inverse-surface border-t border-outline-variant dark:border-outline w-full mt-12">
+<div class="max-w-[1200px] mx-auto px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-4 w-full">
+<div class="flex flex-col sm:flex-row items-center gap-3">
+<span class="font-headline-sm text-headline-sm text-primary dark:text-inverse-primary">Vyotish</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">© 2025 Vyotish Vastu Guidance. All rights reserved.</span>
+</div>
+<nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-6">
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 min-h-[44px] inline-flex items-center" href="#">Home</a>
+<a class="text-primary dark:text-inverse-primary font-label-md text-label-md hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 min-h-[44px] inline-flex items-center" href="#">Area Guide</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 min-h-[44px] inline-flex items-center" href="#space-checklist">Space Checklist</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 min-h-[44px] inline-flex items-center" href="#">Compass &amp; Basics</a>
+</nav>
+</div>
+</footer>
+<script>
+    (function () {
+      const searchInput = document.getElementById('area-search');
+      const areaItems = document.querySelectorAll('.area-item');
+      const quickJumps = document.querySelectorAll('.quick-jump');
+      const propertyTabs = document.querySelectorAll('.property-tab');
+      const langToggle = document.getElementById('lang-toggle');
+
+      if (searchInput) {
+        searchInput.addEventListener('input', function (e) {
+          const query = e.target.value.trim().toLowerCase();
+          areaItems.forEach(function (btn) {
+            const label = btn.textContent.trim().toLowerCase();
+            btn.parentElement.style.display = label.includes(query) ? '' : 'none';
+          });
+        });
+      }
+
+      quickJumps.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.getAttribute('data-jump');
+          areaItems.forEach(function (item) {
+            if (item.getAttribute('data-area') === target) {
+              item.focus();
+            }
+          });
+        });
+      });
+
+      propertyTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          propertyTabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('bg-primary-container', 'text-on-primary');
+            t.classList.add('border', 'border-outline-variant', 'bg-surface', 'text-on-surface');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.add('bg-primary-container', 'text-on-primary');
+          tab.classList.remove('border', 'border-outline-variant', 'bg-surface', 'text-on-surface');
+        });
+      });
+
+      if (langToggle) {
+        langToggle.addEventListener('click', function () {
+          const current = langToggle.getAttribute('data-lang') || 'en';
+          langToggle.setAttribute('data-lang', current === 'en' ? 'hi' : 'en');
+        });
+      }
+    })();
+  </script>
+</body></html>

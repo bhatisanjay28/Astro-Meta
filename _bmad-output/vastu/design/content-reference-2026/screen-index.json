@@ -1,0 +1,200 @@
+[
+  {
+    "ID": "area-guide-desktop-en",
+    "Screen": "projects/16068624193194889544/screens/c6b14a4565e44a26b008e706f1c27778",
+    "Title": "Vastu area guide",
+    "ImageResource": "projects/16068624193194889544/files/c532c51b28ac4d28a8866344608b21c2",
+    "HTMLResource": "projects/16068624193194889544/files/93c37b460952424e8061865858258a22",
+    "Width": "2560",
+    "Height": "5794"
+  },
+  {
+    "ID": "area-guide-desktop-hi-refined",
+    "Screen": "projects/16068624193194889544/screens/74d173530e9c4806ba8fa13650b6da9c",
+    "Title": "Vyotish - वास्तु क्षेत्र मार्गदर्शिका (औद्योगिक - मशीनरी)",
+    "ImageResource": "projects/16068624193194889544/files/e154416143924c228bd2e34c50923ebe",
+    "HTMLResource": "projects/16068624193194889544/files/61576df840c147559fd10bf841f5f30c",
+    "Width": "2560",
+    "Height": "4202"
+  },
+  {
+    "ID": "area-guide-desktop-hi",
+    "Screen": "projects/16068624193194889544/screens/e8bb448934744e9a9c6d6399bc63d725",
+    "Title": "Vyotish - वास्तु क्षेत्र मार्गदर्शिका (औद्योगिक - मशीनरी)",
+    "ImageResource": "projects/16068624193194889544/files/6447318644a54ceea04724e2fda9ac09",
+    "HTMLResource": "projects/16068624193194889544/files/c065d3573c494c04adb58fce32de78eb",
+    "Width": "2560",
+    "Height": "4018"
+  },
+  {
+    "ID": "area-guide-industrial-desktop-en",
+    "Screen": "projects/16068624193194889544/screens/fb0942cff54c43ddb06674b8de6588f7",
+    "Title": "Vyotish — Area Guide (Industrial: Machinery)",
+    "ImageResource": "projects/16068624193194889544/files/6d1e1d050fa947d8baa25b026c7dee0b",
+    "HTMLResource": "projects/16068624193194889544/files/bcb269863be449f08e54f7fa780417c5",
+    "Width": "2560",
+    "Height": "3522"
+  },
+  {
+    "ID": "area-guide-industrial-mobile-en",
+    "Screen": "projects/16068624193194889544/screens/437bff0ff6cd44409ed935cc08bb4f14",
+    "Title": "Vyotish — Area Guide (Industrial: Machinery)",
+    "ImageResource": "projects/16068624193194889544/files/70c581fa7dc248cc80422908fd44eaa4",
+    "HTMLResource": "projects/16068624193194889544/files/568db107064e4bd2befdb7d69150da15",
+    "Width": "780",
+    "Height": "4500"
+  },
+  {
+    "ID": "area-guide-industrial-mobile-hi",
+    "Screen": "projects/16068624193194889544/screens/18b892022df8461abce7c6273e7a1252",
+    "Title": "Vyotish — वास्तु क्षेत्र मार्गदर्शिका (औद्योगिक - मोबाइल)",
+    "ImageResource": "projects/16068624193194889544/files/d7c7bd8b422c4f44a5030227f8a5f523",
+    "HTMLResource": "projects/16068624193194889544/files/89a9017144214bb5b1d2a7d7be680f76",
+    "Width": "780",
+    "Height": "3888"
+  },
+  {
+    "ID": "area-guide-mobile-en",
+    "Screen": "projects/16068624193194889544/screens/15a0cc3b9ead4a89bd2c4ada223e46e2",
+    "Title": "Vastu area guide",
+    "ImageResource": "projects/16068624193194889544/files/fd385c04514148c89e1ee95f02da2660",
+    "HTMLResource": "projects/16068624193194889544/files/85b0039aed02437fb88fcaf004865685",
+    "Width": "780",
+    "Height": "4704"
+  },
+  {
+    "ID": "area-guide-mobile-hi",
+    "Screen": "projects/16068624193194889544/screens/6de3279ca8be4ac28021b72d33805579",
+    "Title": "वास्तु क्षेत्र मार्गदर्शिका (Vyotish - हिंदी मोबाइल)",
+    "ImageResource": "projects/16068624193194889544/files/d23a802c5115451ab5dec463ea2fe2e8",
+    "HTMLResource": "projects/16068624193194889544/files/4d4e0577322c49bcadd1561b247477bd",
+    "Width": "780",
+    "Height": "3578"
+  },
+  {
+    "ID": "area-guide-office-desktop-en",
+    "Screen": "projects/16068624193194889544/screens/4d12ee7ce51a46ecb566b789d0a5e0aa",
+    "Title": "Vyotish — Vastu Area Guide (Office & Shop: Reception)",
+    "ImageResource": "projects/16068624193194889544/files/492807ea3fd647f7954e05c0d6cc24fb",
+    "HTMLResource": "projects/16068624193194889544/files/517142b757c04696bf656819e1afba9d",
+    "Width": "2560",
+    "Height": "3676"
+  },
+  {
+    "ID": "area-guide-office-desktop-hi",
+    "Screen": "projects/16068624193194889544/screens/8051532e7f9e44ad92bee892a513e198",
+    "Title": "Vyotish - वास्तु क्षेत्र मार्गदर्शिका (कार्यालय - स्वागत कक्ष)",
+    "ImageResource": "projects/16068624193194889544/files/554a86f253e443eba06733982b1a02ad",
+    "HTMLResource": "projects/16068624193194889544/files/e220c5ceca25412397e30b2123b510f7",
+    "Width": "2560",
+    "Height": "3534"
+  },
+  {
+    "ID": "area-guide-office-mobile-en",
+    "Screen": "projects/16068624193194889544/screens/320124463c7442aca6648ed62956725c",
+    "Title": "Vyotish — Vastu Area Guide (Office & Shop: Reception)",
+    "ImageResource": "projects/16068624193194889544/files/58c4b489f4c64368aaa6fddbaaa37b89",
+    "HTMLResource": "projects/16068624193194889544/files/ac7f988a05e348f394880cb39d87fbb6",
+    "Width": "780",
+    "Height": "3594"
+  },
+  {
+    "ID": "area-guide-office-mobile-hi",
+    "Screen": "projects/16068624193194889544/screens/a8172c2abc2a4ec8b4732fe5fbe9f9d5",
+    "Title": "वास्तु क्षेत्र मार्गदर्शिका (कार्यालय एवं दुकान — स्वागत कक्ष)",
+    "ImageResource": "projects/16068624193194889544/files/4829d521fb48471ca03fe69e40dbe207",
+    "HTMLResource": "projects/16068624193194889544/files/c24a02cf08f2424ab1b3824c4dfbecc8",
+    "Width": "780",
+    "Height": "3266"
+  },
+  {
+    "ID": "area-guide-residential-desktop-hi",
+    "Screen": "projects/16068624193194889544/screens/60a95b33040a42ec8a8ed4ae9ef7bedf",
+    "Title": "Vyotish - वास्तु क्षेत्र मार्गदर्शिका (पूजा स्थल)",
+    "ImageResource": "projects/16068624193194889544/files/b4bff681c92c4d9e94dbc4f2072ae36d",
+    "HTMLResource": "projects/16068624193194889544/files/01a2e0060b6d417eabc0df001867d20c",
+    "Width": "2560",
+    "Height": "4174"
+  },
+  {
+    "ID": "floor-guide-desktop-en",
+    "Screen": "projects/16068624193194889544/screens/0ca3d47ccdce47feb24692f425060303",
+    "Title": "Vyotish — Reading a Floor Plan Guide",
+    "ImageResource": "projects/16068624193194889544/files/2e11da92d05a407db8276b2c11146cbe",
+    "HTMLResource": "projects/16068624193194889544/files/c594cee900d340d9a3ba8bf82fdb7942",
+    "Width": "2560",
+    "Height": "6924"
+  },
+  {
+    "ID": "floor-guide-desktop-hi",
+    "Screen": "projects/16068624193194889544/screens/489e0363c2da44feab9b9aa6cac2b4de",
+    "Title": "Vyotish - तल योजना पढ़ना (आवासीय)",
+    "ImageResource": "projects/16068624193194889544/files/ddac6692e7b946d18b5281bde7762c7d",
+    "HTMLResource": "projects/16068624193194889544/files/847cb0a57d2e41f2a583735a6e23a46d",
+    "Width": "2560",
+    "Height": "4160"
+  },
+  {
+    "ID": "floor-guide-mobile-en",
+    "Screen": "projects/16068624193194889544/screens/27ca1b5877f844b0865bb573aa281d1f",
+    "Title": "Vyotish — Reading a Floor Plan (Mobile)",
+    "ImageResource": "projects/16068624193194889544/files/848ee8873a6c44d08a5e7f778d168bb7",
+    "HTMLResource": "projects/16068624193194889544/files/ef4b9a9be8834baaab9dc735782c6ccc",
+    "Width": "780",
+    "Height": "6726"
+  },
+  {
+    "ID": "floor-guide-mobile-hi",
+    "Screen": "projects/16068624193194889544/screens/70afa01a1c2e466693de40751a2ee7ae",
+    "Title": "Vyotish - तल योजना पढ़ना (मोबाइल)",
+    "ImageResource": "projects/16068624193194889544/files/37118dc102e648afa60a703f3dd221c4",
+    "HTMLResource": "projects/16068624193194889544/files/a428efe508034d71afa360311161bc75",
+    "Width": "780",
+    "Height": "3586"
+  },
+  {
+    "ID": "learn-desktop-en",
+    "Screen": "projects/16068624193194889544/screens/6203e3971cab4bfd9df5611bd7b988e1",
+    "Title": "Vyotish — Learn Vastu Through Your Own Floor Plan",
+    "ImageResource": "projects/16068624193194889544/files/c3ab0a9ddc2e4568a88211656a3abe18",
+    "HTMLResource": "projects/16068624193194889544/files/f4daeae811724c8b8d508b797a86cf7a",
+    "Width": "2560",
+    "Height": "5394"
+  },
+  {
+    "ID": "learn-desktop-hi",
+    "Screen": "projects/16068624193194889544/screens/bddccd0e6e174bc49e69e82437ece3fc",
+    "Title": "Vyotish — वास्तु सीखें (हिंदी)",
+    "ImageResource": "projects/16068624193194889544/files/a5d3a19af4aa42f09e7f7fa832ffffdf",
+    "HTMLResource": "projects/16068624193194889544/files/956171437b3f46be9e619c7a437b5c7b",
+    "Width": "2560",
+    "Height": "5980"
+  },
+  {
+    "ID": "learn-mobile-en-refined",
+    "Screen": "projects/16068624193194889544/screens/44e6716ad0144b43b50bc5d00d9de484",
+    "Title": "Learn Vastu Through Your Own Floor Plan (360px Mobile)",
+    "ImageResource": "projects/16068624193194889544/files/1bb97d3288c94688bee6e50e97eb6640",
+    "HTMLResource": "projects/16068624193194889544/files/1caf6f4011b7440c9ed23ace88d2d80b",
+    "Width": "780",
+    "Height": "7048"
+  },
+  {
+    "ID": "learn-mobile-en",
+    "Screen": "projects/16068624193194889544/screens/a2a5a5cad2e945c0897aa074c895fbf7",
+    "Title": "Learn Vastu Through Your Own Floor Plan",
+    "ImageResource": "projects/16068624193194889544/files/60e21b62232543f4978e662bde215b9e",
+    "HTMLResource": "projects/16068624193194889544/files/2297a1817b9d4b1f9069281b16c6444d",
+    "Width": "780",
+    "Height": "7052"
+  },
+  {
+    "ID": "learn-mobile-hi",
+    "Screen": "projects/16068624193194889544/screens/1563204a43cf42688a13113dda601a41",
+    "Title": "अपनी तल योजना के माध्यम से वास्तु सीखें (Vyotish Hindi Mobile)",
+    "ImageResource": "projects/16068624193194889544/files/dcf83fc22d724f44b99c126671704342",
+    "HTMLResource": "projects/16068624193194889544/files/2ad2eb3198304197845db99ca97c6796",
+    "Width": "780",
+    "Height": "7608"
+  }
+]

@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+
+<html class="light" lang="hi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>तल योजना पढ़ना — Vyotish</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-fixed-variant": "#822800",
+            "primary-fixed-dim": "#ffb59c",
+            "on-primary-fixed": "#380c00",
+            "surface-tint": "#a23e17",
+            "secondary-container": "#b5d0fd",
+            "on-tertiary-fixed-variant": "#624000",
+            "secondary-fixed": "#d5e3ff",
+            "tertiary-fixed-dim": "#feba51",
+            "surface-bright": "#faf9f6",
+            "surface-container-highest": "#e3e2e0",
+            "inverse-surface": "#2f312f",
+            "tertiary-container": "#6b4600",
+            "error-container": "#ffdad6",
+            "inverse-primary": "#ffb59c",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "on-surface": "#1a1c1a",
+            "primary-container": "#8b2e05",
+            "inverse-on-surface": "#f1f1ee",
+            "tertiary": "#4d3100",
+            "on-secondary-fixed": "#001c3b",
+            "on-background": "#1a1c1a",
+            "on-surface-variant": "#57423b",
+            "on-error-container": "#93000a",
+            "on-secondary": "#ffffff",
+            "primary": "#661e00",
+            "surface-container-high": "#e9e8e5",
+            "surface-container-low": "#f4f3f1",
+            "on-error": "#ffffff",
+            "secondary-fixed-dim": "#adc8f5",
+            "surface": "#faf9f6",
+            "tertiary-fixed": "#ffddb2",
+            "background": "#faf9f6",
+            "surface-container": "#efeeeb",
+            "on-secondary-container": "#3e5980",
+            "outline": "#8a726a",
+            "on-tertiary-fixed": "#291800",
+            "on-primary": "#ffffff",
+            "error": "#ba1a1a",
+            "secondary": "#455f87",
+            "surface-dim": "#dbdad7",
+            "on-secondary-fixed-variant": "#2d486d",
+            "outline-variant": "#dec0b7",
+            "surface-variant": "#e3e2e0",
+            "on-primary-container": "#ffa98c",
+            "on-tertiary-container": "#f6b24a",
+            "primary-fixed": "#ffdbcf"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xl": "2.5rem",
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "gutter": "1.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Poppins"],
+            "headline-lg-mobile": ["Cinzel"],
+            "display-lg": ["Cinzel"],
+            "title-md": ["Poppins"],
+            "headline-md": ["Cinzel"],
+            "headline-lg": ["Cinzel"],
+            "label-sm": ["Poppins"],
+            "label-lg": ["Poppins"],
+            "headline-sm": ["Cinzel"],
+            "devanagari-body": ["Noto Sans Devanagari"],
+            "body-sm": ["Poppins"],
+            "display-lg-mobile": ["Cinzel"],
+            "body-md": ["Poppins"],
+            "title-lg": ["Poppins"]
+          },
+          "fontSize": {
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-sm": ["22px", { "lineHeight": "30px", "fontWeight": "600" }],
+            "devanagari-body": ["16px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "body-sm": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+    }
+    .font-devanagari {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface sticky top-0 z-40 shadow-sm">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 md:px-12 py-4">
+<a class="font-headline-md text-headline-md text-primary tracking-tight font-bold" href="#">Vyotish</a>
+<nav aria-label="मुख्य नेविगेशन" class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors duration-150 min-h-[44px] flex items-center" href="#">वास्तु सिद्धांत</a>
+<a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors duration-150 min-h-[44px] flex items-center" href="#">दिशा ज्ञान</a>
+<a aria-current="page" class="text-primary border-b-2 border-primary pb-1 font-label-lg text-label-lg hover:text-primary transition-colors duration-150 min-h-[44px] flex items-center" href="#">नक्शा विश्लेषण</a>
+<a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors duration-150 min-h-[44px] flex items-center" href="#">प्रश्नावली</a>
+</nav>
+<div class="flex items-center gap-3">
+<button class="min-h-[44px] px-4 rounded-xl border border-outline-variant bg-surface-container-low text-on-surface font-label-lg text-label-lg hover:text-primary hover:border-primary transition-colors duration-150" id="lang-toggle" type="button">EN / हिं</button>
+</div>
+</div>
+</header>
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 md:px-12 py-8 md:py-10">
+<!-- Page Header & Category Tabs -->
+<section class="mb-8">
+<div class="max-w-3xl">
+<h1 class="font-devanagari text-[32px] md:text-[38px] leading-tight font-bold text-on-surface mb-3">तल योजना पढ़ना</h1>
+<p class="font-devanagari-body text-devanagari-body text-on-surface-variant">
+          किसी भी भवन या भूखंड के नक्शे को व्यवस्थित रूप से समझने के लिए सीमा, दिशा, मध्य बिंदु और कक्षों के वास्तविक उपयोग को अलग-अलग देखना आवश्यक है।
+        </p>
+</div>
+<!-- Category Tabs -->
+<div aria-label="नक्शे के प्रकार" class="mt-6 flex flex-wrap items-center gap-3 border-b border-outline-variant pb-3" role="tablist">
+<button aria-selected="true" class="tab-btn min-h-[44px] px-5 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg transition-colors duration-150" data-tab="residential" role="tab" type="button">
+          आवासीय
+        </button>
+<button aria-selected="false" class="tab-btn min-h-[44px] px-5 rounded-xl bg-surface-container-low text-on-surface-variant border border-outline-variant hover:text-primary font-label-lg text-label-lg transition-colors duration-150" data-tab="factory" role="tab" type="button">
+          कारखाना
+        </button>
+<button aria-selected="false" class="tab-btn min-h-[44px] px-5 rounded-xl bg-surface-container-low text-on-surface-variant border border-outline-variant hover:text-primary font-label-lg text-label-lg transition-colors duration-150" data-tab="office" role="tab" type="button">
+          कार्यालय
+        </button>
+</div>
+</section>
+<!-- Two-Column Desktop Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Sidebar (~320px-360px) -->
+<aside class="lg:col-span-4 space-y-6">
+<!-- Card 1: नक्शा पढ़ने के मुख्य तत्व -->
+<section class="bg-surface-container-low border border-outline-variant rounded-full p-6">
+<div class="flex items-center gap-2.5 mb-4">
+<svg aria-hidden="true" class="w-6 h-6 text-primary-container shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<rect height="18" rx="2" width="18" x="3" y="3"></rect>
+<path d="M3 9h18M9 21V9"></path>
+</svg>
+<h2 class="font-devanagari text-[20px] font-semibold text-on-surface">नक्शा पढ़ने के मुख्य तत्व</h2>
+</div>
+<ul class="divide-y divide-outline-variant font-devanagari-body text-devanagari-body text-on-surface">
+<li class="py-2.5 flex items-center gap-2.5">
+<span class="w-2 h-2 rounded-full bg-primary-container shrink-0"></span>
+<span>भूखंड/इकाई सीमा</span>
+</li>
+<li class="py-2.5 flex items-center gap-2.5">
+<span class="w-2 h-2 rounded-full bg-secondary shrink-0"></span>
+<span>उत्तर (दिशा संकेत)</span>
+</li>
+<li class="py-2.5 flex items-center gap-2.5">
+<span class="w-2 h-2 rounded-full bg-primary-container shrink-0"></span>
+<span>मध्य (ब्रह्मस्थान)</span>
+</li>
+<li class="py-2.5 flex items-center gap-2.5">
+<span class="w-2 h-2 rounded-full bg-secondary shrink-0"></span>
+<span>आठ या सोलह दिशा क्षेत्र</span>
+</li>
+<li class="py-2.5 flex items-center gap-2.5">
+<span class="w-2 h-2 rounded-full bg-outline shrink-0"></span>
+<span>कक्ष</span>
+</li>
+<li class="pt-2.5 flex items-center gap-2.5">
+<span class="w-2 h-2 rounded-full bg-outline shrink-0"></span>
+<span>अलग मंज़िल</span>
+</li>
+</ul>
+</section>
+<!-- Card 2: तीन अलग अवस्थाएँ -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-full p-6">
+<div class="flex items-center gap-2.5 mb-4">
+<svg aria-hidden="true" class="w-6 h-6 text-secondary shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="9"></circle>
+<polygon points="12 7 14.5 14.5 12 13 9.5 14.5 12 7"></polygon>
+</svg>
+<h2 class="font-devanagari text-[20px] font-semibold text-on-surface">तीन अलग अवस्थाएँ</h2>
+</div>
+<div class="space-y-3">
+<div class="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant">
+<div class="font-devanagari font-semibold text-on-surface text-[15px]">दिशा (Direction)</div>
+<p class="font-devanagari text-[14px] text-on-surface-variant mt-1">नक्शे पर वास्तविक उत्तर के आधार पर तय भौगोलिक कोण।</p>
+</div>
+<div class="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant">
+<div class="font-devanagari font-semibold text-on-surface text-[15px]">मुख (Facing)</div>
+<p class="font-devanagari text-[14px] text-on-surface-variant mt-1">बाहर निकलने या प्रवेश करने की मुख्य दिशा।</p>
+</div>
+<div class="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant">
+<div class="font-devanagari font-semibold text-on-surface text-[15px]">व्यावहारिक अवलोकन (Practical Observation)</div>
+<p class="font-devanagari text-[14px] text-on-surface-variant mt-1">कक्षों का वास्तविक उपयोग, प्रकाश, वायु प्रवाह और आवाजाही।</p>
+</div>
+</div>
+</section>
+<!-- Card 3: वर्तमान लेआउट विकल्प -->
+<section class="bg-surface-container-low border border-outline-variant rounded-full p-6">
+<h2 class="font-devanagari text-[18px] font-semibold text-on-surface mb-3">वर्तमान लेआउट विकल्प</h2>
+<div aria-label="लेआउट ग्रिड विकल्प" class="space-y-2.5" role="radiogroup">
+<label class="flex items-center justify-between min-h-[44px] px-3.5 py-2 rounded-xl bg-primary-fixed border border-primary-container cursor-pointer">
+<span class="font-devanagari text-[15px] text-on-primary-fixed font-medium">8 दिशा क्षेत्र ग्रिड</span>
+<input checked="" class="w-5 h-5 text-primary-container border-outline focus:ring-primary-container" name="grid_option" type="radio" value="8"/>
+</label>
+<label class="flex items-center justify-between min-h-[44px] px-3.5 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant cursor-pointer hover:border-primary-container transition-colors">
+<span class="font-devanagari text-[15px] text-on-surface font-medium">16 दिशा क्षेत्र ग्रिड</span>
+<input class="w-5 h-5 text-primary-container border-outline focus:ring-primary-container" name="grid_option" type="radio" value="16"/>
+</label>
+</div>
+</section>
+<!-- Primary CTA -->
+<button class="w-full min-h-[44px] px-6 py-3 rounded-xl bg-primary-container text-on-primary font-devanagari font-semibold text-[16px] hover:bg-primary transition-colors duration-150 flex items-center justify-center gap-2" id="checklist-cta" type="button">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9 11l3 3L22 4"></path>
+<path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+</svg>
+<span>क्षेत्र जाँच सूची खोलें</span>
+</button>
+</aside>
+<!-- Main Content Area -->
+<div class="lg:col-span-8 space-y-8">
+<!-- 1. Main Architectural Diagram Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-full p-6 md:p-8">
+<div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+<div>
+<h2 class="font-devanagari text-[22px] md:text-[24px] font-semibold text-on-surface">आवासीय तल योजना — 12×8 मीटर</h2>
+<p class="font-devanagari text-[14px] text-on-surface-variant mt-1">इकाई सीमा, दिशा संकेत और कक्षों का मानक आरेख</p>
+</div>
+<span class="px-3 py-1.5 rounded-lg bg-primary-fixed text-on-primary-fixed font-devanagari text-[13px] font-medium border border-outline-variant">
+              इकाई: मीटर
+            </span>
+</div>
+<!-- Architectural Diagram Container -->
+<div class="bg-surface-container-low border border-outline-variant rounded-full p-4 md:p-6 overflow-x-auto">
+<svg aria-label="आवासीय तल योजना — 12×8 मीटर" class="w-full h-auto min-w-[600px]" role="img" viewbox="0 0 760 540">
+<!-- Background Grid -->
+<defs>
+<pattern height="20" id="arch-grid" patternunits="userSpaceOnUse" width="20">
+<path d="M 20 0 L 0 0 0 20" fill="none" stroke="#d4ccc3" stroke-opacity="0.6" stroke-width="0.5"></path>
+</pattern>
+<marker id="arrow-navy" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a5f"></path>
+</marker>
+<marker id="arrow-terracotta" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#8b2e05"></path>
+</marker>
+</defs>
+<rect fill="url(#arch-grid)" height="540" rx="8" width="760" x="0" y="0"></rect>
+<!-- Shared Building Gate (Outside Unit) -->
+<g>
+<rect fill="#faf9f6" height="34" rx="4" stroke="#1e3a5f" stroke-dasharray="4 3" stroke-width="1.5" width="160" x="70" y="34"></rect>
+<text fill="#1e3a5f" font-family="Noto Sans Devanagari" font-size="13" font-weight="600" text-anchor="middle" x="150" y="55">साझा भवन द्वार</text>
+<line marker-end="url(#arrow-navy)" stroke="#1e3a5f" stroke-width="1.5" x1="150" x2="150" y1="68" y2="96"></line>
+</g>
+<!-- North Compass Arrow -->
+<g transform="translate(685, 58)">
+<circle cx="0" cy="0" fill="#faf9f6" r="24" stroke="#1e3a5f" stroke-width="1.5"></circle>
+<path d="M 0 -16 L 6 4 L 0 0 L -6 4 Z" fill="#8b2e05"></path>
+<text fill="#1e3a5f" font-family="Noto Sans Devanagari" font-size="12" font-weight="700" text-anchor="middle" x="0" y="18">उत्तर</text>
+</g>
+<!-- Perimeter Direction Zone Markers -->
+<text fill="#4e4842" font-family="Noto Sans Devanagari" font-size="12" font-weight="600" text-anchor="middle" x="380" y="88">उत्तर (N)</text>
+<text fill="#4e4842" font-family="Noto Sans Devanagari" font-size="12" font-weight="600" text-anchor="middle" x="640" y="88">उत्तर-पूर्व (NE)</text>
+<text fill="#4e4842" font-family="Noto Sans Devanagari" font-size="12" font-weight="600" text-anchor="middle" transform="rotate(90, 678, 275)" x="678" y="275">पूर्व (E)</text>
+<text fill="#4e4842" font-family="Noto Sans Devanagari" font-size="12" font-weight="600" text-anchor="middle" x="640" y="472">दक्षिण-पूर्व (SE)</text>
+<text fill="#4e4842" font-family="Noto Sans Devanagari" font-size="12" font-weight="600" text-anchor="middle" x="380" y="472">दक्षिण (S)</text>
+<text fill="#4e4842" font-family="Noto Sans Devanagari" font-size="12" font-weight="600" text-anchor="middle" x="120" y="472">दक्षिण-पश्चिम (SW)</text>
+<text fill="#4e4842" font-family="Noto Sans Devanagari" font-size="12" font-weight="600" text-anchor="middle" transform="rotate(-90, 82, 275)" x="82" y="275">पश्चिम (W)</text>
+<text fill="#4e4842" font-family="Noto Sans Devanagari" font-size="12" font-weight="600" text-anchor="middle" x="120" y="88">उत्तर-पश्चिम (NW)</text>
+<!-- Main Unit Boundary (भूखंड/इकाई सीमा) 12x8m -> 540x360 -->
+<rect fill="#faf9f6" height="350" stroke="#1c1b1a" stroke-width="2.5" width="540" x="110" y="100"></rect>
+<!-- Internal Room Partitions -->
+<!-- Top Row: NW Entrance/Lobby, North Room, NE Puja -->
+<line stroke="#1c1b1a" stroke-width="1.5" x1="280" x2="280" y1="100" y2="230"></line>
+<line stroke="#1c1b1a" stroke-width="1.5" x1="480" x2="480" y1="100" y2="230"></line>
+<line stroke="#1c1b1a" stroke-width="1.5" x1="110" x2="650" y1="230" y2="230"></line>
+<!-- Bottom Row: SW Room, South Room, SE Kitchen -->
+<line stroke="#1c1b1a" stroke-width="1.5" x1="290" x2="290" y1="320" y2="450"></line>
+<line stroke="#1c1b1a" stroke-width="1.5" x1="470" x2="470" y1="320" y2="450"></line>
+<line stroke="#1c1b1a" stroke-width="1.5" x1="110" x2="650" y1="320" y2="320"></line>
+<!-- NW Entrance Highlight & Arrow -->
+<rect fill="#ffede6" fill-opacity="0.7" height="126" width="166" x="112" y="102"></rect>
+<line marker-end="url(#arrow-terracotta)" stroke="#8b2e05" stroke-width="2" x1="150" x2="150" y1="92" y2="128"></line>
+<text fill="#8b2e05" font-family="Noto Sans Devanagari" font-size="13" font-weight="600" text-anchor="middle" x="195" y="155">उत्तरमुखी प्रवेश</text>
+<text fill="#4e4842" font-family="Noto Sans Devanagari" font-size="12" text-anchor="middle" x="195" y="175">(उत्तर-पश्चिम)</text>
+<!-- North Neutral Room -->
+<text fill="#1c1b1a" font-family="Noto Sans Devanagari" font-size="14" font-weight="500" text-anchor="middle" x="380" y="168">कक्ष</text>
+<!-- NE Puja Room (Traditional Preference) -->
+<rect fill="#f3efe9" height="126" width="166" x="482" y="102"></rect>
+<text fill="#1e3a5f" font-family="Noto Sans Devanagari" font-size="13" font-weight="600" text-anchor="middle" x="565" y="155">पूजा स्थल (उत्तर-पूर्व)</text>
+<text fill="#4e4842" font-family="Noto Sans Devanagari" font-size="11" text-anchor="middle" x="565" y="175">पारंपरिक प्राथमिकता</text>
+<!-- Center / Brahmasthan -->
+<circle cx="380" cy="275" fill="#8b2e05" r="7"></circle>
+<circle cx="380" cy="275" fill="none" r="18" stroke="#8b2e05" stroke-dasharray="3 3" stroke-width="1.2"></circle>
+<text fill="#8b2e05" font-family="Noto Sans Devanagari" font-size="13" font-weight="600" text-anchor="middle" x="380" y="305">मध्य (ब्रह्मस्थान)</text>
+<!-- SW Neutral Room -->
+<text fill="#1c1b1a" font-family="Noto Sans Devanagari" font-size="14" font-weight="500" text-anchor="middle" x="200" y="390">कक्ष</text>
+<!-- South Neutral Room -->
+<text fill="#1c1b1a" font-family="Noto Sans Devanagari" font-size="14" font-weight="500" text-anchor="middle" x="380" y="390">कक्ष</text>
+<!-- SE Kitchen (Traditional Preference) -->
+<rect fill="#ffede6" fill-opacity="0.65" height="126" width="176" x="472" y="322"></rect>
+<text fill="#8b2e05" font-family="Noto Sans Devanagari" font-size="13" font-weight="600" text-anchor="middle" x="560" y="380">रसोई (दक्षिण-पूर्व)</text>
+<text fill="#4e4842" font-family="Noto Sans Devanagari" font-size="11" text-anchor="middle" x="560" y="400">पारंपरिक प्राथमिकता</text>
+<!-- Dimension Lines: Width 12 मीटर -->
+<line stroke="#1e3a5f" stroke-width="1.5" x1="110" x2="650" y1="505" y2="505"></line>
+<line stroke="#1e3a5f" stroke-width="1.5" x1="110" x2="110" y1="497" y2="513"></line>
+<line stroke="#1e3a5f" stroke-width="1.5" x1="650" x2="650" y1="497" y2="513"></line>
+<rect fill="#f3efe9" height="22" width="90" x="335" y="493"></rect>
+<text fill="#1e3a5f" font-family="Noto Sans Devanagari" font-size="13" font-weight="600" text-anchor="middle" x="380" y="509">12 मीटर</text>
+<!-- Dimension Lines: Depth 8 मीटर -->
+<line stroke="#1e3a5f" stroke-width="1.5" x1="715" x2="715" y1="100" y2="450"></line>
+<line stroke="#1e3a5f" stroke-width="1.5" x1="707" x2="723" y1="100" y2="100"></line>
+<line stroke="#1e3a5f" stroke-width="1.5" x1="707" x2="723" y1="450" y2="450"></line>
+<rect fill="#f3efe9" height="24" width="46" x="692" y="262"></rect>
+<text fill="#1e3a5f" font-family="Noto Sans Devanagari" font-size="13" font-weight="600" text-anchor="middle" x="715" y="279">8 मीटर</text>
+<!-- Legend Note for Boundary -->
+<text fill="#4e4842" font-family="Noto Sans Devanagari" font-size="11" x="115" y="490">मोटी बाहरी रेखा: भूखंड/इकाई सीमा</text>
+</svg>
+</div>
+<p class="font-devanagari text-[14px] text-on-surface-variant text-center mt-4">
+            उदाहरणात्मक तल योजना
+          </p>
+</section>
+<!-- 2. Mini Examples Section -->
+<section>
+<h2 class="font-devanagari text-[22px] font-semibold text-on-surface mb-4">अन्य प्रकार के उदाहरणात्मक नक्शे</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Card 1: 48×32 मीटर कारखाना स्थल -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-full p-5 flex flex-col">
+<h3 class="font-devanagari text-[18px] font-semibold text-on-surface mb-3">48×32 मीटर कारखाना स्थल</h3>
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-3 flex-1">
+<svg aria-label="48×32 मीटर कारखाना स्थल" class="w-full h-auto" role="img" viewbox="0 0 360 220">
+<defs>
+<marker id="flow-arrow" markerheight="5" markerwidth="5" orient="auto" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#8b2e05"></path>
+</marker>
+</defs>
+<!-- Site Boundary -->
+<rect fill="#faf9f6" height="180" stroke="#1c1b1a" stroke-width="2" width="320" x="20" y="20"></rect>
+<!-- Main Gate -->
+<rect fill="#ffede6" height="12" stroke="#8b2e05" stroke-width="1.5" width="70" x="135" y="14"></rect>
+<text fill="#8b2e05" font-family="Noto Sans Devanagari" font-size="11" font-weight="600" text-anchor="middle" x="170" y="42">मुख्य द्वार</text>
+<!-- Admin Block -->
+<rect fill="#f3efe9" height="55" stroke="#1e3a5f" stroke-width="1.5" width="85" x="32" y="34"></rect>
+<text fill="#1e3a5f" font-family="Noto Sans Devanagari" font-size="11" font-weight="600" text-anchor="middle" x="74" y="65">प्रशासनिक कक्ष</text>
+<!-- Generator -->
+<rect fill="#f3efe9" height="50" stroke="#1c1b1a" stroke-width="1.5" width="72" x="255" y="135"></rect>
+<text fill="#1c1b1a" font-family="Noto Sans Devanagari" font-size="11" font-weight="600" text-anchor="middle" x="291" y="164">जनरेटर</text>
+<!-- Material Flow Arrows -->
+<path d="M 170 48 L 170 115 L 240 115" fill="none" marker-end="url(#flow-arrow)" stroke="#8b2e05" stroke-dasharray="4 3" stroke-width="1.8"></path>
+<text fill="#8b2e05" font-family="Noto Sans Devanagari" font-size="11" font-weight="500" text-anchor="middle" x="155" y="134">सामग्री प्रवाह</text>
+</svg>
+</div>
+</article>
+<!-- Card 2: 14×10 मीटर कार्यालय योजना -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-full p-5 flex flex-col">
+<h3 class="font-devanagari text-[18px] font-semibold text-on-surface mb-3">14×10 मीटर कार्यालय योजना</h3>
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-3 flex-1">
+<svg aria-label="14×10 मीटर कार्यालय योजना" class="w-full h-auto" role="img" viewbox="0 0 360 220">
+<defs>
+<marker id="office-arrow" markerheight="5" markerwidth="5" orient="auto" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a5f"></path>
+</marker>
+</defs>
+<!-- Office Boundary -->
+<rect fill="#faf9f6" height="180" stroke="#1c1b1a" stroke-width="2" width="320" x="20" y="20"></rect>
+<!-- Facing Arrow -->
+<line marker-end="url(#office-arrow)" stroke="#1e3a5f" stroke-width="2" x1="180" x2="180" y1="6" y2="34"></line>
+<text fill="#1e3a5f" font-family="Noto Sans Devanagari" font-size="11" font-weight="600" x="215" y="15">मुख</text>
+<!-- Reception -->
+<rect fill="#ffede6" height="48" stroke="#8b2e05" stroke-width="1.5" width="120" x="120" y="40"></rect>
+<text fill="#8b2e05" font-family="Noto Sans Devanagari" font-size="12" font-weight="600" text-anchor="middle" x="180" y="68">स्वागत</text>
+<!-- Storage -->
+<rect fill="#f3efe9" height="60" stroke="#1c1b1a" stroke-width="1.5" width="95" x="35" y="125"></rect>
+<text fill="#1c1b1a" font-family="Noto Sans Devanagari" font-size="11" font-weight="600" text-anchor="middle" x="82" y="159">भंडार</text>
+<!-- Cash Desk -->
+<rect fill="#f3efe9" height="60" stroke="#1e3a5f" stroke-width="1.5" width="95" x="230" y="125"></rect>
+<text fill="#1e3a5f" font-family="Noto Sans Devanagari" font-size="11" font-weight="600" text-anchor="middle" x="277" y="159">नकद डेस्क</text>
+</svg>
+</div>
+</article>
+</div>
+</section>
+<!-- 3. FAQ Section -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-full p-6 md:p-8">
+<h2 class="font-devanagari text-[22px] font-semibold text-on-surface mb-4">सामान्य प्रश्न</h2>
+<div class="divide-y divide-outline-variant" id="faq-list">
+<div class="py-3">
+<button aria-expanded="true" class="faq-toggle w-full min-h-[44px] flex items-center justify-between text-left gap-4 py-2 font-devanagari font-semibold text-[16px] text-on-surface hover:text-primary-container transition-colors" type="button">
+<span>दिशा, मुख और व्यावहारिक अवलोकन को अलग-अलग क्यों देखा जाता है?</span>
+<span class="material-symbols-outlined text-on-surface-variant shrink-0 transition-transform duration-150 rotate-180">expand_more</span>
+</button>
+<div class="faq-content pt-1 pb-3 font-devanagari-body text-devanagari-body text-on-surface-variant">
+                दिशा नक्शे की स्थिर भौगोलिक स्थिति बताती है, मुख प्रवेश या निकास की दिशा को दर्शाता है, जबकि व्यावहारिक अवलोकन यह स्पष्ट करता है कि कक्षों में दिन का प्रकाश, हवा और दैनिक उपयोग वास्तव में कैसा है। इन तीनों को अलग रखने से नक्शे को बिना भ्रम के पढ़ा जा सकता है।
+              </div>
+</div>
+<div class="py-3">
+<button aria-expanded="false" class="faq-toggle w-full min-h-[44px] flex items-center justify-between text-left gap-4 py-2 font-devanagari font-semibold text-[16px] text-on-surface hover:text-primary-container transition-colors" type="button">
+<span>फ्लैट या अपार्टमेंट में साझा भवन द्वार और इकाई सीमा में क्या अंतर है?</span>
+<span class="material-symbols-outlined text-on-surface-variant shrink-0 transition-transform duration-150">expand_more</span>
+</button>
+<div class="faq-content hidden pt-1 pb-3 font-devanagari-body text-devanagari-body text-on-surface-variant">
+                साझा भवन द्वार पूरी इमारत का मुख्य प्रवेश होता है, जबकि इकाई सीमा केवल आपके निजी फ्लैट या कार्यालय की दीवारों तक सीमित होती है। नक्शा पढ़ते समय पहले निजी इकाई की सीमा और उसके मध्य बिंदु को चिह्नित किया जाता है।
+              </div>
+</div>
+<div class="py-3">
+<button aria-expanded="false" class="faq-toggle w-full min-h-[44px] flex items-center justify-between text-left gap-4 py-2 font-devanagari font-semibold text-[16px] text-on-surface hover:text-primary-container transition-colors" type="button">
+<span>आठ और सोलह दिशा क्षेत्रों में से किसे चुनना चाहिए?</span>
+<span class="material-symbols-outlined text-on-surface-variant shrink-0 transition-transform duration-150">expand_more</span>
+</button>
+<div class="faq-content hidden pt-1 pb-3 font-devanagari-body text-devanagari-body text-on-surface-variant">
+                सामान्य आवासीय या छोटे कार्यालय नक्शों की प्रारंभिक समझ के लिए आठ दिशा क्षेत्र पर्याप्त होते हैं। बड़े भूखंड या अधिक विस्तृत कक्ष विभाजन को देखने के लिए सोलह दिशा क्षेत्रों का उपयोग किया जा सकता है।
+              </div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low border-t border-outline-variant mt-12">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto px-6 md:px-12 py-8 gap-4">
+<div class="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">Vyotish</span>
+<span class="font-devanagari-body text-devanagari-body text-on-surface-variant text-[14px]">© 2025 Vyotish. सर्वाधिकार सुरक्षित।</span>
+</div>
+<nav aria-label="पाद लेख नेविगेशन" class="flex flex-wrap items-center justify-center gap-6">
+<a class="text-on-surface-variant font-label-sm text-label-sm hover:text-primary transition-colors duration-150 min-h-[44px] flex items-center" href="#">गोपनीयता नीति</a>
+<a class="text-on-surface-variant font-label-sm text-label-sm hover:text-primary transition-colors duration-150 min-h-[44px] flex items-center" href="#">नियम एवं शर्तें</a>
+<a class="text-on-surface-variant font-label-sm text-label-sm hover:text-primary transition-colors duration-150 min-h-[44px] flex items-center" href="#">संपर्क करें</a>
+</nav>
+</div>
+</footer>
+<script>
+    // Category Tabs interaction
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.setAttribute('aria-selected', 'false');
+          b.classList.remove('bg-primary-container', 'text-on-primary');
+          b.classList.add('bg-surface-container-low', 'text-on-surface-variant', 'border', 'border-outline-variant');
+        });
+        btn.setAttribute('aria-selected', 'true');
+        btn.classList.add('bg-primary-container', 'text-on-primary');
+        btn.classList.remove('bg-surface-container-low', 'text-on-surface-variant', 'border', 'border-outline-variant');
+      });
+    });
+
+    // FAQ Accordion interaction
+    document.querySelectorAll('.faq-toggle').forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        const content = toggle.nextElementSibling;
+        const icon = toggle.querySelector('.material-symbols-outlined');
+        toggle.setAttribute('aria-expanded', String(!expanded));
+        content.classList.toggle('hidden', expanded);
+        icon.classList.toggle('rotate-180', !expanded);
+      });
+    });
+  </script>
+</body></html>

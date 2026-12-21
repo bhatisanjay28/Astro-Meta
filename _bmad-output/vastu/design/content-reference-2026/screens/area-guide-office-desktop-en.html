@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vastu Area Guide — Vyotish</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-container": "#6b4600",
+            "on-surface-variant": "#57423b",
+            "surface-tint": "#a23e17",
+            "on-tertiary-fixed-variant": "#624000",
+            "on-tertiary-container": "#f6b24a",
+            "inverse-surface": "#2f312f",
+            "primary-fixed": "#ffdbcf",
+            "secondary-fixed-dim": "#adc8f5",
+            "surface-bright": "#faf9f6",
+            "surface-dim": "#dbdad7",
+            "on-background": "#1a1c1a",
+            "inverse-primary": "#ffb59c",
+            "primary-container": "#8b2e05",
+            "on-tertiary-fixed": "#291800",
+            "outline": "#8a726a",
+            "on-primary": "#ffffff",
+            "primary-fixed-dim": "#ffb59c",
+            "surface-container-high": "#e9e8e5",
+            "on-primary-container": "#ffa98c",
+            "secondary-fixed": "#d5e3ff",
+            "on-primary-fixed": "#380c00",
+            "tertiary-fixed": "#ffddb2",
+            "on-secondary-fixed-variant": "#2d486d",
+            "surface-container-highest": "#e3e2e0",
+            "on-primary-fixed-variant": "#822800",
+            "surface": "#faf9f6",
+            "outline-variant": "#dec0b7",
+            "error": "#ba1a1a",
+            "tertiary-fixed-dim": "#feba51",
+            "secondary": "#455f87",
+            "surface-container-low": "#f4f3f1",
+            "primary": "#661e00",
+            "tertiary": "#4d3100",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed": "#001c3b",
+            "on-error": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "on-surface": "#1a1c1a",
+            "on-secondary": "#ffffff",
+            "background": "#faf9f6",
+            "surface-container-lowest": "#ffffff",
+            "secondary-container": "#b5d0fd",
+            "on-secondary-container": "#3e5980",
+            "surface-container": "#efeeeb",
+            "on-error-container": "#93000a",
+            "inverse-on-surface": "#f1f1ee",
+            "surface-variant": "#e3e2e0"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "display-lg-mobile": ["Cinzel"],
+            "body-md": ["Poppins"],
+            "display-lg": ["Cinzel"],
+            "title-md": ["Poppins"],
+            "body-lg": ["Poppins"],
+            "headline-lg": ["Cinzel"],
+            "headline-md": ["Cinzel"],
+            "body-sm": ["Poppins"],
+            "label-lg": ["Poppins"],
+            "label-md": ["Poppins"],
+            "title-lg": ["Poppins"],
+            "headline-sm": ["Cinzel"],
+            "headline-lg-mobile": ["Cinzel"]
+          },
+          "fontSize": {
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "title-md": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "0.015em", "fontWeight": "600" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "body-sm": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-sm": ["22px", { "lineHeight": "30px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "0.015em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline w-full">
+<div class="max-w-[1200px] mx-auto px-8 h-16 flex items-center justify-between w-full">
+<a class="font-headline-md text-headline-md text-primary dark:text-inverse-primary tracking-wide min-h-[44px] flex items-center" href="#">Vyotish</a>
+<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 min-h-[44px] flex items-center" href="#">Home</a>
+<a aria-current="page" class="text-primary dark:text-inverse-primary border-b-2 border-primary dark:border-inverse-primary pb-1 font-label-lg text-label-lg hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 min-h-[44px] flex items-center" href="#">Area Guide</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 min-h-[44px] flex items-center" href="#">Space Checklist</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 min-h-[44px] flex items-center" href="#">Compass &amp; Basics</a>
+</nav>
+<div class="flex items-center">
+<button class="min-h-[44px] px-4 rounded-xl border border-outline-variant bg-surface-container-low text-on-surface font-label-lg text-label-lg hover:text-primary transition-colors duration-200 flex items-center justify-center" type="button">
+          EN / हिं
+        </button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full">
+<div class="max-w-[1200px] mx-auto px-8 py-space-xl">
+<!-- Page Header -->
+<section class="pb-space-lg border-b border-outline-variant">
+<div class="max-w-3xl">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Vastu Area Guide</h1>
+<p class="mt-space-sm font-body-lg text-body-lg text-on-surface-variant">
+            Practical room-by-room guidance for everyday layouts, natural light, ventilation, and functional flow.
+          </p>
+</div>
+<!-- Controls Row: Property Type Tabs & Search Input -->
+<div class="mt-space-lg flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg">
+<div aria-label="Property Types" class="flex flex-wrap items-center gap-space-sm" role="tablist">
+<button aria-selected="false" class="property-tab min-h-[44px] px-5 rounded-xl border border-outline-variant bg-surface-container-low text-on-surface font-label-lg text-label-lg hover:border-outline transition-colors duration-200" role="tab" type="button">
+              Residential (16)
+            </button>
+<button aria-selected="false" class="property-tab min-h-[44px] px-5 rounded-xl border border-outline-variant bg-surface-container-low text-on-surface font-label-lg text-label-lg hover:border-outline transition-colors duration-200" role="tab" type="button">
+              Industrial (18)
+            </button>
+<button aria-selected="true" class="property-tab min-h-[44px] px-5 rounded-xl border border-primary-container bg-primary-container text-on-primary font-label-lg text-label-lg transition-colors duration-200" role="tab" type="button">
+              Office &amp; Shop (12)
+            </button>
+</div>
+<div class="w-full lg:w-80">
+<label class="block font-label-lg text-label-lg text-on-surface mb-1.5" for="area-search">Find an area</label>
+<div class="relative">
+<span class="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-on-surface-variant">
+<svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<circle cx="11" cy="11" r="7"></circle>
+<path d="M20 20l-3.5-3.5"></path>
+</svg>
+</span>
+<input class="w-full min-h-[44px] pl-11 pr-4 py-2.5 rounded-xl border border-outline-variant bg-surface text-on-surface placeholder:text-on-surface-variant font-body-sm text-body-sm focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="area-search" placeholder="Search office &amp; shop areas..." type="search"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Main 2-Column Layout -->
+<div class="mt-space-xl grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Left Sidebar: Office & Shop areas (12) -->
+<aside class="lg:col-span-4 bg-surface-container-low border border-outline-variant rounded-full p-space-lg">
+<div class="flex items-center justify-between pb-space-md border-b border-outline-variant">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Office &amp; Shop areas</h2>
+<span class="px-2.5 py-1 rounded-xl bg-surface border border-outline-variant font-label-md text-label-md text-on-surface-variant">12</span>
+</div>
+<nav aria-label="Office and Shop Areas" class="mt-space-md">
+<ul class="space-y-1.5" id="area-list">
+<li>
+<button class="area-item w-full min-h-[44px] px-4 py-2.5 rounded-xl text-left font-body-sm text-body-sm text-on-surface hover:bg-surface transition-colors duration-150 flex items-center justify-between" data-area="Entrance" type="button">
+<span>1. Entrance</span>
+</button>
+</li>
+<li>
+<button aria-current="true" class="area-item w-full min-h-[44px] px-4 py-2.5 rounded-xl text-left font-label-lg text-label-lg bg-primary-fixed text-primary border border-primary-container transition-colors duration-150 flex items-center justify-between" data-area="Reception" type="button">
+<span>2. Reception</span>
+<svg aria-hidden="true" class="w-5 h-5 text-primary-container shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M9 18l6-6-6-6"></path>
+</svg>
+</button>
+</li>
+<li>
+<button class="area-item w-full min-h-[44px] px-4 py-2.5 rounded-xl text-left font-body-sm text-body-sm text-on-surface hover:bg-surface transition-colors duration-150 flex items-center justify-between" data-area="Owner or MD cabin" type="button">
+<span>3. Owner or MD cabin</span>
+</button>
+</li>
+<li>
+<button class="area-item w-full min-h-[44px] px-4 py-2.5 rounded-xl text-left font-body-sm text-body-sm text-on-surface hover:bg-surface transition-colors duration-150 flex items-center justify-between" data-area="Workstations" type="button">
+<span>4. Workstations</span>
+</button>
+</li>
+<li>
+<button class="area-item w-full min-h-[44px] px-4 py-2.5 rounded-xl text-left font-body-sm text-body-sm text-on-surface hover:bg-surface transition-colors duration-150 flex items-center justify-between" data-area="Meeting room" type="button">
+<span>5. Meeting room</span>
+</button>
+</li>
+<li>
+<button class="area-item w-full min-h-[44px] px-4 py-2.5 rounded-xl text-left font-body-sm text-body-sm text-on-surface hover:bg-surface transition-colors duration-150 flex items-center justify-between" data-area="Accounts and cash counter" type="button">
+<span>6. Accounts and cash counter</span>
+</button>
+</li>
+<li>
+<button class="area-item w-full min-h-[44px] px-4 py-2.5 rounded-xl text-left font-body-sm text-body-sm text-on-surface hover:bg-surface transition-colors duration-150 flex items-center justify-between" data-area="Server room" type="button">
+<span>7. Server room</span>
+</button>
+</li>
+<li>
+<button class="area-item w-full min-h-[44px] px-4 py-2.5 rounded-xl text-left font-body-sm text-body-sm text-on-surface hover:bg-surface transition-colors duration-150 flex items-center justify-between" data-area="Pantry" type="button">
+<span>8. Pantry</span>
+</button>
+</li>
+<li>
+<button class="area-item w-full min-h-[44px] px-4 py-2.5 rounded-xl text-left font-body-sm text-body-sm text-on-surface hover:bg-surface transition-colors duration-150 flex items-center justify-between" data-area="Washrooms" type="button">
+<span>9. Washrooms</span>
+</button>
+</li>
+<li>
+<button class="area-item w-full min-h-[44px] px-4 py-2.5 rounded-xl text-left font-body-sm text-body-sm text-on-surface hover:bg-surface transition-colors duration-150 flex items-center justify-between" data-area="Showroom display" type="button">
+<span>10. Showroom display</span>
+</button>
+</li>
+<li>
+<button class="area-item w-full min-h-[44px] px-4 py-2.5 rounded-xl text-left font-body-sm text-body-sm text-on-surface hover:bg-surface transition-colors duration-150 flex items-center justify-between" data-area="Stockroom" type="button">
+<span>11. Stockroom</span>
+</button>
+</li>
+<li>
+<button class="area-item w-full min-h-[44px] px-4 py-2.5 rounded-xl text-left font-body-sm text-body-sm text-on-surface hover:bg-surface transition-colors duration-150 flex items-center justify-between" data-area="Staircase" type="button">
+<span>12. Staircase</span>
+</button>
+</li>
+</ul>
+</nav>
+</aside>
+<!-- Main Detail Area: Reception -->
+<section class="lg:col-span-8 space-y-space-lg">
+<!-- Detail Header -->
+<div class="flex flex-wrap items-center justify-between gap-space-md pb-space-md border-b border-outline-variant">
+<div class="flex items-center gap-space-md">
+<h2 class="font-headline-md text-headline-md text-on-surface">Reception</h2>
+<span class="px-3 py-1 rounded-xl bg-tertiary-fixed border border-outline-variant font-label-md text-label-md text-on-tertiary-fixed-variant">
+                Illustrative
+              </span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Office &amp; Shop</span>
+</div>
+<!-- Three Separate State Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- State Card 1: Direction -->
+<div class="bg-surface-container-low border border-outline-variant rounded-full p-space-lg">
+<div class="flex items-center gap-2.5 text-on-tertiary-fixed-variant mb-space-sm">
+<svg aria-hidden="true" class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="9"></circle>
+<polygon points="14.5 9.5 13 13 9.5 14.5 11 11 14.5 9.5"></polygon>
+</svg>
+<span class="font-label-md text-label-md">Direction</span>
+</div>
+<p class="font-title-md text-title-md text-on-surface">Record actual sector on plan</p>
+</div>
+<!-- State Card 2: Facing -->
+<div class="bg-surface-container-low border border-outline-variant rounded-full p-space-lg">
+<div class="flex items-center gap-2.5 text-secondary mb-space-sm">
+<svg aria-hidden="true" class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M5 12h14"></path>
+<path d="M13 6l6 6-6 6"></path>
+</svg>
+<span class="font-label-md text-label-md">Facing</span>
+</div>
+<p class="font-title-md text-title-md text-on-surface">Seat facing &amp; visitor approach</p>
+</div>
+<!-- State Card 3: Practical observation -->
+<div class="bg-surface-container-low border border-outline-variant rounded-full p-space-lg">
+<div class="flex items-center gap-2.5 text-primary-container mb-space-sm">
+<svg aria-hidden="true" class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"></path>
+<circle cx="12" cy="12" r="2.5"></circle>
+</svg>
+<span class="font-label-md text-label-md">Practical observation</span>
+</div>
+<p class="font-title-md text-title-md text-on-surface">Enquiries, waiting &amp; flow</p>
+</div>
+</div>
+<!-- SVG Floor Plan Diagram Card -->
+<div class="bg-surface border border-outline-variant rounded-full p-space-lg">
+<div class="flex items-center justify-between mb-space-md">
+<h3 class="font-title-lg text-title-lg text-on-surface">Floor Plan Diagram</h3>
+<span class="px-3 py-1 rounded-xl bg-tertiary-fixed border border-outline-variant font-label-md text-label-md text-on-tertiary-fixed-variant">
+                Illustrative
+              </span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-space-md overflow-hidden">
+<svg aria-label="Illustrative office and shop floor plan showing reception counter location, seat facing arrow, waiting chairs, and visitor pathway from entrance." class="w-full h-auto" role="img" viewbox="0 0 720 320">
+<!-- Outer Floor Plan Boundary -->
+<rect fill="#faf9f6" height="272" stroke="#8a726a" stroke-width="2" width="672" x="24" y="24"></rect>
+<!-- Subtle Architectural Grid -->
+<line stroke="#dec0b7" stroke-dasharray="4 4" stroke-width="1" x1="24" x2="696" y1="114" y2="114"></line>
+<line stroke="#dec0b7" stroke-dasharray="4 4" stroke-width="1" x1="24" x2="696" y1="205" y2="205"></line>
+<line stroke="#dec0b7" stroke-dasharray="4 4" stroke-width="1" x1="248" x2="248" y1="24" y2="296"></line>
+<line stroke="#dec0b7" stroke-dasharray="4 4" stroke-width="1" x1="472" x2="472" y1="24" y2="296"></line>
+<!-- Entrance Opening (Left Wall) -->
+<line stroke="#faf9f6" stroke-width="4" x1="24" x2="24" y1="132" y2="188"></line>
+<path d="M24 132 A56 56 0 0 1 80 188" fill="none" stroke="#8b2e05" stroke-dasharray="3 3" stroke-width="1.5"></path>
+<line stroke="#8b2e05" stroke-width="2" x1="24" x2="80" y1="132" y2="132"></line>
+<text fill="#1a1c1a" font-family="Poppins, sans-serif" font-size="12" font-weight="600" x="36" y="122">Entrance</text>
+<!-- Waiting Area & Movable Chairs (Bottom Left-Center) -->
+<rect fill="#f4f3f1" height="58" rx="6" stroke="#dec0b7" stroke-width="1.5" width="146" x="130" y="218"></rect>
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="11" font-weight="500" x="148" y="238">Waiting Chairs</text>
+<!-- Chair 1 -->
+<rect fill="#faf9f6" height="20" rx="3" stroke="#8a726a" stroke-width="1.5" width="24" x="148" y="246"></rect>
+<!-- Chair 2 -->
+<rect fill="#faf9f6" height="20" rx="3" stroke="#8a726a" stroke-width="1.5" width="24" x="184" y="246"></rect>
+<!-- Chair 3 -->
+<rect fill="#faf9f6" height="20" rx="3" stroke="#8a726a" stroke-width="1.5" width="24" x="220" y="246"></rect>
+<!-- Reception Counter (Center-Right) -->
+<rect fill="#ffdbcf" height="44" rx="6" stroke="#8b2e05" stroke-width="2" width="128" x="330" y="110"></rect>
+<text fill="#661e00" font-family="Poppins, sans-serif" font-size="12" font-weight="600" x="348" y="136">Reception Counter</text>
+<!-- Receptionist Seat behind Counter -->
+<rect fill="#f4f3f1" height="24" rx="4" stroke="#455f87" stroke-width="1.8" width="32" x="378" y="72"></rect>
+<text fill="#455f87" font-family="Poppins, sans-serif" font-size="11" font-weight="600" x="345" y="62">Seat Facing</text>
+<!-- Separate Seat Facing Arrow -->
+<line stroke="#455f87" stroke-width="2" x1="394" x2="394" y1="96" y2="122"></line>
+<polygon fill="#455f87" points="394,126 389,117 399,117"></polygon>
+<!-- Visitor / Customer Pathway -->
+<path d="M52 160 L200 160 L200 208" fill="none" stroke="#8b2e05" stroke-dasharray="5 4" stroke-width="2"></path>
+<path d="M200 160 L320 160" fill="none" stroke="#8b2e05" stroke-dasharray="5 4" stroke-width="2"></path>
+<polygon fill="#8b2e05" points="325,160 316,155 316,165"></polygon>
+<text fill="#8b2e05" font-family="Poppins, sans-serif" font-size="11" font-weight="500" x="115" y="150">Visitor Pathway</text>
+<!-- Inner Office / Shop Zone Label -->
+<rect fill="#f4f3f1" height="196" rx="6" stroke="#dec0b7" stroke-width="1.5" width="144" x="520" y="60"></rect>
+<text fill="#57423b" font-family="Poppins, sans-serif" font-size="12" font-weight="500" x="546" y="162">Inner Workspace</text>
+<!-- Pathway Continuation to Inner Workspace -->
+<path d="M458 160 L512 160" fill="none" stroke="#8a726a" stroke-dasharray="4 4" stroke-width="1.5"></path>
+<polygon fill="#8a726a" points="516,160 508,156 508,164"></polygon>
+<!-- Illustrative Badge inside Diagram -->
+<rect fill="#ffddb2" height="22" rx="4" stroke="#dec0b7" stroke-width="1" width="96" x="588" y="34"></rect>
+<text fill="#624000" font-family="Poppins, sans-serif" font-size="11" font-weight="600" x="604" y="49">Illustrative</text>
+</svg>
+</div>
+<p class="mt-space-md font-body-sm text-body-sm text-on-surface-variant">
+              Illustrative layout showing actual reception location, separate seat arrow, and customer pathway. No directional preference is prescribed.
+            </p>
+</div>
+<!-- Content Sections in Clean 12px Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Quick Answer -->
+<div class="bg-surface border border-outline-variant rounded-full p-space-lg">
+<h3 class="font-title-md text-title-md text-on-surface mb-space-sm">Quick Answer</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Mark the reception counter and space where visitors wait.
+              </p>
+</div>
+<!-- Why -->
+<div class="bg-surface border border-outline-variant rounded-full p-space-lg">
+<h3 class="font-title-md text-title-md text-on-surface mb-space-sm">Why</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Reception connects arrival, information, and destination.
+              </p>
+</div>
+<!-- What to note on your plan -->
+<div class="bg-surface border border-outline-variant rounded-full p-space-lg">
+<h3 class="font-title-md text-title-md text-on-surface mb-space-sm">What to note on your plan</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Plan counter, seat, chairs, visitor approach, and facing.
+              </p>
+</div>
+<!-- If your layout cannot change -->
+<div class="bg-surface border border-outline-variant rounded-full p-space-lg">
+<h3 class="font-title-md text-title-md text-on-surface mb-space-sm">If your layout cannot change</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Reposition movable waiting chairs.
+              </p>
+</div>
+<!-- Common mistake -->
+<div class="bg-surface border border-outline-variant rounded-full p-space-lg">
+<h3 class="font-title-md text-title-md text-on-surface mb-space-sm">Common mistake</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Recording only desk facing.
+              </p>
+</div>
+<!-- FAQ -->
+<div class="bg-surface-container-low border border-outline-variant rounded-full p-space-lg">
+<h3 class="font-title-md text-title-md text-on-surface mb-space-sm">FAQ</h3>
+<p class="font-label-lg text-label-lg text-on-surface">
+                How to record reception in an open office?
+              </p>
+<p class="mt-1 font-body-md text-body-md text-on-surface-variant">
+                Outline enquiries and waiting.
+              </p>
+</div>
+</div>
+<!-- CTA Button -->
+<div class="pt-space-sm">
+<a class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors duration-200" href="#">
+<span>Open the space checklist</span>
+<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M5 12h14"></path>
+<path d="M13 6l6 6-6 6"></path>
+</svg>
+</a>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-inverse-surface border-t border-outline-variant dark:border-outline w-full mt-space-xl">
+<div class="max-w-[1200px] mx-auto px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-4 w-full">
+<div class="flex flex-col sm:flex-row items-center gap-4">
+<span class="font-headline-sm text-headline-sm text-primary dark:text-inverse-primary">Vyotish</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">© 2025 Vyotish Vastu Guidance. All rights reserved.</span>
+</div>
+<nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-6">
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 min-h-[44px] inline-flex items-center" href="#">Home</a>
+<a class="text-primary dark:text-inverse-primary font-label-md text-label-md hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 min-h-[44px] inline-flex items-center" href="#">Area Guide</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 min-h-[44px] inline-flex items-center" href="#">Space Checklist</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 min-h-[44px] inline-flex items-center" href="#">Compass &amp; Basics</a>
+</nav>
+</div>
+</footer>
+<script>
+    (function () {
+      const searchInput = document.getElementById('area-search');
+      const areaItems = Array.from(document.querySelectorAll('.area-item'));
+
+      if (searchInput) {
+        searchInput.addEventListener('input', function (e) {
+          const query = e.target.value.trim().toLowerCase();
+          areaItems.forEach(function (btn) {
+            const label = btn.getAttribute('data-area').toLowerCase();
+            const li = btn.closest('li');
+            if (li) {
+              li.style.display = label.includes(query) ? '' : 'none';
+            }
+          });
+        });
+      }
+    })();
+  </script>
+</body></html>

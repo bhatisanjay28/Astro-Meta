@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html lang="hi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vyotish — वास्तु क्षेत्र मार्गदर्शिका</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed": "#ffddb2",
+            "surface-container-high": "#ece7e5",
+            "on-secondary-fixed": "#001c3b",
+            "secondary-fixed": "#d5e3ff",
+            "tertiary-fixed-dim": "#feba51",
+            "surface-tint": "#a23e17",
+            "primary-fixed-dim": "#ffb59c",
+            "primary-container": "#8b2e05",
+            "inverse-on-surface": "#f4f0ee",
+            "on-secondary-fixed-variant": "#2d486d",
+            "on-secondary-container": "#3e5980",
+            "surface-variant": "#e6e2df",
+            "on-surface-variant": "#57423b",
+            "surface": "#fdf8f6",
+            "error": "#ba1a1a",
+            "inverse-surface": "#31302f",
+            "on-tertiary-fixed": "#291800",
+            "on-primary-fixed": "#380c00",
+            "secondary-container": "#b5d0fd",
+            "on-primary-container": "#ffa98c",
+            "tertiary": "#4d3100",
+            "on-tertiary": "#ffffff",
+            "primary": "#661e00",
+            "on-tertiary-fixed-variant": "#624000",
+            "surface-dim": "#ddd9d7",
+            "primary-fixed": "#ffdbcf",
+            "outline": "#8a726a",
+            "on-tertiary-container": "#f6b24a",
+            "on-primary-fixed-variant": "#822800",
+            "on-background": "#1c1b1a",
+            "error-container": "#ffdad6",
+            "surface-container": "#f2edeb",
+            "surface-container-low": "#f7f3f0",
+            "secondary": "#455f87",
+            "on-error-container": "#93000a",
+            "on-surface": "#1c1b1a",
+            "tertiary-container": "#6b4600",
+            "surface-bright": "#fdf8f6",
+            "on-error": "#ffffff",
+            "outline-variant": "#dec0b7",
+            "surface-container-highest": "#e6e2df",
+            "on-primary": "#ffffff",
+            "secondary-fixed-dim": "#adc8f5",
+            "background": "#fdf8f6",
+            "on-secondary": "#ffffff",
+            "inverse-primary": "#ffb59c",
+            "surface-container-lowest": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "gutter": "1.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2.5rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Poppins", "Noto Sans Devanagari", "sans-serif"],
+            "headline-sm": ["Poppins", "Noto Sans Devanagari", "sans-serif"],
+            "label-lg": ["Poppins", "Noto Sans Devanagari", "sans-serif"],
+            "body-sm": ["Poppins", "Noto Sans Devanagari", "sans-serif"],
+            "title-md": ["Poppins", "Noto Sans Devanagari", "sans-serif"],
+            "label-sm": ["Poppins", "Noto Sans Devanagari", "sans-serif"],
+            "headline-lg": ["Poppins", "Noto Sans Devanagari", "sans-serif"],
+            "headline-lg-mobile": ["Poppins", "Noto Sans Devanagari", "sans-serif"],
+            "wordmark": ["Cinzel", "serif"],
+            "body-md": ["Poppins", "Noto Sans Devanagari", "sans-serif"],
+            "title-lg": ["Poppins", "Noto Sans Devanagari", "sans-serif"],
+            "headline-md": ["Poppins", "Noto Sans Devanagari", "sans-serif"],
+            "label-md": ["Poppins", "Noto Sans Devanagari", "sans-serif"]
+          },
+          "fontSize": {
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-sm": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "body-sm": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "title-md": ["18px", { "lineHeight": "26px", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "wordmark": ["28px", { "lineHeight": "36px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "500" }],
+            "headline-md": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary-fixed selection:text-primary overflow-x-hidden">
+<div class="w-full max-w-[360px] mx-auto min-h-screen flex flex-col bg-surface">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-30 bg-surface-container-low/95 backdrop-blur-sm">
+<div class="flex justify-between items-center w-full px-space-md min-h-[56px]">
+<div class="flex items-center gap-space-sm">
+<button aria-label="मेनू खोलें" class="flex items-center justify-center min-h-[44px] min-w-[44px] -ml-2 rounded-xl text-on-surface hover:bg-surface-container active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[24px]">menu</span>
+</button>
+<a class="font-wordmark text-wordmark text-primary tracking-wider font-bold" href="#">Vyotish</a>
+</div>
+<button class="flex items-center justify-center min-h-[44px] min-w-[44px] px-3 rounded-xl font-label-lg text-label-lg text-primary border border-outline-variant bg-surface hover:bg-surface-container active:scale-95 transition-all duration-150" type="button">
+          हिं / EN
+        </button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-space-md pt-space-lg pb-space-xl flex flex-col gap-space-lg">
+<!-- Page Title & Instruction -->
+<section class="flex flex-col gap-space-xs">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-semibold">
+          वास्तु क्षेत्र मार्गदर्शिका
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          संपत्ति का प्रकार चुनें और क्षेत्र खोजें।
+        </p>
+</section>
+<!-- Property Type Tabs -->
+<section aria-label="संपत्ति का प्रकार">
+<div class="grid grid-cols-3 gap-1.5 p-1 bg-surface-container-low border border-outline-variant rounded-xl">
+<button class="property-tab min-h-[44px] px-2 rounded-lg font-label-md text-label-md font-semibold bg-primary-container text-on-primary transition-all duration-150 active:scale-95" data-tab="residential" type="button">
+            आवासीय
+          </button>
+<button class="property-tab min-h-[44px] px-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container transition-all duration-150 active:scale-95" data-tab="industrial" type="button">
+            औद्योगिक
+          </button>
+<button class="property-tab min-h-[44px] px-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container transition-all duration-150 active:scale-95 leading-tight" data-tab="commercial" type="button">
+            कार्यालय एवं दुकान
+          </button>
+</div>
+</section>
+<!-- Search Input -->
+<section aria-label="क्षेत्र खोजें">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-[24px] text-on-surface-variant pointer-events-none">search</span>
+<input class="w-full min-h-[44px] pl-11 pr-4 py-2 bg-surface border border-outline-variant rounded-xl font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="area-search" placeholder="क्षेत्र का नाम खोजें" type="search"/>
+</div>
+</section>
+<!-- Compact Quick-Jump Area List -->
+<section aria-label="आवासीय क्षेत्र सूची" class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface-variant font-semibold">
+            आवासीय — 16 क्षेत्र
+          </span>
+</div>
+<div class="flex flex-wrap gap-2" id="area-chips">
+<button class="area-chip min-h-[44px] px-3.5 py-2 rounded-lg border border-primary-container bg-primary-fixed text-primary-container font-label-lg text-label-lg font-semibold transition-all duration-150 active:scale-95" type="button">
+            रसोई
+          </button>
+<button class="area-chip min-h-[44px] px-3.5 py-2 rounded-lg border border-outline-variant bg-surface text-on-surface font-label-lg text-label-lg hover:bg-surface-container-low transition-all duration-150 active:scale-95" type="button">
+            बैठक
+          </button>
+<button class="area-chip min-h-[44px] px-3.5 py-2 rounded-lg border border-outline-variant bg-surface text-on-surface font-label-lg text-label-lg hover:bg-surface-container-low transition-all duration-150 active:scale-95" type="button">
+            शयनकक्ष
+          </button>
+<button class="area-chip min-h-[44px] px-3.5 py-2 rounded-lg border border-outline-variant bg-surface text-on-surface font-label-lg text-label-lg hover:bg-surface-container-low transition-all duration-150 active:scale-95" type="button">
+            पूजा कक्ष
+          </button>
+<button class="area-chip min-h-[44px] px-3.5 py-2 rounded-lg border border-outline-variant bg-surface text-on-surface font-label-lg text-label-lg hover:bg-surface-container-low transition-all duration-150 active:scale-95" type="button">
+            भोजन कक्ष
+          </button>
+<button class="area-chip min-h-[44px] px-3.5 py-2 rounded-lg border border-outline-variant bg-surface text-on-surface font-label-lg text-label-lg hover:bg-surface-container-low transition-all duration-150 active:scale-95" type="button">
+            स्नानघर
+          </button>
+<button class="area-chip min-h-[44px] px-3.5 py-2 rounded-lg border border-outline-variant bg-surface text-on-surface font-label-lg text-label-lg hover:bg-surface-container-low transition-all duration-150 active:scale-95" type="button">
+            अध्ययन कक्ष
+          </button>
+<button class="area-chip min-h-[44px] px-3.5 py-2 rounded-lg border border-outline-variant bg-surface text-on-surface font-label-lg text-label-lg hover:bg-surface-container-low transition-all duration-150 active:scale-95" type="button">
+            बालकनी
+          </button>
+</div>
+</section>
+<!-- Selected Area Detail Card (रसोई) -->
+<article class="bg-surface border border-outline-variant rounded-full p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between border-b border-outline-variant pb-3">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">
+            रसोई
+          </h2>
+<span class="font-label-sm text-label-sm text-primary-container bg-primary-fixed px-2.5 py-1 rounded-lg border border-outline-variant">
+            दक्षिण-पूर्व
+          </span>
+</div>
+<!-- Illustrative SVG Line Drawing -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-3 flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">
+              उदाहरण चित्रण (Illustrative)
+            </span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">
+              उत्तर / दक्षिण-पूर्व
+            </span>
+</div>
+<svg aria-label="रसोई और दिशा सूचक उदाहरण चित्रण" class="w-full h-auto" fill="none" role="img" viewbox="0 0 280 150" xmlns="http://www.w3.org/2000/svg">
+<!-- Kitchen Room Outline -->
+<rect height="118" rx="4" stroke="#1e3a5f" stroke-width="1.75" width="184" x="16" y="16"></rect>
+<!-- Counter L-Shape -->
+<path d="M16 54 H150 V16" stroke="#1e3a5f" stroke-width="1.5"></path>
+<!-- Window -->
+<line stroke="#8b2e05" stroke-width="3" x1="16" x2="16" y1="76" y2="112"></line>
+<text fill="#8b2e05" font-size="11" font-weight="600" x="24" y="98">खिड़की</text>
+<!-- Stove (चूल्हा) -->
+<rect height="24" rx="2" stroke="#8b2e05" stroke-width="1.75" width="34" x="108" y="22"></rect>
+<circle cx="118" cy="34" r="4" stroke="#8b2e05" stroke-width="1.5"></circle>
+<circle cx="132" cy="34" r="4" stroke="#8b2e05" stroke-width="1.5"></circle>
+<text fill="#8b2e05" font-size="11" font-weight="600" x="109" y="66">चूल्हा</text>
+<!-- Sink (सिंक) -->
+<rect height="22" rx="2" stroke="#1e3a5f" stroke-width="1.5" width="34" x="34" y="22"></rect>
+<circle cx="51" cy="33" r="2.5" stroke="#1e3a5f" stroke-width="1.5"></circle>
+<text fill="#1e3a5f" font-size="11" font-weight="600" x="38" y="66">सिंक</text>
+<!-- Compass -->
+<circle cx="238" cy="75" r="26" stroke="#1e3a5f" stroke-width="1.5"></circle>
+<line stroke="#1e3a5f" stroke-dasharray="2 2" stroke-width="1.25" x1="238" x2="238" y1="45" y2="105"></line>
+<line stroke="#1e3a5f" stroke-dasharray="2 2" stroke-width="1.25" x1="208" x2="268" y1="75" y2="75"></line>
+<!-- North Arrow -->
+<path d="M238 49 L234 59 H242 Z" fill="#1e3a5f"></path>
+<text fill="#1e3a5f" font-size="10" font-weight="600" x="230" y="42">उत्तर</text>
+<!-- South-East Marker -->
+<line stroke="#8b2e05" stroke-width="2" x1="238" x2="256" y1="75" y2="93"></line>
+<circle cx="256" cy="93" fill="#8b2e05" r="3"></circle>
+<text fill="#8b2e05" font-size="10" font-weight="600" x="216" y="118">दक्षिण-पूर्व</text>
+</svg>
+</div>
+<!-- Structured Practical Sections -->
+<div class="flex flex-col divide-y divide-outline-variant">
+<div class="py-3 first:pt-0">
+<h3 class="font-label-lg text-label-lg text-primary font-semibold mb-1">एक नज़र में</h3>
+<p class="font-body-sm text-body-sm text-on-surface">
+              पारंपरिक रूप से रसोई के लिए दक्षिण-पूर्व को प्राथमिकता दी जाती है।
+            </p>
+</div>
+<div class="py-3">
+<h3 class="font-label-lg text-label-lg text-primary font-semibold mb-1">क्यों</h3>
+<p class="font-body-sm text-body-sm text-on-surface">
+              अग्नि और भोजन पकाने का पारंपरिक संबंध।
+            </p>
+</div>
+<div class="py-3">
+<h3 class="font-label-lg text-label-lg text-primary font-semibold mb-1">योजना में क्या दर्ज करें</h3>
+<p class="font-body-sm text-body-sm text-on-surface">
+              चूल्हा, सिंक, खिड़की और काम करने की जगह।
+            </p>
+</div>
+<div class="py-3">
+<h3 class="font-label-lg text-label-lg text-primary font-semibold mb-1">यदि विन्यास बदलना संभव न हो</h3>
+<p class="font-body-sm text-body-sm text-on-surface">
+              हल्के चलायमान बर्तन व्यवस्थित रखें।
+            </p>
+</div>
+<div class="py-3 last:pb-0">
+<h3 class="font-label-lg text-label-lg text-primary font-semibold mb-1">आम भूल</h3>
+<p class="font-body-sm text-body-sm text-on-surface">
+              चूल्हे के मुख और कमरे के स्थान को एक मानना।
+            </p>
+</div>
+</div>
+<!-- FAQ Section -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-3.5">
+<p class="font-label-lg text-label-lg text-on-surface font-semibold mb-1">
+            क्या रसोई बदलनी पड़ेगी?
+          </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            मौजूदा रसोई का उपयोग जारी रख सकते हैं।
+          </p>
+</div>
+</article>
+<!-- Next Card (बैठक) -->
+<article class="bg-surface border border-outline-variant rounded-full p-space-lg flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<h2 class="font-title-lg text-title-lg text-on-surface font-semibold">
+            बैठक
+          </h2>
+<span class="material-symbols-outlined text-[24px] text-on-surface-variant">arrow_forward</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          बैठने की व्यवस्था, प्राकृतिक प्रकाश और आवागमन के लिए खुला स्थान दर्ज करें।
+        </p>
+</article>
+<!-- Primary Action Button -->
+<button class="w-full min-h-[48px] px-4 py-3 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg font-semibold flex items-center justify-center gap-2 hover:bg-primary active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[24px]">checklist</span>
+<span>क्षेत्र जाँच सूची खोलें</span>
+</button>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low border-t border-outline-variant w-full px-space-md py-space-lg flex flex-col items-start gap-space-md">
+<span class="font-wordmark text-wordmark text-primary font-bold">Vyotish</span>
+<nav aria-label="फ़ुटर लिंक" class="flex flex-wrap gap-x-4 gap-y-2">
+<a class="min-h-[44px] inline-flex items-center font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">वास्तु नियम</a>
+<a class="min-h-[44px] inline-flex items-center font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">अक्सर पूछे जाने वाले प्रश्न</a>
+<a class="min-h-[44px] inline-flex items-center font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">गोपनीयता नीति</a>
+</nav>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        © 2025 Vyotish. सर्वाधिकार सुरक्षित।
+      </p>
+</footer>
+</div>
+<script>
+    // Property Type Tabs interaction
+    document.querySelectorAll('.property-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.property-tab').forEach(t => {
+          t.classList.remove('bg-primary-container', 'text-on-primary', 'font-semibold');
+          t.classList.add('text-on-surface-variant', 'hover:bg-surface-container');
+        });
+        tab.classList.add('bg-primary-container', 'text-on-primary', 'font-semibold');
+        tab.classList.remove('text-on-surface-variant', 'hover:bg-surface-container');
+      });
+    });
+
+    // Area Chips interaction
+    document.querySelectorAll('.area-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.area-chip').forEach(c => {
+          c.classList.remove('border-primary-container', 'bg-primary-fixed', 'text-primary-container', 'font-semibold');
+          c.classList.add('border-outline-variant', 'bg-surface', 'text-on-surface');
+        });
+        chip.classList.add('border-primary-container', 'bg-primary-fixed', 'text-primary-container', 'font-semibold');
+        chip.classList.remove('border-outline-variant', 'bg-surface', 'text-on-surface');
+      });
+    });
+  </script>
+</body></html>
