@@ -58,3 +58,13 @@ Frontend instructions: frontend/AGENTS.md and frontend/.agents/skills/modern-web
 
 Backend c33eafb (migration and copy), 46f92e3 (public API and admin validation). Frontend a8c608a (public guide and reports), b6611e1 (admin). All commits local, not pushed. Step 5 and any production release require the current brief's approval.
 
+## Step 5 — Production release and QA (21 December 2026)
+
+The owner approved production migration and deployment. The original backup checksum was reverified before applying the migration. Supabase MCP recorded `vastu_area_guide_content_reference` at ledger version `20261221071419` (repository migration `20261221024517`). The migration succeeded, and production contains active release `area-guide-4`, 22 bilingual page records, 40 space types, and 46 property-area associations with unique localized observations (16 residential, 18 industrial, 12 office). The two verified directional rules remain active.
+
+- Backend production main: `ab788e92f9d53dfaf23b537fd6115071aa8ded1e`. Cloudflare Worker deployment `9f506ecd-fbef-4038-9d4e-831981c6b09a`, version `8107475c-d52c-4a78-98c1-d4d3750c90ac` at 100% traffic.
+- Frontend production main: `dc657c90ab8ae4f47d0b4f510d67a8aa70ea7496`. Cloudflare Pages production deployment `953acd38-7804-4936-8582-c9b8dc12cfc2` succeeded and is canonical.
+- Production public API passed all 92 localized evaluations, including the two direction preferences and public-only metadata.
+- Production browser area guide passed all eight EN/HI viewport combinations (360, 768, 1024, 1440px); checklist and actual-plan regression passed EN/HI at 360 and 1440px. The enquiry and consented upload workflow used isolated browser API fixtures, with no real enquiry or uploaded plan created.
+- Production HTML link audit visited 14 Vastu routes per language and found no external links in the Vastu content. The production admin area API returned 401 without authentication; Cloudflare Access correctly redirected the private admin page to sign-in. Authenticated production editor mutation could not be exercised through that access gate. Local synthetic browser and Hono authorization/validation tests passed previously.
+
