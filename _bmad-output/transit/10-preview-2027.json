@@ -1,0 +1,4342 @@
+{
+  "schema_version": "1.0",
+  "phase": "Phase 3 — Paige (original EN/HI content) — generated annual preview",
+  "year": 2027,
+  "generated_at": "2026-12-25",
+  "status": "approved_preview",
+  "review_status": "owner_approved_phase_3",
+  "public_release": false,
+  "preview_only": true,
+  "sample_context": {
+    "moon_sign": {
+      "key": "aries",
+      "en": "Aries",
+      "hi": "मेष"
+    },
+    "house_quality_method": "static_house_table_for_sample_moon_sign",
+    "quality_note": {
+      "en": "Preview tone labels use the classical favourable-house table for the sample Moon sign Aries. Live pages calculate the house and tone for each reader’s own Moon sign; Vedha moderation is evaluated by the shared engine at build time.",
+      "hi": "पूर्वावलोकन के स्वर-लेबल नमूना चंद्र राशि मेष के लिए शास्त्रीय अनुकूल-भाव सारणी से लिए गए हैं। वास्तविक पृष्ठ हर पाठक की अपनी चंद्र राशि से भाव और स्वर की गणना करते हैं; वेध का संतुलन बिल्ड समय पर साझा इंजन से जाँचा जाता है।"
+    }
+  },
+  "fact_counts": {
+    "public_sign_ingresses": {
+      "total": 55,
+      "by_planet": {
+        "Venus": 15,
+        "Mercury": 16,
+        "Sun": 12,
+        "Jupiter": 3,
+        "Mars": 7,
+        "Saturn": 2
+      }
+    },
+    "nakshatra_ingresses": {
+      "total": 10,
+      "by_planet": {
+        "Jupiter": 4,
+        "Saturn": 3,
+        "Rahu": 2,
+        "Ketu": 1
+      }
+    },
+    "stations": {
+      "total": 11,
+      "by_planet": {
+        "Mars": 2,
+        "Mercury": 6,
+        "Jupiter": 1,
+        "Saturn": 2
+      }
+    },
+    "combustion_windows": {
+      "total": 10,
+      "by_planet": {
+        "Mercury": 7,
+        "Saturn": 1,
+        "Venus": 1,
+        "Jupiter": 1
+      }
+    },
+    "eclipses": {
+      "total": 5,
+      "visible_from_india": 3,
+      "not_visible_from_india": 2,
+      "partial_only_solar": 1,
+      "by_scope": {
+        "not_visible_from_india": 2,
+        "visible_from_india": 2,
+        "partial_from_india": 1
+      },
+      "by_global_type": {
+        "solar_annular": 1,
+        "lunar_penumbral": 3,
+        "solar_total": 1
+      }
+    }
+  },
+  "gates": {},
+  "template_coverage": {
+    "year_month": 12,
+    "moon_sign_month": 12,
+    "moon_sign_key_date": 12,
+    "eclipse_local": 5,
+    "year_hero": 1,
+    "year_highlight": 5,
+    "faq_answer_year": 1,
+    "print_summary": 1,
+    "planet_hero": 8,
+    "planet_meaning": 8,
+    "planet_special": 11,
+    "moon_sign_hero": 1,
+    "moon_sign_life_area": 8,
+    "sade_sati_status": 8
+  },
+  "sections": {
+    "year_overview": {
+      "hero_copy": {
+        "en": "2027 is a year of deliberate turns. Jupiter moves through Cancer, Leo and Virgo, opening a season for care, visibility and practical craft, while Saturn enters Aries before stepping back into Pisces. Rahu and Ketu hold their Capricorn–Cancer axis, keeping the conversation between public ambition and private belonging alive. Mars retraces part of Leo and Cancer, Mercury loops three times and five eclipses mark the sky, though only some are visible from India. Use this overview to see how the year's movements fit together, then open your Moon sign, a planet page or the eclipse guide for exact IST dates and calm, practical meaning.",
+        "hi": "2027 सोचे-समझे मोड़ों का वर्ष है। गुरु कर्क, सिंह और कन्या से गुज़रते हुए देखभाल, दृश्यता और व्यावहारिक कौशल का मौसम खोलता है, जबकि शनि मेष में प्रवेश करके फिर मीन में लौटता है। राहु और केतु अपनी मकर–कर्क धुरी पर बने रहते हैं और सार्वजनिक महत्वाकांक्षा तथा निजी अपनेपन के बीच संवाद जीवित रखते हैं। मंगल सिंह और कर्क के भाग पर लौटता है, बुध तीन बार पीछे मुड़ता है और आकाश को पाँच ग्रहण चिह्नित करते हैं, हालाँकि उनमें से केवल कुछ भारत से दिखते हैं। इस अवलोकन से वर्ष की गतियों का जुड़ा चित्र देखिए, फिर सटीक तिथियाँ और समय भारतीय मानक समय (IST) में देखने तथा शांत, व्यावहारिक अर्थ पाने के लिए अपनी चंद्र राशि, किसी ग्रह पृष्ठ या ग्रहण मार्गदर्शिका को खोलिए।"
+      },
+      "hero_frame": {
+        "template_key": "lib.template.year_hero",
+        "en": "The 2027 Gochar edition follows the planets from 1 January to 31 December 2027, with every date and time shown in IST. It uses the same sidereal calculation settings as our Kundli and Current Transit Chart, and reads each transit from your Moon sign rather than offering one reading for everyone.",
+        "hi": "ग्रह गोचर 2027 संस्करण 1 जनवरी से 31 दिसंबर 2027 तक ग्रहों की गति देखता है और हर तिथि तथा समय भारतीय मानक समय (IST) में दिखाता है। यह हमारी कुंडली और वर्तमान गोचर चार्ट जैसी ही निरयण गणना व्यवस्था का उपयोग करता है और हर गोचर को आपकी चंद्र राशि से पढ़ता है, सबके लिए एक ही पाठ नहीं गढ़ता।"
+      },
+      "highlights": [
+        {
+          "planet": {
+            "en": "Jupiter",
+            "hi": "गुरु"
+          },
+          "from_sign": {
+            "en": "Leo",
+            "hi": "सिंह"
+          },
+          "to_sign": {
+            "en": "Cancer",
+            "hi": "कर्क"
+          },
+          "date_ist": {
+            "en": "25 January 2027",
+            "hi": "25 जनवरी 2027"
+          },
+          "time_ist": "01:28",
+          "house_from_sample_moon": 4,
+          "house_label": {
+            "en": "4th",
+            "hi": "चतुर्थ"
+          },
+          "quality": {
+            "key": "challenging",
+            "label": {
+              "en": "Challenging",
+              "hi": "चुनौतीपूर्ण"
+            }
+          },
+          "rendered": {
+            "template_key": "lib.template.year_highlight",
+            "en": "On 25 January 2027 at 01:28 IST, Jupiter enters Cancer. Read from your Moon sign, this places Jupiter in the 4th house with the tone label Challenging; its themes unfold through the surrounding dates rather than on one day.",
+            "hi": "25 जनवरी 2027 को 01:28 IST पर गुरु कर्क में प्रवेश करता है। आपकी चंद्र राशि से यह गुरु को चतुर्थ भाव में रखता है; स्वर-लेबल चुनौतीपूर्ण है और इसके विषय आसपास की तिथियों में खुलते हैं, किसी एक दिन में नहीं।"
+          }
+        },
+        {
+          "planet": {
+            "en": "Saturn",
+            "hi": "शनि"
+          },
+          "from_sign": {
+            "en": "Pisces",
+            "hi": "मीन"
+          },
+          "to_sign": {
+            "en": "Aries",
+            "hi": "मेष"
+          },
+          "date_ist": {
+            "en": "3 June 2027",
+            "hi": "3 जून 2027"
+          },
+          "time_ist": "06:02",
+          "house_from_sample_moon": 1,
+          "house_label": {
+            "en": "1st",
+            "hi": "प्रथम"
+          },
+          "quality": {
+            "key": "challenging",
+            "label": {
+              "en": "Challenging",
+              "hi": "चुनौतीपूर्ण"
+            }
+          },
+          "rendered": {
+            "template_key": "lib.template.year_highlight",
+            "en": "On 3 June 2027 at 06:02 IST, Saturn enters Aries. Read from your Moon sign, this places Saturn in the 1st house with the tone label Challenging; its themes unfold through the surrounding dates rather than on one day.",
+            "hi": "3 जून 2027 को 06:02 IST पर शनि मेष में प्रवेश करता है। आपकी चंद्र राशि से यह शनि को प्रथम भाव में रखता है; स्वर-लेबल चुनौतीपूर्ण है और इसके विषय आसपास की तिथियों में खुलते हैं, किसी एक दिन में नहीं।"
+          }
+        },
+        {
+          "planet": {
+            "en": "Jupiter",
+            "hi": "गुरु"
+          },
+          "from_sign": {
+            "en": "Cancer",
+            "hi": "कर्क"
+          },
+          "to_sign": {
+            "en": "Leo",
+            "hi": "सिंह"
+          },
+          "date_ist": {
+            "en": "26 June 2027",
+            "hi": "26 जून 2027"
+          },
+          "time_ist": "05:15",
+          "house_from_sample_moon": 5,
+          "house_label": {
+            "en": "5th",
+            "hi": "पंचम"
+          },
+          "quality": {
+            "key": "supportive",
+            "label": {
+              "en": "Supportive",
+              "hi": "सहायक"
+            }
+          },
+          "rendered": {
+            "template_key": "lib.template.year_highlight",
+            "en": "On 26 June 2027 at 05:15 IST, Jupiter enters Leo. Read from your Moon sign, this places Jupiter in the 5th house with the tone label Supportive; its themes unfold through the surrounding dates rather than on one day.",
+            "hi": "26 जून 2027 को 05:15 IST पर गुरु सिंह में प्रवेश करता है। आपकी चंद्र राशि से यह गुरु को पंचम भाव में रखता है; स्वर-लेबल सहायक है और इसके विषय आसपास की तिथियों में खुलते हैं, किसी एक दिन में नहीं।"
+          }
+        },
+        {
+          "planet": {
+            "en": "Saturn",
+            "hi": "शनि"
+          },
+          "from_sign": {
+            "en": "Aries",
+            "hi": "मेष"
+          },
+          "to_sign": {
+            "en": "Pisces",
+            "hi": "मीन"
+          },
+          "date_ist": {
+            "en": "20 October 2027",
+            "hi": "20 अक्टूबर 2027"
+          },
+          "time_ist": "06:19",
+          "house_from_sample_moon": 12,
+          "house_label": {
+            "en": "12th",
+            "hi": "द्वादश"
+          },
+          "quality": {
+            "key": "challenging",
+            "label": {
+              "en": "Challenging",
+              "hi": "चुनौतीपूर्ण"
+            }
+          },
+          "rendered": {
+            "template_key": "lib.template.year_highlight",
+            "en": "On 20 October 2027 at 06:19 IST, Saturn enters Pisces. Read from your Moon sign, this places Saturn in the 12th house with the tone label Challenging; its themes unfold through the surrounding dates rather than on one day.",
+            "hi": "20 अक्टूबर 2027 को 06:19 IST पर शनि मीन में प्रवेश करता है। आपकी चंद्र राशि से यह शनि को द्वादश भाव में रखता है; स्वर-लेबल चुनौतीपूर्ण है और इसके विषय आसपास की तिथियों में खुलते हैं, किसी एक दिन में नहीं।"
+          }
+        },
+        {
+          "planet": {
+            "en": "Jupiter",
+            "hi": "गुरु"
+          },
+          "from_sign": {
+            "en": "Leo",
+            "hi": "सिंह"
+          },
+          "to_sign": {
+            "en": "Virgo",
+            "hi": "कन्या"
+          },
+          "date_ist": {
+            "en": "26 November 2027",
+            "hi": "26 नवंबर 2027"
+          },
+          "time_ist": "18:36",
+          "house_from_sample_moon": 6,
+          "house_label": {
+            "en": "6th",
+            "hi": "षष्ठ"
+          },
+          "quality": {
+            "key": "challenging",
+            "label": {
+              "en": "Challenging",
+              "hi": "चुनौतीपूर्ण"
+            }
+          },
+          "rendered": {
+            "template_key": "lib.template.year_highlight",
+            "en": "On 26 November 2027 at 18:36 IST, Jupiter enters Virgo. Read from your Moon sign, this places Jupiter in the 6th house with the tone label Challenging; its themes unfold through the surrounding dates rather than on one day.",
+            "hi": "26 नवंबर 2027 को 18:36 IST पर गुरु कन्या में प्रवेश करता है। आपकी चंद्र राशि से यह गुरु को षष्ठ भाव में रखता है; स्वर-लेबल चुनौतीपूर्ण है और इसके विषय आसपास की तिथियों में खुलते हैं, किसी एक दिन में नहीं।"
+          }
+        }
+      ],
+      "months": [
+        {
+          "month": "01",
+          "month_name": {
+            "en": "January",
+            "hi": "जनवरी"
+          },
+          "featured_ingress": {
+            "planet": {
+              "en": "Venus",
+              "hi": "शुक्र"
+            },
+            "from_sign": {
+              "en": "Libra",
+              "hi": "तुला"
+            },
+            "to_sign": {
+              "en": "Scorpio",
+              "hi": "वृश्चिक"
+            },
+            "date_ist": {
+              "en": "1 January 2027",
+              "hi": "1 जनवरी 2027"
+            },
+            "time_ist": "23:23",
+            "house_from_sample_moon": 8,
+            "house_label": {
+              "en": "8th",
+              "hi": "अष्टम"
+            },
+            "quality": {
+              "key": "supportive",
+              "label": {
+                "en": "Supportive",
+                "hi": "सहायक"
+              }
+            }
+          },
+          "year_month": {
+            "template_key": "lib.template.year_month",
+            "en": "Month focus for 2027: Venus enters Scorpio on 1 January 2027 at 23:23 IST. From your Moon sign, the tone label for this house theme is Supportive; the dated entries below show the full month.",
+            "hi": "वर्ष 2027 में इस महीने की प्रमुख बात: शुक्र 1 जनवरी 2027 को 23:23 IST पर वृश्चिक में प्रवेश करता है। आपकी चंद्र राशि से इस भाव-विषय का स्वर-लेबल सहायक है; नीचे दी गई तिथियाँ पूरे महीने का चित्र देती हैं।"
+          },
+          "moon_sign_month": {
+            "template_key": "lib.template.moon_sign_month",
+            "en": "Around 1 January 2027, Venus enters Scorpio at 23:23 IST, activating the 8th house from your Moon; the tone label is Supportive. Keep the exact time in view and let the slower transits set the month's background rhythm.",
+            "hi": "1 जनवरी 2027 को 23:23 IST पर शुक्र वृश्चिक में प्रवेश करता है और आपकी चंद्र राशि से अष्टम भाव को सक्रिय करता है; स्वर-लेबल सहायक है। सटीक समय ध्यान में रखिए और महीने की पृष्ठभूमि की लय धीमे गोचरों को तय करने दीजिए।"
+          },
+          "moon_sign_key_date": {
+            "template_key": "lib.template.moon_sign_key_date",
+            "en": "1 January 2027 · 23:23 IST · Venus enters Scorpio · 8th house from your Moon · tone: Supportive",
+            "hi": "1 जनवरी 2027 · 23:23 IST · शुक्र का वृश्चिक में प्रवेश · आपकी चंद्र राशि से अष्टम भाव · स्वर: सहायक"
+          }
+        },
+        {
+          "month": "02",
+          "month_name": {
+            "en": "February",
+            "hi": "फरवरी"
+          },
+          "featured_ingress": {
+            "planet": {
+              "en": "Sun",
+              "hi": "सूर्य"
+            },
+            "from_sign": {
+              "en": "Capricorn",
+              "hi": "मकर"
+            },
+            "to_sign": {
+              "en": "Aquarius",
+              "hi": "कुम्भ"
+            },
+            "date_ist": {
+              "en": "13 February 2027",
+              "hi": "13 फरवरी 2027"
+            },
+            "time_ist": "10:09",
+            "house_from_sample_moon": 11,
+            "house_label": {
+              "en": "11th",
+              "hi": "एकादश"
+            },
+            "quality": {
+              "key": "supportive",
+              "label": {
+                "en": "Supportive",
+                "hi": "सहायक"
+              }
+            }
+          },
+          "year_month": {
+            "template_key": "lib.template.year_month",
+            "en": "Month focus for 2027: Sun enters Aquarius on 13 February 2027 at 10:09 IST. From your Moon sign, the tone label for this house theme is Supportive; the dated entries below show the full month.",
+            "hi": "वर्ष 2027 में इस महीने की प्रमुख बात: सूर्य 13 फरवरी 2027 को 10:09 IST पर कुम्भ में प्रवेश करता है। आपकी चंद्र राशि से इस भाव-विषय का स्वर-लेबल सहायक है; नीचे दी गई तिथियाँ पूरे महीने का चित्र देती हैं।"
+          },
+          "moon_sign_month": {
+            "template_key": "lib.template.moon_sign_month",
+            "en": "Around 13 February 2027, Sun enters Aquarius at 10:09 IST, activating the 11th house from your Moon; the tone label is Supportive. Keep the exact time in view and let the slower transits set the month's background rhythm.",
+            "hi": "13 फरवरी 2027 को 10:09 IST पर सूर्य कुम्भ में प्रवेश करता है और आपकी चंद्र राशि से एकादश भाव को सक्रिय करता है; स्वर-लेबल सहायक है। सटीक समय ध्यान में रखिए और महीने की पृष्ठभूमि की लय धीमे गोचरों को तय करने दीजिए।"
+          },
+          "moon_sign_key_date": {
+            "template_key": "lib.template.moon_sign_key_date",
+            "en": "13 February 2027 · 10:09 IST · Sun enters Aquarius · 11th house from your Moon · tone: Supportive",
+            "hi": "13 फरवरी 2027 · 10:09 IST · सूर्य का कुम्भ में प्रवेश · आपकी चंद्र राशि से एकादश भाव · स्वर: सहायक"
+          }
+        },
+        {
+          "month": "03",
+          "month_name": {
+            "en": "March",
+            "hi": "मार्च"
+          },
+          "featured_ingress": {
+            "planet": {
+              "en": "Mars",
+              "hi": "मंगल"
+            },
+            "from_sign": {
+              "en": "Leo",
+              "hi": "सिंह"
+            },
+            "to_sign": {
+              "en": "Cancer",
+              "hi": "कर्क"
+            },
+            "date_ist": {
+              "en": "10 March 2027",
+              "hi": "10 मार्च 2027"
+            },
+            "time_ist": "00:14",
+            "house_from_sample_moon": 4,
+            "house_label": {
+              "en": "4th",
+              "hi": "चतुर्थ"
+            },
+            "quality": {
+              "key": "challenging",
+              "label": {
+                "en": "Challenging",
+                "hi": "चुनौतीपूर्ण"
+              }
+            }
+          },
+          "year_month": {
+            "template_key": "lib.template.year_month",
+            "en": "Month focus for 2027: Mars enters Cancer on 10 March 2027 at 00:14 IST. From your Moon sign, the tone label for this house theme is Challenging; the dated entries below show the full month.",
+            "hi": "वर्ष 2027 में इस महीने की प्रमुख बात: मंगल 10 मार्च 2027 को 00:14 IST पर कर्क में प्रवेश करता है। आपकी चंद्र राशि से इस भाव-विषय का स्वर-लेबल चुनौतीपूर्ण है; नीचे दी गई तिथियाँ पूरे महीने का चित्र देती हैं।"
+          },
+          "moon_sign_month": {
+            "template_key": "lib.template.moon_sign_month",
+            "en": "Around 10 March 2027, Mars enters Cancer at 00:14 IST, activating the 4th house from your Moon; the tone label is Challenging. Keep the exact time in view and let the slower transits set the month's background rhythm.",
+            "hi": "10 मार्च 2027 को 00:14 IST पर मंगल कर्क में प्रवेश करता है और आपकी चंद्र राशि से चतुर्थ भाव को सक्रिय करता है; स्वर-लेबल चुनौतीपूर्ण है। सटीक समय ध्यान में रखिए और महीने की पृष्ठभूमि की लय धीमे गोचरों को तय करने दीजिए।"
+          },
+          "moon_sign_key_date": {
+            "template_key": "lib.template.moon_sign_key_date",
+            "en": "10 March 2027 · 00:14 IST · Mars enters Cancer · 4th house from your Moon · tone: Challenging",
+            "hi": "10 मार्च 2027 · 00:14 IST · मंगल का कर्क में प्रवेश · आपकी चंद्र राशि से चतुर्थ भाव · स्वर: चुनौतीपूर्ण"
+          }
+        },
+        {
+          "month": "04",
+          "month_name": {
+            "en": "April",
+            "hi": "अप्रैल"
+          },
+          "featured_ingress": {
+            "planet": {
+              "en": "Mercury",
+              "hi": "बुध"
+            },
+            "from_sign": {
+              "en": "Aquarius",
+              "hi": "कुम्भ"
+            },
+            "to_sign": {
+              "en": "Pisces",
+              "hi": "मीन"
+            },
+            "date_ist": {
+              "en": "5 April 2027",
+              "hi": "5 अप्रैल 2027"
+            },
+            "time_ist": "16:17",
+            "house_from_sample_moon": 12,
+            "house_label": {
+              "en": "12th",
+              "hi": "द्वादश"
+            },
+            "quality": {
+              "key": "challenging",
+              "label": {
+                "en": "Challenging",
+                "hi": "चुनौतीपूर्ण"
+              }
+            }
+          },
+          "year_month": {
+            "template_key": "lib.template.year_month",
+            "en": "Month focus for 2027: Mercury enters Pisces on 5 April 2027 at 16:17 IST. From your Moon sign, the tone label for this house theme is Challenging; the dated entries below show the full month.",
+            "hi": "वर्ष 2027 में इस महीने की प्रमुख बात: बुध 5 अप्रैल 2027 को 16:17 IST पर मीन में प्रवेश करता है। आपकी चंद्र राशि से इस भाव-विषय का स्वर-लेबल चुनौतीपूर्ण है; नीचे दी गई तिथियाँ पूरे महीने का चित्र देती हैं।"
+          },
+          "moon_sign_month": {
+            "template_key": "lib.template.moon_sign_month",
+            "en": "Around 5 April 2027, Mercury enters Pisces at 16:17 IST, activating the 12th house from your Moon; the tone label is Challenging. Keep the exact time in view and let the slower transits set the month's background rhythm.",
+            "hi": "5 अप्रैल 2027 को 16:17 IST पर बुध मीन में प्रवेश करता है और आपकी चंद्र राशि से द्वादश भाव को सक्रिय करता है; स्वर-लेबल चुनौतीपूर्ण है। सटीक समय ध्यान में रखिए और महीने की पृष्ठभूमि की लय धीमे गोचरों को तय करने दीजिए।"
+          },
+          "moon_sign_key_date": {
+            "template_key": "lib.template.moon_sign_key_date",
+            "en": "5 April 2027 · 16:17 IST · Mercury enters Pisces · 12th house from your Moon · tone: Challenging",
+            "hi": "5 अप्रैल 2027 · 16:17 IST · बुध का मीन में प्रवेश · आपकी चंद्र राशि से द्वादश भाव · स्वर: चुनौतीपूर्ण"
+          }
+        },
+        {
+          "month": "05",
+          "month_name": {
+            "en": "May",
+            "hi": "मई"
+          },
+          "featured_ingress": {
+            "planet": {
+              "en": "Mercury",
+              "hi": "बुध"
+            },
+            "from_sign": {
+              "en": "Aries",
+              "hi": "मेष"
+            },
+            "to_sign": {
+              "en": "Taurus",
+              "hi": "वृषभ"
+            },
+            "date_ist": {
+              "en": "6 May 2027",
+              "hi": "6 मई 2027"
+            },
+            "time_ist": "12:36",
+            "house_from_sample_moon": 2,
+            "house_label": {
+              "en": "2nd",
+              "hi": "द्वितीय"
+            },
+            "quality": {
+              "key": "supportive",
+              "label": {
+                "en": "Supportive",
+                "hi": "सहायक"
+              }
+            }
+          },
+          "year_month": {
+            "template_key": "lib.template.year_month",
+            "en": "Month focus for 2027: Mercury enters Taurus on 6 May 2027 at 12:36 IST. From your Moon sign, the tone label for this house theme is Supportive; the dated entries below show the full month.",
+            "hi": "वर्ष 2027 में इस महीने की प्रमुख बात: बुध 6 मई 2027 को 12:36 IST पर वृषभ में प्रवेश करता है। आपकी चंद्र राशि से इस भाव-विषय का स्वर-लेबल सहायक है; नीचे दी गई तिथियाँ पूरे महीने का चित्र देती हैं।"
+          },
+          "moon_sign_month": {
+            "template_key": "lib.template.moon_sign_month",
+            "en": "Around 6 May 2027, Mercury enters Taurus at 12:36 IST, activating the 2nd house from your Moon; the tone label is Supportive. Keep the exact time in view and let the slower transits set the month's background rhythm.",
+            "hi": "6 मई 2027 को 12:36 IST पर बुध वृषभ में प्रवेश करता है और आपकी चंद्र राशि से द्वितीय भाव को सक्रिय करता है; स्वर-लेबल सहायक है। सटीक समय ध्यान में रखिए और महीने की पृष्ठभूमि की लय धीमे गोचरों को तय करने दीजिए।"
+          },
+          "moon_sign_key_date": {
+            "template_key": "lib.template.moon_sign_key_date",
+            "en": "6 May 2027 · 12:36 IST · Mercury enters Taurus · 2nd house from your Moon · tone: Supportive",
+            "hi": "6 मई 2027 · 12:36 IST · बुध का वृषभ में प्रवेश · आपकी चंद्र राशि से द्वितीय भाव · स्वर: सहायक"
+          }
+        },
+        {
+          "month": "06",
+          "month_name": {
+            "en": "June",
+            "hi": "जून"
+          },
+          "featured_ingress": {
+            "planet": {
+              "en": "Saturn",
+              "hi": "शनि"
+            },
+            "from_sign": {
+              "en": "Pisces",
+              "hi": "मीन"
+            },
+            "to_sign": {
+              "en": "Aries",
+              "hi": "मेष"
+            },
+            "date_ist": {
+              "en": "3 June 2027",
+              "hi": "3 जून 2027"
+            },
+            "time_ist": "06:02",
+            "house_from_sample_moon": 1,
+            "house_label": {
+              "en": "1st",
+              "hi": "प्रथम"
+            },
+            "quality": {
+              "key": "challenging",
+              "label": {
+                "en": "Challenging",
+                "hi": "चुनौतीपूर्ण"
+              }
+            }
+          },
+          "year_month": {
+            "template_key": "lib.template.year_month",
+            "en": "Month focus for 2027: Saturn enters Aries on 3 June 2027 at 06:02 IST. From your Moon sign, the tone label for this house theme is Challenging; the dated entries below show the full month.",
+            "hi": "वर्ष 2027 में इस महीने की प्रमुख बात: शनि 3 जून 2027 को 06:02 IST पर मेष में प्रवेश करता है। आपकी चंद्र राशि से इस भाव-विषय का स्वर-लेबल चुनौतीपूर्ण है; नीचे दी गई तिथियाँ पूरे महीने का चित्र देती हैं।"
+          },
+          "moon_sign_month": {
+            "template_key": "lib.template.moon_sign_month",
+            "en": "Around 3 June 2027, Saturn enters Aries at 06:02 IST, activating the 1st house from your Moon; the tone label is Challenging. Keep the exact time in view and let the slower transits set the month's background rhythm.",
+            "hi": "3 जून 2027 को 06:02 IST पर शनि मेष में प्रवेश करता है और आपकी चंद्र राशि से प्रथम भाव को सक्रिय करता है; स्वर-लेबल चुनौतीपूर्ण है। सटीक समय ध्यान में रखिए और महीने की पृष्ठभूमि की लय धीमे गोचरों को तय करने दीजिए।"
+          },
+          "moon_sign_key_date": {
+            "template_key": "lib.template.moon_sign_key_date",
+            "en": "3 June 2027 · 06:02 IST · Saturn enters Aries · 1st house from your Moon · tone: Challenging",
+            "hi": "3 जून 2027 · 06:02 IST · शनि का मेष में प्रवेश · आपकी चंद्र राशि से प्रथम भाव · स्वर: चुनौतीपूर्ण"
+          }
+        },
+        {
+          "month": "07",
+          "month_name": {
+            "en": "July",
+            "hi": "जुलाई"
+          },
+          "featured_ingress": {
+            "planet": {
+              "en": "Mars",
+              "hi": "मंगल"
+            },
+            "from_sign": {
+              "en": "Leo",
+              "hi": "सिंह"
+            },
+            "to_sign": {
+              "en": "Virgo",
+              "hi": "कन्या"
+            },
+            "date_ist": {
+              "en": "5 July 2027",
+              "hi": "5 जुलाई 2027"
+            },
+            "time_ist": "04:34",
+            "house_from_sample_moon": 6,
+            "house_label": {
+              "en": "6th",
+              "hi": "षष्ठ"
+            },
+            "quality": {
+              "key": "supportive",
+              "label": {
+                "en": "Supportive",
+                "hi": "सहायक"
+              }
+            }
+          },
+          "year_month": {
+            "template_key": "lib.template.year_month",
+            "en": "Month focus for 2027: Mars enters Virgo on 5 July 2027 at 04:34 IST. From your Moon sign, the tone label for this house theme is Supportive; the dated entries below show the full month.",
+            "hi": "वर्ष 2027 में इस महीने की प्रमुख बात: मंगल 5 जुलाई 2027 को 04:34 IST पर कन्या में प्रवेश करता है। आपकी चंद्र राशि से इस भाव-विषय का स्वर-लेबल सहायक है; नीचे दी गई तिथियाँ पूरे महीने का चित्र देती हैं।"
+          },
+          "moon_sign_month": {
+            "template_key": "lib.template.moon_sign_month",
+            "en": "Around 5 July 2027, Mars enters Virgo at 04:34 IST, activating the 6th house from your Moon; the tone label is Supportive. Keep the exact time in view and let the slower transits set the month's background rhythm.",
+            "hi": "5 जुलाई 2027 को 04:34 IST पर मंगल कन्या में प्रवेश करता है और आपकी चंद्र राशि से षष्ठ भाव को सक्रिय करता है; स्वर-लेबल सहायक है। सटीक समय ध्यान में रखिए और महीने की पृष्ठभूमि की लय धीमे गोचरों को तय करने दीजिए।"
+          },
+          "moon_sign_key_date": {
+            "template_key": "lib.template.moon_sign_key_date",
+            "en": "5 July 2027 · 04:34 IST · Mars enters Virgo · 6th house from your Moon · tone: Supportive",
+            "hi": "5 जुलाई 2027 · 04:34 IST · मंगल का कन्या में प्रवेश · आपकी चंद्र राशि से षष्ठ भाव · स्वर: सहायक"
+          }
+        },
+        {
+          "month": "08",
+          "month_name": {
+            "en": "August",
+            "hi": "अगस्त"
+          },
+          "featured_ingress": {
+            "planet": {
+              "en": "Mercury",
+              "hi": "बुध"
+            },
+            "from_sign": {
+              "en": "Cancer",
+              "hi": "कर्क"
+            },
+            "to_sign": {
+              "en": "Leo",
+              "hi": "सिंह"
+            },
+            "date_ist": {
+              "en": "14 August 2027",
+              "hi": "14 अगस्त 2027"
+            },
+            "time_ist": "11:52",
+            "house_from_sample_moon": 5,
+            "house_label": {
+              "en": "5th",
+              "hi": "पंचम"
+            },
+            "quality": {
+              "key": "challenging",
+              "label": {
+                "en": "Challenging",
+                "hi": "चुनौतीपूर्ण"
+              }
+            }
+          },
+          "year_month": {
+            "template_key": "lib.template.year_month",
+            "en": "Month focus for 2027: Mercury enters Leo on 14 August 2027 at 11:52 IST. From your Moon sign, the tone label for this house theme is Challenging; the dated entries below show the full month.",
+            "hi": "वर्ष 2027 में इस महीने की प्रमुख बात: बुध 14 अगस्त 2027 को 11:52 IST पर सिंह में प्रवेश करता है। आपकी चंद्र राशि से इस भाव-विषय का स्वर-लेबल चुनौतीपूर्ण है; नीचे दी गई तिथियाँ पूरे महीने का चित्र देती हैं।"
+          },
+          "moon_sign_month": {
+            "template_key": "lib.template.moon_sign_month",
+            "en": "Around 14 August 2027, Mercury enters Leo at 11:52 IST, activating the 5th house from your Moon; the tone label is Challenging. Keep the exact time in view and let the slower transits set the month's background rhythm.",
+            "hi": "14 अगस्त 2027 को 11:52 IST पर बुध सिंह में प्रवेश करता है और आपकी चंद्र राशि से पंचम भाव को सक्रिय करता है; स्वर-लेबल चुनौतीपूर्ण है। सटीक समय ध्यान में रखिए और महीने की पृष्ठभूमि की लय धीमे गोचरों को तय करने दीजिए।"
+          },
+          "moon_sign_key_date": {
+            "template_key": "lib.template.moon_sign_key_date",
+            "en": "14 August 2027 · 11:52 IST · Mercury enters Leo · 5th house from your Moon · tone: Challenging",
+            "hi": "14 अगस्त 2027 · 11:52 IST · बुध का सिंह में प्रवेश · आपकी चंद्र राशि से पंचम भाव · स्वर: चुनौतीपूर्ण"
+          }
+        },
+        {
+          "month": "09",
+          "month_name": {
+            "en": "September",
+            "hi": "सितंबर"
+          },
+          "featured_ingress": {
+            "planet": {
+              "en": "Venus",
+              "hi": "शुक्र"
+            },
+            "from_sign": {
+              "en": "Leo",
+              "hi": "सिंह"
+            },
+            "to_sign": {
+              "en": "Virgo",
+              "hi": "कन्या"
+            },
+            "date_ist": {
+              "en": "9 September 2027",
+              "hi": "9 सितंबर 2027"
+            },
+            "time_ist": "14:40",
+            "house_from_sample_moon": 6,
+            "house_label": {
+              "en": "6th",
+              "hi": "षष्ठ"
+            },
+            "quality": {
+              "key": "challenging",
+              "label": {
+                "en": "Challenging",
+                "hi": "चुनौतीपूर्ण"
+              }
+            }
+          },
+          "year_month": {
+            "template_key": "lib.template.year_month",
+            "en": "Month focus for 2027: Venus enters Virgo on 9 September 2027 at 14:40 IST. From your Moon sign, the tone label for this house theme is Challenging; the dated entries below show the full month.",
+            "hi": "वर्ष 2027 में इस महीने की प्रमुख बात: शुक्र 9 सितंबर 2027 को 14:40 IST पर कन्या में प्रवेश करता है। आपकी चंद्र राशि से इस भाव-विषय का स्वर-लेबल चुनौतीपूर्ण है; नीचे दी गई तिथियाँ पूरे महीने का चित्र देती हैं।"
+          },
+          "moon_sign_month": {
+            "template_key": "lib.template.moon_sign_month",
+            "en": "Around 9 September 2027, Venus enters Virgo at 14:40 IST, activating the 6th house from your Moon; the tone label is Challenging. Keep the exact time in view and let the slower transits set the month's background rhythm.",
+            "hi": "9 सितंबर 2027 को 14:40 IST पर शुक्र कन्या में प्रवेश करता है और आपकी चंद्र राशि से षष्ठ भाव को सक्रिय करता है; स्वर-लेबल चुनौतीपूर्ण है। सटीक समय ध्यान में रखिए और महीने की पृष्ठभूमि की लय धीमे गोचरों को तय करने दीजिए।"
+          },
+          "moon_sign_key_date": {
+            "template_key": "lib.template.moon_sign_key_date",
+            "en": "9 September 2027 · 14:40 IST · Venus enters Virgo · 6th house from your Moon · tone: Challenging",
+            "hi": "9 सितंबर 2027 · 14:40 IST · शुक्र का कन्या में प्रवेश · आपकी चंद्र राशि से षष्ठ भाव · स्वर: चुनौतीपूर्ण"
+          }
+        },
+        {
+          "month": "10",
+          "month_name": {
+            "en": "October",
+            "hi": "अक्टूबर"
+          },
+          "featured_ingress": {
+            "planet": {
+              "en": "Venus",
+              "hi": "शुक्र"
+            },
+            "from_sign": {
+              "en": "Virgo",
+              "hi": "कन्या"
+            },
+            "to_sign": {
+              "en": "Libra",
+              "hi": "तुला"
+            },
+            "date_ist": {
+              "en": "3 October 2027",
+              "hi": "3 अक्टूबर 2027"
+            },
+            "time_ist": "18:24",
+            "house_from_sample_moon": 7,
+            "house_label": {
+              "en": "7th",
+              "hi": "सप्तम"
+            },
+            "quality": {
+              "key": "challenging",
+              "label": {
+                "en": "Challenging",
+                "hi": "चुनौतीपूर्ण"
+              }
+            }
+          },
+          "year_month": {
+            "template_key": "lib.template.year_month",
+            "en": "Month focus for 2027: Venus enters Libra on 3 October 2027 at 18:24 IST. From your Moon sign, the tone label for this house theme is Challenging; the dated entries below show the full month.",
+            "hi": "वर्ष 2027 में इस महीने की प्रमुख बात: शुक्र 3 अक्टूबर 2027 को 18:24 IST पर तुला में प्रवेश करता है। आपकी चंद्र राशि से इस भाव-विषय का स्वर-लेबल चुनौतीपूर्ण है; नीचे दी गई तिथियाँ पूरे महीने का चित्र देती हैं।"
+          },
+          "moon_sign_month": {
+            "template_key": "lib.template.moon_sign_month",
+            "en": "Around 3 October 2027, Venus enters Libra at 18:24 IST, activating the 7th house from your Moon; the tone label is Challenging. Keep the exact time in view and let the slower transits set the month's background rhythm.",
+            "hi": "3 अक्टूबर 2027 को 18:24 IST पर शुक्र तुला में प्रवेश करता है और आपकी चंद्र राशि से सप्तम भाव को सक्रिय करता है; स्वर-लेबल चुनौतीपूर्ण है। सटीक समय ध्यान में रखिए और महीने की पृष्ठभूमि की लय धीमे गोचरों को तय करने दीजिए।"
+          },
+          "moon_sign_key_date": {
+            "template_key": "lib.template.moon_sign_key_date",
+            "en": "3 October 2027 · 18:24 IST · Venus enters Libra · 7th house from your Moon · tone: Challenging",
+            "hi": "3 अक्टूबर 2027 · 18:24 IST · शुक्र का तुला में प्रवेश · आपकी चंद्र राशि से सप्तम भाव · स्वर: चुनौतीपूर्ण"
+          }
+        },
+        {
+          "month": "11",
+          "month_name": {
+            "en": "November",
+            "hi": "नवंबर"
+          },
+          "featured_ingress": {
+            "planet": {
+              "en": "Mercury",
+              "hi": "बुध"
+            },
+            "from_sign": {
+              "en": "Virgo",
+              "hi": "कन्या"
+            },
+            "to_sign": {
+              "en": "Libra",
+              "hi": "तुला"
+            },
+            "date_ist": {
+              "en": "5 November 2027",
+              "hi": "5 नवंबर 2027"
+            },
+            "time_ist": "17:10",
+            "house_from_sample_moon": 7,
+            "house_label": {
+              "en": "7th",
+              "hi": "सप्तम"
+            },
+            "quality": {
+              "key": "challenging",
+              "label": {
+                "en": "Challenging",
+                "hi": "चुनौतीपूर्ण"
+              }
+            }
+          },
+          "year_month": {
+            "template_key": "lib.template.year_month",
+            "en": "Month focus for 2027: Mercury enters Libra on 5 November 2027 at 17:10 IST. From your Moon sign, the tone label for this house theme is Challenging; the dated entries below show the full month.",
+            "hi": "वर्ष 2027 में इस महीने की प्रमुख बात: बुध 5 नवंबर 2027 को 17:10 IST पर तुला में प्रवेश करता है। आपकी चंद्र राशि से इस भाव-विषय का स्वर-लेबल चुनौतीपूर्ण है; नीचे दी गई तिथियाँ पूरे महीने का चित्र देती हैं।"
+          },
+          "moon_sign_month": {
+            "template_key": "lib.template.moon_sign_month",
+            "en": "Around 5 November 2027, Mercury enters Libra at 17:10 IST, activating the 7th house from your Moon; the tone label is Challenging. Keep the exact time in view and let the slower transits set the month's background rhythm.",
+            "hi": "5 नवंबर 2027 को 17:10 IST पर बुध तुला में प्रवेश करता है और आपकी चंद्र राशि से सप्तम भाव को सक्रिय करता है; स्वर-लेबल चुनौतीपूर्ण है। सटीक समय ध्यान में रखिए और महीने की पृष्ठभूमि की लय धीमे गोचरों को तय करने दीजिए।"
+          },
+          "moon_sign_key_date": {
+            "template_key": "lib.template.moon_sign_key_date",
+            "en": "5 November 2027 · 17:10 IST · Mercury enters Libra · 7th house from your Moon · tone: Challenging",
+            "hi": "5 नवंबर 2027 · 17:10 IST · बुध का तुला में प्रवेश · आपकी चंद्र राशि से सप्तम भाव · स्वर: चुनौतीपूर्ण"
+          }
+        },
+        {
+          "month": "12",
+          "month_name": {
+            "en": "December",
+            "hi": "दिसंबर"
+          },
+          "featured_ingress": {
+            "planet": {
+              "en": "Mercury",
+              "hi": "बुध"
+            },
+            "from_sign": {
+              "en": "Scorpio",
+              "hi": "वृश्चिक"
+            },
+            "to_sign": {
+              "en": "Sagittarius",
+              "hi": "धनु"
+            },
+            "date_ist": {
+              "en": "15 December 2027",
+              "hi": "15 दिसंबर 2027"
+            },
+            "time_ist": "02:06",
+            "house_from_sample_moon": 9,
+            "house_label": {
+              "en": "9th",
+              "hi": "नवम"
+            },
+            "quality": {
+              "key": "challenging",
+              "label": {
+                "en": "Challenging",
+                "hi": "चुनौतीपूर्ण"
+              }
+            }
+          },
+          "year_month": {
+            "template_key": "lib.template.year_month",
+            "en": "Month focus for 2027: Mercury enters Sagittarius on 15 December 2027 at 02:06 IST. From your Moon sign, the tone label for this house theme is Challenging; the dated entries below show the full month.",
+            "hi": "वर्ष 2027 में इस महीने की प्रमुख बात: बुध 15 दिसंबर 2027 को 02:06 IST पर धनु में प्रवेश करता है। आपकी चंद्र राशि से इस भाव-विषय का स्वर-लेबल चुनौतीपूर्ण है; नीचे दी गई तिथियाँ पूरे महीने का चित्र देती हैं।"
+          },
+          "moon_sign_month": {
+            "template_key": "lib.template.moon_sign_month",
+            "en": "Around 15 December 2027, Mercury enters Sagittarius at 02:06 IST, activating the 9th house from your Moon; the tone label is Challenging. Keep the exact time in view and let the slower transits set the month's background rhythm.",
+            "hi": "15 दिसंबर 2027 को 02:06 IST पर बुध धनु में प्रवेश करता है और आपकी चंद्र राशि से नवम भाव को सक्रिय करता है; स्वर-लेबल चुनौतीपूर्ण है। सटीक समय ध्यान में रखिए और महीने की पृष्ठभूमि की लय धीमे गोचरों को तय करने दीजिए।"
+          },
+          "moon_sign_key_date": {
+            "template_key": "lib.template.moon_sign_key_date",
+            "en": "15 December 2027 · 02:06 IST · Mercury enters Sagittarius · 9th house from your Moon · tone: Challenging",
+            "hi": "15 दिसंबर 2027 · 02:06 IST · बुध का धनु में प्रवेश · आपकी चंद्र राशि से नवम भाव · स्वर: चुनौतीपूर्ण"
+          }
+        }
+      ],
+      "faq_answer_year": {
+        "template_key": "lib.template.faq_answer_year",
+        "en": "In 2027, this is calculated for the calendar year in IST, so dates near December or January can fall in the neighbouring year. Use the dated entries on this page for exact timings and read the meaning from your Moon sign.",
+        "hi": "2027 में यह गणना IST के कैलेंडर वर्ष के लिए की गई है, इसलिए दिसंबर या जनवरी के आसपास की तिथियाँ पड़ोसी वर्ष में पड़ सकती हैं। सटीक समय के लिए इस पृष्ठ की तिथि-प्रविष्टियाँ देखिए और अर्थ अपनी चंद्र राशि से पढ़िए।"
+      },
+      "print_summary": {
+        "template_key": "lib.template.print_summary",
+        "en": "Planetary Transit 2027 quick summary: key dates and slow-planet positions, a Moon-sign note for Aries, and the year's eclipses with visibility from India. All times are in IST; this sheet is a study aid, not a fixed outlook.",
+        "hi": "ग्रह गोचर 2027 का संक्षिप्त सार: प्रमुख तिथियाँ और धीमे ग्रहों की स्थिति, मेष के लिए चंद्र राशि टिप्पणी, तथा भारत से दृश्यता सहित वर्ष के ग्रहण। सभी समय भारतीय मानक समय (IST) में हैं; यह पत्रक अध्ययन सहायक है, कोई स्थिर निष्कर्ष नहीं।"
+      }
+    },
+    "planet_pages": {
+      "sun": {
+        "planet": {
+          "en": "Sun",
+          "hi": "सूर्य"
+        },
+        "initial_sign": {
+          "en": "Sagittarius",
+          "hi": "धनु"
+        },
+        "initial_house_from_sample_moon": 9,
+        "initial_house_label": {
+          "en": "9th",
+          "hi": "नवम"
+        },
+        "initial_quality": {
+          "key": "challenging",
+          "label": {
+            "en": "Challenging",
+            "hi": "चुनौतीपूर्ण"
+          }
+        },
+        "ingress_count": 12,
+        "hero": {
+          "template_key": "lib.template.planet_hero",
+          "en": "Sun begins 2027 in Sagittarius and its next sign change is on 14 January 2027. All timings on this page are in IST; the meanings are read from your Moon sign, with the exact station and combustion dates listed in the timeline below.",
+          "hi": "सूर्य 2027 की शुरुआत धनु में करता है और उसका अगला राशि-परिवर्तन 14 जनवरी 2027 को है। इस पृष्ठ के सभी समय भारतीय मानक समय (IST) में हैं; अर्थ आपकी चंद्र राशि से पढ़े जाते हैं और सटीक वक्री तथा अस्तत्व तिथियाँ नीचे समय-सारणी में दी गई हैं।"
+        },
+        "meaning": {
+          "template_key": "lib.template.planet_meaning",
+          "en": "From your Moon sign, Sun in Sagittarius occupies the 9th house. That house sets the stage for this chapter, while Sun's own themes colour how you meet it; the tone label suggested by the classical table is Challenging.",
+          "hi": "आपकी चंद्र राशि से सूर्य धनु में नवम भाव में है। यह भाव इस अध्याय का मंच तय करता है और सूर्य के अपने विषय उससे मिलने का ढंग रंगते हैं; शास्त्रीय सारणी के अनुसार स्वर-लेबल चुनौतीपूर्ण है।"
+        },
+        "stations": {
+          "total": 0,
+          "retrograde": 0,
+          "direct": 0,
+          "specials": []
+        },
+        "timeline_note": {
+          "en": "The full planet page lists all dated sign changes, stations and combustion windows for this planet in the edition.",
+          "hi": "पूरा ग्रह पृष्ठ इस संस्करण में इस ग्रह के सभी तिथि-बद्ध राशि-परिवर्तन, वक्री-मार्गी स्थितियाँ और अस्त काल दिखाता है।"
+        }
+      },
+      "mars": {
+        "planet": {
+          "en": "Mars",
+          "hi": "मंगल"
+        },
+        "initial_sign": {
+          "en": "Leo",
+          "hi": "सिंह"
+        },
+        "initial_house_from_sample_moon": 5,
+        "initial_house_label": {
+          "en": "5th",
+          "hi": "पंचम"
+        },
+        "initial_quality": {
+          "key": "challenging",
+          "label": {
+            "en": "Challenging",
+            "hi": "चुनौतीपूर्ण"
+          }
+        },
+        "ingress_count": 7,
+        "hero": {
+          "template_key": "lib.template.planet_hero",
+          "en": "Mars begins 2027 in Leo and its next sign change is on 10 March 2027. All timings on this page are in IST; the meanings are read from your Moon sign, with the exact station and combustion dates listed in the timeline below.",
+          "hi": "मंगल 2027 की शुरुआत सिंह में करता है और उसका अगला राशि-परिवर्तन 10 मार्च 2027 को है। इस पृष्ठ के सभी समय भारतीय मानक समय (IST) में हैं; अर्थ आपकी चंद्र राशि से पढ़े जाते हैं और सटीक वक्री तथा अस्तत्व तिथियाँ नीचे समय-सारणी में दी गई हैं।"
+        },
+        "meaning": {
+          "template_key": "lib.template.planet_meaning",
+          "en": "From your Moon sign, Mars in Leo occupies the 5th house. That house sets the stage for this chapter, while Mars's own themes colour how you meet it; the tone label suggested by the classical table is Challenging.",
+          "hi": "आपकी चंद्र राशि से मंगल सिंह में पंचम भाव में है। यह भाव इस अध्याय का मंच तय करता है और मंगल के अपने विषय उससे मिलने का ढंग रंगते हैं; शास्त्रीय सारणी के अनुसार स्वर-लेबल चुनौतीपूर्ण है।"
+        },
+        "stations": {
+          "total": 2,
+          "retrograde": 1,
+          "direct": 1,
+          "specials": [
+            {
+              "station_type_key": "retrograde",
+              "station_type": {
+                "en": "retrograde",
+                "hi": "वक्री"
+              },
+              "sign": {
+                "en": "Leo",
+                "hi": "सिंह"
+              },
+              "date_ist": {
+                "en": "10 January 2027",
+                "hi": "10 जनवरी 2027"
+              },
+              "time_ist": "18:26",
+              "rendered": {
+                "template_key": "lib.template.planet_special",
+                "en": "When Mars turns retrograde in Leo on 10 January 2027 at 18:26 IST, its pace changes rather than its purpose. Use the surrounding weeks to review what is moving, finish loose threads and choose the next step deliberately.",
+                "hi": "जब मंगल 10 जनवरी 2027 को 18:26 IST पर सिंह में वक्री होता है, तो उसका उद्देश्य नहीं बल्कि गति बदलती है। आसपास के हफ़्तों का उपयोग चल रहे काम को परखने, अधूरे धागे सँभालने और अगला कदम सोचकर चुनने में कीजिए।"
+              }
+            },
+            {
+              "station_type_key": "direct",
+              "station_type": {
+                "en": "direct",
+                "hi": "मार्गी"
+              },
+              "sign": {
+                "en": "Cancer",
+                "hi": "कर्क"
+              },
+              "date_ist": {
+                "en": "1 April 2027",
+                "hi": "1 अप्रैल 2027"
+              },
+              "time_ist": "19:44",
+              "rendered": {
+                "template_key": "lib.template.planet_special",
+                "en": "When Mars turns direct in Cancer on 1 April 2027 at 19:44 IST, its pace changes rather than its purpose. Use the surrounding weeks to review what is moving, finish loose threads and choose the next step deliberately.",
+                "hi": "जब मंगल 1 अप्रैल 2027 को 19:44 IST पर कर्क में मार्गी होता है, तो उसका उद्देश्य नहीं बल्कि गति बदलती है। आसपास के हफ़्तों का उपयोग चल रहे काम को परखने, अधूरे धागे सँभालने और अगला कदम सोचकर चुनने में कीजिए।"
+              }
+            }
+          ]
+        },
+        "timeline_note": {
+          "en": "The full planet page lists all dated sign changes, stations and combustion windows for this planet in the edition.",
+          "hi": "पूरा ग्रह पृष्ठ इस संस्करण में इस ग्रह के सभी तिथि-बद्ध राशि-परिवर्तन, वक्री-मार्गी स्थितियाँ और अस्त काल दिखाता है।"
+        }
+      },
+      "mercury": {
+        "planet": {
+          "en": "Mercury",
+          "hi": "बुध"
+        },
+        "initial_sign": {
+          "en": "Sagittarius",
+          "hi": "धनु"
+        },
+        "initial_house_from_sample_moon": 9,
+        "initial_house_label": {
+          "en": "9th",
+          "hi": "नवम"
+        },
+        "initial_quality": {
+          "key": "challenging",
+          "label": {
+            "en": "Challenging",
+            "hi": "चुनौतीपूर्ण"
+          }
+        },
+        "ingress_count": 16,
+        "hero": {
+          "template_key": "lib.template.planet_hero",
+          "en": "Mercury begins 2027 in Sagittarius and its next sign change is on 10 January 2027. All timings on this page are in IST; the meanings are read from your Moon sign, with the exact station and combustion dates listed in the timeline below.",
+          "hi": "बुध 2027 की शुरुआत धनु में करता है और उसका अगला राशि-परिवर्तन 10 जनवरी 2027 को है। इस पृष्ठ के सभी समय भारतीय मानक समय (IST) में हैं; अर्थ आपकी चंद्र राशि से पढ़े जाते हैं और सटीक वक्री तथा अस्तत्व तिथियाँ नीचे समय-सारणी में दी गई हैं।"
+        },
+        "meaning": {
+          "template_key": "lib.template.planet_meaning",
+          "en": "From your Moon sign, Mercury in Sagittarius occupies the 9th house. That house sets the stage for this chapter, while Mercury's own themes colour how you meet it; the tone label suggested by the classical table is Challenging.",
+          "hi": "आपकी चंद्र राशि से बुध धनु में नवम भाव में है। यह भाव इस अध्याय का मंच तय करता है और बुध के अपने विषय उससे मिलने का ढंग रंगते हैं; शास्त्रीय सारणी के अनुसार स्वर-लेबल चुनौतीपूर्ण है।"
+        },
+        "stations": {
+          "total": 6,
+          "retrograde": 3,
+          "direct": 3,
+          "specials": [
+            {
+              "station_type_key": "retrograde",
+              "station_type": {
+                "en": "retrograde",
+                "hi": "वक्री"
+              },
+              "sign": {
+                "en": "Aquarius",
+                "hi": "कुम्भ"
+              },
+              "date_ist": {
+                "en": "9 February 2027",
+                "hi": "9 फरवरी 2027"
+              },
+              "time_ist": "23:05",
+              "rendered": {
+                "template_key": "lib.template.planet_special",
+                "en": "When Mercury turns retrograde in Aquarius on 9 February 2027 at 23:05 IST, its pace changes rather than its purpose. Use the surrounding weeks to review what is moving, finish loose threads and choose the next step deliberately.",
+                "hi": "जब बुध 9 फरवरी 2027 को 23:05 IST पर कुम्भ में वक्री होता है, तो उसका उद्देश्य नहीं बल्कि गति बदलती है। आसपास के हफ़्तों का उपयोग चल रहे काम को परखने, अधूरे धागे सँभालने और अगला कदम सोचकर चुनने में कीजिए।"
+              }
+            },
+            {
+              "station_type_key": "direct",
+              "station_type": {
+                "en": "direct",
+                "hi": "मार्गी"
+              },
+              "sign": {
+                "en": "Capricorn",
+                "hi": "मकर"
+              },
+              "date_ist": {
+                "en": "3 March 2027",
+                "hi": "3 मार्च 2027"
+              },
+              "time_ist": "18:05",
+              "rendered": {
+                "template_key": "lib.template.planet_special",
+                "en": "When Mercury turns direct in Capricorn on 3 March 2027 at 18:05 IST, its pace changes rather than its purpose. Use the surrounding weeks to review what is moving, finish loose threads and choose the next step deliberately.",
+                "hi": "जब बुध 3 मार्च 2027 को 18:05 IST पर मकर में मार्गी होता है, तो उसका उद्देश्य नहीं बल्कि गति बदलती है। आसपास के हफ़्तों का उपयोग चल रहे काम को परखने, अधूरे धागे सँभालने और अगला कदम सोचकर चुनने में कीजिए।"
+              }
+            },
+            {
+              "station_type_key": "retrograde",
+              "station_type": {
+                "en": "retrograde",
+                "hi": "वक्री"
+              },
+              "sign": {
+                "en": "Gemini",
+                "hi": "मिथुन"
+              },
+              "date_ist": {
+                "en": "10 June 2027",
+                "hi": "10 जून 2027"
+              },
+              "time_ist": "23:48",
+              "rendered": {
+                "template_key": "lib.template.planet_special",
+                "en": "When Mercury turns retrograde in Gemini on 10 June 2027 at 23:48 IST, its pace changes rather than its purpose. Use the surrounding weeks to review what is moving, finish loose threads and choose the next step deliberately.",
+                "hi": "जब बुध 10 जून 2027 को 23:48 IST पर मिथुन में वक्री होता है, तो उसका उद्देश्य नहीं बल्कि गति बदलती है। आसपास के हफ़्तों का उपयोग चल रहे काम को परखने, अधूरे धागे सँभालने और अगला कदम सोचकर चुनने में कीजिए।"
+              }
+            },
+            {
+              "station_type_key": "direct",
+              "station_type": {
+                "en": "direct",
+                "hi": "मार्गी"
+              },
+              "sign": {
+                "en": "Gemini",
+                "hi": "मिथुन"
+              },
+              "date_ist": {
+                "en": "5 July 2027",
+                "hi": "5 जुलाई 2027"
+              },
+              "time_ist": "01:11",
+              "rendered": {
+                "template_key": "lib.template.planet_special",
+                "en": "When Mercury turns direct in Gemini on 5 July 2027 at 01:11 IST, its pace changes rather than its purpose. Use the surrounding weeks to review what is moving, finish loose threads and choose the next step deliberately.",
+                "hi": "जब बुध 5 जुलाई 2027 को 01:11 IST पर मिथुन में मार्गी होता है, तो उसका उद्देश्य नहीं बल्कि गति बदलती है। आसपास के हफ़्तों का उपयोग चल रहे काम को परखने, अधूरे धागे सँभालने और अगला कदम सोचकर चुनने में कीजिए।"
+              }
+            },
+            {
+              "station_type_key": "retrograde",
+              "station_type": {
+                "en": "retrograde",
+                "hi": "वक्री"
+              },
+              "sign": {
+                "en": "Libra",
+                "hi": "तुला"
+              },
+              "date_ist": {
+                "en": "7 October 2027",
+                "hi": "7 अक्टूबर 2027"
+              },
+              "time_ist": "20:09",
+              "rendered": {
+                "template_key": "lib.template.planet_special",
+                "en": "When Mercury turns retrograde in Libra on 7 October 2027 at 20:09 IST, its pace changes rather than its purpose. Use the surrounding weeks to review what is moving, finish loose threads and choose the next step deliberately.",
+                "hi": "जब बुध 7 अक्टूबर 2027 को 20:09 IST पर तुला में वक्री होता है, तो उसका उद्देश्य नहीं बल्कि गति बदलती है। आसपास के हफ़्तों का उपयोग चल रहे काम को परखने, अधूरे धागे सँभालने और अगला कदम सोचकर चुनने में कीजिए।"
+              }
+            },
+            {
+              "station_type_key": "direct",
+              "station_type": {
+                "en": "direct",
+                "hi": "मार्गी"
+              },
+              "sign": {
+                "en": "Virgo",
+                "hi": "कन्या"
+              },
+              "date_ist": {
+                "en": "28 October 2027",
+                "hi": "28 अक्टूबर 2027"
+              },
+              "time_ist": "19:40",
+              "rendered": {
+                "template_key": "lib.template.planet_special",
+                "en": "When Mercury turns direct in Virgo on 28 October 2027 at 19:40 IST, its pace changes rather than its purpose. Use the surrounding weeks to review what is moving, finish loose threads and choose the next step deliberately.",
+                "hi": "जब बुध 28 अक्टूबर 2027 को 19:40 IST पर कन्या में मार्गी होता है, तो उसका उद्देश्य नहीं बल्कि गति बदलती है। आसपास के हफ़्तों का उपयोग चल रहे काम को परखने, अधूरे धागे सँभालने और अगला कदम सोचकर चुनने में कीजिए।"
+              }
+            }
+          ]
+        },
+        "timeline_note": {
+          "en": "The full planet page lists all dated sign changes, stations and combustion windows for this planet in the edition.",
+          "hi": "पूरा ग्रह पृष्ठ इस संस्करण में इस ग्रह के सभी तिथि-बद्ध राशि-परिवर्तन, वक्री-मार्गी स्थितियाँ और अस्त काल दिखाता है।"
+        }
+      },
+      "jupiter": {
+        "planet": {
+          "en": "Jupiter",
+          "hi": "गुरु"
+        },
+        "initial_sign": {
+          "en": "Leo",
+          "hi": "सिंह"
+        },
+        "initial_house_from_sample_moon": 5,
+        "initial_house_label": {
+          "en": "5th",
+          "hi": "पंचम"
+        },
+        "initial_quality": {
+          "key": "supportive",
+          "label": {
+            "en": "Supportive",
+            "hi": "सहायक"
+          }
+        },
+        "ingress_count": 3,
+        "hero": {
+          "template_key": "lib.template.planet_hero",
+          "en": "Jupiter begins 2027 in Leo and its next sign change is on 25 January 2027. All timings on this page are in IST; the meanings are read from your Moon sign, with the exact station and combustion dates listed in the timeline below.",
+          "hi": "गुरु 2027 की शुरुआत सिंह में करता है और उसका अगला राशि-परिवर्तन 25 जनवरी 2027 को है। इस पृष्ठ के सभी समय भारतीय मानक समय (IST) में हैं; अर्थ आपकी चंद्र राशि से पढ़े जाते हैं और सटीक वक्री तथा अस्तत्व तिथियाँ नीचे समय-सारणी में दी गई हैं।"
+        },
+        "meaning": {
+          "template_key": "lib.template.planet_meaning",
+          "en": "From your Moon sign, Jupiter in Leo occupies the 5th house. That house sets the stage for this chapter, while Jupiter's own themes colour how you meet it; the tone label suggested by the classical table is Supportive.",
+          "hi": "आपकी चंद्र राशि से गुरु सिंह में पंचम भाव में है। यह भाव इस अध्याय का मंच तय करता है और गुरु के अपने विषय उससे मिलने का ढंग रंगते हैं; शास्त्रीय सारणी के अनुसार स्वर-लेबल सहायक है।"
+        },
+        "stations": {
+          "total": 1,
+          "retrograde": 0,
+          "direct": 1,
+          "specials": [
+            {
+              "station_type_key": "direct",
+              "station_type": {
+                "en": "direct",
+                "hi": "मार्गी"
+              },
+              "sign": {
+                "en": "Cancer",
+                "hi": "कर्क"
+              },
+              "date_ist": {
+                "en": "13 April 2027",
+                "hi": "13 अप्रैल 2027"
+              },
+              "time_ist": "08:09",
+              "rendered": {
+                "template_key": "lib.template.planet_special",
+                "en": "When Jupiter turns direct in Cancer on 13 April 2027 at 08:09 IST, its pace changes rather than its purpose. Use the surrounding weeks to review what is moving, finish loose threads and choose the next step deliberately.",
+                "hi": "जब गुरु 13 अप्रैल 2027 को 08:09 IST पर कर्क में मार्गी होता है, तो उसका उद्देश्य नहीं बल्कि गति बदलती है। आसपास के हफ़्तों का उपयोग चल रहे काम को परखने, अधूरे धागे सँभालने और अगला कदम सोचकर चुनने में कीजिए।"
+              }
+            }
+          ]
+        },
+        "timeline_note": {
+          "en": "The full planet page lists all dated sign changes, stations and combustion windows for this planet in the edition.",
+          "hi": "पूरा ग्रह पृष्ठ इस संस्करण में इस ग्रह के सभी तिथि-बद्ध राशि-परिवर्तन, वक्री-मार्गी स्थितियाँ और अस्त काल दिखाता है।"
+        }
+      },
+      "venus": {
+        "planet": {
+          "en": "Venus",
+          "hi": "शुक्र"
+        },
+        "initial_sign": {
+          "en": "Libra",
+          "hi": "तुला"
+        },
+        "initial_house_from_sample_moon": 7,
+        "initial_house_label": {
+          "en": "7th",
+          "hi": "सप्तम"
+        },
+        "initial_quality": {
+          "key": "challenging",
+          "label": {
+            "en": "Challenging",
+            "hi": "चुनौतीपूर्ण"
+          }
+        },
+        "ingress_count": 15,
+        "hero": {
+          "template_key": "lib.template.planet_hero",
+          "en": "Venus begins 2027 in Libra and its next sign change is on 1 January 2027. All timings on this page are in IST; the meanings are read from your Moon sign, with the exact station and combustion dates listed in the timeline below.",
+          "hi": "शुक्र 2027 की शुरुआत तुला में करता है और उसका अगला राशि-परिवर्तन 1 जनवरी 2027 को है। इस पृष्ठ के सभी समय भारतीय मानक समय (IST) में हैं; अर्थ आपकी चंद्र राशि से पढ़े जाते हैं और सटीक वक्री तथा अस्तत्व तिथियाँ नीचे समय-सारणी में दी गई हैं।"
+        },
+        "meaning": {
+          "template_key": "lib.template.planet_meaning",
+          "en": "From your Moon sign, Venus in Libra occupies the 7th house. That house sets the stage for this chapter, while Venus's own themes colour how you meet it; the tone label suggested by the classical table is Challenging.",
+          "hi": "आपकी चंद्र राशि से शुक्र तुला में सप्तम भाव में है। यह भाव इस अध्याय का मंच तय करता है और शुक्र के अपने विषय उससे मिलने का ढंग रंगते हैं; शास्त्रीय सारणी के अनुसार स्वर-लेबल चुनौतीपूर्ण है।"
+        },
+        "stations": {
+          "total": 0,
+          "retrograde": 0,
+          "direct": 0,
+          "specials": []
+        },
+        "timeline_note": {
+          "en": "The full planet page lists all dated sign changes, stations and combustion windows for this planet in the edition.",
+          "hi": "पूरा ग्रह पृष्ठ इस संस्करण में इस ग्रह के सभी तिथि-बद्ध राशि-परिवर्तन, वक्री-मार्गी स्थितियाँ और अस्त काल दिखाता है।"
+        }
+      },
+      "saturn": {
+        "planet": {
+          "en": "Saturn",
+          "hi": "शनि"
+        },
+        "initial_sign": {
+          "en": "Pisces",
+          "hi": "मीन"
+        },
+        "initial_house_from_sample_moon": 12,
+        "initial_house_label": {
+          "en": "12th",
+          "hi": "द्वादश"
+        },
+        "initial_quality": {
+          "key": "challenging",
+          "label": {
+            "en": "Challenging",
+            "hi": "चुनौतीपूर्ण"
+          }
+        },
+        "ingress_count": 2,
+        "hero": {
+          "template_key": "lib.template.planet_hero",
+          "en": "Saturn begins 2027 in Pisces and its next sign change is on 3 June 2027. All timings on this page are in IST; the meanings are read from your Moon sign, with the exact station and combustion dates listed in the timeline below.",
+          "hi": "शनि 2027 की शुरुआत मीन में करता है और उसका अगला राशि-परिवर्तन 3 जून 2027 को है। इस पृष्ठ के सभी समय भारतीय मानक समय (IST) में हैं; अर्थ आपकी चंद्र राशि से पढ़े जाते हैं और सटीक वक्री तथा अस्तत्व तिथियाँ नीचे समय-सारणी में दी गई हैं।"
+        },
+        "meaning": {
+          "template_key": "lib.template.planet_meaning",
+          "en": "From your Moon sign, Saturn in Pisces occupies the 12th house. That house sets the stage for this chapter, while Saturn's own themes colour how you meet it; the tone label suggested by the classical table is Challenging.",
+          "hi": "आपकी चंद्र राशि से शनि मीन में द्वादश भाव में है। यह भाव इस अध्याय का मंच तय करता है और शनि के अपने विषय उससे मिलने का ढंग रंगते हैं; शास्त्रीय सारणी के अनुसार स्वर-लेबल चुनौतीपूर्ण है।"
+        },
+        "stations": {
+          "total": 2,
+          "retrograde": 1,
+          "direct": 1,
+          "specials": [
+            {
+              "station_type_key": "retrograde",
+              "station_type": {
+                "en": "retrograde",
+                "hi": "वक्री"
+              },
+              "sign": {
+                "en": "Aries",
+                "hi": "मेष"
+              },
+              "date_ist": {
+                "en": "9 August 2027",
+                "hi": "9 अगस्त 2027"
+              },
+              "time_ist": "22:48",
+              "rendered": {
+                "template_key": "lib.template.planet_special",
+                "en": "When Saturn turns retrograde in Aries on 9 August 2027 at 22:48 IST, its pace changes rather than its purpose. Use the surrounding weeks to review what is moving, finish loose threads and choose the next step deliberately.",
+                "hi": "जब शनि 9 अगस्त 2027 को 22:48 IST पर मेष में वक्री होता है, तो उसका उद्देश्य नहीं बल्कि गति बदलती है। आसपास के हफ़्तों का उपयोग चल रहे काम को परखने, अधूरे धागे सँभालने और अगला कदम सोचकर चुनने में कीजिए।"
+              }
+            },
+            {
+              "station_type_key": "direct",
+              "station_type": {
+                "en": "direct",
+                "hi": "मार्गी"
+              },
+              "sign": {
+                "en": "Pisces",
+                "hi": "मीन"
+              },
+              "date_ist": {
+                "en": "24 December 2027",
+                "hi": "24 दिसंबर 2027"
+              },
+              "time_ist": "08:59",
+              "rendered": {
+                "template_key": "lib.template.planet_special",
+                "en": "When Saturn turns direct in Pisces on 24 December 2027 at 08:59 IST, its pace changes rather than its purpose. Use the surrounding weeks to review what is moving, finish loose threads and choose the next step deliberately.",
+                "hi": "जब शनि 24 दिसंबर 2027 को 08:59 IST पर मीन में मार्गी होता है, तो उसका उद्देश्य नहीं बल्कि गति बदलती है। आसपास के हफ़्तों का उपयोग चल रहे काम को परखने, अधूरे धागे सँभालने और अगला कदम सोचकर चुनने में कीजिए।"
+              }
+            }
+          ]
+        },
+        "timeline_note": {
+          "en": "The full planet page lists all dated sign changes, stations and combustion windows for this planet in the edition.",
+          "hi": "पूरा ग्रह पृष्ठ इस संस्करण में इस ग्रह के सभी तिथि-बद्ध राशि-परिवर्तन, वक्री-मार्गी स्थितियाँ और अस्त काल दिखाता है।"
+        }
+      },
+      "rahu": {
+        "planet": {
+          "en": "Rahu",
+          "hi": "राहु"
+        },
+        "initial_sign": {
+          "en": "Capricorn",
+          "hi": "मकर"
+        },
+        "initial_house_from_sample_moon": 10,
+        "initial_house_label": {
+          "en": "10th",
+          "hi": "दशम"
+        },
+        "initial_quality": {
+          "key": "supportive",
+          "label": {
+            "en": "Supportive",
+            "hi": "सहायक"
+          }
+        },
+        "ingress_count": 0,
+        "hero": {
+          "template_key": "lib.template.planet_hero",
+          "en": "Rahu begins 2027 in Capricorn and its next sign change is on 23 June 2028. All timings on this page are in IST; the meanings are read from your Moon sign, with the exact station and combustion dates listed in the timeline below.",
+          "hi": "राहु 2027 की शुरुआत मकर में करता है और उसका अगला राशि-परिवर्तन 23 जून 2028 को है। इस पृष्ठ के सभी समय भारतीय मानक समय (IST) में हैं; अर्थ आपकी चंद्र राशि से पढ़े जाते हैं और सटीक वक्री तथा अस्तत्व तिथियाँ नीचे समय-सारणी में दी गई हैं।"
+        },
+        "meaning": {
+          "template_key": "lib.template.planet_meaning",
+          "en": "From your Moon sign, Rahu in Capricorn occupies the 10th house. That house sets the stage for this chapter, while Rahu's own themes colour how you meet it; the tone label suggested by the classical table is Supportive.",
+          "hi": "आपकी चंद्र राशि से राहु मकर में दशम भाव में है। यह भाव इस अध्याय का मंच तय करता है और राहु के अपने विषय उससे मिलने का ढंग रंगते हैं; शास्त्रीय सारणी के अनुसार स्वर-लेबल सहायक है।"
+        },
+        "stations": {
+          "total": 0,
+          "retrograde": 0,
+          "direct": 0,
+          "specials": []
+        },
+        "timeline_note": {
+          "en": "The full planet page lists all dated sign changes, stations and combustion windows for this planet in the edition.",
+          "hi": "पूरा ग्रह पृष्ठ इस संस्करण में इस ग्रह के सभी तिथि-बद्ध राशि-परिवर्तन, वक्री-मार्गी स्थितियाँ और अस्त काल दिखाता है।"
+        }
+      },
+      "ketu": {
+        "planet": {
+          "en": "Ketu",
+          "hi": "केतु"
+        },
+        "initial_sign": {
+          "en": "Cancer",
+          "hi": "कर्क"
+        },
+        "initial_house_from_sample_moon": 4,
+        "initial_house_label": {
+          "en": "4th",
+          "hi": "चतुर्थ"
+        },
+        "initial_quality": {
+          "key": "challenging",
+          "label": {
+            "en": "Challenging",
+            "hi": "चुनौतीपूर्ण"
+          }
+        },
+        "ingress_count": 0,
+        "hero": {
+          "template_key": "lib.template.planet_hero",
+          "en": "Ketu begins 2027 in Cancer and its next sign change is on 23 June 2028. All timings on this page are in IST; the meanings are read from your Moon sign, with the exact station and combustion dates listed in the timeline below.",
+          "hi": "केतु 2027 की शुरुआत कर्क में करता है और उसका अगला राशि-परिवर्तन 23 जून 2028 को है। इस पृष्ठ के सभी समय भारतीय मानक समय (IST) में हैं; अर्थ आपकी चंद्र राशि से पढ़े जाते हैं और सटीक वक्री तथा अस्तत्व तिथियाँ नीचे समय-सारणी में दी गई हैं।"
+        },
+        "meaning": {
+          "template_key": "lib.template.planet_meaning",
+          "en": "From your Moon sign, Ketu in Cancer occupies the 4th house. That house sets the stage for this chapter, while Ketu's own themes colour how you meet it; the tone label suggested by the classical table is Challenging.",
+          "hi": "आपकी चंद्र राशि से केतु कर्क में चतुर्थ भाव में है। यह भाव इस अध्याय का मंच तय करता है और केतु के अपने विषय उससे मिलने का ढंग रंगते हैं; शास्त्रीय सारणी के अनुसार स्वर-लेबल चुनौतीपूर्ण है।"
+        },
+        "stations": {
+          "total": 0,
+          "retrograde": 0,
+          "direct": 0,
+          "specials": []
+        },
+        "timeline_note": {
+          "en": "The full planet page lists all dated sign changes, stations and combustion windows for this planet in the edition.",
+          "hi": "पूरा ग्रह पृष्ठ इस संस्करण में इस ग्रह के सभी तिथि-बद्ध राशि-परिवर्तन, वक्री-मार्गी स्थितियाँ और अस्त काल दिखाता है।"
+        }
+      },
+      "moon": {
+        "page_mode": "monthly_cycle_explainer",
+        "note": {
+          "en": "The Moon page is a monthly-cycle explainer with the 12-house guide. Individual Moon sign changes are not published as a dated list in the launch edition.",
+          "hi": "चंद्र पृष्ठ मासिक चक्र की व्याख्या और 12 भावों का मार्गदर्शन देता है। लॉन्च संस्करण में चंद्र के अलग-अलग राशि-परिवर्तन तिथि-बद्ध सूची के रूप में प्रकाशित नहीं होते।"
+        },
+        "explainer_copy": {
+          "cycle_intro": {
+            "en": "The Moon is the fastest graha, crossing a zodiac sign in roughly two and a half days and completing its sidereal circuit in about 27.3 days. Because it changes sign so often, this centre treats the Moon as an everyday rhythm rather than listing every crossing. Its transit is still central: your Moon sign is the reference point for every house-from-Moon reading on this site. Read the Moon's monthly cycle here, then use the sign-based guidance to understand how its shifting emotional weather moves through the twelve houses of your life.",
+            "hi": "चंद्रमा सबसे तेज़ ग्रह है, जो लगभग ढाई दिन में एक राशि पार करता है और अपना निरयण चक्र करीब 27.3 दिनों में पूरा करता है। राशि-परिवर्तन इतने बार-बार होते हैं कि यह केंद्र हर प्रवेश सूचीबद्ध करने की जगह चंद्रमा को रोज़ की लय मानता है। फिर भी उसका गोचर केंद्रीय है: इस साइट पर हर चंद्र-राशि भाव पाठ का संदर्भ आपकी चंद्र राशि ही है। यहाँ चंद्रमा का मासिक चक्र पढ़िए, फिर राशि-आधारित मार्गदर्शन से समझिए कि उसका बदलता भावनात्मक मौसम जीवन के बारह भावों से कैसे गुज़रता है।"
+          },
+          "month_rhythm": {
+            "en": "A complete lunar month can be traced as a simple rhythm. The new Moon begins the cycle in the same sign as the Sun, then the Moon moves forward through each following sign, waxing night by night. Near the full Moon it reaches the sign opposite the Sun, fully lit and easy to notice. The waning half then carries the Moon back toward the Sun for the next new-Moon reset. In transit terms, this means the Moon spends a little more than two days in each sign and visits all twelve houses from your Moon sign every month. You do not need to track every crossing to benefit from the pattern. Notice the signs where the Moon feels most comfortable, the houses it highlights around the new and full Moon, and the recurring emotional themes that return each month. This is a rhythm for reflection, not a schedule of fixed events.",
+            "hi": "पूरा चांद्र मास एक सरल लय के रूप में देखा जा सकता है। अमावस्या पर चक्र की शुरुआत सूर्य की राशि से होती है, फिर चंद्रमा हर अगली राशि में आगे बढ़ता है और हर रात बढ़ता जाता है। पूर्णिमा के आसपास वह सूर्य की विपरीत राशि में पहुँचता है, पूरी तरह प्रकाशित और आसानी से दिखने वाला। फिर घटता पक्ष चंद्रमा को अगली अमावस्या के लिए सूर्य की ओर वापस लाता है। गोचर के अर्थ में चंद्रमा हर राशि में दो दिन से थोड़ा अधिक रहता है और हर महीने आपकी चंद्र राशि से सभी बारह भावों का चक्कर लगाता है। इस ढर्रे से लाभ पाने के लिए हर प्रवेश को गिनना ज़रूरी नहीं। उन राशियों पर ध्यान दीजिए जहाँ चंद्रमा सबसे सहज लगता है, अमावस्या और पूर्णिमा के आसपास उभरने वाले भावों पर, और हर महीने लौटने वाले भावनात्मक विषयों पर। यह चिंतन की लय है, निश्चित घटनाओं का कार्यक्रम नहीं।"
+          }
+        }
+      }
+    },
+    "moon_sign_pages": {
+      "sample_sign": {
+        "sample_sign": {
+          "key": "aries",
+          "en": "Aries",
+          "hi": "मेष"
+        },
+        "sample_note": {
+          "en": "Sample Moon sign for this preview: Aries. The live Moon-sign pages render the same templates for all 12 signs.",
+          "hi": "इस पूर्वावलोकन के लिए नमूना चंद्र राशि: मेष। वास्तविक चंद्र-राशि पृष्ठ यही टेम्पलेट सभी 12 राशियों के लिए दिखाते हैं।"
+        },
+        "hero": {
+          "template_key": "lib.template.moon_sign_hero",
+          "en": "With Aries as your Moon sign, 2027 is read with Aries as the first house. This page counts each transit whole-sign from your Moon and gives dates in IST, offering sign-level guidance rather than a full birth-chart reading.",
+          "hi": "मेष को अपनी चंद्र राशि मानकर 2027 को मेष को प्रथम भाव मानकर पढ़ा गया है। यह पृष्ठ हर गोचर को आपकी चंद्र राशि से पूर्ण-राशि भाव में गिनता है और तिथियाँ भारतीय मानक समय (IST) में देता है; यह राशि-स्तरीय मार्गदर्शन है, पूरी जन्म-कुंडली का पाठ नहीं।"
+        },
+        "life_areas": [
+          {
+            "area_key": "career",
+            "area_label": {
+              "en": "Career & Work",
+              "hi": "करियर और कार्य"
+            },
+            "featured_ingress": {
+              "planet": {
+                "en": "Mercury",
+                "hi": "बुध"
+              },
+              "to_sign": {
+                "en": "Capricorn",
+                "hi": "मकर"
+              },
+              "date_ist": {
+                "en": "10 January 2027",
+                "hi": "10 जनवरी 2027"
+              },
+              "time_ist": "00:37",
+              "house_from_sample_moon": 10,
+              "house_label": {
+                "en": "10th",
+                "hi": "दशम"
+              },
+              "quality": {
+                "key": "supportive",
+                "label": {
+                  "en": "Supportive",
+                  "hi": "सहायक"
+                }
+              }
+            },
+            "rendered": {
+              "template_key": "lib.template.moon_sign_life_area",
+              "en": "On 10 January 2027, Mercury in Capricorn occupies your 10th house from the Moon. The tone label for that house is Supportive; read the date as a prompt for attention, not a fixed result.",
+              "hi": "10 जनवरी 2027 को बुध मकर में आपकी चंद्र राशि से दशम भाव में रहता है। उस भाव का स्वर-लेबल सहायक है; तिथि को ध्यान का संकेत समझिए, निश्चित परिणाम नहीं।"
+            }
+          },
+          {
+            "area_key": "business_money",
+            "area_label": {
+              "en": "Business & Money",
+              "hi": "व्यापार और धन"
+            },
+            "featured_ingress": {
+              "planet": {
+                "en": "Mercury",
+                "hi": "बुध"
+              },
+              "to_sign": {
+                "en": "Taurus",
+                "hi": "वृषभ"
+              },
+              "date_ist": {
+                "en": "6 May 2027",
+                "hi": "6 मई 2027"
+              },
+              "time_ist": "12:36",
+              "house_from_sample_moon": 2,
+              "house_label": {
+                "en": "2nd",
+                "hi": "द्वितीय"
+              },
+              "quality": {
+                "key": "supportive",
+                "label": {
+                  "en": "Supportive",
+                  "hi": "सहायक"
+                }
+              }
+            },
+            "rendered": {
+              "template_key": "lib.template.moon_sign_life_area",
+              "en": "On 6 May 2027, Mercury in Taurus occupies your 2nd house from the Moon. The tone label for that house is Supportive; read the date as a prompt for attention, not a fixed result.",
+              "hi": "6 मई 2027 को बुध वृषभ में आपकी चंद्र राशि से द्वितीय भाव में रहता है। उस भाव का स्वर-लेबल सहायक है; तिथि को ध्यान का संकेत समझिए, निश्चित परिणाम नहीं।"
+            }
+          },
+          {
+            "area_key": "love_marriage",
+            "area_label": {
+              "en": "Love & Marriage",
+              "hi": "प्रेम और विवाह"
+            },
+            "featured_ingress": {
+              "planet": {
+                "en": "Mars",
+                "hi": "मंगल"
+              },
+              "to_sign": {
+                "en": "Libra",
+                "hi": "तुला"
+              },
+              "date_ist": {
+                "en": "24 August 2027",
+                "hi": "24 अगस्त 2027"
+              },
+              "time_ist": "09:51",
+              "house_from_sample_moon": 7,
+              "house_label": {
+                "en": "7th",
+                "hi": "सप्तम"
+              },
+              "quality": {
+                "key": "challenging",
+                "label": {
+                  "en": "Challenging",
+                  "hi": "चुनौतीपूर्ण"
+                }
+              }
+            },
+            "rendered": {
+              "template_key": "lib.template.moon_sign_life_area",
+              "en": "On 24 August 2027, Mars in Libra occupies your 7th house from the Moon. The tone label for that house is Challenging; read the date as a prompt for attention, not a fixed result.",
+              "hi": "24 अगस्त 2027 को मंगल तुला में आपकी चंद्र राशि से सप्तम भाव में रहता है। उस भाव का स्वर-लेबल चुनौतीपूर्ण है; तिथि को ध्यान का संकेत समझिए, निश्चित परिणाम नहीं।"
+            }
+          },
+          {
+            "area_key": "family_home",
+            "area_label": {
+              "en": "Family & Home",
+              "hi": "परिवार और घर"
+            },
+            "featured_ingress": {
+              "planet": {
+                "en": "Jupiter",
+                "hi": "गुरु"
+              },
+              "to_sign": {
+                "en": "Cancer",
+                "hi": "कर्क"
+              },
+              "date_ist": {
+                "en": "25 January 2027",
+                "hi": "25 जनवरी 2027"
+              },
+              "time_ist": "01:28",
+              "house_from_sample_moon": 4,
+              "house_label": {
+                "en": "4th",
+                "hi": "चतुर्थ"
+              },
+              "quality": {
+                "key": "challenging",
+                "label": {
+                  "en": "Challenging",
+                  "hi": "चुनौतीपूर्ण"
+                }
+              }
+            },
+            "rendered": {
+              "template_key": "lib.template.moon_sign_life_area",
+              "en": "On 25 January 2027, Jupiter in Cancer occupies your 4th house from the Moon. The tone label for that house is Challenging; read the date as a prompt for attention, not a fixed result.",
+              "hi": "25 जनवरी 2027 को गुरु कर्क में आपकी चंद्र राशि से चतुर्थ भाव में रहता है। उस भाव का स्वर-लेबल चुनौतीपूर्ण है; तिथि को ध्यान का संकेत समझिए, निश्चित परिणाम नहीं।"
+            }
+          },
+          {
+            "area_key": "health_energy",
+            "area_label": {
+              "en": "Health & Energy",
+              "hi": "स्वास्थ्य और ऊर्जा"
+            },
+            "featured_ingress": {
+              "planet": {
+                "en": "Mars",
+                "hi": "मंगल"
+              },
+              "to_sign": {
+                "en": "Virgo",
+                "hi": "कन्या"
+              },
+              "date_ist": {
+                "en": "5 July 2027",
+                "hi": "5 जुलाई 2027"
+              },
+              "time_ist": "04:34",
+              "house_from_sample_moon": 6,
+              "house_label": {
+                "en": "6th",
+                "hi": "षष्ठ"
+              },
+              "quality": {
+                "key": "supportive",
+                "label": {
+                  "en": "Supportive",
+                  "hi": "सहायक"
+                }
+              }
+            },
+            "rendered": {
+              "template_key": "lib.template.moon_sign_life_area",
+              "en": "On 5 July 2027, Mars in Virgo occupies your 6th house from the Moon. The tone label for that house is Supportive; read the date as a prompt for attention, not a fixed result.",
+              "hi": "5 जुलाई 2027 को मंगल कन्या में आपकी चंद्र राशि से षष्ठ भाव में रहता है। उस भाव का स्वर-लेबल सहायक है; तिथि को ध्यान का संकेत समझिए, निश्चित परिणाम नहीं।"
+            }
+          },
+          {
+            "area_key": "education_learning",
+            "area_label": {
+              "en": "Education & Learning",
+              "hi": "शिक्षा और सीखना"
+            },
+            "featured_ingress": {
+              "planet": {
+                "en": "Venus",
+                "hi": "शुक्र"
+              },
+              "to_sign": {
+                "en": "Sagittarius",
+                "hi": "धनु"
+              },
+              "date_ist": {
+                "en": "29 January 2027",
+                "hi": "29 जनवरी 2027"
+              },
+              "time_ist": "18:41",
+              "house_from_sample_moon": 9,
+              "house_label": {
+                "en": "9th",
+                "hi": "नवम"
+              },
+              "quality": {
+                "key": "supportive",
+                "label": {
+                  "en": "Supportive",
+                  "hi": "सहायक"
+                }
+              }
+            },
+            "rendered": {
+              "template_key": "lib.template.moon_sign_life_area",
+              "en": "On 29 January 2027, Venus in Sagittarius occupies your 9th house from the Moon. The tone label for that house is Supportive; read the date as a prompt for attention, not a fixed result.",
+              "hi": "29 जनवरी 2027 को शुक्र धनु में आपकी चंद्र राशि से नवम भाव में रहता है। उस भाव का स्वर-लेबल सहायक है; तिथि को ध्यान का संकेत समझिए, निश्चित परिणाम नहीं।"
+            }
+          },
+          {
+            "area_key": "children_creativity",
+            "area_label": {
+              "en": "Children & Creativity",
+              "hi": "संतान और रचनात्मकता"
+            },
+            "featured_ingress": {
+              "planet": {
+                "en": "Mars",
+                "hi": "मंगल"
+              },
+              "to_sign": {
+                "en": "Leo",
+                "hi": "सिंह"
+              },
+              "date_ist": {
+                "en": "26 April 2027",
+                "hi": "26 अप्रैल 2027"
+              },
+              "time_ist": "11:47",
+              "house_from_sample_moon": 5,
+              "house_label": {
+                "en": "5th",
+                "hi": "पंचम"
+              },
+              "quality": {
+                "key": "challenging",
+                "label": {
+                  "en": "Challenging",
+                  "hi": "चुनौतीपूर्ण"
+                }
+              }
+            },
+            "rendered": {
+              "template_key": "lib.template.moon_sign_life_area",
+              "en": "On 26 April 2027, Mars in Leo occupies your 5th house from the Moon. The tone label for that house is Challenging; read the date as a prompt for attention, not a fixed result.",
+              "hi": "26 अप्रैल 2027 को मंगल सिंह में आपकी चंद्र राशि से पंचम भाव में रहता है। उस भाव का स्वर-लेबल चुनौतीपूर्ण है; तिथि को ध्यान का संकेत समझिए, निश्चित परिणाम नहीं।"
+            }
+          },
+          {
+            "area_key": "inner_life",
+            "area_label": {
+              "en": "Inner Life & Practice",
+              "hi": "आंतरिक जीवन और साधना"
+            },
+            "featured_ingress": {
+              "planet": {
+                "en": "Sun",
+                "hi": "सूर्य"
+              },
+              "to_sign": {
+                "en": "Pisces",
+                "hi": "मीन"
+              },
+              "date_ist": {
+                "en": "15 March 2027",
+                "hi": "15 मार्च 2027"
+              },
+              "time_ist": "07:00",
+              "house_from_sample_moon": 12,
+              "house_label": {
+                "en": "12th",
+                "hi": "द्वादश"
+              },
+              "quality": {
+                "key": "challenging",
+                "label": {
+                  "en": "Challenging",
+                  "hi": "चुनौतीपूर्ण"
+                }
+              }
+            },
+            "rendered": {
+              "template_key": "lib.template.moon_sign_life_area",
+              "en": "On 15 March 2027, Sun in Pisces occupies your 12th house from the Moon. The tone label for that house is Challenging; read the date as a prompt for attention, not a fixed result.",
+              "hi": "15 मार्च 2027 को सूर्य मीन में आपकी चंद्र राशि से द्वादश भाव में रहता है। उस भाव का स्वर-लेबल चुनौतीपूर्ण है; तिथि को ध्यान का संकेत समझिए, निश्चित परिणाम नहीं।"
+            }
+          }
+        ],
+        "months": [
+          {
+            "month": "01",
+            "month_name": {
+              "en": "January",
+              "hi": "जनवरी"
+            },
+            "featured_ingress": {
+              "planet": {
+                "en": "Venus",
+                "hi": "शुक्र"
+              },
+              "from_sign": {
+                "en": "Libra",
+                "hi": "तुला"
+              },
+              "to_sign": {
+                "en": "Scorpio",
+                "hi": "वृश्चिक"
+              },
+              "date_ist": {
+                "en": "1 January 2027",
+                "hi": "1 जनवरी 2027"
+              },
+              "time_ist": "23:23",
+              "house_from_sample_moon": 8,
+              "house_label": {
+                "en": "8th",
+                "hi": "अष्टम"
+              },
+              "quality": {
+                "key": "supportive",
+                "label": {
+                  "en": "Supportive",
+                  "hi": "सहायक"
+                }
+              }
+            },
+            "moon_sign_month": {
+              "template_key": "lib.template.moon_sign_month",
+              "en": "Around 1 January 2027, Venus enters Scorpio at 23:23 IST, activating the 8th house from your Moon; the tone label is Supportive. Keep the exact time in view and let the slower transits set the month's background rhythm.",
+              "hi": "1 जनवरी 2027 को 23:23 IST पर शुक्र वृश्चिक में प्रवेश करता है और आपकी चंद्र राशि से अष्टम भाव को सक्रिय करता है; स्वर-लेबल सहायक है। सटीक समय ध्यान में रखिए और महीने की पृष्ठभूमि की लय धीमे गोचरों को तय करने दीजिए।"
+            },
+            "moon_sign_key_date": {
+              "template_key": "lib.template.moon_sign_key_date",
+              "en": "1 January 2027 · 23:23 IST · Venus enters Scorpio · 8th house from your Moon · tone: Supportive",
+              "hi": "1 जनवरी 2027 · 23:23 IST · शुक्र का वृश्चिक में प्रवेश · आपकी चंद्र राशि से अष्टम भाव · स्वर: सहायक"
+            }
+          },
+          {
+            "month": "02",
+            "month_name": {
+              "en": "February",
+              "hi": "फरवरी"
+            },
+            "featured_ingress": {
+              "planet": {
+                "en": "Sun",
+                "hi": "सूर्य"
+              },
+              "from_sign": {
+                "en": "Capricorn",
+                "hi": "मकर"
+              },
+              "to_sign": {
+                "en": "Aquarius",
+                "hi": "कुम्भ"
+              },
+              "date_ist": {
+                "en": "13 February 2027",
+                "hi": "13 फरवरी 2027"
+              },
+              "time_ist": "10:09",
+              "house_from_sample_moon": 11,
+              "house_label": {
+                "en": "11th",
+                "hi": "एकादश"
+              },
+              "quality": {
+                "key": "supportive",
+                "label": {
+                  "en": "Supportive",
+                  "hi": "सहायक"
+                }
+              }
+            },
+            "moon_sign_month": {
+              "template_key": "lib.template.moon_sign_month",
+              "en": "Around 13 February 2027, Sun enters Aquarius at 10:09 IST, activating the 11th house from your Moon; the tone label is Supportive. Keep the exact time in view and let the slower transits set the month's background rhythm.",
+              "hi": "13 फरवरी 2027 को 10:09 IST पर सूर्य कुम्भ में प्रवेश करता है और आपकी चंद्र राशि से एकादश भाव को सक्रिय करता है; स्वर-लेबल सहायक है। सटीक समय ध्यान में रखिए और महीने की पृष्ठभूमि की लय धीमे गोचरों को तय करने दीजिए।"
+            },
+            "moon_sign_key_date": {
+              "template_key": "lib.template.moon_sign_key_date",
+              "en": "13 February 2027 · 10:09 IST · Sun enters Aquarius · 11th house from your Moon · tone: Supportive",
+              "hi": "13 फरवरी 2027 · 10:09 IST · सूर्य का कुम्भ में प्रवेश · आपकी चंद्र राशि से एकादश भाव · स्वर: सहायक"
+            }
+          },
+          {
+            "month": "03",
+            "month_name": {
+              "en": "March",
+              "hi": "मार्च"
+            },
+            "featured_ingress": {
+              "planet": {
+                "en": "Mars",
+                "hi": "मंगल"
+              },
+              "from_sign": {
+                "en": "Leo",
+                "hi": "सिंह"
+              },
+              "to_sign": {
+                "en": "Cancer",
+                "hi": "कर्क"
+              },
+              "date_ist": {
+                "en": "10 March 2027",
+                "hi": "10 मार्च 2027"
+              },
+              "time_ist": "00:14",
+              "house_from_sample_moon": 4,
+              "house_label": {
+                "en": "4th",
+                "hi": "चतुर्थ"
+              },
+              "quality": {
+                "key": "challenging",
+                "label": {
+                  "en": "Challenging",
+                  "hi": "चुनौतीपूर्ण"
+                }
+              }
+            },
+            "moon_sign_month": {
+              "template_key": "lib.template.moon_sign_month",
+              "en": "Around 10 March 2027, Mars enters Cancer at 00:14 IST, activating the 4th house from your Moon; the tone label is Challenging. Keep the exact time in view and let the slower transits set the month's background rhythm.",
+              "hi": "10 मार्च 2027 को 00:14 IST पर मंगल कर्क में प्रवेश करता है और आपकी चंद्र राशि से चतुर्थ भाव को सक्रिय करता है; स्वर-लेबल चुनौतीपूर्ण है। सटीक समय ध्यान में रखिए और महीने की पृष्ठभूमि की लय धीमे गोचरों को तय करने दीजिए।"
+            },
+            "moon_sign_key_date": {
+              "template_key": "lib.template.moon_sign_key_date",
+              "en": "10 March 2027 · 00:14 IST · Mars enters Cancer · 4th house from your Moon · tone: Challenging",
+              "hi": "10 मार्च 2027 · 00:14 IST · मंगल का कर्क में प्रवेश · आपकी चंद्र राशि से चतुर्थ भाव · स्वर: चुनौतीपूर्ण"
+            }
+          },
+          {
+            "month": "04",
+            "month_name": {
+              "en": "April",
+              "hi": "अप्रैल"
+            },
+            "featured_ingress": {
+              "planet": {
+                "en": "Mercury",
+                "hi": "बुध"
+              },
+              "from_sign": {
+                "en": "Aquarius",
+                "hi": "कुम्भ"
+              },
+              "to_sign": {
+                "en": "Pisces",
+                "hi": "मीन"
+              },
+              "date_ist": {
+                "en": "5 April 2027",
+                "hi": "5 अप्रैल 2027"
+              },
+              "time_ist": "16:17",
+              "house_from_sample_moon": 12,
+              "house_label": {
+                "en": "12th",
+                "hi": "द्वादश"
+              },
+              "quality": {
+                "key": "challenging",
+                "label": {
+                  "en": "Challenging",
+                  "hi": "चुनौतीपूर्ण"
+                }
+              }
+            },
+            "moon_sign_month": {
+              "template_key": "lib.template.moon_sign_month",
+              "en": "Around 5 April 2027, Mercury enters Pisces at 16:17 IST, activating the 12th house from your Moon; the tone label is Challenging. Keep the exact time in view and let the slower transits set the month's background rhythm.",
+              "hi": "5 अप्रैल 2027 को 16:17 IST पर बुध मीन में प्रवेश करता है और आपकी चंद्र राशि से द्वादश भाव को सक्रिय करता है; स्वर-लेबल चुनौतीपूर्ण है। सटीक समय ध्यान में रखिए और महीने की पृष्ठभूमि की लय धीमे गोचरों को तय करने दीजिए।"
+            },
+            "moon_sign_key_date": {
+              "template_key": "lib.template.moon_sign_key_date",
+              "en": "5 April 2027 · 16:17 IST · Mercury enters Pisces · 12th house from your Moon · tone: Challenging",
+              "hi": "5 अप्रैल 2027 · 16:17 IST · बुध का मीन में प्रवेश · आपकी चंद्र राशि से द्वादश भाव · स्वर: चुनौतीपूर्ण"
+            }
+          },
+          {
+            "month": "05",
+            "month_name": {
+              "en": "May",
+              "hi": "मई"
+            },
+            "featured_ingress": {
+              "planet": {
+                "en": "Mercury",
+                "hi": "बुध"
+              },
+              "from_sign": {
+                "en": "Aries",
+                "hi": "मेष"
+              },
+              "to_sign": {
+                "en": "Taurus",
+                "hi": "वृषभ"
+              },
+              "date_ist": {
+                "en": "6 May 2027",
+                "hi": "6 मई 2027"
+              },
+              "time_ist": "12:36",
+              "house_from_sample_moon": 2,
+              "house_label": {
+                "en": "2nd",
+                "hi": "द्वितीय"
+              },
+              "quality": {
+                "key": "supportive",
+                "label": {
+                  "en": "Supportive",
+                  "hi": "सहायक"
+                }
+              }
+            },
+            "moon_sign_month": {
+              "template_key": "lib.template.moon_sign_month",
+              "en": "Around 6 May 2027, Mercury enters Taurus at 12:36 IST, activating the 2nd house from your Moon; the tone label is Supportive. Keep the exact time in view and let the slower transits set the month's background rhythm.",
+              "hi": "6 मई 2027 को 12:36 IST पर बुध वृषभ में प्रवेश करता है और आपकी चंद्र राशि से द्वितीय भाव को सक्रिय करता है; स्वर-लेबल सहायक है। सटीक समय ध्यान में रखिए और महीने की पृष्ठभूमि की लय धीमे गोचरों को तय करने दीजिए।"
+            },
+            "moon_sign_key_date": {
+              "template_key": "lib.template.moon_sign_key_date",
+              "en": "6 May 2027 · 12:36 IST · Mercury enters Taurus · 2nd house from your Moon · tone: Supportive",
+              "hi": "6 मई 2027 · 12:36 IST · बुध का वृषभ में प्रवेश · आपकी चंद्र राशि से द्वितीय भाव · स्वर: सहायक"
+            }
+          },
+          {
+            "month": "06",
+            "month_name": {
+              "en": "June",
+              "hi": "जून"
+            },
+            "featured_ingress": {
+              "planet": {
+                "en": "Saturn",
+                "hi": "शनि"
+              },
+              "from_sign": {
+                "en": "Pisces",
+                "hi": "मीन"
+              },
+              "to_sign": {
+                "en": "Aries",
+                "hi": "मेष"
+              },
+              "date_ist": {
+                "en": "3 June 2027",
+                "hi": "3 जून 2027"
+              },
+              "time_ist": "06:02",
+              "house_from_sample_moon": 1,
+              "house_label": {
+                "en": "1st",
+                "hi": "प्रथम"
+              },
+              "quality": {
+                "key": "challenging",
+                "label": {
+                  "en": "Challenging",
+                  "hi": "चुनौतीपूर्ण"
+                }
+              }
+            },
+            "moon_sign_month": {
+              "template_key": "lib.template.moon_sign_month",
+              "en": "Around 3 June 2027, Saturn enters Aries at 06:02 IST, activating the 1st house from your Moon; the tone label is Challenging. Keep the exact time in view and let the slower transits set the month's background rhythm.",
+              "hi": "3 जून 2027 को 06:02 IST पर शनि मेष में प्रवेश करता है और आपकी चंद्र राशि से प्रथम भाव को सक्रिय करता है; स्वर-लेबल चुनौतीपूर्ण है। सटीक समय ध्यान में रखिए और महीने की पृष्ठभूमि की लय धीमे गोचरों को तय करने दीजिए।"
+            },
+            "moon_sign_key_date": {
+              "template_key": "lib.template.moon_sign_key_date",
+              "en": "3 June 2027 · 06:02 IST · Saturn enters Aries · 1st house from your Moon · tone: Challenging",
+              "hi": "3 जून 2027 · 06:02 IST · शनि का मेष में प्रवेश · आपकी चंद्र राशि से प्रथम भाव · स्वर: चुनौतीपूर्ण"
+            }
+          },
+          {
+            "month": "07",
+            "month_name": {
+              "en": "July",
+              "hi": "जुलाई"
+            },
+            "featured_ingress": {
+              "planet": {
+                "en": "Mars",
+                "hi": "मंगल"
+              },
+              "from_sign": {
+                "en": "Leo",
+                "hi": "सिंह"
+              },
+              "to_sign": {
+                "en": "Virgo",
+                "hi": "कन्या"
+              },
+              "date_ist": {
+                "en": "5 July 2027",
+                "hi": "5 जुलाई 2027"
+              },
+              "time_ist": "04:34",
+              "house_from_sample_moon": 6,
+              "house_label": {
+                "en": "6th",
+                "hi": "षष्ठ"
+              },
+              "quality": {
+                "key": "supportive",
+                "label": {
+                  "en": "Supportive",
+                  "hi": "सहायक"
+                }
+              }
+            },
+            "moon_sign_month": {
+              "template_key": "lib.template.moon_sign_month",
+              "en": "Around 5 July 2027, Mars enters Virgo at 04:34 IST, activating the 6th house from your Moon; the tone label is Supportive. Keep the exact time in view and let the slower transits set the month's background rhythm.",
+              "hi": "5 जुलाई 2027 को 04:34 IST पर मंगल कन्या में प्रवेश करता है और आपकी चंद्र राशि से षष्ठ भाव को सक्रिय करता है; स्वर-लेबल सहायक है। सटीक समय ध्यान में रखिए और महीने की पृष्ठभूमि की लय धीमे गोचरों को तय करने दीजिए।"
+            },
+            "moon_sign_key_date": {
+              "template_key": "lib.template.moon_sign_key_date",
+              "en": "5 July 2027 · 04:34 IST · Mars enters Virgo · 6th house from your Moon · tone: Supportive",
+              "hi": "5 जुलाई 2027 · 04:34 IST · मंगल का कन्या में प्रवेश · आपकी चंद्र राशि से षष्ठ भाव · स्वर: सहायक"
+            }
+          },
+          {
+            "month": "08",
+            "month_name": {
+              "en": "August",
+              "hi": "अगस्त"
+            },
+            "featured_ingress": {
+              "planet": {
+                "en": "Mercury",
+                "hi": "बुध"
+              },
+              "from_sign": {
+                "en": "Cancer",
+                "hi": "कर्क"
+              },
+              "to_sign": {
+                "en": "Leo",
+                "hi": "सिंह"
+              },
+              "date_ist": {
+                "en": "14 August 2027",
+                "hi": "14 अगस्त 2027"
+              },
+              "time_ist": "11:52",
+              "house_from_sample_moon": 5,
+              "house_label": {
+                "en": "5th",
+                "hi": "पंचम"
+              },
+              "quality": {
+                "key": "challenging",
+                "label": {
+                  "en": "Challenging",
+                  "hi": "चुनौतीपूर्ण"
+                }
+              }
+            },
+            "moon_sign_month": {
+              "template_key": "lib.template.moon_sign_month",
+              "en": "Around 14 August 2027, Mercury enters Leo at 11:52 IST, activating the 5th house from your Moon; the tone label is Challenging. Keep the exact time in view and let the slower transits set the month's background rhythm.",
+              "hi": "14 अगस्त 2027 को 11:52 IST पर बुध सिंह में प्रवेश करता है और आपकी चंद्र राशि से पंचम भाव को सक्रिय करता है; स्वर-लेबल चुनौतीपूर्ण है। सटीक समय ध्यान में रखिए और महीने की पृष्ठभूमि की लय धीमे गोचरों को तय करने दीजिए।"
+            },
+            "moon_sign_key_date": {
+              "template_key": "lib.template.moon_sign_key_date",
+              "en": "14 August 2027 · 11:52 IST · Mercury enters Leo · 5th house from your Moon · tone: Challenging",
+              "hi": "14 अगस्त 2027 · 11:52 IST · बुध का सिंह में प्रवेश · आपकी चंद्र राशि से पंचम भाव · स्वर: चुनौतीपूर्ण"
+            }
+          },
+          {
+            "month": "09",
+            "month_name": {
+              "en": "September",
+              "hi": "सितंबर"
+            },
+            "featured_ingress": {
+              "planet": {
+                "en": "Venus",
+                "hi": "शुक्र"
+              },
+              "from_sign": {
+                "en": "Leo",
+                "hi": "सिंह"
+              },
+              "to_sign": {
+                "en": "Virgo",
+                "hi": "कन्या"
+              },
+              "date_ist": {
+                "en": "9 September 2027",
+                "hi": "9 सितंबर 2027"
+              },
+              "time_ist": "14:40",
+              "house_from_sample_moon": 6,
+              "house_label": {
+                "en": "6th",
+                "hi": "षष्ठ"
+              },
+              "quality": {
+                "key": "challenging",
+                "label": {
+                  "en": "Challenging",
+                  "hi": "चुनौतीपूर्ण"
+                }
+              }
+            },
+            "moon_sign_month": {
+              "template_key": "lib.template.moon_sign_month",
+              "en": "Around 9 September 2027, Venus enters Virgo at 14:40 IST, activating the 6th house from your Moon; the tone label is Challenging. Keep the exact time in view and let the slower transits set the month's background rhythm.",
+              "hi": "9 सितंबर 2027 को 14:40 IST पर शुक्र कन्या में प्रवेश करता है और आपकी चंद्र राशि से षष्ठ भाव को सक्रिय करता है; स्वर-लेबल चुनौतीपूर्ण है। सटीक समय ध्यान में रखिए और महीने की पृष्ठभूमि की लय धीमे गोचरों को तय करने दीजिए।"
+            },
+            "moon_sign_key_date": {
+              "template_key": "lib.template.moon_sign_key_date",
+              "en": "9 September 2027 · 14:40 IST · Venus enters Virgo · 6th house from your Moon · tone: Challenging",
+              "hi": "9 सितंबर 2027 · 14:40 IST · शुक्र का कन्या में प्रवेश · आपकी चंद्र राशि से षष्ठ भाव · स्वर: चुनौतीपूर्ण"
+            }
+          },
+          {
+            "month": "10",
+            "month_name": {
+              "en": "October",
+              "hi": "अक्टूबर"
+            },
+            "featured_ingress": {
+              "planet": {
+                "en": "Venus",
+                "hi": "शुक्र"
+              },
+              "from_sign": {
+                "en": "Virgo",
+                "hi": "कन्या"
+              },
+              "to_sign": {
+                "en": "Libra",
+                "hi": "तुला"
+              },
+              "date_ist": {
+                "en": "3 October 2027",
+                "hi": "3 अक्टूबर 2027"
+              },
+              "time_ist": "18:24",
+              "house_from_sample_moon": 7,
+              "house_label": {
+                "en": "7th",
+                "hi": "सप्तम"
+              },
+              "quality": {
+                "key": "challenging",
+                "label": {
+                  "en": "Challenging",
+                  "hi": "चुनौतीपूर्ण"
+                }
+              }
+            },
+            "moon_sign_month": {
+              "template_key": "lib.template.moon_sign_month",
+              "en": "Around 3 October 2027, Venus enters Libra at 18:24 IST, activating the 7th house from your Moon; the tone label is Challenging. Keep the exact time in view and let the slower transits set the month's background rhythm.",
+              "hi": "3 अक्टूबर 2027 को 18:24 IST पर शुक्र तुला में प्रवेश करता है और आपकी चंद्र राशि से सप्तम भाव को सक्रिय करता है; स्वर-लेबल चुनौतीपूर्ण है। सटीक समय ध्यान में रखिए और महीने की पृष्ठभूमि की लय धीमे गोचरों को तय करने दीजिए।"
+            },
+            "moon_sign_key_date": {
+              "template_key": "lib.template.moon_sign_key_date",
+              "en": "3 October 2027 · 18:24 IST · Venus enters Libra · 7th house from your Moon · tone: Challenging",
+              "hi": "3 अक्टूबर 2027 · 18:24 IST · शुक्र का तुला में प्रवेश · आपकी चंद्र राशि से सप्तम भाव · स्वर: चुनौतीपूर्ण"
+            }
+          },
+          {
+            "month": "11",
+            "month_name": {
+              "en": "November",
+              "hi": "नवंबर"
+            },
+            "featured_ingress": {
+              "planet": {
+                "en": "Mercury",
+                "hi": "बुध"
+              },
+              "from_sign": {
+                "en": "Virgo",
+                "hi": "कन्या"
+              },
+              "to_sign": {
+                "en": "Libra",
+                "hi": "तुला"
+              },
+              "date_ist": {
+                "en": "5 November 2027",
+                "hi": "5 नवंबर 2027"
+              },
+              "time_ist": "17:10",
+              "house_from_sample_moon": 7,
+              "house_label": {
+                "en": "7th",
+                "hi": "सप्तम"
+              },
+              "quality": {
+                "key": "challenging",
+                "label": {
+                  "en": "Challenging",
+                  "hi": "चुनौतीपूर्ण"
+                }
+              }
+            },
+            "moon_sign_month": {
+              "template_key": "lib.template.moon_sign_month",
+              "en": "Around 5 November 2027, Mercury enters Libra at 17:10 IST, activating the 7th house from your Moon; the tone label is Challenging. Keep the exact time in view and let the slower transits set the month's background rhythm.",
+              "hi": "5 नवंबर 2027 को 17:10 IST पर बुध तुला में प्रवेश करता है और आपकी चंद्र राशि से सप्तम भाव को सक्रिय करता है; स्वर-लेबल चुनौतीपूर्ण है। सटीक समय ध्यान में रखिए और महीने की पृष्ठभूमि की लय धीमे गोचरों को तय करने दीजिए।"
+            },
+            "moon_sign_key_date": {
+              "template_key": "lib.template.moon_sign_key_date",
+              "en": "5 November 2027 · 17:10 IST · Mercury enters Libra · 7th house from your Moon · tone: Challenging",
+              "hi": "5 नवंबर 2027 · 17:10 IST · बुध का तुला में प्रवेश · आपकी चंद्र राशि से सप्तम भाव · स्वर: चुनौतीपूर्ण"
+            }
+          },
+          {
+            "month": "12",
+            "month_name": {
+              "en": "December",
+              "hi": "दिसंबर"
+            },
+            "featured_ingress": {
+              "planet": {
+                "en": "Mercury",
+                "hi": "बुध"
+              },
+              "from_sign": {
+                "en": "Scorpio",
+                "hi": "वृश्चिक"
+              },
+              "to_sign": {
+                "en": "Sagittarius",
+                "hi": "धनु"
+              },
+              "date_ist": {
+                "en": "15 December 2027",
+                "hi": "15 दिसंबर 2027"
+              },
+              "time_ist": "02:06",
+              "house_from_sample_moon": 9,
+              "house_label": {
+                "en": "9th",
+                "hi": "नवम"
+              },
+              "quality": {
+                "key": "challenging",
+                "label": {
+                  "en": "Challenging",
+                  "hi": "चुनौतीपूर्ण"
+                }
+              }
+            },
+            "moon_sign_month": {
+              "template_key": "lib.template.moon_sign_month",
+              "en": "Around 15 December 2027, Mercury enters Sagittarius at 02:06 IST, activating the 9th house from your Moon; the tone label is Challenging. Keep the exact time in view and let the slower transits set the month's background rhythm.",
+              "hi": "15 दिसंबर 2027 को 02:06 IST पर बुध धनु में प्रवेश करता है और आपकी चंद्र राशि से नवम भाव को सक्रिय करता है; स्वर-लेबल चुनौतीपूर्ण है। सटीक समय ध्यान में रखिए और महीने की पृष्ठभूमि की लय धीमे गोचरों को तय करने दीजिए।"
+            },
+            "moon_sign_key_date": {
+              "template_key": "lib.template.moon_sign_key_date",
+              "en": "15 December 2027 · 02:06 IST · Mercury enters Sagittarius · 9th house from your Moon · tone: Challenging",
+              "hi": "15 दिसंबर 2027 · 02:06 IST · बुध का धनु में प्रवेश · आपकी चंद्र राशि से नवम भाव · स्वर: चुनौतीपूर्ण"
+            }
+          }
+        ],
+        "sade_sati": {
+          "template_key": "lib.template.sade_sati_status",
+          "en": "For Aries in 2027, the Saturn phase label is Sade Sati — rising phase. The dated window beside this note uses whole-sign positions from the Moon; treat the label as a traditional phase description, not a claim about specific events.",
+          "hi": "मेष राशि के लिए 2027 में शनि का चरण-लेबल साढ़े साती — प्रथम चरण है। इस टिप्पणी के साथ दी गई तिथि-अवधि चंद्र से पूर्ण-राशि स्थिति पर आधारित है; इस लेबल को पारंपरिक चरण-विवरण मानिए, विशिष्ट घटनाओं का दावा नहीं।",
+          "review_status": "owner_approved_phase_3"
+        }
+      }
+    },
+    "eclipses": {
+      "hero_copy": {
+        "en": "2027 brings five eclipses: three can be seen from India, while two occur when the Sun or Moon is below our horizon. The differences matter. The total solar eclipse on 2 August is visible from India only as a partial solar view, and a penumbral lunar eclipse can be so subtle that many observers notice nothing. This page gives the global type, exact IST peak, and honest local visibility for ten reference cities, followed by clear viewing safety and calm traditional context.",
+        "hi": "2027 में पाँच ग्रहण हैं: तीन भारत से दिखाई देते हैं, जबकि दो तब पड़ते हैं जब सूर्य या चंद्रमा हमारे क्षितिज के नीचे होता है। ये अंतर महत्वपूर्ण हैं। 2 अगस्त का पूर्ण सूर्य ग्रहण भारत से केवल आंशिक सूर्य-दृश्य बनकर रहता है, और उपछाया चंद्र ग्रहण इतना सूक्ष्म हो सकता है कि अनेक दर्शकों को कुछ दिखे ही नहीं। यह पृष्ठ वैश्विक प्रकार, भारतीय मानक समय (IST) में सटीक शिखर और दस संदर्भ शहरों की ईमानदार स्थानीय दृश्यता देता है, साथ में स्पष्ट दर्शन-सुरक्षा और शांत पारंपरिक संदर्भ।"
+      },
+      "cards": [
+        {
+          "preview_ref": "2027-eclipse-01",
+          "eclipse": "solar",
+          "global_type_key": "solar_annular",
+          "global_type_label": {
+            "en": "Annular solar eclipse",
+            "hi": "वलयाकार सूर्य ग्रहण"
+          },
+          "eclipse_type": {
+            "en": "annular solar",
+            "hi": "वलयाकार सूर्य"
+          },
+          "date_ist": {
+            "en": "6 February 2027",
+            "hi": "6 फरवरी 2027"
+          },
+          "time_ist": "21:29",
+          "visible_from_india": false,
+          "delhi_visible": false,
+          "india_visibility_scope": "not_visible_from_india",
+          "visibility_label": {
+            "en": "Not visible from India",
+            "hi": "भारत से दिखाई नहीं देगा"
+          },
+          "partial_only_from_india": false,
+          "barely_perceptible": false,
+          "local_note": {
+            "en": "The peak occurs while the Sun or Moon is below the Indian horizon, so it is not visible from India.",
+            "hi": "शिखर के समय सूर्य या चंद्रमा भारतीय क्षितिज के नीचे रहता है, इसलिए यह भारत से दिखाई नहीं देता।"
+          },
+          "local_detail": {
+            "reference_cities": [
+              {
+                "name": {
+                  "en": "New Delhi",
+                  "hi": "नई दिल्ली"
+                },
+                "visible": false
+              },
+              {
+                "name": {
+                  "en": "Mumbai",
+                  "hi": "मुंबई"
+                },
+                "visible": false
+              },
+              {
+                "name": {
+                  "en": "Kolkata",
+                  "hi": "कोलकाता"
+                },
+                "visible": false
+              },
+              {
+                "name": {
+                  "en": "Chennai",
+                  "hi": "चेन्नई"
+                },
+                "visible": false
+              },
+              {
+                "name": {
+                  "en": "Bengaluru",
+                  "hi": "बेंगलुरु"
+                },
+                "visible": false
+              },
+              {
+                "name": {
+                  "en": "Guwahati",
+                  "hi": "गुवाहाटी"
+                },
+                "visible": false
+              },
+              {
+                "name": {
+                  "en": "Ahmedabad",
+                  "hi": "अहमदाबाद"
+                },
+                "visible": false
+              },
+              {
+                "name": {
+                  "en": "Leh",
+                  "hi": "लेह"
+                },
+                "visible": false
+              },
+              {
+                "name": {
+                  "en": "Port Blair",
+                  "hi": "पोर्ट ब्लेयर"
+                },
+                "visible": false
+              },
+              {
+                "name": {
+                  "en": "Kanyakumari",
+                  "hi": "कन्याकुमारी"
+                },
+                "visible": false
+              }
+            ],
+            "cities_visible_count": 0,
+            "cities_visible": [],
+            "delhi": {
+              "name": {
+                "en": "New Delhi",
+                "hi": "नई दिल्ली"
+              },
+              "visible": false
+            },
+            "best_india": null
+          },
+          "safety_line": {
+            "en": "Never look at the Sun during a solar eclipse without certified solar filters. Lunar eclipses are safe to watch directly, though cloud and horizon may limit the view.",
+            "hi": "सूर्य ग्रहण के समय प्रमाणित सूर्य-फ़िल्टर के बिना सूर्य को कभी न देखिए। चंद्र ग्रहण सीधे देखना सुरक्षित है, हालाँकि बादल और क्षितिज दृश्य सीमित कर सकते हैं।"
+          },
+          "rendered": {
+            "template_key": "lib.template.eclipse_local",
+            "en": "The annular solar eclipse reaches its global peak at 21:29 IST on 6 February 2027. Visibility: Not visible from India. Always check the local horizon and use certified solar filters for any solar viewing.",
+            "hi": "वलयाकार सूर्य ग्रहण 6 फरवरी 2027 को 21:29 IST पर वैश्विक शिखर पर पहुँचता है। दृश्यता: भारत से दिखाई नहीं देगा। स्थानीय क्षितिज सदा जाँचिए और किसी भी सूर्य-दर्शन में प्रमाणित सूर्य-फ़िल्टर का उपयोग कीजिए।"
+          }
+        },
+        {
+          "preview_ref": "2027-eclipse-02",
+          "eclipse": "lunar",
+          "global_type_key": "lunar_penumbral",
+          "global_type_label": {
+            "en": "Penumbral lunar eclipse",
+            "hi": "उपछाया चंद्र ग्रहण"
+          },
+          "eclipse_type": {
+            "en": "penumbral lunar",
+            "hi": "उपछाया चंद्र"
+          },
+          "date_ist": {
+            "en": "21 February 2027",
+            "hi": "21 फरवरी 2027"
+          },
+          "time_ist": "04:42",
+          "visible_from_india": true,
+          "delhi_visible": true,
+          "india_visibility_scope": "visible_from_india",
+          "visibility_label": {
+            "en": "Visible from India",
+            "hi": "भारत से दिखाई देगा"
+          },
+          "partial_only_from_india": false,
+          "barely_perceptible": false,
+          "local_note": {
+            "en": "Penumbral lunar eclipse visible from all ten reference cities; the shading can be subtle.",
+            "hi": "उपछाया चंद्र ग्रहण दसों संदर्भ शहरों से दिखाई देता है; छाया की मंदता सूक्ष्म हो सकती है।"
+          },
+          "local_detail": {
+            "reference_cities": [
+              {
+                "name": {
+                  "en": "New Delhi",
+                  "hi": "नई दिल्ली"
+                },
+                "visible": true
+              },
+              {
+                "name": {
+                  "en": "Mumbai",
+                  "hi": "मुंबई"
+                },
+                "visible": true
+              },
+              {
+                "name": {
+                  "en": "Kolkata",
+                  "hi": "कोलकाता"
+                },
+                "visible": true
+              },
+              {
+                "name": {
+                  "en": "Chennai",
+                  "hi": "चेन्नई"
+                },
+                "visible": true
+              },
+              {
+                "name": {
+                  "en": "Bengaluru",
+                  "hi": "बेंगलुरु"
+                },
+                "visible": true
+              },
+              {
+                "name": {
+                  "en": "Guwahati",
+                  "hi": "गुवाहाटी"
+                },
+                "visible": true
+              },
+              {
+                "name": {
+                  "en": "Ahmedabad",
+                  "hi": "अहमदाबाद"
+                },
+                "visible": true
+              },
+              {
+                "name": {
+                  "en": "Leh",
+                  "hi": "लेह"
+                },
+                "visible": true
+              },
+              {
+                "name": {
+                  "en": "Port Blair",
+                  "hi": "पोर्ट ब्लेयर"
+                },
+                "visible": true
+              },
+              {
+                "name": {
+                  "en": "Kanyakumari",
+                  "hi": "कन्याकुमारी"
+                },
+                "visible": true
+              }
+            ],
+            "cities_visible_count": 10,
+            "cities_visible": [
+              {
+                "en": "New Delhi",
+                "hi": "नई दिल्ली"
+              },
+              {
+                "en": "Mumbai",
+                "hi": "मुंबई"
+              },
+              {
+                "en": "Kolkata",
+                "hi": "कोलकाता"
+              },
+              {
+                "en": "Chennai",
+                "hi": "चेन्नई"
+              },
+              {
+                "en": "Bengaluru",
+                "hi": "बेंगलुरु"
+              },
+              {
+                "en": "Guwahati",
+                "hi": "गुवाहाटी"
+              },
+              {
+                "en": "Ahmedabad",
+                "hi": "अहमदाबाद"
+              },
+              {
+                "en": "Leh",
+                "hi": "लेह"
+              },
+              {
+                "en": "Port Blair",
+                "hi": "पोर्ट ब्लेयर"
+              },
+              {
+                "en": "Kanyakumari",
+                "hi": "कन्याकुमारी"
+              }
+            ],
+            "delhi": {
+              "name": {
+                "en": "New Delhi",
+                "hi": "नई दिल्ली"
+              },
+              "visible": true
+            },
+            "best_india": {
+              "city": {
+                "en": "Mumbai",
+                "hi": "मुंबई"
+              },
+              "visible": true
+            }
+          },
+          "safety_line": {
+            "en": "Never look at the Sun during a solar eclipse without certified solar filters. Lunar eclipses are safe to watch directly, though cloud and horizon may limit the view.",
+            "hi": "सूर्य ग्रहण के समय प्रमाणित सूर्य-फ़िल्टर के बिना सूर्य को कभी न देखिए। चंद्र ग्रहण सीधे देखना सुरक्षित है, हालाँकि बादल और क्षितिज दृश्य सीमित कर सकते हैं।"
+          },
+          "rendered": {
+            "template_key": "lib.template.eclipse_local",
+            "en": "The penumbral lunar eclipse reaches its global peak at 04:42 IST on 21 February 2027. Visibility: Visible from India. Always check the local horizon and use certified solar filters for any solar viewing.",
+            "hi": "उपछाया चंद्र ग्रहण 21 फरवरी 2027 को 04:42 IST पर वैश्विक शिखर पर पहुँचता है। दृश्यता: भारत से दिखाई देगा। स्थानीय क्षितिज सदा जाँचिए और किसी भी सूर्य-दर्शन में प्रमाणित सूर्य-फ़िल्टर का उपयोग कीजिए।"
+          }
+        },
+        {
+          "preview_ref": "2027-eclipse-03",
+          "eclipse": "lunar",
+          "global_type_key": "lunar_penumbral",
+          "global_type_label": {
+            "en": "Penumbral lunar eclipse",
+            "hi": "उपछाया चंद्र ग्रहण"
+          },
+          "eclipse_type": {
+            "en": "penumbral lunar",
+            "hi": "उपछाया चंद्र"
+          },
+          "date_ist": {
+            "en": "18 July 2027",
+            "hi": "18 जुलाई 2027"
+          },
+          "time_ist": "21:32",
+          "visible_from_india": true,
+          "delhi_visible": true,
+          "india_visibility_scope": "visible_from_india",
+          "visibility_label": {
+            "en": "Visible from India",
+            "hi": "भारत से दिखाई देगा"
+          },
+          "partial_only_from_india": false,
+          "barely_perceptible": true,
+          "local_note": {
+            "en": "This penumbral lunar eclipse is very shallow, so many observers may notice little or nothing.",
+            "hi": "यह उपछाया चंद्र ग्रहण बहुत हल्का है, इसलिए अनेक दर्शकों को बहुत कम या कुछ भी नहीं दिख सकता।"
+          },
+          "local_detail": {
+            "reference_cities": [
+              {
+                "name": {
+                  "en": "New Delhi",
+                  "hi": "नई दिल्ली"
+                },
+                "visible": true
+              },
+              {
+                "name": {
+                  "en": "Mumbai",
+                  "hi": "मुंबई"
+                },
+                "visible": true
+              },
+              {
+                "name": {
+                  "en": "Kolkata",
+                  "hi": "कोलकाता"
+                },
+                "visible": true
+              },
+              {
+                "name": {
+                  "en": "Chennai",
+                  "hi": "चेन्नई"
+                },
+                "visible": true
+              },
+              {
+                "name": {
+                  "en": "Bengaluru",
+                  "hi": "बेंगलुरु"
+                },
+                "visible": true
+              },
+              {
+                "name": {
+                  "en": "Guwahati",
+                  "hi": "गुवाहाटी"
+                },
+                "visible": true
+              },
+              {
+                "name": {
+                  "en": "Ahmedabad",
+                  "hi": "अहमदाबाद"
+                },
+                "visible": true
+              },
+              {
+                "name": {
+                  "en": "Leh",
+                  "hi": "लेह"
+                },
+                "visible": true
+              },
+              {
+                "name": {
+                  "en": "Port Blair",
+                  "hi": "पोर्ट ब्लेयर"
+                },
+                "visible": true
+              },
+              {
+                "name": {
+                  "en": "Kanyakumari",
+                  "hi": "कन्याकुमारी"
+                },
+                "visible": true
+              }
+            ],
+            "cities_visible_count": 10,
+            "cities_visible": [
+              {
+                "en": "New Delhi",
+                "hi": "नई दिल्ली"
+              },
+              {
+                "en": "Mumbai",
+                "hi": "मुंबई"
+              },
+              {
+                "en": "Kolkata",
+                "hi": "कोलकाता"
+              },
+              {
+                "en": "Chennai",
+                "hi": "चेन्नई"
+              },
+              {
+                "en": "Bengaluru",
+                "hi": "बेंगलुरु"
+              },
+              {
+                "en": "Guwahati",
+                "hi": "गुवाहाटी"
+              },
+              {
+                "en": "Ahmedabad",
+                "hi": "अहमदाबाद"
+              },
+              {
+                "en": "Leh",
+                "hi": "लेह"
+              },
+              {
+                "en": "Port Blair",
+                "hi": "पोर्ट ब्लेयर"
+              },
+              {
+                "en": "Kanyakumari",
+                "hi": "कन्याकुमारी"
+              }
+            ],
+            "delhi": {
+              "name": {
+                "en": "New Delhi",
+                "hi": "नई दिल्ली"
+              },
+              "visible": true
+            },
+            "best_india": {
+              "city": {
+                "en": "Port Blair",
+                "hi": "पोर्ट ब्लेयर"
+              },
+              "visible": true
+            }
+          },
+          "safety_line": {
+            "en": "Never look at the Sun during a solar eclipse without certified solar filters. Lunar eclipses are safe to watch directly, though cloud and horizon may limit the view.",
+            "hi": "सूर्य ग्रहण के समय प्रमाणित सूर्य-फ़िल्टर के बिना सूर्य को कभी न देखिए। चंद्र ग्रहण सीधे देखना सुरक्षित है, हालाँकि बादल और क्षितिज दृश्य सीमित कर सकते हैं।"
+          },
+          "rendered": {
+            "template_key": "lib.template.eclipse_local",
+            "en": "The penumbral lunar eclipse reaches its global peak at 21:32 IST on 18 July 2027. Visibility: Visible from India. Always check the local horizon and use certified solar filters for any solar viewing.",
+            "hi": "उपछाया चंद्र ग्रहण 18 जुलाई 2027 को 21:32 IST पर वैश्विक शिखर पर पहुँचता है। दृश्यता: भारत से दिखाई देगा। स्थानीय क्षितिज सदा जाँचिए और किसी भी सूर्य-दर्शन में प्रमाणित सूर्य-फ़िल्टर का उपयोग कीजिए।"
+          }
+        },
+        {
+          "preview_ref": "2027-eclipse-04",
+          "eclipse": "solar",
+          "global_type_key": "solar_total",
+          "global_type_label": {
+            "en": "Total solar eclipse",
+            "hi": "पूर्ण सूर्य ग्रहण"
+          },
+          "eclipse_type": {
+            "en": "total solar",
+            "hi": "पूर्ण सूर्य"
+          },
+          "date_ist": {
+            "en": "2 August 2027",
+            "hi": "2 अगस्त 2027"
+          },
+          "time_ist": "15:36",
+          "visible_from_india": true,
+          "delhi_visible": true,
+          "india_visibility_scope": "partial_from_india",
+          "visibility_label": {
+            "en": "Partial only from India",
+            "hi": "भारत से केवल आंशिक"
+          },
+          "partial_only_from_india": true,
+          "barely_perceptible": false,
+          "local_note": {
+            "en": "The eclipse is a total solar eclipse globally, but from India it appears only as a partial solar eclipse.",
+            "hi": "वैश्विक रूप से यह पूर्ण सूर्य ग्रहण है, पर भारत से केवल आंशिक सूर्य ग्रहण दिखाई देता है।"
+          },
+          "local_detail": {
+            "reference_cities": [
+              {
+                "name": {
+                  "en": "New Delhi",
+                  "hi": "नई दिल्ली"
+                },
+                "visible": true
+              },
+              {
+                "name": {
+                  "en": "Mumbai",
+                  "hi": "मुंबई"
+                },
+                "visible": true
+              },
+              {
+                "name": {
+                  "en": "Kolkata",
+                  "hi": "कोलकाता"
+                },
+                "visible": true
+              },
+              {
+                "name": {
+                  "en": "Chennai",
+                  "hi": "चेन्नई"
+                },
+                "visible": true
+              },
+              {
+                "name": {
+                  "en": "Bengaluru",
+                  "hi": "बेंगलुरु"
+                },
+                "visible": true
+              },
+              {
+                "name": {
+                  "en": "Guwahati",
+                  "hi": "गुवाहाटी"
+                },
+                "visible": true
+              },
+              {
+                "name": {
+                  "en": "Ahmedabad",
+                  "hi": "अहमदाबाद"
+                },
+                "visible": true
+              },
+              {
+                "name": {
+                  "en": "Leh",
+                  "hi": "लेह"
+                },
+                "visible": true
+              },
+              {
+                "name": {
+                  "en": "Port Blair",
+                  "hi": "पोर्ट ब्लेयर"
+                },
+                "visible": true
+              },
+              {
+                "name": {
+                  "en": "Kanyakumari",
+                  "hi": "कन्याकुमारी"
+                },
+                "visible": true
+              }
+            ],
+            "cities_visible_count": 10,
+            "cities_visible": [
+              {
+                "en": "New Delhi",
+                "hi": "नई दिल्ली"
+              },
+              {
+                "en": "Mumbai",
+                "hi": "मुंबई"
+              },
+              {
+                "en": "Kolkata",
+                "hi": "कोलकाता"
+              },
+              {
+                "en": "Chennai",
+                "hi": "चेन्नई"
+              },
+              {
+                "en": "Bengaluru",
+                "hi": "बेंगलुरु"
+              },
+              {
+                "en": "Guwahati",
+                "hi": "गुवाहाटी"
+              },
+              {
+                "en": "Ahmedabad",
+                "hi": "अहमदाबाद"
+              },
+              {
+                "en": "Leh",
+                "hi": "लेह"
+              },
+              {
+                "en": "Port Blair",
+                "hi": "पोर्ट ब्लेयर"
+              },
+              {
+                "en": "Kanyakumari",
+                "hi": "कन्याकुमारी"
+              }
+            ],
+            "delhi": {
+              "name": {
+                "en": "New Delhi",
+                "hi": "नई दिल्ली"
+              },
+              "visible": true,
+              "local_kind": "partial",
+              "area_obscuration_percent": 8.19,
+              "partial_begin_ist": "15:53:39",
+              "local_peak_ist": "16:29:03",
+              "partial_end_ist": "17:02:46"
+            },
+            "best_india": {
+              "city": {
+                "en": "Kanyakumari",
+                "hi": "कन्याकुमारी"
+              },
+              "visible": true,
+              "local_kind": "partial",
+              "area_obscuration_percent": 52.85,
+              "partial_begin_ist": "16:01:45",
+              "local_peak_ist": "16:59:35",
+              "partial_end_ist": "17:52:12"
+            }
+          },
+          "safety_line": {
+            "en": "Never look at the Sun during a solar eclipse without certified solar filters. Lunar eclipses are safe to watch directly, though cloud and horizon may limit the view.",
+            "hi": "सूर्य ग्रहण के समय प्रमाणित सूर्य-फ़िल्टर के बिना सूर्य को कभी न देखिए। चंद्र ग्रहण सीधे देखना सुरक्षित है, हालाँकि बादल और क्षितिज दृश्य सीमित कर सकते हैं।"
+          },
+          "rendered": {
+            "template_key": "lib.template.eclipse_local",
+            "en": "The total solar eclipse reaches its global peak at 15:36 IST on 2 August 2027. Visibility: Partial only from India. Always check the local horizon and use certified solar filters for any solar viewing.",
+            "hi": "पूर्ण सूर्य ग्रहण 2 अगस्त 2027 को 15:36 IST पर वैश्विक शिखर पर पहुँचता है। दृश्यता: भारत से केवल आंशिक। स्थानीय क्षितिज सदा जाँचिए और किसी भी सूर्य-दर्शन में प्रमाणित सूर्य-फ़िल्टर का उपयोग कीजिए।"
+          }
+        },
+        {
+          "preview_ref": "2027-eclipse-05",
+          "eclipse": "lunar",
+          "global_type_key": "lunar_penumbral",
+          "global_type_label": {
+            "en": "Penumbral lunar eclipse",
+            "hi": "उपछाया चंद्र ग्रहण"
+          },
+          "eclipse_type": {
+            "en": "penumbral lunar",
+            "hi": "उपछाया चंद्र"
+          },
+          "date_ist": {
+            "en": "17 August 2027",
+            "hi": "17 अगस्त 2027"
+          },
+          "time_ist": "12:43",
+          "visible_from_india": false,
+          "delhi_visible": false,
+          "india_visibility_scope": "not_visible_from_india",
+          "visibility_label": {
+            "en": "Not visible from India",
+            "hi": "भारत से दिखाई नहीं देगा"
+          },
+          "partial_only_from_india": false,
+          "barely_perceptible": false,
+          "local_note": {
+            "en": "The peak occurs while the Sun or Moon is below the Indian horizon, so it is not visible from India.",
+            "hi": "शिखर के समय सूर्य या चंद्रमा भारतीय क्षितिज के नीचे रहता है, इसलिए यह भारत से दिखाई नहीं देता।"
+          },
+          "local_detail": {
+            "reference_cities": [
+              {
+                "name": {
+                  "en": "New Delhi",
+                  "hi": "नई दिल्ली"
+                },
+                "visible": false
+              },
+              {
+                "name": {
+                  "en": "Mumbai",
+                  "hi": "मुंबई"
+                },
+                "visible": false
+              },
+              {
+                "name": {
+                  "en": "Kolkata",
+                  "hi": "कोलकाता"
+                },
+                "visible": false
+              },
+              {
+                "name": {
+                  "en": "Chennai",
+                  "hi": "चेन्नई"
+                },
+                "visible": false
+              },
+              {
+                "name": {
+                  "en": "Bengaluru",
+                  "hi": "बेंगलुरु"
+                },
+                "visible": false
+              },
+              {
+                "name": {
+                  "en": "Guwahati",
+                  "hi": "गुवाहाटी"
+                },
+                "visible": false
+              },
+              {
+                "name": {
+                  "en": "Ahmedabad",
+                  "hi": "अहमदाबाद"
+                },
+                "visible": false
+              },
+              {
+                "name": {
+                  "en": "Leh",
+                  "hi": "लेह"
+                },
+                "visible": false
+              },
+              {
+                "name": {
+                  "en": "Port Blair",
+                  "hi": "पोर्ट ब्लेयर"
+                },
+                "visible": false
+              },
+              {
+                "name": {
+                  "en": "Kanyakumari",
+                  "hi": "कन्याकुमारी"
+                },
+                "visible": false
+              }
+            ],
+            "cities_visible_count": 0,
+            "cities_visible": [],
+            "delhi": {
+              "name": {
+                "en": "New Delhi",
+                "hi": "नई दिल्ली"
+              },
+              "visible": false
+            },
+            "best_india": null
+          },
+          "safety_line": {
+            "en": "Never look at the Sun during a solar eclipse without certified solar filters. Lunar eclipses are safe to watch directly, though cloud and horizon may limit the view.",
+            "hi": "सूर्य ग्रहण के समय प्रमाणित सूर्य-फ़िल्टर के बिना सूर्य को कभी न देखिए। चंद्र ग्रहण सीधे देखना सुरक्षित है, हालाँकि बादल और क्षितिज दृश्य सीमित कर सकते हैं।"
+          },
+          "rendered": {
+            "template_key": "lib.template.eclipse_local",
+            "en": "The penumbral lunar eclipse reaches its global peak at 12:43 IST on 17 August 2027. Visibility: Not visible from India. Always check the local horizon and use certified solar filters for any solar viewing.",
+            "hi": "उपछाया चंद्र ग्रहण 17 अगस्त 2027 को 12:43 IST पर वैश्विक शिखर पर पहुँचता है। दृश्यता: भारत से दिखाई नहीं देगा। स्थानीय क्षितिज सदा जाँचिए और किसी भी सूर्य-दर्शन में प्रमाणित सूर्य-फ़िल्टर का उपयोग कीजिए।"
+          }
+        }
+      ],
+      "local_visibility_guide": {
+        "en": "An eclipse is a geometric alignment, but what you see depends on where you stand. A solar eclipse is visible only where the Moon's shadow reaches Earth; the narrow path of totality or annularity can be far from India, leaving a partial view or no view at all for Indian cities. A lunar eclipse is visible wherever the Moon is above the horizon while it passes through Earth's shadow, so timing and horizon matter more than a narrow track. Our reference tables use ten Indian cities and a simple geometric horizon without atmospheric refraction or local obstructions. Within a city, buildings, hills and weather can shift the exact minutes, and nearby places may see slightly different beginning, peak or ending times. Treat the city values as a careful guide, not a promise for every street.",
+        "hi": "ग्रहण एक ज्यामितीय संरेखण है, पर आप क्या देखते हैं यह इस पर निर्भर करता है कि आप कहाँ खड़े हैं। सूर्य ग्रहण केवल वहीं दिखता है जहाँ चंद्रमा की छाया पृथ्वी तक पहुँचती है; पूर्णता या वलयाकारता का संकीर्ण पथ भारत से दूर हो सकता है, जिससे भारतीय शहरों को आंशिक दृश्य या कुछ भी दिखाई नहीं देता। चंद्र ग्रहण वहीं दिखता है जहाँ चंद्रमा पृथ्वी की छाया से गुज़रते समय क्षितिज के ऊपर हो, इसलिए संकीर्ण पथ से अधिक समय और क्षितिज मायने रखते हैं। हमारी संदर्भ सारणियाँ दस भारतीय शहरों और वायुमंडलीय अपवर्तन तथा स्थानीय अवरोधों के बिना सरल ज्यामितीय क्षितिज का उपयोग करती हैं। शहर के भीतर इमारतें, पहाड़ और मौसम ठीक मिनट बदल सकते हैं, और आसपास के स्थानों को शुरुआत, शिखर या समाप्ति के थोड़े अलग समय दिख सकते हैं। शहर के मानों को सावधान मार्गदर्शक मानिए, हर गली का वादा नहीं।"
+      },
+      "safety_copy": {
+        "en": "Viewing safety is simple but not optional. During any solar eclipse, use certified solar filters designed for the Sun; ordinary sunglasses, dark cloth, exposed film and smoked glass are never safe. The Sun remains dangerous even when it looks dim or mostly covered. Lunar eclipses are safe to watch with the naked eye, binoculars or a telescope. Choose a clear view of the horizon, check the weather, take breaks during long daylight sessions and supervise children closely. If you use a camera or telescope for the Sun, fit a proper front filter from a reputable supplier and remove finder scopes.",
+        "hi": "दर्शन की सुरक्षा सरल है, पर वैकल्पिक नहीं। किसी भी सूर्य ग्रहण में सूर्य के लिए बने प्रमाणित सूर्य-फ़िल्टर का ही उपयोग कीजिए; साधारण धूप के चश्मे, गहरा कपड़ा, खुली फ़िल्म और कालिख लगा काँच कभी सुरक्षित नहीं हैं। सूर्य धुँधला या अधिकतर ढका दिखे तब भी हानिकारक रहता है। चंद्र ग्रहण नंगी आँखों से, दूरबीन से या टेलीस्कोप से देखना सुरक्षित है। क्षितिज का साफ़ दृश्य चुनिए, मौसम जाँचिए, लंबे दिन-दर्शन में विराम लीजिए और बच्चों पर ध्यान से नज़र रखिए। सूर्य के लिए कैमरा या टेलीस्कोप उपयोग करते हों तो भरोसेमंद आपूर्तिकर्ता का उचित फ्रंट फ़िल्टर लगाइए और फ़ाइंडर स्कोप हटाइए।"
+      },
+      "traditional_meaning": {
+        "en": "Traditional astrology connects eclipses with Rahu and Ketu, the lunar nodes, which mark the points where the Moon's path crosses the ecliptic. Solar eclipses occur near the new Moon at a node, lunar eclipses near the full Moon. In the Gochar view, an eclipse is treated as a significant threshold rather than a private omen: a pause for reflection, care with routine and awareness of collective shifts. Classical texts sometimes advise extra rest and caution around the eclipse window, while modern practice emphasises calm attention without fear. Since visibility is local and personal, an eclipse that no one in your city can see is not treated here as a personal event. Use the date for reflection and safety, and avoid making major irreversible choices simply because of an eclipse.",
+        "hi": "पारंपरिक ज्योतिष ग्रहणों को राहु और केतु, अर्थात् चंद्र-पात से जोड़ता है, जो उन बिंदुओं को चिह्नित करते हैं जहाँ चंद्रमा का पथ क्रांतिवृत्त को काटता है। सूर्य ग्रहण पात के पास अमावस्या के आसपास और चंद्र ग्रहण पूर्णिमा के आसपास होते हैं। गोचर दृष्टि में ग्रहण को निजी शकुन नहीं, एक महत्वपूर्ण देहरी माना जाता है: चिंतन का विराम, दिनचर्या में सावधानी और सामूहिक बदलावों के प्रति जागरूकता। शास्त्रीय ग्रंथ कभी-कभी ग्रहण-काल में अतिरिक्त विश्राम और सावधानी की सलाह देते हैं, जबकि आधुनिक व्यवहार भय रहित शांत ध्यान पर बल देता है। चूँकि दृश्यता स्थानीय और व्यक्तिगत होती है, जो ग्रहण आपके शहर में किसी को नहीं दिखता उसे यहाँ निजी घटना नहीं माना जाता। तिथि का उपयोग चिंतन और सुरक्षा के लिए कीजिए, और केवल ग्रहण के कारण बड़े अपरिवर्तनीय निर्णय लेने से बचिए।"
+      }
+    },
+    "sade_sati_dhaiya": {
+      "review_status": "owner_approved_phase_3",
+      "preview_title": "Sade Sati and Dhaiya preview — 2027",
+      "preview_method": "Draft computed from Saturn sign segments in the dated transit set with excursions shorter than 200 days folded into a running Sade Sati window. Final phase windows and status flags must come from the shared transit engine at build time.",
+      "sample_moon_sign": "Aries",
+      "active_signs": [
+        "aries",
+        "taurus",
+        "leo",
+        "virgo",
+        "sagittarius",
+        "capricorn",
+        "aquarius",
+        "pisces"
+      ],
+      "other_signs": [
+        "gemini",
+        "cancer",
+        "libra",
+        "scorpio"
+      ],
+      "signs": [
+        {
+          "sign": {
+            "key": "aries",
+            "en": "Aries",
+            "hi": "मेष"
+          },
+          "active_in_year": true,
+          "phases": [
+            "rising",
+            "peak"
+          ],
+          "first_phase": "rising",
+          "first_phase_label": {
+            "en": "Sade Sati — rising phase",
+            "hi": "साढ़े साती — प्रथम चरण"
+          },
+          "segments": [
+            {
+              "from_iso": "2027-01-01",
+              "to_iso": "2027-06-02",
+              "from_date": {
+                "en": "1 January 2027",
+                "hi": "1 जनवरी 2027"
+              },
+              "to_date": {
+                "en": "2 June 2027",
+                "hi": "2 जून 2027"
+              },
+              "house_from_moon": 12,
+              "raw_phase": "rising",
+              "phase": "rising",
+              "phase_label": {
+                "en": "Sade Sati — rising phase",
+                "hi": "साढ़े साती — प्रथम चरण"
+              },
+              "folded_gap": false
+            },
+            {
+              "from_iso": "2027-06-03",
+              "to_iso": "2027-10-19",
+              "from_date": {
+                "en": "3 June 2027",
+                "hi": "3 जून 2027"
+              },
+              "to_date": {
+                "en": "19 October 2027",
+                "hi": "19 अक्टूबर 2027"
+              },
+              "house_from_moon": 1,
+              "raw_phase": "peak",
+              "phase": "peak",
+              "phase_label": {
+                "en": "Sade Sati — peak phase",
+                "hi": "साढ़े साती — चरम चरण"
+              },
+              "folded_gap": false
+            },
+            {
+              "from_iso": "2027-10-20",
+              "to_iso": "2027-12-31",
+              "from_date": {
+                "en": "20 October 2027",
+                "hi": "20 अक्टूबर 2027"
+              },
+              "to_date": {
+                "en": "31 December 2027",
+                "hi": "31 दिसंबर 2027"
+              },
+              "house_from_moon": 12,
+              "raw_phase": "rising",
+              "phase": "rising",
+              "phase_label": {
+                "en": "Sade Sati — rising phase",
+                "hi": "साढ़े साती — प्रथम चरण"
+              },
+              "folded_gap": false
+            }
+          ],
+          "phase_status": "approved_preview",
+          "review_status": "owner_approved_phase_3",
+          "status_line": {
+            "template_key": "lib.template.sade_sati_status",
+            "en": "For Aries in 2027, the Saturn phase label is Sade Sati — rising phase. The dated window beside this note uses whole-sign positions from the Moon; treat the label as a traditional phase description, not a claim about specific events.",
+            "hi": "मेष राशि के लिए 2027 में शनि का चरण-लेबल साढ़े साती — प्रथम चरण है। इस टिप्पणी के साथ दी गई तिथि-अवधि चंद्र से पूर्ण-राशि स्थिति पर आधारित है; इस लेबल को पारंपरिक चरण-विवरण मानिए, विशिष्ट घटनाओं का दावा नहीं।",
+            "review_status": "owner_approved_phase_3"
+          }
+        },
+        {
+          "sign": {
+            "key": "taurus",
+            "en": "Taurus",
+            "hi": "वृषभ"
+          },
+          "active_in_year": true,
+          "phases": [
+            "rising"
+          ],
+          "first_phase": "rising",
+          "first_phase_label": {
+            "en": "Sade Sati — rising phase",
+            "hi": "साढ़े साती — प्रथम चरण"
+          },
+          "segments": [
+            {
+              "from_iso": "2027-01-01",
+              "to_iso": "2027-06-02",
+              "from_date": {
+                "en": "1 January 2027",
+                "hi": "1 जनवरी 2027"
+              },
+              "to_date": {
+                "en": "2 June 2027",
+                "hi": "2 जून 2027"
+              },
+              "house_from_moon": 11,
+              "raw_phase": "none",
+              "phase": "none",
+              "phase_label": {
+                "en": "No Sade Sati or Dhaiya",
+                "hi": "साढ़े साती या ढैया नहीं"
+              },
+              "folded_gap": false
+            },
+            {
+              "from_iso": "2027-06-03",
+              "to_iso": "2027-10-19",
+              "from_date": {
+                "en": "3 June 2027",
+                "hi": "3 जून 2027"
+              },
+              "to_date": {
+                "en": "19 October 2027",
+                "hi": "19 अक्टूबर 2027"
+              },
+              "house_from_moon": 12,
+              "raw_phase": "rising",
+              "phase": "rising",
+              "phase_label": {
+                "en": "Sade Sati — rising phase",
+                "hi": "साढ़े साती — प्रथम चरण"
+              },
+              "folded_gap": false
+            },
+            {
+              "from_iso": "2027-10-20",
+              "to_iso": "2027-12-31",
+              "from_date": {
+                "en": "20 October 2027",
+                "hi": "20 अक्टूबर 2027"
+              },
+              "to_date": {
+                "en": "31 December 2027",
+                "hi": "31 दिसंबर 2027"
+              },
+              "house_from_moon": 11,
+              "raw_phase": "none",
+              "phase": "rising",
+              "phase_label": {
+                "en": "Sade Sati — rising phase",
+                "hi": "साढ़े साती — प्रथम चरण"
+              },
+              "folded_gap": true
+            }
+          ],
+          "phase_status": "approved_preview",
+          "review_status": "owner_approved_phase_3",
+          "status_line": {
+            "template_key": "lib.template.sade_sati_status",
+            "en": "For Taurus in 2027, the Saturn phase label is Sade Sati — rising phase. The dated window beside this note uses whole-sign positions from the Moon; treat the label as a traditional phase description, not a claim about specific events.",
+            "hi": "वृषभ राशि के लिए 2027 में शनि का चरण-लेबल साढ़े साती — प्रथम चरण है। इस टिप्पणी के साथ दी गई तिथि-अवधि चंद्र से पूर्ण-राशि स्थिति पर आधारित है; इस लेबल को पारंपरिक चरण-विवरण मानिए, विशिष्ट घटनाओं का दावा नहीं।",
+            "review_status": "owner_approved_phase_3"
+          }
+        },
+        {
+          "sign": {
+            "key": "gemini",
+            "en": "Gemini",
+            "hi": "मिथुन"
+          },
+          "active_in_year": false,
+          "phases": [],
+          "first_phase": "none",
+          "first_phase_label": {
+            "en": "No Sade Sati or Dhaiya",
+            "hi": "साढ़े साती या ढैया नहीं"
+          },
+          "segments": [
+            {
+              "from_iso": "2027-01-01",
+              "to_iso": "2027-06-02",
+              "from_date": {
+                "en": "1 January 2027",
+                "hi": "1 जनवरी 2027"
+              },
+              "to_date": {
+                "en": "2 June 2027",
+                "hi": "2 जून 2027"
+              },
+              "house_from_moon": 10,
+              "raw_phase": "none",
+              "phase": "none",
+              "phase_label": {
+                "en": "No Sade Sati or Dhaiya",
+                "hi": "साढ़े साती या ढैया नहीं"
+              },
+              "folded_gap": false
+            },
+            {
+              "from_iso": "2027-06-03",
+              "to_iso": "2027-10-19",
+              "from_date": {
+                "en": "3 June 2027",
+                "hi": "3 जून 2027"
+              },
+              "to_date": {
+                "en": "19 October 2027",
+                "hi": "19 अक्टूबर 2027"
+              },
+              "house_from_moon": 11,
+              "raw_phase": "none",
+              "phase": "none",
+              "phase_label": {
+                "en": "No Sade Sati or Dhaiya",
+                "hi": "साढ़े साती या ढैया नहीं"
+              },
+              "folded_gap": false
+            },
+            {
+              "from_iso": "2027-10-20",
+              "to_iso": "2027-12-31",
+              "from_date": {
+                "en": "20 October 2027",
+                "hi": "20 अक्टूबर 2027"
+              },
+              "to_date": {
+                "en": "31 December 2027",
+                "hi": "31 दिसंबर 2027"
+              },
+              "house_from_moon": 10,
+              "raw_phase": "none",
+              "phase": "none",
+              "phase_label": {
+                "en": "No Sade Sati or Dhaiya",
+                "hi": "साढ़े साती या ढैया नहीं"
+              },
+              "folded_gap": false
+            }
+          ],
+          "review_status": "owner_approved_phase_3"
+        },
+        {
+          "sign": {
+            "key": "cancer",
+            "en": "Cancer",
+            "hi": "कर्क"
+          },
+          "active_in_year": false,
+          "phases": [],
+          "first_phase": "none",
+          "first_phase_label": {
+            "en": "No Sade Sati or Dhaiya",
+            "hi": "साढ़े साती या ढैया नहीं"
+          },
+          "segments": [
+            {
+              "from_iso": "2027-01-01",
+              "to_iso": "2027-06-02",
+              "from_date": {
+                "en": "1 January 2027",
+                "hi": "1 जनवरी 2027"
+              },
+              "to_date": {
+                "en": "2 June 2027",
+                "hi": "2 जून 2027"
+              },
+              "house_from_moon": 9,
+              "raw_phase": "none",
+              "phase": "none",
+              "phase_label": {
+                "en": "No Sade Sati or Dhaiya",
+                "hi": "साढ़े साती या ढैया नहीं"
+              },
+              "folded_gap": false
+            },
+            {
+              "from_iso": "2027-06-03",
+              "to_iso": "2027-10-19",
+              "from_date": {
+                "en": "3 June 2027",
+                "hi": "3 जून 2027"
+              },
+              "to_date": {
+                "en": "19 October 2027",
+                "hi": "19 अक्टूबर 2027"
+              },
+              "house_from_moon": 10,
+              "raw_phase": "none",
+              "phase": "none",
+              "phase_label": {
+                "en": "No Sade Sati or Dhaiya",
+                "hi": "साढ़े साती या ढैया नहीं"
+              },
+              "folded_gap": false
+            },
+            {
+              "from_iso": "2027-10-20",
+              "to_iso": "2027-12-31",
+              "from_date": {
+                "en": "20 October 2027",
+                "hi": "20 अक्टूबर 2027"
+              },
+              "to_date": {
+                "en": "31 December 2027",
+                "hi": "31 दिसंबर 2027"
+              },
+              "house_from_moon": 9,
+              "raw_phase": "none",
+              "phase": "none",
+              "phase_label": {
+                "en": "No Sade Sati or Dhaiya",
+                "hi": "साढ़े साती या ढैया नहीं"
+              },
+              "folded_gap": false
+            }
+          ],
+          "review_status": "owner_approved_phase_3"
+        },
+        {
+          "sign": {
+            "key": "leo",
+            "en": "Leo",
+            "hi": "सिंह"
+          },
+          "active_in_year": true,
+          "phases": [
+            "dhaiya_8"
+          ],
+          "first_phase": "dhaiya_8",
+          "first_phase_label": {
+            "en": "Dhaiya — 8th house",
+            "hi": "ढैया — अष्टम भाव"
+          },
+          "segments": [
+            {
+              "from_iso": "2027-01-01",
+              "to_iso": "2027-06-02",
+              "from_date": {
+                "en": "1 January 2027",
+                "hi": "1 जनवरी 2027"
+              },
+              "to_date": {
+                "en": "2 June 2027",
+                "hi": "2 जून 2027"
+              },
+              "house_from_moon": 8,
+              "raw_phase": "dhaiya_8",
+              "phase": "dhaiya_8",
+              "phase_label": {
+                "en": "Dhaiya — 8th house",
+                "hi": "ढैया — अष्टम भाव"
+              },
+              "folded_gap": false
+            },
+            {
+              "from_iso": "2027-06-03",
+              "to_iso": "2027-10-19",
+              "from_date": {
+                "en": "3 June 2027",
+                "hi": "3 जून 2027"
+              },
+              "to_date": {
+                "en": "19 October 2027",
+                "hi": "19 अक्टूबर 2027"
+              },
+              "house_from_moon": 9,
+              "raw_phase": "none",
+              "phase": "none",
+              "phase_label": {
+                "en": "No Sade Sati or Dhaiya",
+                "hi": "साढ़े साती या ढैया नहीं"
+              },
+              "folded_gap": false
+            },
+            {
+              "from_iso": "2027-10-20",
+              "to_iso": "2027-12-31",
+              "from_date": {
+                "en": "20 October 2027",
+                "hi": "20 अक्टूबर 2027"
+              },
+              "to_date": {
+                "en": "31 December 2027",
+                "hi": "31 दिसंबर 2027"
+              },
+              "house_from_moon": 8,
+              "raw_phase": "dhaiya_8",
+              "phase": "dhaiya_8",
+              "phase_label": {
+                "en": "Dhaiya — 8th house",
+                "hi": "ढैया — अष्टम भाव"
+              },
+              "folded_gap": false
+            }
+          ],
+          "phase_status": "approved_preview",
+          "review_status": "owner_approved_phase_3",
+          "status_line": {
+            "template_key": "lib.template.sade_sati_status",
+            "en": "For Leo in 2027, the Saturn phase label is Dhaiya — 8th house. The dated window beside this note uses whole-sign positions from the Moon; treat the label as a traditional phase description, not a claim about specific events.",
+            "hi": "सिंह राशि के लिए 2027 में शनि का चरण-लेबल ढैया — अष्टम भाव है। इस टिप्पणी के साथ दी गई तिथि-अवधि चंद्र से पूर्ण-राशि स्थिति पर आधारित है; इस लेबल को पारंपरिक चरण-विवरण मानिए, विशिष्ट घटनाओं का दावा नहीं।",
+            "review_status": "owner_approved_phase_3"
+          }
+        },
+        {
+          "sign": {
+            "key": "virgo",
+            "en": "Virgo",
+            "hi": "कन्या"
+          },
+          "active_in_year": true,
+          "phases": [
+            "dhaiya_8"
+          ],
+          "first_phase": "dhaiya_8",
+          "first_phase_label": {
+            "en": "Dhaiya — 8th house",
+            "hi": "ढैया — अष्टम भाव"
+          },
+          "segments": [
+            {
+              "from_iso": "2027-01-01",
+              "to_iso": "2027-06-02",
+              "from_date": {
+                "en": "1 January 2027",
+                "hi": "1 जनवरी 2027"
+              },
+              "to_date": {
+                "en": "2 June 2027",
+                "hi": "2 जून 2027"
+              },
+              "house_from_moon": 7,
+              "raw_phase": "none",
+              "phase": "none",
+              "phase_label": {
+                "en": "No Sade Sati or Dhaiya",
+                "hi": "साढ़े साती या ढैया नहीं"
+              },
+              "folded_gap": false
+            },
+            {
+              "from_iso": "2027-06-03",
+              "to_iso": "2027-10-19",
+              "from_date": {
+                "en": "3 June 2027",
+                "hi": "3 जून 2027"
+              },
+              "to_date": {
+                "en": "19 October 2027",
+                "hi": "19 अक्टूबर 2027"
+              },
+              "house_from_moon": 8,
+              "raw_phase": "dhaiya_8",
+              "phase": "dhaiya_8",
+              "phase_label": {
+                "en": "Dhaiya — 8th house",
+                "hi": "ढैया — अष्टम भाव"
+              },
+              "folded_gap": false
+            },
+            {
+              "from_iso": "2027-10-20",
+              "to_iso": "2027-12-31",
+              "from_date": {
+                "en": "20 October 2027",
+                "hi": "20 अक्टूबर 2027"
+              },
+              "to_date": {
+                "en": "31 December 2027",
+                "hi": "31 दिसंबर 2027"
+              },
+              "house_from_moon": 7,
+              "raw_phase": "none",
+              "phase": "none",
+              "phase_label": {
+                "en": "No Sade Sati or Dhaiya",
+                "hi": "साढ़े साती या ढैया नहीं"
+              },
+              "folded_gap": false
+            }
+          ],
+          "phase_status": "approved_preview",
+          "review_status": "owner_approved_phase_3",
+          "status_line": {
+            "template_key": "lib.template.sade_sati_status",
+            "en": "For Virgo in 2027, the Saturn phase label is Dhaiya — 8th house. The dated window beside this note uses whole-sign positions from the Moon; treat the label as a traditional phase description, not a claim about specific events.",
+            "hi": "कन्या राशि के लिए 2027 में शनि का चरण-लेबल ढैया — अष्टम भाव है। इस टिप्पणी के साथ दी गई तिथि-अवधि चंद्र से पूर्ण-राशि स्थिति पर आधारित है; इस लेबल को पारंपरिक चरण-विवरण मानिए, विशिष्ट घटनाओं का दावा नहीं।",
+            "review_status": "owner_approved_phase_3"
+          }
+        },
+        {
+          "sign": {
+            "key": "libra",
+            "en": "Libra",
+            "hi": "तुला"
+          },
+          "active_in_year": false,
+          "phases": [],
+          "first_phase": "none",
+          "first_phase_label": {
+            "en": "No Sade Sati or Dhaiya",
+            "hi": "साढ़े साती या ढैया नहीं"
+          },
+          "segments": [
+            {
+              "from_iso": "2027-01-01",
+              "to_iso": "2027-06-02",
+              "from_date": {
+                "en": "1 January 2027",
+                "hi": "1 जनवरी 2027"
+              },
+              "to_date": {
+                "en": "2 June 2027",
+                "hi": "2 जून 2027"
+              },
+              "house_from_moon": 6,
+              "raw_phase": "none",
+              "phase": "none",
+              "phase_label": {
+                "en": "No Sade Sati or Dhaiya",
+                "hi": "साढ़े साती या ढैया नहीं"
+              },
+              "folded_gap": false
+            },
+            {
+              "from_iso": "2027-06-03",
+              "to_iso": "2027-10-19",
+              "from_date": {
+                "en": "3 June 2027",
+                "hi": "3 जून 2027"
+              },
+              "to_date": {
+                "en": "19 October 2027",
+                "hi": "19 अक्टूबर 2027"
+              },
+              "house_from_moon": 7,
+              "raw_phase": "none",
+              "phase": "none",
+              "phase_label": {
+                "en": "No Sade Sati or Dhaiya",
+                "hi": "साढ़े साती या ढैया नहीं"
+              },
+              "folded_gap": false
+            },
+            {
+              "from_iso": "2027-10-20",
+              "to_iso": "2027-12-31",
+              "from_date": {
+                "en": "20 October 2027",
+                "hi": "20 अक्टूबर 2027"
+              },
+              "to_date": {
+                "en": "31 December 2027",
+                "hi": "31 दिसंबर 2027"
+              },
+              "house_from_moon": 6,
+              "raw_phase": "none",
+              "phase": "none",
+              "phase_label": {
+                "en": "No Sade Sati or Dhaiya",
+                "hi": "साढ़े साती या ढैया नहीं"
+              },
+              "folded_gap": false
+            }
+          ],
+          "review_status": "owner_approved_phase_3"
+        },
+        {
+          "sign": {
+            "key": "scorpio",
+            "en": "Scorpio",
+            "hi": "वृश्चिक"
+          },
+          "active_in_year": false,
+          "phases": [],
+          "first_phase": "none",
+          "first_phase_label": {
+            "en": "No Sade Sati or Dhaiya",
+            "hi": "साढ़े साती या ढैया नहीं"
+          },
+          "segments": [
+            {
+              "from_iso": "2027-01-01",
+              "to_iso": "2027-06-02",
+              "from_date": {
+                "en": "1 January 2027",
+                "hi": "1 जनवरी 2027"
+              },
+              "to_date": {
+                "en": "2 June 2027",
+                "hi": "2 जून 2027"
+              },
+              "house_from_moon": 5,
+              "raw_phase": "none",
+              "phase": "none",
+              "phase_label": {
+                "en": "No Sade Sati or Dhaiya",
+                "hi": "साढ़े साती या ढैया नहीं"
+              },
+              "folded_gap": false
+            },
+            {
+              "from_iso": "2027-06-03",
+              "to_iso": "2027-10-19",
+              "from_date": {
+                "en": "3 June 2027",
+                "hi": "3 जून 2027"
+              },
+              "to_date": {
+                "en": "19 October 2027",
+                "hi": "19 अक्टूबर 2027"
+              },
+              "house_from_moon": 6,
+              "raw_phase": "none",
+              "phase": "none",
+              "phase_label": {
+                "en": "No Sade Sati or Dhaiya",
+                "hi": "साढ़े साती या ढैया नहीं"
+              },
+              "folded_gap": false
+            },
+            {
+              "from_iso": "2027-10-20",
+              "to_iso": "2027-12-31",
+              "from_date": {
+                "en": "20 October 2027",
+                "hi": "20 अक्टूबर 2027"
+              },
+              "to_date": {
+                "en": "31 December 2027",
+                "hi": "31 दिसंबर 2027"
+              },
+              "house_from_moon": 5,
+              "raw_phase": "none",
+              "phase": "none",
+              "phase_label": {
+                "en": "No Sade Sati or Dhaiya",
+                "hi": "साढ़े साती या ढैया नहीं"
+              },
+              "folded_gap": false
+            }
+          ],
+          "review_status": "owner_approved_phase_3"
+        },
+        {
+          "sign": {
+            "key": "sagittarius",
+            "en": "Sagittarius",
+            "hi": "धनु"
+          },
+          "active_in_year": true,
+          "phases": [
+            "dhaiya_4"
+          ],
+          "first_phase": "dhaiya_4",
+          "first_phase_label": {
+            "en": "Dhaiya — 4th house",
+            "hi": "ढैया — चतुर्थ भाव"
+          },
+          "segments": [
+            {
+              "from_iso": "2027-01-01",
+              "to_iso": "2027-06-02",
+              "from_date": {
+                "en": "1 January 2027",
+                "hi": "1 जनवरी 2027"
+              },
+              "to_date": {
+                "en": "2 June 2027",
+                "hi": "2 जून 2027"
+              },
+              "house_from_moon": 4,
+              "raw_phase": "dhaiya_4",
+              "phase": "dhaiya_4",
+              "phase_label": {
+                "en": "Dhaiya — 4th house",
+                "hi": "ढैया — चतुर्थ भाव"
+              },
+              "folded_gap": false
+            },
+            {
+              "from_iso": "2027-06-03",
+              "to_iso": "2027-10-19",
+              "from_date": {
+                "en": "3 June 2027",
+                "hi": "3 जून 2027"
+              },
+              "to_date": {
+                "en": "19 October 2027",
+                "hi": "19 अक्टूबर 2027"
+              },
+              "house_from_moon": 5,
+              "raw_phase": "none",
+              "phase": "none",
+              "phase_label": {
+                "en": "No Sade Sati or Dhaiya",
+                "hi": "साढ़े साती या ढैया नहीं"
+              },
+              "folded_gap": false
+            },
+            {
+              "from_iso": "2027-10-20",
+              "to_iso": "2027-12-31",
+              "from_date": {
+                "en": "20 October 2027",
+                "hi": "20 अक्टूबर 2027"
+              },
+              "to_date": {
+                "en": "31 December 2027",
+                "hi": "31 दिसंबर 2027"
+              },
+              "house_from_moon": 4,
+              "raw_phase": "dhaiya_4",
+              "phase": "dhaiya_4",
+              "phase_label": {
+                "en": "Dhaiya — 4th house",
+                "hi": "ढैया — चतुर्थ भाव"
+              },
+              "folded_gap": false
+            }
+          ],
+          "phase_status": "approved_preview",
+          "review_status": "owner_approved_phase_3",
+          "status_line": {
+            "template_key": "lib.template.sade_sati_status",
+            "en": "For Sagittarius in 2027, the Saturn phase label is Dhaiya — 4th house. The dated window beside this note uses whole-sign positions from the Moon; treat the label as a traditional phase description, not a claim about specific events.",
+            "hi": "धनु राशि के लिए 2027 में शनि का चरण-लेबल ढैया — चतुर्थ भाव है। इस टिप्पणी के साथ दी गई तिथि-अवधि चंद्र से पूर्ण-राशि स्थिति पर आधारित है; इस लेबल को पारंपरिक चरण-विवरण मानिए, विशिष्ट घटनाओं का दावा नहीं।",
+            "review_status": "owner_approved_phase_3"
+          }
+        },
+        {
+          "sign": {
+            "key": "capricorn",
+            "en": "Capricorn",
+            "hi": "मकर"
+          },
+          "active_in_year": true,
+          "phases": [
+            "dhaiya_4"
+          ],
+          "first_phase": "dhaiya_4",
+          "first_phase_label": {
+            "en": "Dhaiya — 4th house",
+            "hi": "ढैया — चतुर्थ भाव"
+          },
+          "segments": [
+            {
+              "from_iso": "2027-01-01",
+              "to_iso": "2027-06-02",
+              "from_date": {
+                "en": "1 January 2027",
+                "hi": "1 जनवरी 2027"
+              },
+              "to_date": {
+                "en": "2 June 2027",
+                "hi": "2 जून 2027"
+              },
+              "house_from_moon": 3,
+              "raw_phase": "none",
+              "phase": "none",
+              "phase_label": {
+                "en": "No Sade Sati or Dhaiya",
+                "hi": "साढ़े साती या ढैया नहीं"
+              },
+              "folded_gap": false
+            },
+            {
+              "from_iso": "2027-06-03",
+              "to_iso": "2027-10-19",
+              "from_date": {
+                "en": "3 June 2027",
+                "hi": "3 जून 2027"
+              },
+              "to_date": {
+                "en": "19 October 2027",
+                "hi": "19 अक्टूबर 2027"
+              },
+              "house_from_moon": 4,
+              "raw_phase": "dhaiya_4",
+              "phase": "dhaiya_4",
+              "phase_label": {
+                "en": "Dhaiya — 4th house",
+                "hi": "ढैया — चतुर्थ भाव"
+              },
+              "folded_gap": false
+            },
+            {
+              "from_iso": "2027-10-20",
+              "to_iso": "2027-12-31",
+              "from_date": {
+                "en": "20 October 2027",
+                "hi": "20 अक्टूबर 2027"
+              },
+              "to_date": {
+                "en": "31 December 2027",
+                "hi": "31 दिसंबर 2027"
+              },
+              "house_from_moon": 3,
+              "raw_phase": "none",
+              "phase": "none",
+              "phase_label": {
+                "en": "No Sade Sati or Dhaiya",
+                "hi": "साढ़े साती या ढैया नहीं"
+              },
+              "folded_gap": false
+            }
+          ],
+          "phase_status": "approved_preview",
+          "review_status": "owner_approved_phase_3",
+          "status_line": {
+            "template_key": "lib.template.sade_sati_status",
+            "en": "For Capricorn in 2027, the Saturn phase label is Dhaiya — 4th house. The dated window beside this note uses whole-sign positions from the Moon; treat the label as a traditional phase description, not a claim about specific events.",
+            "hi": "मकर राशि के लिए 2027 में शनि का चरण-लेबल ढैया — चतुर्थ भाव है। इस टिप्पणी के साथ दी गई तिथि-अवधि चंद्र से पूर्ण-राशि स्थिति पर आधारित है; इस लेबल को पारंपरिक चरण-विवरण मानिए, विशिष्ट घटनाओं का दावा नहीं।",
+            "review_status": "owner_approved_phase_3"
+          }
+        },
+        {
+          "sign": {
+            "key": "aquarius",
+            "en": "Aquarius",
+            "hi": "कुम्भ"
+          },
+          "active_in_year": true,
+          "phases": [
+            "setting"
+          ],
+          "first_phase": "setting",
+          "first_phase_label": {
+            "en": "Sade Sati — setting phase",
+            "hi": "साढ़े साती — तृतीय चरण"
+          },
+          "segments": [
+            {
+              "from_iso": "2027-01-01",
+              "to_iso": "2027-06-02",
+              "from_date": {
+                "en": "1 January 2027",
+                "hi": "1 जनवरी 2027"
+              },
+              "to_date": {
+                "en": "2 June 2027",
+                "hi": "2 जून 2027"
+              },
+              "house_from_moon": 2,
+              "raw_phase": "setting",
+              "phase": "setting",
+              "phase_label": {
+                "en": "Sade Sati — setting phase",
+                "hi": "साढ़े साती — तृतीय चरण"
+              },
+              "folded_gap": false
+            },
+            {
+              "from_iso": "2027-06-03",
+              "to_iso": "2027-10-19",
+              "from_date": {
+                "en": "3 June 2027",
+                "hi": "3 जून 2027"
+              },
+              "to_date": {
+                "en": "19 October 2027",
+                "hi": "19 अक्टूबर 2027"
+              },
+              "house_from_moon": 3,
+              "raw_phase": "none",
+              "phase": "setting",
+              "phase_label": {
+                "en": "Sade Sati — setting phase",
+                "hi": "साढ़े साती — तृतीय चरण"
+              },
+              "folded_gap": true
+            },
+            {
+              "from_iso": "2027-10-20",
+              "to_iso": "2027-12-31",
+              "from_date": {
+                "en": "20 October 2027",
+                "hi": "20 अक्टूबर 2027"
+              },
+              "to_date": {
+                "en": "31 December 2027",
+                "hi": "31 दिसंबर 2027"
+              },
+              "house_from_moon": 2,
+              "raw_phase": "setting",
+              "phase": "setting",
+              "phase_label": {
+                "en": "Sade Sati — setting phase",
+                "hi": "साढ़े साती — तृतीय चरण"
+              },
+              "folded_gap": false
+            }
+          ],
+          "phase_status": "approved_preview",
+          "review_status": "owner_approved_phase_3",
+          "status_line": {
+            "template_key": "lib.template.sade_sati_status",
+            "en": "For Aquarius in 2027, the Saturn phase label is Sade Sati — setting phase. The dated window beside this note uses whole-sign positions from the Moon; treat the label as a traditional phase description, not a claim about specific events.",
+            "hi": "कुम्भ राशि के लिए 2027 में शनि का चरण-लेबल साढ़े साती — तृतीय चरण है। इस टिप्पणी के साथ दी गई तिथि-अवधि चंद्र से पूर्ण-राशि स्थिति पर आधारित है; इस लेबल को पारंपरिक चरण-विवरण मानिए, विशिष्ट घटनाओं का दावा नहीं।",
+            "review_status": "owner_approved_phase_3"
+          }
+        },
+        {
+          "sign": {
+            "key": "pisces",
+            "en": "Pisces",
+            "hi": "मीन"
+          },
+          "active_in_year": true,
+          "phases": [
+            "peak",
+            "setting"
+          ],
+          "first_phase": "peak",
+          "first_phase_label": {
+            "en": "Sade Sati — peak phase",
+            "hi": "साढ़े साती — चरम चरण"
+          },
+          "segments": [
+            {
+              "from_iso": "2027-01-01",
+              "to_iso": "2027-06-02",
+              "from_date": {
+                "en": "1 January 2027",
+                "hi": "1 जनवरी 2027"
+              },
+              "to_date": {
+                "en": "2 June 2027",
+                "hi": "2 जून 2027"
+              },
+              "house_from_moon": 1,
+              "raw_phase": "peak",
+              "phase": "peak",
+              "phase_label": {
+                "en": "Sade Sati — peak phase",
+                "hi": "साढ़े साती — चरम चरण"
+              },
+              "folded_gap": false
+            },
+            {
+              "from_iso": "2027-06-03",
+              "to_iso": "2027-10-19",
+              "from_date": {
+                "en": "3 June 2027",
+                "hi": "3 जून 2027"
+              },
+              "to_date": {
+                "en": "19 October 2027",
+                "hi": "19 अक्टूबर 2027"
+              },
+              "house_from_moon": 2,
+              "raw_phase": "setting",
+              "phase": "setting",
+              "phase_label": {
+                "en": "Sade Sati — setting phase",
+                "hi": "साढ़े साती — तृतीय चरण"
+              },
+              "folded_gap": false
+            },
+            {
+              "from_iso": "2027-10-20",
+              "to_iso": "2027-12-31",
+              "from_date": {
+                "en": "20 October 2027",
+                "hi": "20 अक्टूबर 2027"
+              },
+              "to_date": {
+                "en": "31 December 2027",
+                "hi": "31 दिसंबर 2027"
+              },
+              "house_from_moon": 1,
+              "raw_phase": "peak",
+              "phase": "peak",
+              "phase_label": {
+                "en": "Sade Sati — peak phase",
+                "hi": "साढ़े साती — चरम चरण"
+              },
+              "folded_gap": false
+            }
+          ],
+          "phase_status": "approved_preview",
+          "review_status": "owner_approved_phase_3",
+          "status_line": {
+            "template_key": "lib.template.sade_sati_status",
+            "en": "For Pisces in 2027, the Saturn phase label is Sade Sati — peak phase. The dated window beside this note uses whole-sign positions from the Moon; treat the label as a traditional phase description, not a claim about specific events.",
+            "hi": "मीन राशि के लिए 2027 में शनि का चरण-लेबल साढ़े साती — चरम चरण है। इस टिप्पणी के साथ दी गई तिथि-अवधि चंद्र से पूर्ण-राशि स्थिति पर आधारित है; इस लेबल को पारंपरिक चरण-विवरण मानिए, विशिष्ट घटनाओं का दावा नहीं।",
+            "review_status": "owner_approved_phase_3"
+          }
+        }
+      ],
+      "aries_status": {
+        "template_key": "lib.template.sade_sati_status",
+        "en": "For Aries in 2027, the Saturn phase label is Sade Sati — rising phase. The dated window beside this note uses whole-sign positions from the Moon; treat the label as a traditional phase description, not a claim about specific events.",
+        "hi": "मेष राशि के लिए 2027 में शनि का चरण-लेबल साढ़े साती — प्रथम चरण है। इस टिप्पणी के साथ दी गई तिथि-अवधि चंद्र से पूर्ण-राशि स्थिति पर आधारित है; इस लेबल को पारंपरिक चरण-विवरण मानिए, विशिष्ट घटनाओं का दावा नहीं।",
+        "review_status": "owner_approved_phase_3"
+      },
+      "page_copy": {
+        "review_status": "owner_approved_phase_3",
+        "hero": {
+          "en": "Sade Sati and Dhaiya are traditional names for Saturn's long transits measured from the Moon. Sade Sati covers Saturn's passage through the 12th, 1st and 2nd houses from your Moon sign over roughly seven and a half years. Dhaiya, also called Ardhastama, covers the 4th or 8th house. These phases are read as chapters of responsibility and maturity, not as verdicts. This page explains how the counting works and lets you check the status for your Moon sign using dated whole-sign positions, without fear or exaggeration.",
+          "hi": "साढ़े साती और ढैया चंद्र राशि से मापे गए शनि के लंबे गोचरों के पारंपरिक नाम हैं। साढ़े साती में शनि लगभग साढ़े सात वर्षों में आपकी चंद्र राशि से द्वादश, प्रथम और द्वितीय भाव से गुज़रता है। ढैया, जिसे अर्धाष्टम भी कहा जाता है, चतुर्थ या अष्टम भाव को कवर करता है। इन चरणों को ज़िम्मेदारी और परिपक्वता के अध्यायों की तरह पढ़ा जाता है, फ़ैसलों की तरह नहीं। यह पृष्ठ गिनती का तरीका समझाता है और भारतीय मानक समय (IST) में तिथि-बद्ध पूर्ण-राशि स्थितियों से आपकी चंद्र राशि की स्थिति देखने देता है, बिना भय या अतिशयोक्ति के।"
+        },
+        "how_it_works": {
+          "en": "Sade Sati is counted whole-sign from your natal Moon sign. Saturn is a slow planet, taking about two and a half years to cross one sign, so its journey through three consecutive signs from the Moon creates a long cycle. When Saturn is in the 12th house from your Moon, the phase is called rising: attention turns to what is ending, resting and preparing. When it reaches your Moon sign, the 1st house, the phase is peak: identity, responsibility and stamina come into focus. When it moves to the 2nd house, the phase is setting: speech, resources and family patterns are reviewed as the cycle completes. Dhaiya follows a shorter rhythm: Saturn in the 4th house from the Moon is read as a 4th-house Dhaiya, and Saturn in the 8th house as an 8th-house Dhaiya. Retrograde loops can make Saturn step briefly back into the previous sign. This site treats a brief dip as a folded phase within the longer window, not as the start of a new Sade Sati. Dates are counted in IST from the same calculation engine used across the site.",
+          "hi": "साढ़े साती की गिनती आपकी जन्म-चंद्र राशि से पूर्ण-राशि भाव के रूप में होती है। शनि धीमा ग्रह है और एक राशि पार करने में लगभग ढाई वर्ष लेता है, इसलिए चंद्र राशि से लगातार तीन राशियों की उसकी यात्रा एक लंबा चक्र बनाती है। जब शनि आपकी चंद्र राशि से द्वादश भाव में होता है, तो चरण को प्रथम या आरोही कहा जाता है: ध्यान उस ओर जाता है जो समाप्त हो रहा है, विश्राम और तैयारी पर। जब वह आपकी चंद्र राशि यानी प्रथम भाव में पहुँचता है, तो चरण चरम होता है: पहचान, ज़िम्मेदारी और सहनशक्ति केंद्र में आती हैं। जब वह द्वितीय भाव में जाता है, तो चरण अवरोही होता है: चक्र पूरा होते हुए वाणी, संसाधनों और पारिवारिक ढर्रों की समीक्षा होती है। ढैया की लय छोटी है: चंद्र राशि से चतुर्थ भाव में शनि को चतुर्थ भाव का ढैया और अष्टम भाव में शनि को अष्टम भाव का ढैया पढ़ा जाता है। वक्री चक्र के कारण शनि कुछ समय के लिए पिछली राशि में लौट सकता है। यह साइट ऐसे संक्षिप्त लौटने को लंबी अवधि के भीतर मुड़ा हुआ चरण मानती है, नई साढ़े साती की शुरुआत नहीं। तिथियाँ पूरी साइट पर प्रयुक्त उसी गणना इंजन से IST में गिनी जाती हैं।"
+        },
+        "what_it_does_not_mean": {
+          "en": "Sade Sati does not mean that seven and a half years of difficulty are waiting for you, and it does not cancel every helpful transit. It is a Saturn cycle shared by everyone with the same Moon sign, not a private punishment. Traditional readings describe themes of responsibility, simplification and maturity; how those themes appear depends on your whole chart, choices, support and circumstances. Nor does the label tell you to stop making decisions, delay marriage, avoid travel or give up plans. If a phase feels demanding, the useful response is support, careful planning and realistic pacing, not fear. This page avoids claims about specific losses or events because such claims are neither kind nor honest. Use the phase description as a prompt to review commitments and care for your energy, and leave room for the good things that also happen during those years.",
+          "hi": "साढ़े साती का अर्थ यह नहीं कि साढ़े सात वर्ष की कठिनाई आपका इंतज़ार कर रही है, और यह हर सहायक गोचर को रद्द भी नहीं करती। यह शनि का चक्र है जो एक ही चंद्र राशि वाले सब लोगों पर साझा होता है, निजी दंड नहीं। पारंपरिक व्याख्याएँ ज़िम्मेदारी, सरलीकरण और परिपक्वता के विषय बताती हैं; वे विषय कैसे दिखेंगे यह आपकी पूरी कुंडली, चुनावों, सहारे और परिस्थितियों पर निर्भर करता है। यह लेबल यह भी नहीं कहता कि निर्णय लेना बंद कर दीजिए, विवाह टालिए, यात्रा छोड़िए या योजनाएँ छोड़ दीजिए। चरण दबाव भरा लगे तो उपयोगी उत्तर सहारा, सावधान योजना और यथार्थ गति है, भय नहीं। यह पृष्ठ विशिष्ट हानि या घटनाओं के दावों से बचता है क्योंकि ऐसे दावे न दयालु होते हैं, न ईमानदार। चरण-विवरण को प्रतिबद्धताओं की समीक्षा और अपनी ऊर्जा की देखभाल के संकेत की तरह लीजिए, और उन वर्षों में होने वाली अच्छी बातों के लिए भी जगह रखिए।"
+        },
+        "things_you_can_do": {
+          "en": "You do not need expensive rituals to work with Saturn. Start with ordinary structure: write down your three most important responsibilities, keep a simple daily routine for sleep and meals, and review money decisions with patient clarity. Look at commitments you carry out of habit and ask which still belong to you; some may need honest renegotiation. Keep conversations clear about shared duties at home and work. When health, money or legal questions arise, consult qualified professionals rather than relying on generic transit advice. Traditional practices such as prayer, charity or service can be meaningful as cultural discipline, but they are not a payment to cancel a transit. Saturn's themes respond best to steady habits, humility and persistence, offered without fear. Treat progress as cumulative rather than dramatic, and let each small routine become a reliable foundation.",
+          "hi": "शनि के साथ काम करने के लिए महँगे अनुष्ठानों की ज़रूरत नहीं। साधारण संरचना से शुरुआत कीजिए: अपनी तीन सबसे महत्वपूर्ण ज़िम्मेदारियाँ लिखिए, नींद और भोजन की सरल दिनचर्या रखिए, और धन के निर्णय धैर्यपूर्ण स्पष्टता से देखिए। आदतवश ढोई जा रही प्रतिबद्धताओं पर विचार कीजिए और पूछिए कि कौन-सी अब भी आपकी हैं; कुछ को ईमानदारी से फिर से तय करना पड़ सकता है। घर और कार्य की साझा ज़िम्मेदारियों पर बातचीत स्पष्ट रखिए। स्वास्थ्य, धन या कानूनी प्रश्न उठें तो सामान्य गोचर-सलाह पर निर्भर रहने के बजाय योग्य विशेषज्ञों से परामर्श लीजिए। प्रार्थना, दान या सेवा जैसे पारंपरिक अभ्यास सांस्कृतिक अनुशासन के रूप में सार्थक हो सकते हैं, पर वे गोचर रद्द करने का भुगतान नहीं हैं। शनि के विषय स्थिर आदतों, विनम्रता और बिना भय की दृढ़ता का सबसे अच्छा उत्तर देते हैं। प्रगति को नाटकीय नहीं, संचित मानिए और हर छोटी दिनचर्या को भरोसेमंद नींव बनने दीजिए।"
+        },
+        "faq": [
+          {
+            "q": {
+              "en": "How long does Sade Sati last?",
+              "hi": "साढ़े साती कितने समय चलती है?"
+            },
+            "a": {
+              "en": "For a single Moon sign, Saturn's journey through the 12th, 1st and 2nd houses usually spans about seven and a half years. Retrograde loops can extend the calendar window slightly, which is why this site shows dated phases and treats brief returns as folded dips.",
+              "hi": "एक चंद्र राशि के लिए शनि की द्वादश, प्रथम और द्वितीय भाव की यात्रा सामान्यतः लगभग साढ़े सात वर्ष की होती है। वक्री चक्र कैलेंडर अवधि को थोड़ा बढ़ा सकते हैं, इसलिए यह साइट तिथि-बद्ध चरण दिखाती है और संक्षिप्त लौटने को मुड़ा हुआ अंतराल मानती है।"
+            }
+          },
+          {
+            "q": {
+              "en": "Does Sade Sati apply to my Sun sign or Moon sign?",
+              "hi": "साढ़े साती सूर्य राशि पर लगती है या चंद्र राशि पर?"
+            },
+            "a": {
+              "en": "Sade Sati is traditionally counted from the Moon sign, because the Moon is treated as the reference for emotional and everyday experience in this reading. This page therefore uses your Chandra rashi only. A full birth chart may add more layers, but it does not change the Moon-sign definition shown here.",
+              "hi": "साढ़े साती पारंपरिक रूप से चंद्र राशि से गिनी जाती है, क्योंकि इस पाठ में चंद्रमा को भावनात्मक और दैनिक अनुभव का संदर्भ माना जाता है। इसलिए यह पृष्ठ केवल आपकी चंद्र राशि का उपयोग करता है। पूरी जन्म कुंडली और परतें जोड़ सकती है, पर यहाँ दिखाई गई चंद्र-राशि आधारित परिभाषा नहीं बदलती।"
+            }
+          },
+          {
+            "q": {
+              "en": "Why does Saturn dip back into the previous sign?",
+              "hi": "शनि पिछली राशि में लौट क्यों आता है?"
+            },
+            "a": {
+              "en": "Saturn spends roughly four and a half months retrograde each year, so it can briefly re-enter the sign it just left. When that happens during Sade Sati, the phase appears to fold back on itself. The longer window continues; the dip does not cancel the cycle or start a separate one. Exact dates are shown for your Moon sign above.",
+              "hi": "शनि हर वर्ष लगभग साढ़े चार महीने वक्री रहता है, इसलिए वह कुछ समय के लिए छोड़ी हुई राशि में फिर प्रवेश कर सकता है। साढ़े साती के दौरान ऐसा होने पर चरण स्वयं पर मुड़ा हुआ लगता है। लंबी अवधि जारी रहती है; यह लौटना चक्र को रद्द नहीं करता और न अलग चक्र शुरू करता है। सटीक तिथियाँ ऊपर आपकी चंद्र राशि के लिए दिखाई गई हैं।"
+            }
+          },
+          {
+            "q": {
+              "en": "Is Sade Sati only for Aries, Taurus, Pisces and Aquarius?",
+              "hi": "क्या साढ़े साती केवल मेष, वृषभ, मीन और कुम्भ के लिए होती है?"
+            },
+            "a": {
+              "en": "Not every year. The signs in Sade Sati change as Saturn moves through the zodiac. At any given moment, Saturn occupies one sign, which is the 12th, 1st or 2nd house for three Moon signs; retrograde movement can bring a fourth sign into the story during a calendar year. Other signs may be in Dhaiya. The status table on this page lists exactly which Moon signs are affected in this edition, based on dated positions rather than a permanent list.",
+              "hi": "हर वर्ष नहीं। शनि के राशिचक्र में आगे बढ़ने के साथ साढ़े साती वाली राशियाँ बदलती हैं। किसी भी क्षण शनि एक ही राशि में होता है, जो तीन चंद्र राशियों के लिए द्वादश, प्रथम या द्वितीय भाव होती है; वक्री गति के कारण किसी कैलेंडर वर्ष में चौथी राशि भी जुड़ सकती है। अन्य राशियाँ ढैया में हो सकती हैं। इस पृष्ठ की स्थिति सारणी स्पष्ट बताती है कि इस संस्करण में कौन-सी चंद्र राशियाँ प्रभावित हैं, स्थायी सूची के बजाय तिथि-बद्ध स्थितियों के आधार पर।"
+            }
+          },
+          {
+            "q": {
+              "en": "Can I do anything to reduce the effects?",
+              "hi": "क्या प्रभाव कम करने के लिए कुछ किया जा सकता है?"
+            },
+            "a": {
+              "en": "No single act can cancel a Saturn transit outright, and fear-based purchases or rituals should be avoided. Helpful response is practical: steady routines, honest boundaries, careful decisions and support from qualified people when a real problem appears. Traditional spiritual practices can offer structure, but understand them as cultural and personal anchors, not transactions that buy an outcome.",
+              "hi": "कोई भी एक कदम शनि के गोचर को पूरी तरह रद्द नहीं कर सकता, और भय से प्रेरित खरीद या अनुष्ठानों से बचना चाहिए। उपयोगी उत्तर व्यावहारिक है: स्थिर दिनचर्या, ईमानदार सीमाएँ, सावधान निर्णय और वास्तविक समस्या आने पर योग्य लोगों का सहारा। पारंपरिक आध्यात्मिक अभ्यास संरचना दे सकते हैं, पर उन्हें सांस्कृतिक और व्यक्तिगत आधार समझिए, परिणाम खरीदने का लेन-देन नहीं।"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

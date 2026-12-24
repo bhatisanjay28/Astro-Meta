@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 260" role="img" aria-labelledby="title desc">
+  <title id="title">Retrograde loop diagram</title>
+  <desc id="desc">A planet moving eastward, turning retrograde, tracing a loop, then turning direct and resuming eastward motion. Station points are marked.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#8b2e05"/>
+    </marker>
+  </defs>
+  <rect width="520" height="260" fill="#fcfbf8"/>
+  <path d="M40,180 C110,180 150,120 210,120 C270,120 300,180 360,180 C420,180 460,120 480,90" fill="none" stroke="#d4ccc3" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M40,180 C110,180 150,120 210,120 C250,120 265,150 255,185 C245,215 210,220 190,195 C175,175 185,145 210,140 C245,132 285,170 360,180" fill="none" stroke="#8b2e05" stroke-width="3" marker-end="url(#arrow)"/>
+  <circle cx="210" cy="120" r="7" fill="#c0841d"/>
+  <circle cx="210" cy="140" r="7" fill="#1e3a5f"/>
+  <text x="218" y="112" font-family="Poppins, sans-serif" font-size="12" fill="#5f5750">turns retrograde</text>
+  <text x="218" y="132" font-family="Poppins, sans-serif" font-size="12" fill="#5f5750">turns direct</text>
+  <text x="40" y="205" font-family="Poppins, sans-serif" font-size="12" fill="#675b4d">eastward motion</text>
+  <text x="372" y="165" font-family="Poppins, sans-serif" font-size="12" fill="#675b4d">resumes eastward</text>
+  <text x="260" y="235" font-family="Poppins, sans-serif" font-size="11" fill="#675b4d">The loop is apparent motion against the zodiac; the planet is not actually reversing.</text>
+</svg>

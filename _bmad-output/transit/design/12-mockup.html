@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vyotish Gochar — Phase 4 design exploration</title>
+  <style>
+    @font-face { font-family: "Cinzel"; font-style: normal; font-weight: 700; font-display: swap; src: url("../../../frontend/public/fonts/cinzel-700-latin.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../../frontend/public/fonts/poppins-400-latin.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-style: normal; font-weight: 500; font-display: swap; src: url("../../../frontend/public/fonts/poppins-500-latin.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-style: normal; font-weight: 600; font-display: swap; src: url("../../../frontend/public/fonts/poppins-600-latin.woff2") format("woff2"); }
+    @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("../../../frontend/public/fonts/jetbrains-mono-500-latin.woff2") format("woff2"); }
+    @font-face { font-family: "Noto Sans Devanagari"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../../frontend/public/fonts/noto-sans-devanagari-400-devanagari.woff2") format("woff2"); }
+    @font-face { font-family: "Noto Sans Devanagari"; font-style: normal; font-weight: 600; font-display: swap; src: url("../../../frontend/public/fonts/noto-sans-devanagari-600-devanagari.woff2") format("woff2"); }
+    @font-face { font-family: "Material Symbols Outlined"; font-style: normal; font-weight: 400; font-display: block; src: url("../../../frontend/public/fonts/material-symbols-outlined.woff2") format("woff2"); }
+    :root {
+      --bg: #fcfbf8; --surface: #fffdf8; --surface-2: #f3efe9; --ink: #1c1b1a; --muted: #5f5750; --dim: #675b4d;
+      --primary: #8b2e05; --on-primary: #ffffff; --accent: #c0841d; --secondary: #1e3a5f; --border: #d4ccc3; --focus: 0 0 0 3px rgba(139,46,5,.22);
+      --radius: 12px; --shadow: 0 16px 32px -4px rgba(30,58,95,.08), 0 4px 12px -2px rgba(139,46,5,.05);
+    }
+    [data-theme="dark"] {
+      --bg: #141312; --surface: #282522; --surface-2: #1f1d1a; --ink: #e7e2dd; --muted: #cec4bb; --dim: #978e86;
+      --primary: #ffb594; --on-primary: #541b00; --accent: #dda03e; --secondary: #a5c8ff; --border: #4c4640; --shadow: 0 16px 32px -8px rgba(0,0,0,.55);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 "Poppins", system-ui, sans-serif; }
+    h1,h2,h3,.display { font-family: "Cinzel", serif; line-height: 1.2; margin: 0 0 .5rem; }
+    .hi { font-family: "Noto Sans Devanagari", "Poppins", sans-serif; }
+    .mono { font-family: "JetBrains Mono", monospace; }
+    .icon { font-family: "Material Symbols Outlined"; font-weight: 400; font-style: normal; font-size: 20px; line-height: 1; vertical-align: middle; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+    .mast { background: var(--surface); border-bottom: 1px solid var(--border); padding: 18px 0; }
+    .mast h1 { font-size: clamp(24px, 3vw, 34px); }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); font-size: 13px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-weight: 500; text-decoration: none; }
+    .btn.primary { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+    .btn.accent { background: var(--accent); color: #292929; border-color: var(--accent); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+    .grid-12 { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+    .col-7 { grid-column: span 7; } .col-5 { grid-column: span 5; } .col-4 { grid-column: span 4; } .col-8 { grid-column: span 8; } .col-12 { grid-column: span 12; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid var(--border); }
+    .badge.supportive { background: rgba(20,105,50,.12); color: #146932; }
+    .badge.challenging { background: rgba(185,28,28,.10); color: #b91c1c; }
+    .badge.neutral { background: rgba(95,87,80,.10); color: #5f5750; }
+    .badge.partial { background: rgba(180,64,16,.12); color: #b44010; }
+    .badge.notvis { background: rgba(95,87,80,.12); color: #5f5750; }
+    .section { padding: 48px 0; border-top: 1px solid var(--border); }
+    .section h2 { font-size: 26px; }
+    .muted { color: var(--muted); }
+    .dim { color: var(--dim); }
+    .table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .table th, .table td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    .table th { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); }
+    .menu-spec { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+    .menu-group { margin-bottom: 14px; }
+    .menu-title { font-family: Cinzel, serif; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin-bottom: 6px; }
+    .menu-link { display: block; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: var(--ink); }
+    .menu-link:hover { background: var(--surface-2); }
+    .menu-link strong { display: block; font-size: 14px; }
+    .menu-link span { display: block; font-size: 12px; color: var(--muted); }
+    .menu-link.transit { border: 1px dashed var(--accent); }
+    .life-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .life { padding: 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); }
+    .life strong { display: block; font-size: 13px; }
+    .life span { font-size: 12px; color: var(--muted); }
+    .eclipse-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; background: var(--surface); }
+    .print-sheet { background: #fff; color: #1c1b1a; border: 1px solid var(--border); border-radius: 8px; padding: 24px; max-width: 720px; box-shadow: var(--shadow); }
+    .share-card { width: 100%; max-width: 720px; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); }
+    .share-card img { width: 100%; display: block; }
+    .toggle { position: fixed; right: 18px; bottom: 18px; z-index: 10; }
+    @media (max-width: 900px) {
+      .col-7, .col-5, .col-4, .col-8 { grid-column: span 12; }
+      .life-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .life-grid { grid-template-columns: 1fr; }
+      .wrap { padding: 0 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap">
+      <div class="pill" style="margin-bottom:10px"><span class="icon">auto_awesome</span> Phase 4 design exploration · Vyotish Gochar</div>
+      <h1 class="display">Planetary Transit Centre (Gochar) — design board</h1>
+      <p class="muted" style="max-width:860px">Original warm-paper almanac direction for the yearly Gochar section. No external assets, no third-party scripts, no source names, no "verified" wording. Theme and language toggles are at the bottom right.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <button class="btn primary" id="themeToggle"><span class="icon">dark_mode</span> Toggle theme</button>
+        <button class="btn" id="langToggle"><span class="icon">translate</span> Toggle Hindi</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="section" id="navigation">
+      <h2>1. Navigation specimen</h2>
+      <p class="muted">The new item sits directly below "All signs &amp; periods" in the Horoscope mega menu and in the mobile accordion. The link stays <span class="mono">/gochar/</span> while the label carries the current edition year.</p>
+      <div class="menu-spec" style="max-width:420px">
+        <div class="menu-group">
+          <div class="menu-title">Horoscope</div>
+          <a class="menu-link" href="#"><strong>All signs &amp; periods</strong><span>Yesterday to yearly — pick a Moon sign</span></a>
+          <a class="menu-link transit" href="#"><strong data-en="Planetary Transit 2027" data-hi="ग्रह गोचर 2027">Planetary Transit 2027</strong><span data-en="Year-ahead Gochar guide — planets, Moon signs, eclipses" data-hi="वर्ष भर का गोचर — ग्रह, चंद्र राशि और ग्रहण">Year-ahead Gochar guide — planets, Moon signs, eclipses</span></a>
+        </div>
+        <div class="menu-group">
+          <div class="menu-title">12 Moon signs</div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px">
+            <span class="pill" style="justify-content:center">Aries</span><span class="pill" style="justify-content:center">Taurus</span><span class="pill" style="justify-content:center">Gemini</span><span class="pill" style="justify-content:center">Cancer</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="year-overview">
+      <h2>2. Year overview specimen</h2>
+      <div class="grid-12">
+        <div class="col-7 card">
+          <div class="pill" style="margin-bottom:10px"><span class="icon">calendar_today</span> <span data-en="2027 edition" data-hi="2027 संस्करण">2027 edition</span> · <span data-en="Next edition 2028" data-hi="अगला संस्करण 2028">Next edition 2028</span></div>
+          <h1 class="display" data-en="Planetary Transit (Gochar) 2027: The Year's Sky, Explained" data-hi="ग्रह गोचर 2027: वर्ष की गोचर गतियाँ, सरल भाषा में">Planetary Transit (Gochar) 2027: The Year's Sky, Explained</h1>
+          <p class="muted" data-en="Jupiter moves through Cancer, Leo and Virgo; Saturn enters Aries before stepping back into Pisces; Rahu and Ketu hold their axis; five eclipses mark the sky, though not all are visible from India." data-hi="गुरु कर्क, सिंह और कन्या से गुज़रता है; शनि मेष में प्रवेश करके फिर मीन में लौटता है; राहु और केतु अपनी धुरी पर बने रहते हैं; पाँच ग्रहण आकाश चिह्नित करते हैं, हालाँकि सभी भारत से दिखाई नहीं देते।">Jupiter moves through Cancer, Leo and Virgo; Saturn enters Aries before stepping back into Pisces; Rahu and Ketu hold their axis; five eclipses mark the sky, though not all are visible from India.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+            <a class="btn primary" href="#"><span class="icon">event</span> <span data-en="Add to calendar (.ics)" data-hi="कैलेंडर में जोड़ें (.ics)">Add to calendar (.ics)</span></a>
+            <a class="btn" href="#"><span class="icon">print</span> <span data-en="Print summary" data-hi="सार प्रिंट करें">Print summary</span></a>
+            <a class="btn" href="#"><span class="icon">share</span> <span data-en="Download share card" data-hi="शेयर कार्ड डाउनलोड करें">Download share card</span></a>
+          </div>
+        </div>
+        <div class="col-5 card" style="display:flex;flex-direction:column;align-items:center;justify-content:center">
+          <img src="12-diagram-gochar-ring.svg" alt="House-from-Moon Gochar ring" style="max-width:260px;width:100%">
+          <p class="muted" style="font-size:12px;text-align:center;margin-top:10px" data-en="Sample Moon sign: Aries. Live pages calculate the ring for the reader's own Moon sign." data-hi="नमूना चंद्र राशि: मेष। वास्तविक पृष्ठ पाठक की अपनी चंद्र राशि के लिए चक्र गिनता है।">Sample Moon sign: Aries. Live pages calculate the ring for the reader's own Moon sign.</p>
+        </div>
+        <div class="col-12 card">
+          <h3 data-en="Slow planets in 2027" data-hi="2027 में धीमे ग्रह">Slow planets in 2027</h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:10px">
+            <div class="life"><strong>Jupiter</strong><span data-en="Leo → Cancer → Leo → Virgo" data-hi="सिंह → कर्क → सिंह → कन्या">Leo → Cancer → Leo → Virgo</span></div>
+            <div class="life"><strong>Saturn</strong><span data-en="Pisces → Aries → Pisces" data-hi="मीन → मेष → मीन">Pisces → Aries → Pisces</span></div>
+            <div class="life"><strong>Rahu / Ketu</strong><span data-en="Capricorn / Cancer all year" data-hi="मकर / कर्क पूरा वर्ष">Capricorn / Cancer all year</span></div>
+            <div class="life"><strong>Mars</strong><span data-en="Retrograde 10 Jan – 1 Apr" data-hi="वक्री 10 जनवरी – 1 अप्रैल">Retrograde 10 Jan – 1 Apr</span></div>
+          </div>
+        </div>
+        <div class="col-8 card">
+          <h3 data-en="2027 month by month" data-hi="2027: महीना दर महीना">2027 month by month</h3>
+          <table class="table">
+            <thead><tr><th data-en="Month" data-hi="महीना">Month</th><th data-en="Highlighted transit" data-hi="प्रमुख गोचर">Highlighted transit</th><th data-en="Tone" data-hi="स्वर">Tone</th></tr></thead>
+            <tbody>
+              <tr><td>January</td><td>Jupiter enters Cancer</td><td><span class="badge challenging">Challenging</span></td></tr>
+              <tr><td>June</td><td>Saturn enters Aries</td><td><span class="badge challenging">Challenging</span></td></tr>
+              <tr><td>August</td><td>Solar eclipse · partial only from India</td><td><span class="badge partial">Partial only</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="col-4 card">
+          <h3 data-en="What's next in the sky" data-hi="आकाश में आगे क्या">What's next in the sky</h3>
+          <p class="mono" style="font-size:18px;color:var(--primary)">Jupiter enters Cancer</p>
+          <p class="muted" data-en="25 January 2027 · 01:28 IST" data-hi="25 जनवरी 2027 · 01:28 IST">25 January 2027 · 01:28 IST</p>
+          <details style="margin-top:12px">
+            <summary data-en="Frequently asked questions" data-hi="अक्सर पूछे जाने वाले प्रश्न">Frequently asked questions</summary>
+            <p class="muted" style="margin-top:8px" data-en="Dates are calculated with the same sidereal engine as our Kundli and Current Transit Chart." data-hi="तिथियाँ हमारी कुंडली और वर्तमान गोचर चार्ट जैसे ही निरयण इंजन से गणना की जाती हैं।">Dates are calculated with the same sidereal engine as our Kundli and Current Transit Chart.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="planet">
+      <h2>3. Planet page specimen — Jupiter</h2>
+      <div class="grid-12">
+        <div class="col-8 card">
+          <h1 class="display" data-en="Jupiter in 2027" data-hi="2027 में गुरु">Jupiter in 2027</h1>
+          <p class="muted" data-en="Begins in Leo; next sign change 25 January 2027. All timings in IST; meanings are read from your Moon sign." data-hi="सिंह में शुरू; अगला राशि-परिवर्तन 25 जनवरी 2027। सभी समय IST में; अर्थ आपकी चंद्र राशि से पढ़े जाते हैं।">Begins in Leo; next sign change 25 January 2027. All timings in IST; meanings are read from your Moon sign.</p>
+          <table class="table">
+            <thead><tr><th data-en="Date and time (IST)" data-hi="तिथि और समय (IST)">Date and time (IST)</th><th data-en="Event" data-hi="घटना">Event</th><th data-en="Sign" data-hi="राशि">Sign</th><th data-en="House from Moon" data-hi="चंद्र राशि से भाव">House from Moon</th><th data-en="Tone" data-hi="स्वर">Tone</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">25 Jan 2027 · 01:28</td><td data-en="enters Cancer" data-hi="कर्क में प्रवेश">enters Cancer</td><td>Cancer</td><td>4th</td><td><span class="badge challenging">Challenging</span></td></tr>
+              <tr><td class="mono">13 Apr 2027 · 08:09</td><td data-en="turns direct" data-hi="मार्गी होता है">turns direct</td><td>Cancer</td><td>4th</td><td><span class="badge challenging">Challenging</span></td></tr>
+              <tr><td class="mono">26 Jun 2027 · 05:15</td><td data-en="enters Leo" data-hi="सिंह में प्रवेश">enters Leo</td><td>Leo</td><td>5th</td><td><span class="badge supportive">Supportive</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="col-4 card">
+          <h3 data-en="Meaning" data-hi="अर्थ">Meaning</h3>
+          <p class="muted" data-en="From your Moon sign, Jupiter in Leo occupies the 5th house. That house sets the stage for this chapter, while Jupiter's own themes colour how you meet it." data-hi="आपकी चंद्र राशि से गुरु सिंह में पंचम भाव में है। यह भाव इस अध्याय का मंच तय करता है और गुरु के अपने विषय उससे मिलने का ढंग रंगते हैं।">From your Moon sign, Jupiter in Leo occupies the 5th house. That house sets the stage for this chapter, while Jupiter's own themes colour how you meet it.</p>
+          <div style="margin-top:12px"><img src="12-diagram-retrograde-loop.svg" alt="Retrograde loop diagram" style="width:100%;border-radius:8px"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="moon-sign">
+      <h2>4. Moon-sign specimen — Aries</h2>
+      <div class="card" style="margin-bottom:16px">
+        <div class="muted" style="font-size:13px;margin-bottom:8px" data-en="Choose your Moon sign" data-hi="अपनी चंद्र राशि चुनिए">Choose your Moon sign</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="badge supportive" style="cursor:pointer">Aries</span><span class="pill">Taurus</span><span class="pill">Gemini</span><span class="pill">Cancer</span><span class="pill">Leo</span><span class="pill">Virgo</span>
+        </div>
+        <p class="dim" style="font-size:12px;margin-top:8px" data-en="Saved only in this browser on this device. No account needed." data-hi="केवल इसी डिवाइस के ब्राउज़र में सहेजा जाता है। खाते की ज़रूरत नहीं।">Saved only in this browser on this device. No account needed.</p>
+      </div>
+      <div class="life-grid">
+        <div class="life"><strong data-en="Career &amp; Work" data-hi="करियर और कार्य">Career &amp; Work</strong><span data-en="Mercury in Capricorn · 10th · Supportive" data-hi="बुध मकर में · दशम · सहायक">Mercury in Capricorn · 10th · Supportive</span></div>
+        <div class="life"><strong data-en="Business &amp; Money" data-hi="व्यापार और धन">Business &amp; Money</strong><span data-en="Mercury in Taurus · 2nd · Supportive" data-hi="बुध वृषभ में · द्वितीय · सहायक">Mercury in Taurus · 2nd · Supportive</span></div>
+        <div class="life"><strong data-en="Love &amp; Marriage" data-hi="प्रेम और विवाह">Love &amp; Marriage</strong><span data-en="Mars in Libra · 7th · Challenging" data-hi="मंगल तुला में · सप्तम · चुनौतीपूर्ण">Mars in Libra · 7th · Challenging</span></div>
+        <div class="life"><strong data-en="Family &amp; Home" data-hi="परिवार और घर">Family &amp; Home</strong><span data-en="Jupiter in Cancer · 4th · Challenging" data-hi="गुरु कर्क में · चतुर्थ · चुनौतीपूर्ण">Jupiter in Cancer · 4th · Challenging</span></div>
+        <div class="life"><strong data-en="Health &amp; Energy" data-hi="स्वास्थ्य और ऊर्जा">Health &amp; Energy</strong><span data-en="Mars in Virgo · 6th · Supportive" data-hi="मंगल कन्या में · षष्ठ · सहायक">Mars in Virgo · 6th · Supportive</span></div>
+        <div class="life"><strong data-en="Education &amp; Learning" data-hi="शिक्षा और सीखना">Education &amp; Learning</strong><span data-en="Venus in Sagittarius · 9th · Supportive" data-hi="शुक्र धनु में · नवम · सहायक">Venus in Sagittarius · 9th · Supportive</span></div>
+        <div class="life"><strong data-en="Children &amp; Creativity" data-hi="संतान और रचनात्मकता">Children &amp; Creativity</strong><span data-en="Mars in Leo · 5th · Challenging" data-hi="मंगल सिंह में · पंचम · चुनौतीपूर्ण">Mars in Leo · 5th · Challenging</span></div>
+        <div class="life"><strong data-en="Inner Life &amp; Practice" data-hi="आंतरिक जीवन और साधना">Inner Life &amp; Practice</strong><span data-en="Sun in Pisces · 12th · Challenging" data-hi="सूर्य मीन में · द्वादश · चुनौतीपूर्ण">Sun in Pisces · 12th · Challenging</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="sade-sati">
+      <h2>5. Sade Sati &amp; Dhaiya specimen</h2>
+      <div class="grid-12">
+        <div class="col-6 card">
+          <h3 data-en="How Sade Sati is counted" data-hi="साढ़े साती कैसे गिनी जाती है">How Sade Sati is counted</h3>
+          <p class="muted" data-en="Sade Sati is counted whole-sign from your natal Moon sign: Saturn in the 12th is rising, in the 1st is peak, in the 2nd is setting. Dhaiya covers the 4th or 8th house." data-hi="साढ़े साती की गिनती जन्म-चंद्र राशि से पूर्ण-राशि भाव में होती है: द्वादश भाव में शनि आरोही, प्रथम में चरम, द्वितीय में अवरोही। ढैया चतुर्थ या अष्टम भाव को कवर करता है।">Sade Sati is counted whole-sign from your natal Moon sign: Saturn in the 12th is rising, in the 1st is peak, in the 2nd is setting. Dhaiya covers the 4th or 8th house.</p>
+          <div style="margin-top:12px"><img src="12-diagram-saturn-phases.svg" alt="Sade Sati and Dhaiya phase ring" style="width:100%;max-width:320px"></div>
+        </div>
+        <div class="col-6 card">
+          <h3 data-en="Who is in Sade Sati or Dhaiya in 2027?" data-hi="2027 में कौन साढ़े साती या ढैया में है?">Who is in Sade Sati or Dhaiya in 2027?</h3>
+          <table class="table">
+            <thead><tr><th data-en="Moon sign" data-hi="चंद्र राशि">Moon sign</th><th data-en="Status" data-hi="स्थिति">Status</th><th data-en="Dated window" data-hi="तिथि-अवधि">Dated window</th></tr></thead>
+            <tbody>
+              <tr><td>Aries</td><td><span class="badge challenging">Rising → peak</span></td><td class="mono">1 Jan – 2 Jun; 3 Jun – 19 Oct</td></tr>
+              <tr><td>Taurus</td><td><span class="badge challenging">Rising</span></td><td class="mono">3 Jun – 19 Oct 2027</td></tr>
+              <tr><td>Pisces</td><td><span class="badge challenging">Peak → setting</span></td><td class="mono">3 Jun – 19 Oct; 20 Oct – 31 Dec</td></tr>
+              <tr><td>Leo</td><td><span class="badge neutral">Dhaiya · 8th</span></td><td class="mono">1 Jan – 3 Jun; 20 Oct – 31 Dec</td></tr>
+            </tbody>
+          </table>
+          <p class="dim" style="font-size:12px;margin-top:10px" data-en="Sade Sati is a traditional Saturn cycle shared by everyone with the same Moon sign. It is not a verdict on a person's life." data-hi="साढ़े साती एक पारंपरिक शनि चक्र है जो एक ही चंद्र राशि वाले सभी लोगों पर साझा होता है। यह किसी व्यक्ति के जीवन पर फ़ैसला नहीं है।">Sade Sati is a traditional Saturn cycle shared by everyone with the same Moon sign. It is not a verdict on a person's life.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="eclipses">
+      <h2>6. Eclipse specimen</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+        <div class="eclipse-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+            <h3 style="margin:0" data-en="2 Aug 2027 · total solar (global)" data-hi="2 अगस्त 2027 · पूर्ण सूर्य (वैश्विक)">2 Aug 2027 · total solar (global)</h3>
+            <span class="badge partial" data-en="Partial only from India" data-hi="भारत से केवल आंशिक">Partial only from India</span>
+          </div>
+          <p class="muted" style="margin:8px 0 0" data-en="New Delhi partial 15:53–17:03 IST, peak 16:29 IST, about 8.2% area. Best reference: Kanyakumari about 52.9% at 16:59 IST." data-hi="नई दिल्ली आंशिक 15:53–17:03 IST, शिखर 16:29 IST, लगभग 8.2% क्षेत्र। सर्वोत्तम संदर्भ: कन्याकुमारी लगभग 52.9% 16:59 IST पर।">New Delhi partial 15:53–17:03 IST, peak 16:29 IST, about 8.2% area. Best reference: Kanyakumari about 52.9% at 16:59 IST.</p>
+          <p class="dim" style="font-size:12px;margin-top:8px" data-en="Never look at the Sun during a solar eclipse without certified solar filters." data-hi="सूर्य ग्रहण के समय प्रमाणित सूर्य-फ़िल्टर के बिना सूर्य को कभी न देखिए।">Never look at the Sun during a solar eclipse without certified solar filters.</p>
+        </div>
+        <div class="eclipse-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+            <h3 style="margin:0" data-en="18 Jul 2027 · penumbral lunar" data-hi="18 जुलाई 2027 · उपछाया चंद्र">18 Jul 2027 · penumbral lunar</h3>
+            <span class="badge neutral" data-en="Barely perceptible" data-hi="लगभग अदृश्य">Barely perceptible</span>
+          </div>
+          <p class="muted" style="margin:8px 0 0" data-en="Visible from India, but a tiny graze; semiduration 12.7 minutes." data-hi="भारत से दिखाई देता है, पर बहुत छोटा स्पर्श; अर्ध-अवधि 12.7 मिनट।">Visible from India, but a tiny graze; semiduration 12.7 minutes.</p>
+        </div>
+        <div class="eclipse-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+            <h3 style="margin:0" data-en="31 Dec 2028 · total lunar" data-hi="31 दिसंबर 2028 · पूर्ण चंद्र">31 Dec 2028 · total lunar</h3>
+            <span class="badge supportive" data-en="Visible from India" data-hi="भारत से दिखाई देगा">Visible from India</span>
+          </div>
+          <p class="muted" style="margin:8px 0 0" data-en="Totality semiduration 36.1 minutes, about 72 minutes of totality; visible from all ten reference cities." data-hi="कुलिता अर्ध-अवधि 36.1 मिनट, लगभग 72 मिनट कुलिता; दसों संदर्भ शहरों से दिखाई देता है।">Totality semiduration 36.1 minutes, about 72 minutes of totality; visible from all ten reference cities.</p>
+        </div>
+      </div>
+      <div style="margin-top:18px"><img src="12-diagram-eclipse-geometry.svg" alt="Eclipse geometry and local visibility" style="width:100%;max-width:760px;border-radius:8px"></div>
+    </section>
+
+    <section class="section" id="print-share">
+      <h2>7. Print, share and ICS specimen</h2>
+      <div class="grid-12">
+        <div class="col-6">
+          <div class="print-sheet">
+            <h3 class="display" style="font-size:20px">Planetary Transit 2027: quick summary</h3>
+            <p class="muted" style="font-size:13px">Page 1 · year key dates and slow planets · Page 2 · selected Moon sign, Sade Sati, eclipses</p>
+            <table class="table" style="font-size:12px">
+              <thead><tr><th>Date</th><th>Event</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">25 Jan 2027 · 01:28</td><td>Jupiter enters Cancer</td></tr>
+                <tr><td class="mono">3 Jun 2027 · 06:02</td><td>Saturn enters Aries</td></tr>
+                <tr><td class="mono">2 Aug 2027 · 16:29</td><td>Solar eclipse · partial only from India</td></tr>
+              </tbody>
+            </table>
+            <p class="dim" style="font-size:11px;margin-top:10px">Dates in IST · original wording · no source names or "verified" wording · print CSS hides navigation and actions.</p>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="share-card"><img src="12-share-card-template.svg" alt="Share card template"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+            <button class="btn primary"><span class="icon">content_copy</span> <span data-en="Copy link" data-hi="लिंक कॉपी करें">Copy link</span></button>
+            <button class="btn"><span class="icon">event</span> <span data-en="Add to calendar (.ics)" data-hi="कैलेंडर में जोड़ें (.ics)">Add to calendar (.ics)</span></button>
+            <button class="btn"><span class="icon">print</span> <span data-en="Print summary" data-hi="सार प्रिंट करें">Print summary</span></button>
+          </div>
+          <p class="dim" style="font-size:12px;margin-top:10px" data-en="Share cards are generated at build time from own SVG templates and local fonts; no external image service is used." data-hi="शेयर कार्ड बिल्ड समय पर अपने SVG टेम्पलेट और स्थानीय फ़ॉन्ट से बनते हैं; कोई बाहरी इमेज सेवा नहीं।">Share cards are generated at build time from own SVG templates and local fonts; no external image service is used.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="bilingual">
+      <h2>8. Bilingual specimen</h2>
+      <div class="grid-12">
+        <div class="col-6 card">
+          <div class="muted" style="font-size:12px;margin-bottom:6px">English</div>
+          <h3 class="display">Planetary Transit 2027: The Year's Sky, Explained</h3>
+          <p class="muted">Dates are calculated with the same sidereal engine as our Kundli and Current Transit Chart, using the Lahiri ayanamsha, mean lunar nodes, whole-sign houses and India Standard Time.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><span class="badge supportive">Supportive</span><span class="badge neutral">Neutral</span><span class="badge challenging">Challenging</span></div>
+        </div>
+        <div class="col-6 card">
+          <div class="muted hi" style="font-size:12px;margin-bottom:6px">हिन्दी</div>
+          <h3 class="display hi">ग्रह गोचर 2027: वर्ष की गोचर गतियाँ, सरल भाषा में</h3>
+          <p class="muted hi">तिथियाँ हमारी कुंडली और वर्तमान गोचर चार्ट जैसे ही निरयण इंजन से गणना की जाती हैं, जिसमें लाहिड़ी अयनांश, मध्यम चंद्र-पात, पूर्ण-राशि भाव और भारतीय मानक समय शामिल हैं।</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><span class="badge supportive hi">सहायक</span><span class="badge neutral hi">तटस्थ</span><span class="badge challenging hi">चुनौतीपूर्ण</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toggle">
+    <button class="btn primary" id="themeToggle2"><span class="icon">dark_mode</span></button>
+    <button class="btn" id="langToggle2" style="margin-left:8px"><span class="icon">translate</span></button>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const themeButtons = [document.getElementById('themeToggle'), document.getElementById('themeToggle2')];
+    const langButtons = [document.getElementById('langToggle'), document.getElementById('langToggle2')];
+    let lang = 'en';
+    function setTheme(theme) { root.setAttribute('data-theme', theme); }
+    function toggleTheme() { setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); }
+    function setLang(next) {
+      lang = next;
+      document.querySelectorAll('[data-en]').forEach((el) => {
+        const value = el.getAttribute(lang === 'hi' ? 'data-hi' : 'data-en');
+        if (value) el.textContent = value;
+      });
+      document.querySelectorAll('[data-hi]').forEach((el) => {
+        if (el.hasAttribute('data-en')) return;
+        const value = el.getAttribute(lang === 'hi' ? 'data-hi' : 'data-en');
+        if (value) el.textContent = value;
+      });
+    }
+    themeButtons.forEach((b) => b && b.addEventListener('click', toggleTheme));
+    langButtons.forEach((b) => b && b.addEventListener('click', () => setLang(lang === 'en' ? 'hi' : 'en')));
+  </script>
+</body>
+</html>

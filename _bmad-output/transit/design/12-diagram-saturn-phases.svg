@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" role="img" aria-labelledby="title desc">
+  <title id="title">Sade Sati and Dhaiya phase ring</title>
+  <desc id="desc">A Moon-sign wheel showing Saturn's Sade Sati arc across the 12th, 1st and 2nd houses, and the shorter Dhaiya arc across the 4th and 8th houses.</desc>
+  <circle cx="210" cy="210" r="198" fill="#fcfbf8" stroke="#d4ccc3" stroke-width="1.5"/>
+  <circle cx="210" cy="210" r="145" fill="none" stroke="#87611d" stroke-width="1" stroke-dasharray="3 5" opacity="0.55"/>
+  <g stroke="#d4ccc3" stroke-width="1">
+    <line x1="210" y1="12" x2="210" y2="408"/>
+    <line x1="12" y1="210" x2="408" y2="210"/>
+    <line x1="67" y1="67" x2="353" y2="353"/>
+    <line x1="353" y1="67" x2="67" y2="353"/>
+  </g>
+  <g fill="#c0841d" opacity="0.18">
+    <path d="M210,210 L210,12 A198,198 0 0,1 353,67 Z"/>
+    <path d="M210,210 L353,67 A198,198 0 0,1 408,210 Z"/>
+    <path d="M210,210 L408,210 A198,198 0 0,1 353,353 Z"/>
+  </g>
+  <g fill="#1e3a5f" opacity="0.16">
+    <path d="M210,210 L67,67 A198,198 0 0,1 12,210 Z"/>
+    <path d="M210,210 L12,210 A198,198 0 0,1 67,353 Z"/>
+  </g>
+  <circle cx="210" cy="210" r="44" fill="#8b2e05" opacity="0.08" stroke="#8b2e05" stroke-width="1.5"/>
+  <text x="210" y="205" text-anchor="middle" font-family="Cinzel, serif" font-size="15" fill="#8b2e05">Moon</text>
+  <text x="210" y="224" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" fill="#5f5750">your sign</text>
+  <text x="210" y="30" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#c0841d">Sade Sati · rising</text>
+  <text x="335" y="78" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#c0841d">peak</text>
+  <text x="392" y="214" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#c0841d">setting</text>
+  <text x="60" y="82" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#1e3a5f">Dhaiya · 4th</text>
+  <text x="60" y="346" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#1e3a5f">8th</text>
+  <text x="210" y="404" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#675b4d">Saturn's phases are traditional themes, not verdicts on a person's life.</text>
+</svg>

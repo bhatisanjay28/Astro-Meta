@@ -1,0 +1,585 @@
+# 08 — Phase 2 Architecture & Implementation Plan: Planetary Transit Centre (Gochar)
+
+**Owner:** John (Product/Architecture) + Winston (System Architecture) · **Status:** DRAFT — awaiting owner approval before Phase 3
+**Date:** 24 December 2026
+**Stage:** 2 of 6 (BMAD staged workflow)
+**Inputs used:** `01-rules-and-methodology.md`, `02-verified-date-set.md`, `03-verified-transit-dates.json`, `04-content-outline-en-hi.md`, `05-source-register-internal.md`, `06-competitor-structure-analysis.md`, `07-risk-register.md`, `docs/DECISIONS.md` (D17–D19), existing backend/frontend patterns, `frontend/AGENTS.md`, and pinned Modern Web Guidance lookups performed on 24 Dec 2026.
+**Baseline:** D-T01–D-T16 are taken as the planning baseline (`README.md` §3), with the implementation-level defaults in §8 requiring owner confirmation. **No application code, migration, database or production state has been changed by Phase 2.**
+
+**Owner amendment (25 Dec 2026):** Phase 3 content is approved and **no Jyotishi sign-up/sign-off function is required for this section**. All sign-off records, gates, routes, capabilities and tests described in earlier drafts have been removed from this plan; Sade Sati/Dhaiya uses the same bilingual editorial review and publish workflow as every other Gochar section.
+
+> **Internal build document.** Do not ship this file, `03`, `05`, or any source identifiers, tolerances, checks or deltas in public content, public API payloads, frontend bundles or generated files.
+
+---
+
+## 1. Architecture overview and design principles
+
+### 1.1 System context
+
+```
+                    Cloudflare Cron (existing daily schedule, 06:20 IST)
+                                      │
+                                      ▼
+                          backend Worker (Hono)
+     ┌────────────────────────────┼─────────────────────────────┐
+     │                            │                             │
+┌────▼───────────┐        ┌───────▼────────┐           ┌────────▼─────────┐
+│ transit engine │        │ verification   │           │ alert/email +    │
+│ (pure, SR-01)  │───────▶│ ledger gate    │           │ run log + health │
+└────┬───────────┘        │ (fail closed)  │           └────────┬─────────┘
+     │                    └───────┬────────┘                    │
+     ▼                            ▼                             ▼
+┌──────────────────────────────────────────────────────────────────────┐
+│ Supabase Postgres (RLS on; backend service-role access only)         │
+│  transit_editions · transit_events · transit_edition_snapshots       │
+│  transit_copy · transit_edition_copy · internal support/ledger      │
+│  transit_event_overrides · transit_generation_runs · transit_alerts  │
+└──────────────────────────────────────────────────────────────────────┘
+     ▲                                      ▲
+     │ admin API (RBAC + audit)             │ public API (allowlisted, cached)
+┌────┴────────────────────┐        ┌────────┴────────────────────────────┐
+│ /admin/gochar/          │        │ /api/v1/transit/*                  │
+│ review, edit, publish,  │        └────────┬────────────────────────────┘
+│ override, runs, alerts  │                 │
+└─────────────────────────┘        ┌────────▼────────────────────────────┐
+                                   │ Frontend Astro runtime routes       │
+                                   │ /gochar/... and /hi/gochar/...      │
+                                   │ + static build assets (OG/PNG,     │
+                                   │   sitemap, menu enhancement)        │
+                                   └─────────────────────────────────────┘
+```
+
+- **One runtime calculation engine only:** the existing production engine stack (`SR-01`, existing `backend/src/engine/*`, project Lahiri, mean node, whole-sign houses, existing `COMBUSTION_ORBS`). No second ephemeris is imported into backend runtime, frontend, scripts served to browsers, or deploys. The two-source verification from Phase 1 is a pre-publication evidence gate recorded in an internal ledger; it is not recomputed in the Worker.
+- **Public publication is snapshot-based.** Public endpoints never query draft rows, verification evidence, internal Moon data or library drafts. They read only an immutable published snapshot for one edition + language.
+- **Self-updating, never auto-publishing.** Cron generates/repairs drafts and raises alerts. A human with the right capability reviews and publishes. Rollover is deterministic from IST time; missing new editions degrade gracefully to the latest published edition + archive banner + alert.
+- **Bilingual by construction.** Every public string is resolved from paired EN/HI rows at publish time; publish fails unless both languages are complete and placeholder-compatible.
+- **Own backend only.** All links internal/relative (or own-origin calendar URIs), all assets local or original inline SVG, all share/print assets generated by our code. No external fonts, scripts, trackers, APIs, embeds, images or links.
+- **No source leakage.** Source names/URLs/IDs, tolerances, deltas, checks, internal support data and generation internals never cross the public serializer boundary. Public JSON is built from an allowlist and tested for forbidden keys/strings.
+
+### 1.2 Non-goals / unchanged areas
+
+- No change to Vastu, Kundli, Panchang, matching, booking, blog or existing horoscope logic beyond the shared helpers/patterns deliberately reused.
+- No new external runtime dependency, font, analytics, image host or third-party API.
+- No editing of existing D17 engine tables or rules: `backend/src/engine/*`, `backend/src/horoscope/rules.ts`, `kundli.ts` combustion orbs, and `transits.ts` Sade Sati semantics are reused as-is (small pure exports may be added only if existing exports are insufficient and tests prove identical outputs).
+- **No Jyotishi sign-up/sign-off function:** the owner confirmed on 25 Dec 2026 that this section needs no Jyotishi review, sign-up, sign-off table, form, route, capability or gate. Sade Sati/Dhaiya prose follows the same bilingual editorial review and admin publish workflow as every other Gochar page. The existing internal engine `verified: false` field is left untouched and never exposed publicly.
+
+---
+
+## 2. Data model and Supabase migrations
+
+### 2.1 Migration and backup plan (R-T22)
+
+- Latest applied migration observed: `20261221024517_vastu_area_guide_content_reference.sql`. Migration numbering convention is timestamped additive SQL.
+- Planned migrations (names provisional, additive only):
+  1. `20261224120000_gochar_transit_foundation.sql` — tables, indexes, constraints, RLS enablement (no anon/auth policies), update triggers matching existing migration style.
+   2. `20261224120100_gochar_transit_publication_guards.sql` — publish/audit supporting functions/triggers, open-alert uniqueness index, optional read-only views. No destructive `ALTER` on existing tables.
+  3. Later Phase 5 content seed migration (after Phase 3 copy approval) with approved EN/HI library + UI rows and template registry.
+- **Before any remote apply:** take and verify a full Supabase backup following the project's existing backup procedure (schema + data dump, timestamped, checksum recorded in the migration handoff). Dry-run all migrations against a local/scratch Supabase database and verify row counts/RLS. Apply one migration at a time, record pre/post migration list, and keep a manual rollback/forward-fix runbook. No migration applied by this plan.
+- RLS on every new table, no `anon`/`authenticated` policies (matching the Vastu foundation pattern). All reads/writes go through the Worker using the service-role credential; public reads go through the public API allowlist; admin writes go through authenticated RBAC routes.
+- No personal data: no birth data, names, emails, location histories or user identifiers are stored in transit tables. `localStorage` on the frontend only stores a public Moon-sign slug/year (R-T26).
+
+### 2.2 Tables
+
+#### A. Editions and immutable public snapshots
+
+**`transit_editions`**
+| Column | Type / rule | Notes |
+|---|---|---|
+| `year` | `integer primary key check (year between 2024 and 2100)` | Edition = Gregorian calendar year in IST |
+| `status` | `text not null default 'draft' check in ('draft','in_review','published')` | Archive is derived from year vs current edition year; no cron archive write needed |
+| `rollover_at` | `timestamptz not null` | 1 Dec 00:00 IST of prior year (`year-1`-12-01T00:00:00+05:30) |
+| `engine_version` | `text not null` | Recorded engine constants version; regeneration drift detector (R-T24) |
+| `generator_version` | `text not null` | Generator code/seed constants version |
+| `library_revision` | `text` | Approved library snapshot identifier used for latest published revision |
+| `content_hash` | `text not null` | Deterministic hash of draft event data |
+| `published_revision` | `integer` | Published snapshot revision number (null until published) |
+| `published_at`, `published_by` | `timestamptz`, `uuid references admin_users(user_id)` | Required when `status='published'` (DB check) |
+| `lock_version` | `integer not null default 1 check (lock_version > 0)` | Optimistic concurrency for admin edits |
+| `created_at`, `updated_at` | `timestamptz not null default now()` | Existing update-trigger convention |
+
+**`transit_edition_snapshots`** — immutable public payload per revision + language.
+| Column | Type / rule | Notes |
+|---|---|---|
+| `year` | `integer references transit_editions(year)` | |
+| `revision` | `integer check (revision > 0)` | Bumped on publish/correction/override |
+| `lang` | `text check (lang in ('en','hi'))` | |
+| `payload` | `jsonb not null check (jsonb_typeof(payload) = 'object')` | Fully resolved, public-safe page payload including copy and event data for this language |
+| `payload_hash` | `text not null` | Hash used for integrity/caching/tests |
+| `source_content_hash` | `text not null` | Draft `content_hash` at snapshot creation |
+| `created_at`, `created_by` | `timestamptz`, `uuid` | |
+| PK | `(year, revision, lang)` | Published rows are never updated; new revision only |
+
+`transit_editions.published_revision` + `status='published'` points public API to the current snapshot pair. Both `en` and `hi` rows must exist for a published revision.
+
+#### B. Draft event data (public-safe fields only)
+
+**`transit_events`** — public-scope events only (non-Moon sign ingresses, slow-planet nakshatra ingresses, stations, public combustion windows, eclipses). Never includes internal Moon support data.
+| Column | Notes |
+|---|---|
+| `year` + `id` PK | Stable IDs identical to `03` convention (`ING-YYYY-NNN`, `NAK-…`, `STA-…`, `CBT-…`, `ECL-…`) |
+| `kind` | `sign_ingress`, `nakshatra_ingress`, `station`, `combustion_window`, `eclipse` |
+| `planet` | nullable for eclipse; otherwise Sun/Moon not stored publicly (Moon excluded), Mars…Ketu as applicable |
+| `starts_at`, `ends_at` | `timestamptz`; `ends_at` null for instants; clipped combustion windows already clipped to edition year, with original start/end flags/notes in public-safe payload |
+| `ist_date`, `ist_time`, `ends_ist_date`, `ends_ist_time` | Precomputed IST display fields (HH:MM:SS internally; display formatting done by serializer); validated against `starts_at` |
+| `public_payload` | `jsonb` allowlisted extra fields (from/to sign, direction, station, nakshatra, pada, degree, eclipse global/local visibility data, city details, visibility scope, clipped labels). Validator rejects forbidden keys |
+| `sort_order` | integer for deterministic timeline ordering |
+| timestamps | `created_at`, `updated_at` |
+
+Indexes: `(year, starts_at)`, `(year, kind)`, GIN optional only if querying payload (not required initially).
+
+**`transit_internal_events`** — Moon support data (160/161 sign ingresses, 12/13 Moon combustion windows) plus any other non-public evidence rows. Same core timing fields but never referenced by public serializers or public API routes. No public policy. The Moon page at launch uses the static monthly-cycle explainer rather than this table.
+
+**`transit_event_overrides`** — admin date/visibility corrections.
+| Column | Notes |
+|---|---|
+| `id` uuid PK, `year`, `event_id` | References event logically |
+| `field` | allowlist: `starts_at`, `ends_at`, `visibility_scope`, `public_label` (no free-form arbitrary keys) |
+| `override_value` | jsonb validated per field (e.g. ISO instant + derived IST fields) |
+| `reason` | `text not null check (length(trim(reason)) >= 8)` |
+| `created_by`, `created_at`, `revoked_at`, `revoked_by`, `revoke_reason` | Audit identity/trail |
+| partial unique index | one active override per `(year, event_id, field)` where `revoked_at is null` |
+
+Overrides never modify the generator's ledger/computation; they are applied when building the draft/snapshot and are flagged in the admin diff + `audit_log`. Safety guardrail: an override cannot upgrade an eclipse local visibility scope beyond the verified scope without a second-review flag and a safety note (enforced by shared validator + test).
+
+#### C. Verification ledger (internal only)
+
+**`transit_verification_ledger`** — approved pre-publication evidence from Phase 1 verification (seeded from sanitized `03`, internal only).
+| Column | Notes |
+|---|---|
+| `year`, `event_id` PK | Public-scope events; separate support rows optional |
+| `kind`, `planet` | Match generated event |
+| `expected_instant` / `expected_end` | Chronological expected instant(s) in UTC from the verified date set |
+| `tolerance_seconds` | Internal reproducibility tolerance (never exposed) |
+| `checks` | jsonb internal evidence summary (`SR-xx`, deltas, pass flags) — internal table only |
+| `all_pass` | boolean; generation gate requires true |
+| `ledger_version`, `approved_at`, `approved_by` | Versioning/traceability |
+
+- Seed method: one-time backend script/migration import from the verified 2027/2028 data set; the ledger seed is not shipped to frontend or exposed by public endpoints. `03` itself stays internal; only event IDs/instants/tolerance data needed by the gate are copied into the internal table.
+- **Future years:** when cron tries to prepare a year with no ledger (e.g. 2029), generation fails closed (`verification_ledger_missing`), writes an alert, sends email, and never creates a publishable draft. An internal verification workflow must approve a new ledger entry set before the year can be prepared. This keeps D-T11 honest without adding a second ephemeris to Workers.
+
+**`transit_generation_locks`** (or lock row via advisory/partial unique index) — prevents overlapping generation runs; stale-lock timeout logged.
+
+#### D. Content library and editorial copy
+
+**`transit_copy`** — global reusable strings (315 interpretation pairs + 14 template frames + ~90 UI keys).
+| Column | Notes |
+|---|---|
+| `copy_key` text PK | Contract keys from `04` §9 (`lib.*`, `lib.template.*`, `ui.gochar.*`) |
+| `family` text | e.g. `planet_sign`, `planet_house`, `house_theme`, `life_area`, `nakshatra_transit`, `retro`, `combust`, `saturn_phase`, `eclipse`, `faq`, `practical`, `template`, `ui` |
+| `schema_version` integer, `placeholders` text[] | Registry of allowed `{lower_snake}` placeholders |
+| `created_at`, `updated_at` | |
+
+**`transit_copy_translations`**
+| Column | Notes |
+|---|---|
+| `copy_key`, `lang` PK | `lang in ('en','hi')` |
+| `body` text not null | Non-empty; validation for placeholders/parity/forbidden terms |
+| `status` text check in (`draft`,`in_review`,`approved`) | Per-language editorial state |
+| `body_hash` text, `updated_by`, `updated_at`, `reviewed_by`, `reviewed_at` | Hash/review trail |
+
+API/publish checks fail if key sets differ between EN/HI, placeholders differ or are unknown, either body is empty/identical where disallowed, or any referenced key is not approved in both languages.
+
+**`transit_edition_copy`** — edition-specific generated/edited sections (year overview, planet page modules, Moon-sign page modules, Sade Sati/Dhaiya page, eclipse page, FAQs, print summary).
+| Column | Notes |
+|---|---|
+| `year`, `section_key`, `lang` PK | Section keys mirror pages/modules |
+| `body` jsonb or text | Structured section content/filled templates |
+| `origin` text check in (`generated`,`editorial`) | Template-generated annual prose is `generated` and flagged for review; admin edits become `editorial` with audit |
+| `review_status` text check in (`draft`,`in_review`,`approved`) | Publish requires approved in both languages for all required sections |
+| `content_hash`, `updated_by`, `updated_at`, `reviewed_by`, `reviewed_at`, `lock_version` | |
+
+**`transit_library_snapshots`** (optional if snapshot payload itself pins library revision): `revision` text PK, `approved_at/by`, `entry_count`, `parity_hash`, `snapshot jsonb`. Published editions record the revision and resolve library content into their immutable public snapshot so later library edits never change published/archived editions (R-T20/`04` §9.3).
+
+#### E. Operations, runs and alerts
+
+**`transit_generation_runs`**
+`id uuid pk`, `trigger` (`cron`, `manual`, `admin`), `years integer[]`, `status` (`running`,`ok`,`failed`,`blocked`), `started_at`, `finished_at`, `duration_ms`, `actor_id` nullable, `counts jsonb`, `violations jsonb` (sanitized internal codes, no URLs/source names), `error_code`, `message`, `engine_version`, `generator_version`. Index `(started_at desc)`, partial unique running guard.
+
+**`transit_alerts`** (mirrors `horoscope_alerts` pattern)
+`id uuid pk`, `kind` (`generation_failed`,`verification_blocked`,`verification_ledger_missing`,`edition_missing`,`edition_not_published_before_rollover`,`rollover_missing_published`,`draft_ready_for_review`,`published_drift`,`override_conflict`,`cron_stale`), `severity` (`warning`,`critical`), `year` nullable, `message`, `detail jsonb` (internal, no source names/URLs), `created_at`, `resolved_at`, `resolved_by`, `emailed_at`. Partial unique index on open alert `(kind, coalesce(year,0))` to prevent duplicate spam; prune resolved rows older than 30 days like existing watchdog.
+
+**Audit:** all admin mutations (generate, review decisions, copy edits, publish, override, revoke, manual run) call existing `writeAudit` with actor, action (e.g. `transit.publish`, `transit.override.create`), year/event key and before/after sanitized diff.
+
+### 2.3 Storage/leak boundary summary
+
+| Data | Table(s) | Public API? |
+|---|---|---|
+| Public event data (draft) | `transit_events` | No — only through published snapshot |
+| Published page payloads | `transit_edition_snapshots` | Yes — allowlisted, language-filtered |
+| Internal Moon support | `transit_internal_events` | Never |
+| Verification checks/deltas/tolerances/source refs | `transit_verification_ledger` (+ script artifacts) | Never |
+| Copy/library drafts | `transit_copy*`, `transit_edition_copy` | Never (only resolved published snapshot) |
+| Overrides/audit/runs/alerts | `transit_event_overrides`, `transit_generation_runs`, `transit_alerts`, `audit_log` | Admin only (sanitized summary on health) |
+
+---
+
+## 3. Backend architecture
+
+### 3.1 Planned backend module map
+
+| Path (planned) | Responsibility |
+|---|---|
+| `backend/src/transit/constants.ts` | Signs, nakshatra names/width, planets, public category lists, slug maps, allowed keys, constants (single source shared by generator/serializer/tests) |
+| `backend/src/transit/time.ts` | IST conversions reusing/extending existing `horoscope/ist.ts` (no duplicate offset math), edition window `[Jan 1 00:00 IST, next Jan 1 00:00 IST)`, leap-year helpers, `currentEditionYear(now)` (1 Dec rule), `formatIst`, ISO parsing |
+| `backend/src/transit/astronomy.ts` | Pure primary-engine wrapper using existing `backend/src/engine/*` + existing `SR-01` calculation primitives only; no second ephemeris import |
+| `backend/src/transit/rules.ts` | D17 house-from-Moon, Vedha pairs/exemptions/dynamic evaluation, quality labels (Supportive/Neutral/Challenging), Sade Sati/Dhaiya adapter calling existing `sadeSati()` / rules tables, combustion/public-scope definitions (reusing `COMBUSTION_ORBS` / `combustionOf`) |
+| `backend/src/transit/generator.ts` | Deterministic event generation for an edition year ported from the Phase 1 probe definitions (`01` §3–4): sign ingresses (all planets incl. Moon support), nakshatra ingresses (Jupiter/Saturn/Rahu/Ketu), stations (Mercury/Venus/Mars/Jupiter/Saturn), combustion windows (public 5 planets + Moon internal; clipping to edition year), eclipses with India local visibility (10 reference cities geometry); stable IDs and sort order matching `03` |
+| `backend/src/transit/verify.ts` | Ledger comparison gate (`verifyAgainstLedger`): required event set equality, instants within internal reproducibility threshold, `all_pass=true`; returns block reasons; no source names in error messages |
+| `backend/src/transit/library.ts` | Copy registry/seed helpers, placeholder validation, EN/HI parity checks, template frame renderer, required section map per page |
+| `backend/src/transit/compose.ts` | Builds public-only page payloads (events allowed by page, data tables, timelines, next-transit candidates, eclipse cards, Sade Sati status tables, resolved copy, metadata) in EN and HI |
+| `backend/src/transit/repository.ts` | Supabase REST operations using `rest`/`restList`: editions, events, internal events, overrides, snapshots, runs, alerts, copy, ledger |
+| `backend/src/transit/publish.ts` | Publish/validate workflow: gates, snapshot creation, revision bump, audit, hooks to deploy hook |
+| `backend/src/transit/serialize.ts` | Public allowlist serializers + cache headers + ICS generation; rejects forbidden keys/strings in payload validation (defense in depth) |
+| `backend/src/transit/rollover.ts` | Default edition resolver (1 Dec rule, fallback policy), archive/edition ribbon metadata, menu label/year data |
+| `backend/src/transit/alerts.ts` | Alert upsert/resolve/prune, `SEND_EMAIL` + `ALERT_EMAIL_TO` notifications with dedupe/emailed_at, matching existing watchdog pattern |
+| `backend/src/transit/ensure.ts` | Idempotent scheduled job: determine current + next edition years, generate missing drafts, verify, create alerts/reminders; never publishes |
+| `backend/src/routes/v1/transit.ts` | Public Hono routes under `/api/v1/transit/*` (GET only) |
+| `backend/src/routes/v1/admin-transit.ts` | Admin Hono routes mounted under `/api/v1/admin/transit/*`, guarded by capabilities, always audited |
+| `backend/src/routes/health.ts` (modify) | Add sanitized `transit` summary to `/health` without affecting liveness |
+
+Existing patterns reused: `cronJobFor`/scheduled handler registry, `rest`/`restList`, `rateLimit`/`PUBLIC_GET_GROUPS`, response envelope `{ data, meta? }` / `{ error: { code, message, details? } }`, `writeAudit`, deploy hook helper, watchdog email pattern.
+
+### 3.2 Deterministic generator port
+
+Port the Phase 1 probe logic into the pure engine module, maintaining exact definitions from `01`:
+
+1. **Edition window:** `[1 Jan year 00:00:00 IST, 1 Jan year+1 00:00:00 IST)`; all instants stored UTC, rendered IST; leap day handled naturally.
+2. **Sign ingress:** root-find sidereal longitude crossing 30° boundary; `degree_in_sign` normalized at boundary; direction from motion; `pada`/`nakshatra` metadata at ingress. Moon sign ingresses computed internally for support/count assertions only, never in public snapshot.
+3. **Nakshatra ingress:** only Jupiter, Saturn, Rahu, Ketu; 13°20′ boundaries; direction handled (retrograde included).
+4. **Station:** Mercury, Venus, Mars, Jupiter, Saturn speed sign change in sidereal longitude; record longitude/degree/sign/nakshatra/pada at station.
+5. **Combustion:** reuse existing `COMBUSTION_ORBS` and direct/retrograde orb model; compute start/end/overlap, clip both to edition boundaries for public windows while recording original start/end and clipped flags; public planets only (Mars, Mercury, Jupiter, Venus, Saturn); Moon windows internal only.
+6. **Eclipses:** global peak in edition year; classify global vs local India visibility using 10 reference cities geometric horizon/altitude (existing definition, no refraction); store public-safe local facts (city visibility, local contact/peak times, obscuration/magnitude, local-only type), local visibility scope (`visible_from_india`, `partial_from_india`, `not_visible_from_india`). Never upgrade a partial local view to total/annular.
+7. **IDs/order:** Generate all events and assign stable IDs exactly as `03` (`ING-YYYY-NNN` chronological over all sign ingresses including Moon so public IDs align with the verified ledger; `NAK`/`STA`/`CBT`/`ECL` per-kind chronological sequences). Golden test asserts exact ID sets and timestamps against `03` for 2027 and 2028.
+8. **Payload:** public fields only in `transit_events.public_payload`; internal Moon rows go only to `transit_internal_events`.
+
+### 3.3 Verification gate (fail closed)
+
+`verifyAgainstLedger(year, generatedPublicEvents)` requires:
+
+- Ledger rows exist for the year and every expected event;
+- No generated public event missing from ledger, no ledger public event missing from generated set;
+- IDs/kinds/planets/start/end match within the internal reproducibility threshold (recorded per ledger row; deterministic tests should observe ~0s drift, threshold guards numeric root-finder changes);
+- Every ledger row has `all_pass=true`;
+- No collision/duplicate IDs; all IST fields derive from UTC consistently;
+- Eclipse local visibility data present and internally consistent (no local upgrade).
+
+Any failure: run status `blocked`/`failed`, **no draft snapshot/edition mutation to publishable state**, `transit_alerts` upsert (`verification_blocked` / `verification_ledger_missing`), email alert via existing binding, run log with sanitized reason code. This is the runtime expression of D-T11.
+
+### 3.4 Rules adapter and content gates
+
+- Reuse `FAVORABLE_HOUSES`, `VEDHA_PAIRS`, `NEVER_OBSTRUCT`, `SATURN_HOUSE_PHASE` etc. from existing `backend/src/horoscope/rules.ts`; do not duplicate tables. Add only pure adapters.
+- Dated transit claims evaluate Vedha dynamically using current transiting planet positions; blocked favourable house maps to **Neutral**, never malefic. No numeric scores. Public badges are the three text/icon labels from `04`.
+- **Sade Sati/Dhaiya:** reuse existing `sadeSati()` (200-day final-exit fold, 11/0/1 offsets, 4th/8th Dhaiya). There is **no Jyotishi sign-off table, form, endpoint, capability or gate**: Sade Sati/Dhaiya content and status modules use the same verification ledger, bilingual editorial review and snapshot publish gate as every other Gochar section. The existing engine `verified: false` field remains untouched internally and is never rendered or exposed publicly.
+- Ashtakavarga is not implemented in public pages/API.
+- Combustion/nakshatra/Moon scope rules from D-T05–D-T08 are enforced by the generator and serializer: public event set = non-Moon sign ingresses + slow-planet nakshatra + stations + five-planet combustion + eclipses. Public API never includes Moon ingresses, Moon combustion, checks, deltas, tolerances, source refs or verification wording.
+
+### 3.5 Rollover and default edition resolution
+
+`currentEditionYear(now)` (pure, shared by backend public API, admin, health/frontend fallback):
+
+- Convert `now` to IST calendar date.
+- If IST month is December → `istYear + 1`; else `istYear`.
+- Boundary tests: 30 Nov 23:59:59.999 IST → current year; 1 Dec 00:00:00.000 IST (previous UTC day 18:30Z) → next year; leap day and year-end instants covered.
+
+`resolveCurrentEdition(now, publishedYears)`:
+
+1. Target = `currentEditionYear(now)`.
+2. If target is published with a complete snapshot pair → serve target (`is_current: true`, `archive: false`).
+3. Else serve the latest published year `< target` (if any) with `is_fallback: true` and an archive/rollover notice state; raise a critical alert if missing target (rollover watchdog already alerts daily).
+4. If no published edition exists → 404 with honest empty state (no draft exposure).
+
+Routes:
+
+- `/gochar/` (and `/hi/gochar/`) always resolves through this function with status 200 when any published edition exists (no redirect chain, per D18).
+- `/gochar/{year}/…` only serves a **published** year; draft/future/unpublished year → 404 (noindex), never partial data.
+- Past published years remain routable and render with archive banner.
+- Menu label/year and edition ribbon derive from the resolved edition year via the same logic (with runtime enhancement, §4.3).
+
+### 3.6 Cron, watchdog, alerts, health
+
+- **Cloudflare Cron schedule:** reuse the existing daily `50 0 * * *` (06:20 IST) scheduled invocation and extend its dispatch handler with `runTransitEnsureJob(env)` (no new cron string required; if owner prefers a separate schedule, add it in `wrangler.jsonc` and `cronJobFor`; default recommendation: piggyback existing daily cron). Admin manual run endpoint exists for repair.
+- **Job flow (idempotent):**
+  1. Acquire short generation lock; log `transit_generation_runs`.
+  2. `current = currentEditionYear(now)`, `next = current + 1`; evaluate `current - 1` archive untouched.
+  3. For each of `current`, `next` missing a draft edition: generate events + verify ledger + upsert draft events/internal rows + create draft edition + generate template-driven edition copy/layout sections (`origin='generated'`, `review_status='draft'`). If existing draft, regenerate only if `content_hash`/engine version changed; unchanged → no-op.
+  4. If an edition is already published and generator output differs → never mutate; raise `published_drift` alert for admin review.
+  5. Send/create `draft_ready_for_review` notification when a new draft is created or remains unpublished with a reminder cadence near rollover; email to `ALERT_EMAIL_TO` if `SEND_EMAIL` configured (pattern from watchdog; log outcome; dedupe via `emailed_at`).
+  6. Rollover readiness: if `next` exists but is not published, create/refresh warning; within 30 days of `rollover_at` escalate; after rollover if `current` is unpublished create critical `rollover_missing_published` alert.
+  7. Check for stale last successful run (e.g. &gt; 36h) / open alerts; resolve cleared alerts; prune resolved alerts older than 30 days.
+  8. Update `/health` summary via existing style.
+- **Email:** existing `SEND_EMAIL` binding + `ALERT_EMAIL_TO` secret; never hard-code addresses; no email content with source names/URLs/tolerances.
+- **Health (`GET /health`):** add `transit` object: `{ current_target, current_published, is_fallback, next_year, next_status, last_run: {ran_at,status}, open_alerts: [{kind,created_at,year}] }`; no deltas/source IDs; liveness check remains resilient if DB missing (omit/null as horoscope does).
+
+### 3.7 Publication workflow, snapshots and overrides
+
+State machine:
+
+- `draft` (generated or created) → editor edits/reviews EN/HI copy/sections → `in_review` (submit) → second/admin approval → `published` with immutable snapshot revision.
+- Admin publish (`POST /api/v1/admin/transit/editions/:year/publish`) validates all gates in one transaction-like sequence:
+  1. Edition exists, lock version matches, actor has `transit.publish`.
+  2. Generator run `ok` and ledger gate current for the year; event set/counts match expected public scope.
+  3. Required edition sections present, approved in both EN and HI; copy key parity/placeholder parity OK; generated overview/sections have been reviewed (reviewed_by/reviewed_at present; reviewer not the sole author where policy requires).
+  4. Sade Sati/Dhaiya sections (if included) use shared engine output and the same bilingual review state as other sections; no separate sign-off record is required or accepted as a substitute for normal review.
+  5. Eclipse local-visibility/safety validation passes (no local upgrade; partial-only labels).
+  6. Public payload validator passes: no forbidden keys/terms, no external URLs (own-origin relative links only), no source IDs, no "verified" wording, no numeric transit scores, no mixed-language rows.
+  7. Build EN and HI resolved public payloads via `compose.ts` + `serialize.ts`; store `transit_edition_snapshots` rows for new `revision`; update edition `published_revision`, `status`, `published_at/by`, `library_revision`; write audit.
+  8. Trigger existing frontend deploy hook (best-effort) so sitemap/menu/search/OG assets rebuild; dynamic pages already serve new snapshot at runtime.
+- **Corrections to published editions:** content edits create a new working revision through review + publish (or explicit override path); previous snapshot rows retained; public points to latest published revision. Published snapshots are immutable.
+- **Overrides:** admin creates/revokes override with `transit.override` capability, reason, required fields validated. Creating an override on a published edition rebuilds both language snapshots as a new revision (or draft revision requiring publish depending on policy — default: apply + publish new revision directly under `transit.override`, audited, with diff shown; flagged in alert/run log). Regeneration compares generated event value vs active override and raises `override_conflict` if they diverge; never silently drops override. All overrides included in admin preview/audit.
+- **No autopublish:** generator/cron has no code path setting `status='published'`; tests assert.
+
+---
+
+## 4. API contracts
+
+### 4.1 Public API (`/api/v1/transit/*`, GET, rate-limited, no auth)
+
+Mounted under existing `/api/v1`; add public GET rate-limit group entry for `/api/v1/transit` so existing edge limiter applies. Responses use existing envelope `{ data, meta? }`; errors `{ error: { code, message, details? } }`. Cache headers via existing `publicPageCache` for published snapshots; cookie-free; CORS via existing allowed origins.
+
+| Method + path | Purpose | Notes |
+|---|---|---|
+| `GET /api/v1/transit/editions?lang=en` | Rollover/resolver data: current resolved year, published years, archive list, rollover date, labels | Used by menu enhancement, archive index, sitemap; only published years |
+| `GET /api/v1/transit/editions/:year?lang=en` | Year overview page payload | `:year` = `current` or 4-digit published year; `current` applies fallback policy; others 404 if unpublished |
+| `GET /api/v1/transit/editions/:year/planets/:planet?lang=en` | Planet page payload | planet slug validated (`sun`, `moon`, `mars`, `mercury`, `jupiter`, `venus`, `saturn`, `rahu`, `ketu`) |
+| `GET /api/v1/transit/editions/:year/moon-signs/:sign?lang=en` | Moon-sign page payload (life areas, status, key dates) | sign slug validated |
+| `GET /api/v1/transit/editions/:year/sade-sati?lang=en` | Sade Sati & Dhaiya page payload | Served from the published snapshot like any other page; no special sign-off gate |
+| `GET /api/v1/transit/editions/:year/eclipses?lang=en` | Eclipse & sky events payload | India local visibility always included |
+| `GET /api/v1/transit/editions/:year/calendar.ics?lang=en&planet=` | `.ics` download for the published year (optional per-planet subset) | `text/calendar; charset=utf-8`, `Content-Disposition: attachment`; `Cache-Control` short public; no draft years; stable UIDs |
+| `GET /api/v1/transit/editions/:year/share/:kind/:slug.svg?lang=en` | Own-generated vector share/OG fallback | Build-time PNG assets are primary for social; SVG fallback same-origin; no external images/fonts |
+
+**Payload shape (public snapshot):** `data` includes `year`, `edition` metadata (year, archive/fallback flags, rollout notes, labels, nav), `copy` (resolved UI/library strings for requested language), `events` (allowlisted event objects for the page), `sections` (page modules), `meta` (canonical path, title/description seeds, next-transit candidates, language). The payload is built at publish time from immutable snapshot; API selects by `year`/`lang` and returns without internal fields.
+
+**Forbidden public fields (tested):** `checks`, `deltas`, `tolerance*`, `source*`, `SR-*`, `C-*`, `internal*`, `verified*`, `eclipse_catalog`, `moon_combustion_internal_only`, `moon_ingresses`, `raw_probe`, engine-internal version fields, `ledger*`, `run*`.
+
+### 4.2 Admin API (`/api/v1/admin/transit/*`, session + capability)
+
+Use existing admin auth middleware and `requireCapabilityFor`; all mutations call `writeAudit`. New capabilities in `backend/src/lib/rbac.ts`:
+
+| Capability | super_admin / admin | content_editor | viewer | Purpose |
+|---|---|---|---|---|
+| `transit.read` | yes | yes | yes | View editions/pages/runs/alerts/review readiness |
+| `transit.review` | yes | yes | no | Edit library/edition copy, move draft→in_review, approve copy/sections |
+| `transit.generate` | yes | no | no | Trigger manual generation/regeneration for a year |
+| `transit.override` | yes | no | no | Create/revoke date/visibility overrides |
+| `transit.publish` | yes | no | no | Publish a reviewed edition / create new published revision |
+| `transit.manage` | yes | no | no | Resolve alerts, retry jobs, update rollover/editorial controls |
+
+(Existing `super_admin`/`admin` capabilities expand to these; `content_editor` gets read+review; `viewer` read. Exact capability names finalized during implementation; matrix tested.)
+
+| Method + path | Purpose |
+|---|---|
+| `GET /api/v1/admin/transit/overview` | Editions, readiness checklist, rollover countdown, latest run, open alerts, review readiness |
+| `POST /api/v1/admin/transit/runs` | Manual `{ years?: number[], dry_run?: boolean }` generation; capability `transit.generate`; writes run/audit |
+| `GET /api/v1/admin/transit/editions/:year` | Full draft/admin view incl. events, overrides, content sections, verification gate status (internal), diffs; capability `transit.read` |
+| `PATCH /api/v1/admin/transit/editions/:year` | Update metadata/lock version; audit |
+| `PUT /api/v1/admin/transit/editions/:year/copy/:sectionKey/:lang` | Edit copy/section; resets review status to draft/in_review as appropriate; audit |
+| `POST /api/v1/admin/transit/editions/:year/submit-review` | Move draft → in_review when sections complete; audit |
+| `POST /api/v1/admin/transit/editions/:year/approve` | Reviewer approval per section/lang or whole edition; audit |
+| `POST /api/v1/admin/transit/editions/:year/publish` | Publish reviewed edition with gates; capability `transit.publish`; creates snapshot revision; audit; deploy hook |
+| `GET/PUT /api/v1/admin/transit/copy` | Browse/edit library keys + EN/HI parity status; audit |
+| `POST /api/v1/admin/transit/editions/:year/overrides` | Create override (`event_id`, `field`, `override_value`, `reason`); capability `transit.override`; rebuild snapshot revision; audit |
+| `POST /api/v1/admin/transit/editions/:year/overrides/:id/revoke` | Revoke with reason; audit |
+| `GET /api/v1/admin/transit/runs` / `GET /api/v1/admin/transit/alerts` | Run history/alerts; resolve alerts via `POST .../alerts/:id/resolve` |
+| `GET /api/v1/admin/transit/preview/:year/:lang` | Draft preview payload (sanitized formatting) for admin UI; never publicly cacheable |
+
+Admin responses may include internal verification status and audit info to authorized admins, but **never** provide a public URL or public payload containing those fields; public serializers are separate allowlists. No source URLs are shown in admin UI unless an owner-only source register is explicitly added later; gate status uses neutral codes (`ledger_ok`, `ledger_missing`, `check_failed`).
+
+### 4.3 Validation, errors, caching, security
+
+- Validate all slugs/year/query/lang with strict allowlists; invalid → 400 with `error.code='validation_error'`; unpublished/unknown year → 404 `not_found`; missing backend credentials → 503 matching existing horoscope style.
+- `lang` default `en`; only `en`/`hi` accepted; public payload always fully localized (no mixed language).
+- No-store for private/admin/draft preview; published public GET uses `publicPageCache` or short s-maxage with stale-while-revalidate; `.ics`/share assets cacheable with immutable-ish headers keyed by revision hash query/ETag optional.
+- Add `X-Content-Type-Options`, CSP and existing security headers via `public-response.ts` for frontend; API no wildcard CORS (uses existing origin allowlist).
+- Logging: structured console logs for runs (status, counts, duration, year), no secrets, no source names/URLs in public logs where avoidable.
+
+---
+
+## 5. Frontend architecture plan
+
+### 5.1 Routes and page files
+
+Frontend remains Astro static-output + runtime (`prerender = false`) for data-driven Gochar pages, using existing `Base.astro` layout / design tokens / chrome, `publicPageCache`, `securityHeaders` pipeline. Hindi twins are physical files under `frontend/src/pages/hi/gochar/...` wrapping shared components with `lang="hi"` (matching existing `/hi/horoscope/...` pattern).
+
+| EN route | HI twin | Page component | Notes |
+|---|---|---|---|
+| `/gochar/` | `/hi/gochar/` | `components/gochar/YearOverviewPage.astro` | Resolves current/default edition via API; 200 directly, no redirect |
+| `/gochar/{year}/` | `/hi/gochar/{year}/` | same component | Published year only; archive banner for past; 404 draft/future |
+| `/gochar/{year}/{planet}/` | `/hi/gochar/{year}/{planet}/` | `PlanetPage.astro` | Valid planet slugs; route file `[year]/[planet].astro` validated against allowlist (static siblings for `sade-sati`/`eclipses`/`print`/`archive` coexist) |
+| `/gochar/{year}/moon-sign/{sign}/` | `/hi/gochar/{year}/moon-sign/{sign}/` | `MoonSignPage.astro` | 12 signs; life areas + "my sign" |
+| `/gochar/{year}/sade-sati/` | `/hi/gochar/{year}/sade-sati/` | `SadeSatiPage.astro` | No special sign-off gate; calm framing; normal published snapshot |
+| `/gochar/{year}/eclipses/` | `/hi/gochar/{year}/eclipses/` | `EclipsesPage.astro` | Local India visibility + safety always |
+| `/gochar/archive/` | `/hi/gochar/archive/` | `ArchivePage.astro` | Published past editions |
+| `/gochar/{year}/print/` | `/hi/gochar/{year}/print/` | `PrintSummaryPage.astro` | `noindex`; print stylesheet; no JS required |
+| `/gochar/{year}/calendar.ics` (+ planet variant) | `/hi/gochar/{year}/calendar.ics` | runtime route proxy (`src/pages/gochar/[year]/calendar.ics.ts` + hi twin) | Forwards to own backend ICS endpoint; `noindex`; link is same-site |
+| `/gochar/{year}/share/{kind}/{slug}.png`? | same | build-time assets in `public/` or route | Primary PNG generated at build (§5.5) |
+
+- Add `frontend/src/lib/gochar-routes.ts` (slugs, titles/routes builders, validation) and `frontend/src/lib/gochar-api.ts` (typed fetch functions using existing `API_BASE` and timeout pattern). Add `fetchGochar*` helpers or separate module imported by pages; graceful null/empty states, honest 404.
+- Runtime pages use `Astro.response.status = 404` + `<NotFound />` for invalid/unpublished; set `Cache-Control` fresh vs `no-store` following horoscope page pattern.
+- No prerender of all future/draft pages: sitemap generation reads only published editions from public API at build.
+
+### 5.2 Components (shared, original, no external assets)
+
+| Component (planned) | Purpose / notes |
+|---|---|
+| `components/gochar/GocharShell.astro` or page-specific wrappers | Breadcrumb, hero, edition ribbon/archive banner, sign picker slot; uses Base layout |
+| `EditionNav.astro` | Year selector (published/current only), links preserving page/planet/sign and language; archive badge |
+| `MySignPicker.astro` | 12 chips (`SIGN_HI`/slugs), `aria-pressed`, localStorage key `vyotish.gochar.moonSign` only (progressive enhancement; server default works) |
+| `NextTransitCountdown.astro` | Server-rendered next event text (IST), graceful before/after year states; optional progressive client refresh; accessible non-ticking alternative; no external clock API |
+| `Timeline.astro` / `EventTable.astro` | Semantic tables/timelines for ingresses, stations, combustion, eclipses; responsive-table guidance (§5.4); captions/scopes; colored+text+icon badges |
+| `QualityBadge.astro` | Supportive / Neutral / Challenging badge with icon shape + text; Hindi twins; no numeric score |
+| `PlanetPage` modules | Hero, key facts, dated events, retrograde/combustion explainer, house-from-Moon guide, Moon-sign cards, FAQ, practical suggestions; original inline SVG only |
+| `MoonSignPage` modules | Hero, life-area lenses (8), monthly timeline/paragraphs, slow transit cards, status/Sade Sati card, key dates, FAQ |
+| `SadeSatiStatusTable.astro` | 12-row Moon sign status/windows with phase labels, calm language, link to sign pages; rendered only from approved snapshot |
+| `EclipseCard.astro` / `EclipseList.astro` | Local visibility label adjacent to title, local city facts, safety block, penumbral subtlety copy; original inline SVG diagrams only |
+| `FaqAccordion.astro` | Native `<details>/<summary>` (accordion guidance); visible Q&A for structured data |
+| `ShareActions.astro` | Copy link (copy-button guidance), download share card, optional native share; own-origin only; no third-party share URLs |
+| `CalendarLinks.astro` | Plain links to `.ics` endpoints (full year + planet where relevant); no external API |
+| `PrintSummary` template | Two-page print stylesheet; page 1 year key dates/slow planets; page 2 my Moon sign if selected + Sade Sati + eclipses; print CSS with `@media print`; no client JS needed |
+| `InlineSvg*` original diagrams | Gochar ring/houses, retrograde motion, eclipse geometry, Saturn phases; inline SVG with `role="img"`, `<title>`/`<desc>`, decorative `aria-hidden` |
+
+No new icon library; use existing project inline icons per D19 and original inline SVG for illustrations.
+
+### 5.3 Navigation and dynamic label (D-T15)
+
+- In `frontend/src/data/navigation.ts`, Horoscope `menu` gains a new single-link group directly **below** the existing “All signs & periods” group (order in menu array), label dynamically `Planetary Transit {year}` (EN) / `ग्रह गोचर {year}` (HI) with link `/gochar/` and Hindi twin `/hi/gochar/` via `withLang` + mechanical `/hi` twin (`hasHiTwin` must include `/gochar` paths; `NO_TWIN_PREFIXES` does not block them). Existing `label_hi`/`hi`/`hi_desc` fields carry the Hindi text.
+- Base fallback render at build uses current resolved edition year from a build-safe constant/date helper or a generated `GOCHAR_CURRENT_YEAR` JSON endpoint/public file; **runtime enhancement** script fetches `/api/v1/transit/editions?lang=` and updates label/year/href for both EN and HI menus and mobile accordion, preserving SSR content as fallback. This keeps rollover correct without a deploy, while publish/rollover also triggers rebuild via deploy hook.
+- Update i18n helper tests to assert `/gochar`/`/hi/gochar` twin mapping, language switch preserves year/planet/sign/anchor and never links Hindi to EN or vice versa incorrectly.
+- Sitemap (`frontend/src/lib/sitemap-entries.ts` + `sitemap.xml.ts`): add published Gochar routes at build from public API (EN+HI with reciprocal alternates, only published years, no print/calendar/share/draft). HTML sitemap pages get them automatically from shared builder. Update `check-seo-dist.ts`/sitemap tests.
+- Internal search index (if Gochar should appear in site search): add published pages at build via existing index generators; at minimum add hub entry. Ensure no draft/unpublished leakage.
+
+### 5.4 Modern Web Guidance selection (per `frontend/AGENTS.md`)
+
+Pinned CLI used 24 Dec 2026 (`modern-web-guidance@1.0.3`); guides retrieved and recorded in `C:\Users\sanjay.bhati.OM\AppData\Local\Temp\opencode\mwg` / temp guide files. Implementing agents must load the relevant guide and apply Baseline/fallbacks.
+
+| Guide ID | Where used | Browser support / implication | Required fallback / verification |
+|---|---|---|---|
+| `responsive-table` | Event/date tables (ingress, station, combustion, eclipse, Sade Sati status) | Uses semantic `<table>` + `@container` queries + sticky headers; container queries are Baseline; Safari list semantics caveat handled with explicit roles where needed | Semantic table remains readable without container query; stacked cards via data-label at narrow container; keyboard-focusable scroll region with accessible name; test at 320px/360px zoom 200% |
+| `accordion` | FAQ sections, mobile mega-menu groups if needed | Build from adjacent `<details>/<summary>`; exclusive `name` attribute Baseline since 2024-09 (Chrome 120+ / Edge 120+ / Firefox 130+ / Safari 17.2+) | Without exclusive-name support all details still open/close independently (usable fallback); no JS required; keyboard/AT test |
+| `tabs` | Only if used for in-page panels/edition switcher; prefer ordinary links for navigation | `focusgroup` limited availability (Chrome/Edge 150 only, not Firefox/Safari) | Do **not** rely on focusgroup. Use link/anchor navigation as primary. If tabs are used: full ARIA tablist/tab/tabpanel keyboard handling (arrows/Home/End, `aria-selected`, focus management) JS fallback + `hidden="until-found"` fallback; test in Firefox/Safari without focusgroup |
+| `copy-button` | Share "copy link" button | Invoker Commands (`command`/`commandfor`) Baseline since 2025-12-12 (Chrome/Edge 135+, Firefox 144+, Safari 26.2+); Async Clipboard API | Keep same markup + click listener fallback using shared `copy()`; if clipboard API unavailable, select text/execCommand fallback; accessible live status; focus preserved |
+| `accessibility` | All Gochar pages/components, admin review UI, print | Semantic landmarks/headings, accessible names, keyboard, focus, contrast, reduced motion, color not sole indicator, screen-reader checks, target size | Manual keyboard + screen reader checks; automated semantic assertions; no auto-announcing countdown; SVG titles/descriptions |
+| `support-global-calendar-systems` | IST date/time rendering, calendar `.ics`, month/leap logic | Use explicit `Asia/Kolkata` / fixed +05:30; Gregorian year/leap handling; no locale-dependent ambiguous dates | Server-derived IST fields as source; client countdown uses `Intl.DateTimeFormat` with `Asia/Kolkata` if enhanced; tests for leap/boundaries; no external time library |
+| `calculate-event-differentials` | Countdown "next transit", event spans, "days until" presentation | Date arithmetic on IST civil dates (no DST in IST), handle negative/zero/past-year gracefully | Server-rendered state as fallback; text alternative alongside any live countdown; tests across year boundary and 29 Feb |
+| `form-factor-adaptation` | Responsive page layout, mobile menu/drawer, table-to-card transformations | Touch targets, fluid layouts, viewport adaptation | Mobile-first layout test 320px/360px/768px/1280px; no horizontal page overflow; admin table usability |
+| `search-hidden-content` | FAQ/details and print-hidden UI semantics (optional companion to accordion) | Ensure hidden-by-default content is still discoverable/accessible appropriately (visible Q&A for FAQ schema) | FAQ visible on page (no keyword-only hidden text); no `display:none` copy needed for SEO |
+| Print page styles | `/gochar/{year}/print/` | **No dedicated print guide surfaced** by pinned CLI search (`print stylesheet`, `print page styles`) and `retrieve print` returned no guide; record gap | Apply standard `@media print` Paged Media practices (page size/margins, black-on-white, break-inside avoid, hide nav/actions, print-safe tables, no background-image reliance, visible own-site heading text), test browser print preview EN/HI; document fallback in Phase 4 story |
+
+*Also not selected:* carousel (avoid); animation-heavy guides (avoid unnecessary motion; respect `prefers-reduced-motion`). Any change to HTML/CSS/JS in Phase 4/5 must re-check these guide IDs and record results in the story/review notes (R-T23).
+
+### 5.5 Engagement extras implementation notes
+
+- **ICS:** backend generator from published snapshot public events only: `BEGIN:VCALENDAR`/`VERSION:2.0`/`PRODID` (own site), `CALSCALE:GREGORIAN`, `VTIMEZONE` for `Asia/Kolkata` with fixed +05:30, each `VEVENT` with stable UID (`event_id@vyotish.com`-style own domain, independent of language), `DTSTAMP` from generation time, `DTSTART/DTEND` in IST or UTC with TZID, summary/description in selected language, description includes local eclipse visibility caveat and clipped combustion wording, no external links (own site URL only or omit), proper escaping/folding/CRLF; full-year and per-planet subsets; only published years; `noindex`.
+- **Share cards/OG:** build-time script (`frontend/scripts/build-gochar-assets.ts`) using existing local image toolchain + our own SVG templates rendered to PNG (never external fonts/CDN); outputs for published years/locales (year card: title + 3 headline dates; planet card: key dates; Moon-sign card: sign + 3 highlights), text-fit/layout validation with safe-area checks, Hindi Devanagari support using bundled fonts; regenerate on build triggered by publish/rollover deploy hook; `<meta property="og:image">`/twitter card use same-origin asset; alt text bilingual; fallback SVG route if a PNG is missing.
+- **Print:** `/gochar/{year}/print/` and Hindi twin, `noindex`, strictly server-rendered; print CSS media query; hidden interactive chrome; "My sign" section present only when a sign is selected client-side (progressive enhancement) or show all-sign compact summary server-side so print works without JS; footer method/IST note original wording, no source names or “verified”.
+- **Countdown/my sign:** localStorage only public slug/year; no PII; no cookies/trackers; all content meaningful without JS. Countdown uses server payload next-event info; if client enhancement runs, it only updates text; fallback message when year ended/future edition.
+- **CSP/scripts:** any new inline/module script must pass through existing `inlineScripts`/`pageWithScriptPolicy`/`securityHeaders` pipeline so CSP hashes remain valid; no inline handlers (`onclick` etc.); no external sources; CSS has no external `@import`/`url(http...)`.
+
+### 5.6 SEO, metadata and archive rules (D18)
+
+- Only published editions (and `/gochar/` resolved current/fallback) are indexable; unpublished year requests 404; print/calendar/share/API/admin/preview routes `noindex`/not in sitemap.
+- Self-referencing trailing-slash canonical; alternates `en-IN` ↔ `hi-IN` with `x-default` → EN, preserving year/planet/sign; language switch maps same page/year.
+- Titles/meta descriptions/H1 per `04` §10 in both languages; structured data limited to breadcrumbs + visible FAQPage where used; no fake ratings/events/reviews; no "verified" wording in titles, descriptions, schema or body.
+- `/gochar/` canonicalizes to itself (not redirect), while year pages canonicalize to their year URL; avoid duplicate current-year content indexing by making `/gochar/` the rolled current URL and year URL archive/edition stable per D18; use canonical tags per `04` §10 and test. (If duplicate content becomes a concern, follow `04` §10 canonical rules rather than client redirects.)
+- Archive index lists only published past years; edition ribbon indicates archive status.
+
+---
+
+## 6. Testing and QA strategy
+
+All tests run with existing Bun test runner / Astro checks; no new external test service required. Every phase gate re-runs relevant suites.
+
+### 6.1 Backend unit/integration tests (`backend/test/transit-*.test.ts`)
+
+1. **Time/rollover/leap (`transit-time.test.ts`):** IST fixed +05:30; edition boundary UTC instants (31 Dec 18:30Z = 1 Jan 00:00 IST next year); 1 Dec rollover transitions at 18:30Z previous day; 30 Nov/1 Dec just before/after; 29 Feb 2028 included, non-leap 2027/2100 excluded; leap-year event counts; `currentEditionYear` for 2026-12-24 → 2027, 2028-02-29 → 2028, 2028-12-01 → 2029.
+2. **Generator golden (`transit-generator.test.ts`):** against sanitized 2027/2028 expectations in `03` (fixture copy with only public-safe fields + internal test IDs; fixture must not be bundled in frontend): exact event ID sets, counts (2027: 55 public sign ingresses, 10 nakshatra, 11 stations, 10 public combustion, 13 internal Moon combustion, 160 internal Moon ingresses, 5 eclipses; 2028: 49, 10, 11, 11, 12, 161, 5), exact UTC/IST instants within &lt;=1s, clipped windows, eclipse local visibility scopes/cities, deterministic rerun hash identical, no Moon rows in public set, no forbidden fields.
+3. **Verification gate (`transit-verify.test.ts`):** valid ledger passes both years; missing year/row, extra event, failed check, instant drift, wrong kind → blocked and no publishable draft; alert/email/run logged; future year 2029 without ledger blocks; error strings contain no source names/URLs.
+4. **Rules (`transit-rules.test.ts`):** D17 favourable houses/Vedha pairs/exemptions, dynamic Vedha flips result as transiting positions change, blocked favourable=Neutral never malefic, badge labels only 3 values, no numeric score; Sade Sati/Dhaiya output matches existing project fixtures/windows for 2027–2028 and `verified:false` gating; Ashtakavarga absent; Moon public exclusion.
+5. **Rollover/resolution (`transit-rollover.test.ts`):** published target returned; missing target falls back to latest previous with `is_fallback` + archive banner; no published → 404; draft year 404; archive flags; menu/editions list only published; boundary instants.
+6. **Publish/snapshot/workflow (`transit-publish.test.ts`):** publish blocked without both languages, missing sections, unapproved copy, placeholder mismatch, failed ledger, eclipse local upgrade, forbidden terms/URLs/source IDs, "verified"; Sade Sati/Dhaiya publish requires no sign-off record; successful publish creates immutable EN+HI snapshot rows, bumps revision, sets status/published fields/audit, calls deploy hook; snapshot never overwritten; regeneration after publish does not change published edition and raises drift; draft→in_review→published transitions; audit entries for all steps.
+7. **Overrides (`transit-overrides.test.ts`):** create/revoke requires capability + reason; applies to new snapshot revision; override survives regeneration and surfaces conflict alert if generated value differs; cannot bypass eclipse visibility guardrail; audit before/after; public reflects override.
+8. **RBAC/admin API (`transit-admin.test.ts`):** unauthenticated 401; role matrix for read/review/generate/override/publish/manage; content_editor cannot publish/override; audit written; lock_version conflict 409; validation errors 400.
+9. **Public API (`transit-api.test.ts`):** only published snapshot served; draft/future 404; current resolver/fallback; language param; canonical payload shape; `.ics` syntax/CRLF/escaping/stable UID/timezone/clipped text/eclipse caveat/planet filtering/no draft; ICS parse roundtrip; no forbidden keys/values recursively; cache headers; rate-limit group includes `/api/v1/transit`; response envelope/errors.
+10. **Idempotency/cron/alerts/health (`transit-ops.test.ts`):** repeat ensure job makes no duplicates/changes/hash stable; lock prevents overlap; generation failure/ledger block raises alert once, dedupes email, resolves on success, prunes old resolved; draft ready reminder and rollover countdown alerts; existing daily cron dispatch still runs horoscope watchdog and now transit job; health includes sanitized transit summary and stays alive without DB.
+11. **No external/no leakage (`transit-leak.test.ts` + scripts):** serialize fixtures and scan built public output (`frontend/dist` / generated payloads/ICS/SVG) for external URL schemes (except own origin and SVG/XML namespace identifiers), `SR-\d`, `C-\d\d`, source names/URLs from internal register if present, third-party web domains, external script/style/asset loads, forbidden "verified" case-insensitive in public copy/meta/schema, strings from `05` never bundled. Assert `03`/`05` absent from build inputs.
+
+### 6.2 Frontend/content tests
+
+- Bilingual parity script/test: library key count (315 pairs + 14 frames + ~90 UI keys per `04` contract), EN/HI key sets equal, placeholder sets/counts identical, no empty/English fallback in Hindi rows, glossary terms consistent; edition snapshot EN/HI section keys parity.
+- Route/SEO tests: `astro check`, `bun run check:seo`, sitemap entries include only published years/valid pages with reciprocal alternates, canonical self-reference, `noindex` on print/calendar/share/draft; HTML lang switch mapping includes `/gochar`/`/hi/gochar` and preserves year/planet/sign/anchor; 404 for unpublished/draft/invalid slugs; no redirect on `/gochar/`.
+- Component/build tests (Bun tests for pure helpers + rendered HTML assertions): table `<caption>`/`th scope`, accordion `<details>/<summary>`, copy-button fallback function and live status, share assets generated without external fonts, print CSS present and hidden chrome in print media, SVG `role/title/desc`, badges include text/icon not color only, countdown server text fallback.
+- Build and static checks: `bun run build`, `bun run check:seo`, link check, CSP hash pipeline passes with new scripts; dist leak scan; asset sizes/performance budget (public JSON excludes internal data; target page payloads reasonable; no huge all-events client bundle; server-render core).
+- Manual/browser QA checklist (per MWS guides): EN/HI visual parity, 320/360/768/1280 widths, keyboard-only navigation (menu, picker, copy, FAQ, tables, print), screen reader smoke (NVDA/Chrome or VoiceOver/Safari), reduced-motion, 200% zoom, print preview EN/HI, `.ics` import in at least two major calendar clients, share/OG preview, network panel shows zero third-party requests, no console/CSP errors, admin review flow on desktop/mobile, rollover simulation with mocked date, Lighthouse/Core Web Vitals sanity.
+
+### 6.3 Risk traceability (R-T01–R-T30)
+
+| Risks | Primary controls/tests |
+|---|---|
+| R-T01, R-T02, R-T03 (ayanamsha/node/combustion divergence) | Single SR-01 engine reuse tests, mean-node fixture tests, golden generator vs `03`, method FAQ copy no competitor claims, internal ledger only |
+| R-T04, R-T05 (eclipse local visibility/penumbral overpromise) | Eclipse generator local-scope tests, publish validation forbids local upgrade/forbidden phrasing, content review, copy for 18 Jul 2027 subtlety, QA browser check |
+| R-T06 (IST/leap/year boundary) | `transit-time.test.ts` boundary/leap cases; generator UTC→IST invariant tests; golden counts 2028 leap; ICS timezone tests |
+| R-T07, R-T30 (rollover/default/menu/hard-coded year) | Rollover resolver tests; fallback policy; dynamic menu enhancement + deploy hook; no static year strings component lint; boundary tests |
+| R-T08, R-T24, R-T25 (automation/failed cron/engine drift/email) | Ensure job+lock+run log+idempotency tests; ledger drift blocks; alert/email dedupe tests; health summary; engine version lock + golden fixtures |
+| R-T09, R-T20 (auto-publish/versioned library) | Publish workflow tests, RBAC, audit; no cron publish path; immutable snapshots + library revision pin + parity tests |
+| R-T10, R-T19 (override unaudited/conflict) | Overrides tests with reason/capability/audit/conflict alert/visibility guard |
+| R-T11, R-T28 (EN/HI parity/editorial consistency) | Parity/placeholder/glossary tests; Phase 3 review; native Hindi editorial signoff; snapshot parity gate |
+| R-T12, R-T13, R-T14, R-T29 (copying/external leak/"verified"/payload scope) | Clean-room Phase 3 + originality check; dist/API leak tests, allowlist serializers, CSP/security headers, forbidden wording lint, sitemap/SEO checks |
+| R-T15, R-T16, R-T21 (fear framing/Sade Sati semantics/provenance) | Editorial tone rules review; standard bilingual publish review with **no Jyotishi sign-off function**; existing engine reuse + fixtures; internal register stays out of public |
+| R-T17, R-T18, R-T19 (performance/routing-indexing/accessibility) | Payload size/public-only counts test; runtime pages no heavy bundle; sitemap/404/canonical tests; MWS guides + a11y manual/automated checks |
+| R-T22 (migration backup) | Verified full backup before remote apply, dry-run, additive migrations, RLS/rollback runbook; owner sign-off |
+| R-T23 (MWS omission) | Guide IDs recorded (§5.4) in story/design handoff; implementation/review check fallbacks (focusgroup/invoker/container/details/print) |
+| R-T26 (privacy/localStorage) | Only public sign/year stored; no PII/cookies/trackers; works without storage; manual network/storage audit |
+| R-T27 (ICS compatibility) | RFC-like ICS validation tests + import checks in two calendar clients; stable UID, TZ, escaping, eclipse caveat |
+
+---
+
+## 7. Implementation sequencing for Phase 4/5 (after approval)
+
+Phase 3 (Paige) writes approved EN/HI copy/library using `04`. Phase 4 (Sally/Stitch) designs pages/diagrams/print with the MWS guides in §5.4. Then Phase 5 engineering:
+
+1. **Foundation (backend/DB):** backup verified → dry-run + apply migrations → `time.ts`/`constants.ts`/`astronomy.ts`/`rules.ts` → generator + golden tests → ledger seed + verify gate tests → repository/serializer tests. No public routes yet.
+2. **Ops/editorial backend:** ensure job + cron dispatch + alerts/email + health summary; publish/snapshot workflow, RBAC capabilities, admin routes, overrides/audit; unit/integration tests.
+3. **Public API + snapshots:** public GET routes + ICS + share SVG; Generate 2027/2028 drafts via manual run; admin review/publish; gate tests.
+4. **Admin UI:** `/admin/gochar/` pages (overview, edition review/copy editor, library/parity, overrides, runs/alerts) linked in `Admin.astro` nav; session/capability handling per existing admin scripts; tests/manual QA. No source register in UI.
+5. **Frontend public:** shared components + runtime pages EN/HI, navigation menu entry + dynamic year enhancement, sitemap/search/hreflang/SEO wiring, share/OG build script, print page, `.ics` proxy routes; MWS application + accessibility.
+6. **Content seed/publication:** Phase 3 owner-approved copy migrated/seeded; normal bilingual editorial approval; 2027 published; 2028 pre-generated draft (not indexed until published); verify `/gochar/` resolved edition, menu label, archive behavior.
+7. **QA/rollout:** full suites + dist leak scan + manual QA + production smoke; rollback plan (migrations additive, routes noindex/404 until published, no destructive changes). Small commits per work package; list every file/DB change in handoff.
+
+### 7.1 Planned file-change map (Phase 5, for owner visibility; nothing changed now)
+
+**Backend (new):** `src/transit/{constants,time,astronomy,rules,generator,verify,library,compose,repository,publish,serialize,rollover,alerts,ensure}.ts`; `src/routes/v1/transit.ts`; `src/routes/v1/admin-transit.ts`; scheduled wiring in `src/cron.ts` / `src/index.ts`; health modification in `src/routes/health.ts`; capability additions in `src/lib/rbac.ts`; app mounting in `src/app.ts` + public rate-limit group; tests under `test/transit-*.test.ts`; possible in-repo sanitized golden/ledger fixture (internal backend test data only).
+**Supabase (new migrations):** `20261224120000_gochar_transit_foundation.sql`, `20261224120100_gochar_transit_editorial_guards.sql`, later content seed migration.
+**Frontend (new):** `src/pages/gochar/…` + `src/pages/hi/gochar/…`; `src/components/gochar/*`; `src/lib/gochar-{routes,api}.ts` (or content.ts additions); `src/scripts/gochar.ts`/menu enhancement via existing script pipeline; `src/pages/admin/gochar.astro` (+ supporting admin script); `scripts/build-gochar-assets.ts`; tests/fixture.
+**Frontend (modified):** `src/data/navigation.ts`; `src/lib/i18n.ts` tests/mapping if needed; `src/lib/sitemap-entries.ts` / `sitemap.xml.ts`; `src/layouts/Admin.astro` nav; `src/scripts/admin/api.ts` if shared helpers needed; `scripts/check-seo-dist.ts` or tests; search-index scripts if hub included; `public-response` script hash registration if needed.
+**Not touched:** Vastu, Kundli/Panchang/matching/booking/blog code except shared helpers deliberately reused; `docs/DECISIONS.md` not modified by Phase 2 (owner may append approval).
+
+---
+
+## 8. Implementation-level defaults for owner confirmation
+
+D-T01–D-T16 are the approved-baseline proposals from `README.md`. Phase 2 adds these concrete defaults; please flag any to change during the Phase 2 gate (otherwise they proceed into Phase 4/5):
+
+| ID | Default | Why / alternative |
+|---|---|---|
+| D-P01 | Reuse existing daily Cloudflare Cron (`50 0 * * *`, 06:20 IST) to run transit ensure + watchdog | Avoid extra cron config; admin manual run + 30-day rollover escalation alerts cover failures. Alternative: separate monthly/yearly cron. |
+| D-P02 | Generate drafts for `currentEditionYear` + 1; fail closed if verification ledger missing (requires internal ledger approval before future year can generate) | Keeps 2027/2028 deliverable immediately and D-T11 honest; alternative: generate unverified drafts but never publish until ledger approved (less strict; not recommended). |
+| D-P03 | If new edition is unpublished at rollover, `/gochar/` serves latest published prior year with archive/fallback notice + critical admin alert | No empty page/404 after rollover; alternative: hard 404 new year (not recommended). |
+| D-P04 | Public menu label/year rolls via runtime enhancement + deploy-hook rebuild; menu link stays `/gochar/` | Self-updating without requiring manual deploy; SSR fallback remains valid. |
+| D-P05 | Publish creates immutable EN+HI snapshots and triggers existing frontend deploy hook for sitemap/OG assets; pages themselves are runtime fetched | New year live immediately; static assets refresh via deploy. |
+| D-P06 | Override on a published edition creates a new published snapshot revision immediately under `transit.override` with mandatory reason + audit + safety validation; content edits go through review/publish | Meets "admin date override with audit trail" without breaking snapshot immutability; tests guard visibility upgrades. |
+| D-P07 | Alert recipient = existing `ALERT_EMAIL_TO` secret via `SEND_EMAIL` binding; no new addresses hard-coded; alert emails include year/kind/status only | Reuses existing ops pattern; owner confirms actual recipient configured in Cloudflare. |
+| D-P08 | Moon page launch = monthly-cycle explainer only; no monthly Moon-sign lookup built from internal support data | Per D-T08 recommendation; 160/161 Moon ingresses stay internal support only. |
+| D-P09 | Library strings are reviewed/approved globally and pinned by edition snapshot revision; template schema changes require re-review of affected generated sections | Prevents old editions changing silently; future edits create new snapshot revision. |
+| D-P10 | No new external dependency in backend/frontend for Gochar; share PNG build uses existing local image tooling, ICS/countdown use project date helpers | Maintains own-backend/no-external-asset rule; print has no MWS guide (fallback documented). |
+| D-P11 | Admin capabilities: content_editor = read+review (no publish/override/run); admin/super_admin = all; viewer = read | Matches "admin/editorial review → admin publish"; adjust if content_editor should publish. |
+| D-P12 | **Owner amendment 25 Dec 2026:** no Jyotishi sign-up/sign-off function, table, route, capability or gate for Gochar. Existing engine `verified:false` stays internal-only; Sade Sati/Dhaiya uses standard bilingual editorial review and publish gates. | Explicit owner direction; supersedes the earlier sign-off default |
+
+---
+
+## 9. Phase 2 gate and handoff
+
+- **Phase 2 (John/Winston) status:** architecture and implementation plan complete as a document; no code, migrations, DB changes, admin UI or production state touched.
+- **Before Phase 3 (Paige):** owner confirmation of this plan (including D-P01–D-P12 defaults or amendments) and confirmation that Phase 1 D-T01–D-T16 are accepted as the baseline.
+- **Phase 3 inputs:** `01` rules/methodology, `03` verified date set, `04` outline + library key contract, `05` internal register (writing context only, never shipped), `06` structure guardrails, `07` risks, and this plan's content gates (§3.4, §3.7). Paige writes original EN+HI copy in `_bmad-output/transit/` first for approval; no production copy seeds until Phase 5. There is no Jyotishi sign-off step.
+- **Still blocked:** production migration/backup (owner gate), any frontend/admin implementation (Phase 5), Phase 4 design (requires MWS guides already identified in §5.4). Sade Sati/Dhaiya content follows normal publication review with no Jyotishi sign-off.
+
+*End of `08-phase-2-architecture-and-implementation-plan.md`. Next gate: owner approval of Phase 2 → Phase 3 (Paige content).*
