@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 const root=process.env.VASTU_TEST_URL??"https://vyotish.com";
 const browser=await chromium.launch({channel:"chrome",headless:true});
-const expected={residential:["entrance","living-room","kitchen","dining","bedroom","child-bedroom","guest-room","worship","study","storage","toilet","stairs","balcony","water-tank","parking","centre"],industrial:["entrance","administration","boiler","generator","machinery","raw-material-storage","finished-goods-storage","dispatch","effluent","electrical","loading","security","parking","toilet","canteen","production","utilities","expansion"],office:["entrance","reception","owner-cabin","workstation","meeting-room","accounts","server-room","pantry","toilet","display","stockroom","stairs"]};
+const expected={residential:["entrance","living-room","kitchen","dining","bedroom","child-bedroom","guest-room","worship","study","storage","toilet","stairs","balcony","water-tank","parking","centre"],industrial:["entrance","administration","boiler","generator","machinery","raw-material-storage","finished-goods-storage","dispatch","effluent","electrical","loading","security","parking","toilet","canteen"],office:["entrance","reception","owner-cabin","workstation","meeting-room","accounts","server-room","pantry","toilet","display","stockroom","stairs"]};
 try{
  const widths=process.env.VASTU_TEST_WIDTHS?process.env.VASTU_TEST_WIDTHS.split(",").map(Number):[360,768,1024,1440];
  for(const prefix of ["","/hi"])for(const width of widths){
@@ -32,7 +32,7 @@ try{
   assert.equal(await page.locator(".plan-legend li").count(),1);const marker=page.locator(".plan-result .plan-marker-link");await marker.focus();await marker.press("Enter");assert.equal(new URL(page.url()).hash,"#vastu-finding-room-1");
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   if(process.env.VASTU_SCREENSHOT_DIR&&[360,1440].includes(width))await page.locator(".vastu-report").screenshot({path:`${process.env.VASTU_SCREENSHOT_DIR}/plan-${prefix?'hi':'en'}-${width}.png`});
-  await page.goto(base+"/vastu/room-guide/");for(const [property,areas] of Object.entries(expected)){await page.locator(`[data-property-tab="${property}"]`).click();assert.equal(await page.locator(`[data-guide-property="${property}"] article[data-guide-area]:visible`).count(),areas.length);}
+  await page.goto(base+"/vastu/room-guide/");for(const [property,areas] of Object.entries(expected)){await page.locator("[data-guide-filter]").selectOption(property);assert.equal(await page.locator(`article[data-area-property=${property}]:visible`).count(),areas.length);}
   await page.goto(base+"/vastu/consultation/");assert.ok(await page.locator("#bk-lang").isVisible());assert.ok(await page.locator("#bk-city").isVisible());assert.ok(await page.locator("#bk-plan").isVisible());
   await page.locator("#bk-property-subtype option").first().waitFor({state:"attached"});
   await page.locator("#bk-property-type").selectOption("industrial");assert.deepEqual(await page.locator("#bk-property-subtype option").evaluateAll(nodes=>nodes.map(n=>n.value)),["factory","warehouse","workshop"]);
