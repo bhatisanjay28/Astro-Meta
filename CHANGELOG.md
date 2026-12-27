@@ -7,6 +7,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+- Published Gochar 2027–2028 with paired English and Hindi editions, all planetary and Moon-sign routes, automated generation and watchdog. [Release record](docs/plan/story-gochar-production-release.md).
+
 ### Panchang cache-warming heartbeat (17 December)
 
 - Restored the daily cache warmer after Worker external-request limits prevented its heartbeat from being written. The backend's Bun-based GitHub Actions workflow warms up to 1,000 population-ordered cities at 05:45 IST and prunes the cache, while the Worker keeps its 06:20 IST watchdog. `/health` and the watchdog share validation of the recorded run. Cache upserts refresh `computed_at` on repeated computations.

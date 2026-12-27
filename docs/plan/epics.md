@@ -557,3 +557,7 @@ deploy approval**.
 Frontend/backend/database workstream split · API & data contracts v1 · commit in the
 owning repo · BMAD-style review before every commit · QA-mindset tests · fix where
 the fix belongs · backend deploys first (additive before breaking) · Bun only.
+
+## E-GOCHAR — Planetary Transit Centre
+
+Bilingual 2027 and 2028 editions released. [Production release and operating notes](story-gochar-production-release.md).
