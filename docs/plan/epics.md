@@ -561,3 +561,5 @@ the fix belongs · backend deploys first (additive before breaking) · Bun only.
 ## E-GOCHAR — Planetary Transit Centre
 
 Bilingual 2027 and 2028 editions released. [Production release and operating notes](story-gochar-production-release.md).
+
+Owner-approved final Gochar usability work released. [Story, verification and operations](story-gochar-final-usability.md).
