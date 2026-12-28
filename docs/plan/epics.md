@@ -563,3 +563,5 @@ the fix belongs · backend deploys first (additive before breaking) · Bun only.
 Bilingual 2027 and 2028 editions released. [Production release and operating notes](story-gochar-production-release.md).
 
 Owner-approved final Gochar usability work released. [Story, verification and operations](story-gochar-final-usability.md).
+
+Owner-approved calculator, Kundli, matching and Muhurat presentation improvements released in both languages. [Story and production QA](story-report-and-consultation-polish.md).

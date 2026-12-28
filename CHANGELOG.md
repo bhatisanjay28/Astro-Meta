@@ -7,6 +7,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+- Released bilingual calculator, Kundli, matching and Muhurat presentation improvements, with optional names, printable matching reports and consultation links. [Release and QA](docs/plan/story-report-and-consultation-polish.md).
+
 - Released final bilingual Gochar usability improvements, scoped calendar and print, 96 downloadable PDFs, 98 unique share images, remembered Moon sign, accessible month controls and compact published page projections. [Release record](docs/plan/story-gochar-final-usability.md).
 
 - Published Gochar 2027–2028 with paired English and Hindi editions, all planetary and Moon-sign routes, automated generation and watchdog. [Release record](docs/plan/story-gochar-production-release.md).
